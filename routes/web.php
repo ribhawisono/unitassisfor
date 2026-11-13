@@ -15,7 +15,7 @@ use App\Http\Controllers\AuthController;
 // HOMEPAGE (Dengan Info Corner Random dari Database)
 // -------------------------------------------------------------
 Route::get('/', function () {
-    $infoCorner = Information::where('is_active', true)->inRandomOrder()->take(2)->get();
+    $infoCorner = Information::where('is_active', true)->latest()->take(3)->get();
     return view('welcome', compact('infoCorner'));
 });
 

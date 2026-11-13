@@ -4,107 +4,123 @@
 ])
 
 @php
-    if (!$data) {
-        $jsonPath = base_path('data/unitas.json');
-        $jsonData = file_exists($jsonPath) ? json_decode(file_get_contents($jsonPath), true) : [];
-    } else {
-        $jsonData = $data;
+    if (!$posts) {
+        $dbArticles = collect();
+        if (class_exists(\App\Models\Article::class)) {
+            $dbArticles = \App\Models\Article::latest()->get()->map(function ($item) {
+                return [
+                    'id'          => 'db-' . $item->id,
+                    'slug'        => $item->slug,
+                    'title'       => $item->title,
+                    'category'    => 'Mahasiswa',
+                    'date'        => $item->created_at ? $item->created_at->format('d M Y') : '',
+                    'thumbnail'   => $item->photo_primary ? (\Illuminate\Support\Str::startsWith($item->photo_primary, 'images/') ? asset($item->photo_primary) : asset('storage/' . $item->photo_primary)) : null,
+                    'excerpt'     => $item->excerpt,
+                ];
+            });
+        }
+
+        $blogPath = base_path('data/blog.json');
+        $jsonArticles = file_exists($blogPath) ? json_decode(file_get_contents($blogPath), true) : [];
+        $mappedJson = collect($jsonArticles)->map(function ($item) {
+            return [
+                'id'        => $item['id'] ?? null,
+                'slug'      => $item['slug'] ?? '',
+                'title'     => $item['title'] ?? '',
+                'category'  => $item['category'] ?? 'Blog',
+                'date'      => $item['date_label'] ?? $item['date'] ?? '',
+                'thumbnail' => !empty($item['thumbnail']) ? asset($item['thumbnail']) : null,
+                'excerpt'   => $item['excerpt'] ?? '',
+            ];
+        });
+
+        $posts = $dbArticles->concat($mappedJson)->take(3);
     }
-
-    $posts = $posts ?? array_slice($jsonData['blog'] ?? [], 0, 2);
 @endphp
 
-{{-- Category badge color map --}}
-@php
-    $categoryColors = [
-        'Tutorial'  => 'bg-blue-100 text-blue-700',
-        'Kegiatan'  => 'bg-emerald-100 text-emerald-700',
-        'Design'    => 'bg-purple-100 text-purple-700',
-        'Karir'     => 'bg-amber-100 text-amber-700',
-        'Akademik'  => 'bg-sky-100 text-sky-700',
-        'Organisasi'=> 'bg-rose-100 text-rose-700',
-    ];
-@endphp
-
-<section id="blog" class="w-full max-w-[1440px] px-6 lg:px-12 py-12 mx-auto" aria-labelledby="blog-section-title">
+@if(count($posts) > 0)
+<section id="blog" class="w-full max-w-[1440px] px-6 lg:px-12 py-16 mx-auto" aria-labelledby="blog-section-title">
 
     {{-- Section Header --}}
-    <header class="text-center mb-10">
-        <h2 id="blog-section-title" class="text-3xl sm:text-4xl font-extrabold text-slate-800 tracking-tight">
-            Blog Terkini
-        </h2>
-        <p class="mt-3 text-slate-500 text-sm sm:text-base max-w-xl mx-auto">
-            Artikel, tutorial, dan recap kegiatan terbaru dari komunitas Unitas Sistem Informasi.
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 md:mb-10 gap-4">
+        <div>
+            <h2 id="blog-section-title" class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900">
+                Blog Terbaru
+            </h2>
+        </div>
+        <p class="text-xs sm:text-sm font-medium text-slate-600 max-w-md leading-relaxed md:text-right">
+            Artikel menarik, tutorial teknologi, dan rangkuman kegiatan dari mahasiswa Sistem Informasi.
         </p>
-    </header>
+    </div>
 
-    {{-- Blog Card Grid --}}
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        @forelse($posts as $post)
-            @php
-                $badgeClass = $categoryColors[$post['category']] ?? 'bg-slate-100 text-slate-600';
-            @endphp
+    {{-- Blog Card Grid (3 cards) --}}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        @foreach($posts as $post)
+            <article class="group relative overflow-hidden bg-white rounded-xl border border-slate-200 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:border-[#334EAC] flex flex-col justify-between">
+                <span class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out z-20" aria-hidden="true"></span>
 
-            <article class="group bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:-translate-y-1 hover:shadow-xl hover:border-blue-100 transition-all duration-300 ease-out flex flex-col">
+                <div class="relative z-10">
+                    {{-- Thumbnail photo or navy box --}}
+                    <a href="{{ url('/blog/' . ($post['slug'] ?? '')) }}" class="block overflow-hidden aspect-video w-full bg-slate-100" tabindex="-1" aria-hidden="true">
+                        @if(!empty($post['thumbnail']))
+                            <img src="{{ $post['thumbnail'] }}"
+                                 alt="{{ $post['title'] }}"
+                                 class="w-full h-full object-cover object-center"
+                                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <div class="hidden w-full h-full bg-[#072B63]"></div>
+                        @else
+                            <div class="w-full h-full bg-[#072B63]"></div>
+                        @endif
+                    </a>
 
-                {{-- Thumbnail --}}
-                <a href="{{ $post['url'] }}" class="block overflow-hidden aspect-[16/9] w-full" tabindex="-1" aria-hidden="true">
-                    <img src="{{ asset($post['thumbnail']) }}"
-                         alt="{{ $post['title'] }}"
-                         class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105">
-                </a>
+                    {{-- Card Body --}}
+                    <div class="p-6">
+                        {{-- Meta: Plain Category & Date --}}
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-sm font-semibold text-[#334EAC]">
+                                {{ $post['category'] }}
+                            </span>
+                            <time class="text-xs text-slate-600 font-medium">
+                                {{ $post['date'] }}
+                            </time>
+                        </div>
 
-                {{-- Card Body --}}
-                <div class="flex flex-col flex-1 p-6">
+                        {{-- Title --}}
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug mb-2 line-clamp-2 transition-colors group-hover:text-[#334EAC]">
+                            <a href="{{ url('/blog/' . ($post['slug'] ?? '')) }}" class="transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#334EAC]">
+                                {{ $post['title'] }}
+                            </a>
+                        </h3>
 
-                    {{-- Meta: Category & Date --}}
-                    <div class="flex items-center gap-3 mb-3">
-                        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $badgeClass }}">
-                            {{ $post['category'] }}
-                        </span>
-                        <time class="text-xs text-slate-400 font-medium" datetime="{{ $post['date'] }}">
-                            {{ $post['date'] }}
-                        </time>
+                        {{-- One line of excerpt --}}
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed truncate">
+                            {{ $post['excerpt'] }}
+                        </p>
                     </div>
+                </div>
 
-                    {{-- Title --}}
-                    <h3 class="text-base sm:text-lg font-bold text-slate-800 leading-snug mb-3 group-hover:text-[#334EAC] transition-colors duration-200">
-                        <a href="{{ $post['url'] }}" class="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#334EAC] rounded">
-                            {{ $post['title'] }}
-                        </a>
-                    </h3>
-
-                    {{-- Excerpt --}}
-                    <p class="text-sm text-slate-500 leading-relaxed line-clamp-3 flex-1">
-                        {{ $post['excerpt'] }}
-                    </p>
-
-                    {{-- Read More Link --}}
-                    <a href="{{ $post['url'] }}"
-                       class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#334EAC] hover:text-[#1636E9] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#334EAC] rounded w-fit">
-                        Baca Selengkapnya
-                        <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                        </svg>
+                {{-- Card Footer --}}
+                <div class="px-6 pb-6 pt-2 flex items-center justify-between">
+                    <a href="{{ url('/blog/' . ($post['slug'] ?? '')) }}"
+                       class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#334EAC] hover:text-[#072B63] transition-colors">
+                        <span>Baca selengkapnya</span>
+                        <span class="transition-transform duration-300 group-hover:translate-x-1.5">&rarr;</span>
                     </a>
                 </div>
             </article>
-        @empty
-            <p class="col-span-full text-center text-slate-400 py-12">Belum ada artikel yang dipublikasikan.</p>
-        @endforelse
+        @endforeach
     </div>
 
     {{-- View All Link --}}
-    @if(count($posts) > 0)
-        <div class="mt-10 text-center">
-            <a href="/blog"
-               class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-[#334EAC] border border-[#334EAC]/30 hover:bg-[#334EAC] hover:text-white hover:border-[#334EAC] transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#334EAC]">
-                Lihat Semua Artikel
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" />
-                </svg>
-            </a>
-        </div>
-    @endif
+    <div class="mt-10 md:mt-12 text-center">
+        <a href="{{ url('/blog') }}"
+           class="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold text-white bg-[#072B63] hover:bg-[#334EAC] transition-colors">
+            <span>Lihat semua artikel</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" />
+            </svg>
+        </a>
+    </div>
 
 </section>
+@endif

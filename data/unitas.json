@@ -7,22 +7,80 @@
   },
   "about": {
     "label": "PROGRAM STUDI",
-    "title": "Program\nStudi Sistem\nInformasi",
-    "description": "Program Studi Sistem Informasi Universitas Indraprasta PGRI membekali mahasiswa dengan kemampuan analitis, perancangan sistem, dan penguasaan teknologi terkini guna menjawab tantangan industri digital modern yang dinamis dan kompetitif.",
-    "cta_text": "Pelajari Selengkapnya",
+    "title": "Program Studi Sistem Informasi",
+    "description": "Program Studi Sistem Informasi Universitas Indraprasta PGRI membekali mahasiswa dengan kemampuan analitis, perancangan sistem, dan penguasaan teknologi terkini. Kurikulum disusun adaptif sesuai perkembangan dunia industri digital untuk membentuk lulusan yang kompeten.",
+    "cta_text": "Selengkapnya",
     "cta_url": "/about/prodi",
     "logo": "images/logo-prodi.png"
   },
+  "unitas_about": {
+    "label": "UNITAS SI",
+    "title": "Unitas Sistem Informasi",
+    "description": "Unitas Sistem Informasi adalah wadah berkumpul, berkolaborasi, dan mengembangkan potensi bagi mahasiswa Sistem Informasi. Melalui berbagai program kerja dan komunitas belajar, kami hadir untuk mendukung perjalanan akademik dan organisasi kamu.",
+    "cta_text": "Selengkapnya",
+    "cta_url": "/about/unitas"
+  },
   "hero": {
-    "badge": "Unitas Sistem Informasi",
-    "title": "Selamat Datang di Website Unitas Sistem Informasi",
-    "tagline": "Wadah kreasi, inovasi, kolaborasi, dan pengembangan teknologi mahasiswa Sistem Informasi.",
-    "bg_image": "images/IMG_5225.JPG",
+    "badge": "Selamat datang di Portal Resmi Unitas SI",
+    "title": "Wadah Kreasi dan Kolaborasi Mahasiswa Sistem Informasi",
+    "tagline": "Jadwal kuliah, kurikulum, dan kegiatan Sistem Informasi Unindra, semuanya dalam satu tempat.",
+    "slides": [
+      {
+        "src": "images/IMG-20260823-WA0068.jpg",
+        "alt": "Dokumentasi Pengurus Unitas Sistem Informasi",
+        "label": "Kebersamaan Pengurus Unitas SI",
+        "focus": "center 35%",
+        "duration": 6000
+      },
+      {
+        "src": "images/IMG_5225.JPG",
+        "alt": "Kegiatan Mahasiswa Unitas Sistem Informasi",
+        "label": "Kegiatan & Kolaborasi Mahasiswa",
+        "focus": "center 40%",
+        "duration": 6000
+      }
+    ],
     "cta_primary": {
       "text": "About Us",
       "url": "/about/unitas"
+    },
+    "cta_secondary": {
+      "text": "Lihat Kegiatan",
+      "url": "/events"
     }
   },
+  "quick_access": [
+    {
+      "title": "Kurikulum",
+      "description": "Daftar mata kuliah dan SKS semester.",
+      "url": "/informasi/akademis",
+      "icon": "book"
+    },
+    {
+      "title": "Jadwal Kuliah",
+      "description": "Informasi jadwal kuliah dan kelas.",
+      "url": "/informasi/akademis#jadwal",
+      "icon": "calendar"
+    },
+    {
+      "title": "Info Atribut",
+      "description": "Jadwal dan syarat ambil atribut SI.",
+      "url": "/informasi/atribut",
+      "icon": "tag"
+    },
+    {
+      "title": "Denah Kampus",
+      "description": "Peta gedung dan ruang kampus Unindra.",
+      "url": "/informasi/denah-kampus",
+      "icon": "map-pin"
+    },
+    {
+      "title": "Event",
+      "description": "Agenda seminar, workshop, dan kumpul.",
+      "url": "/events",
+      "icon": "sparkles"
+    }
+  ],
   "navigation": [
     {
       "name": "Home",
@@ -181,54 +239,38 @@
       "link": "/events"
     }
   ],
+  "faq": [
+    {
+      "question": "Gimana cara bergabung menjadi anggota Unitas SI?",
+      "answer": "Kamu bisa mendaftar saat masa Open Recruitment (Oprec) dibuka untuk mahasiswa aktif Program Studi Sistem Informasi. Ikuti akun media sosial kami agar tidak ketinggalan pengumumannya."
+    },
+    {
+      "question": "Kapan Open Recruitment pengurus Unitas SI diadakan?",
+      "answer": "Open Recruitment biasanya dibuka pada awal semester ganjil setelah masa pengenalan kampus selesai. Informasi jadwal lengkap dan link pendaftaran akan dibagikan di website dan media sosial resmi."
+    },
+    {
+      "question": "Bagaimana cara mengambil atribut resmi mahasiswa SI?",
+      "answer": "Pengambilan atribut seperti PDH atau jaket himpunan dikoordinasikan langsung melalui Divisi Komwira. Kamu bisa cek jadwal pengambilan dan konfirmasi pesanan di menu Informasi Atribut."
+    },
+    {
+      "question": "Bisa nggak mahasiswa umum mengirim artikel atau karya tulis ke website ini?",
+      "answer": "Bisa banget! Kamu bisa mengirimkan draf artikel melalui menu Partisipasi lalu pilih Tulis Artikel. Tulisan yang lolos kurasi tim redaksi akan dipublikasikan di halaman blog resmi kami."
+    }
+  ],
   "gallery": [
     {
       "id": 1,
-      "title": "AIMPACT 2025",
-      "category": "aimpact",
-      "image": "https://placehold.co/600x400/334EAC/FFF?text=SICONNECT+1"
+      "title": "Dokumentasi Kegiatan Unitas SI",
+      "category": "kegiatan",
+      "image": "images/IMG-20260823-WA0068.jpg",
+      "url": "/events"
     },
     {
       "id": 2,
-      "title": "Meet-up SICONNECT 2025",
-      "category": "siconnect",
-      "image": "https://placehold.co/600x400/334EAC/FFF?text=SICONNECT+2"
-    },
-    {
-      "id": 3,
-      "title": "Musun SI 2025",
-      "category": "musun25",
-      "image": "https://placehold.co/600x400/334EAC/FFF?text=SICONNECT+3"
-    },
-    {
-      "id": 4,
-      "title": "GALAKSI Vol. 1",
-      "category": "galaksi1",
-      "image": "https://placehold.co/600x400/0284C7/FFF?text=GALAKSI+1"
-    },
-    {
-      "id": 5,
-      "title": "LDO 2026",
-      "category": "ldo26",
-      "image": "https://placehold.co/600x400/0284C7/FFF?text=GALAKSI+2"
-    },
-    {
-      "id": 6,
-      "title": "SiBelajar Goes to School",
-      "category": "sgts",
-      "image": "https://placehold.co/600x400/0D9488/FFF?text=LDO+1"
-    },
-    {
-      "id": 7,
-      "title": "Musun SI 26",
-      "category": "musun26",
-      "image": "https://placehold.co/600x400/16A34A/FFF?text=SIBELAJAR+1"
-    },
-    {
-      "id": 8,
-      "title": "Meet-up N.E.X.O.R.A",
-      "category": "nexora",
-      "image": "https://placehold.co/600x400/CA8A04/FFF?text=MUSUN+1"
+      "title": "Kebersamaan Mahasiswa Unitas SI",
+      "category": "kegiatan",
+      "image": "images/IMG_5225.JPG",
+      "url": "/events"
     }
   ]
 }

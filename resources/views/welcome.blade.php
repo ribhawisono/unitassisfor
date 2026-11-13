@@ -8,15 +8,11 @@
     <title>Unitas Sistem Informasi</title>
     <link rel="icon" type="image/jpeg" href="{{ asset('favicon.jpg') }}">
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Alpine.js -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
-    <!-- Tailwind CSS v4 Browser CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
     <style>
@@ -32,36 +28,21 @@
         }
     </style>
 </head>
-<body class="w-full min-h-screen bg-slate-50 text-slate-800 antialiased selection:bg-[#334EAC] selection:text-white overflow-x-hidden">
+<body class="w-full min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-[#334EAC] selection:text-white overflow-x-hidden">
     <div class="w-full min-h-screen bg-slate-50 flex flex-col">
-        <!-- Navbar Component -->
         <x-navbar />
 
-        <!-- Main Content -->
         <main class="w-full flex-1">
-            <!-- 1. Hero Section -->
             <x-hero />
-
-            <!-- 2. Profil & About Program Studi -->
-            <x-about-section />
-
-            <!-- 3. Panduan Akademis & Kurikulum Program Studi (Nempel dengan About Prodi) -->
-            <x-academic-section />
-
-            <!-- 4. Pojok Informasi Terkini Mahasiswa (Pengumuman & Jadwal) -->
+            <x-quick-access />
             <x-info-corner :infoCorner="$infoCorner" />
-
-            <!-- 5. Blog & Artikel Terkini -->
+            <x-about-section />
+            <x-event-terdekat />
             <x-blog-section />
-
-            <!-- 6. Features & Additional Tools Section -->
-            <x-features-section />
-
-            <!-- 7. Galeri Section -->
-            <x-gallery-section />
+            <x-sisformerch-section />
+            <x-faq />
         </main>
 
-        <!-- Footer -->
         <x-footer />
     </div>
 </body>

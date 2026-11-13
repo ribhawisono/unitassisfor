@@ -134,7 +134,7 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
-## [2.4.0] - 2026-09-21
+## [2.4.0] (ABORTED)
 
 ### 👨‍💻 Modul Informasi Akademis, Admin CMS, & Layout Architecture Refactoring
 
@@ -204,7 +204,7 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
   - **Sesudahnya**: Menyamakan struktur kontainer luar menggunakan wrapper `max-w-[1440px] px-6 lg:px-12` dan menerapkan sistem grid presisi **12-kolom Tailwind (`grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8`)** dengan ukuran kartu `lg:col-span-6`. Hasilnya, layout sejajar presisi (*aligned*) dengan `about-section` dan `academic-section`.
 
 
-  ## Release v2.3.1
+  ## Release v2.4.1 (ABORTED)
 
 ### 🎨 UI/UX & Responsive Refactoring
 - 📱 **Mobile Structural Layout**: Implemented **Hybrid Card Aspect-Ratio (16:9)** header banner for mobile viewports to prevent landscape image cropping.
@@ -218,3 +218,47 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 **Core Brand Preservation**: All accent colors remain locked to `#334EAC` Royal Blue with Minimalist White foundational layout structure.
+
+
+## [2.5.0] - 2026-11-13
+
+### 🚀 Revisi Beranda & Hero Baru
+
+#### 🖼️ Hero & Sambutan
+- **Hero Slideshow**: Foto hero bergantian otomatis dengan efek clip-path, progress bar, label per foto, dan kontrol titik navigasi.
+- **Sambutan Baru**: Teks "Selamat datang di Unitas SI" di atas judul hero, dengan hierarki sambutan, judul, tagline, lalu tombol.
+- **Judul & Tagline**: Judul diganti menjadi "Wadah Kreasi dan Kolaborasi Mahasiswa Sistem Informasi", tagline diganti menjadi info jadwal, kurikulum, dan kegiatan.
+- **Efek Hover**: Kotak hero naik sedikit dan mendapat bayangan saat di-hover, foto ikut zoom pelan, dan tombol CTA berubah biru `#334EAC` dengan panah yang bergeser.
+- **Slide Tetap Berjalan**: Slideshow tidak lagi berhenti saat kursor berada di atas hero.
+
+#### 🧭 Struktur Beranda
+- **Urutan Section Baru**: Hero, Quick Access, Pojok Informasi, Tentang, Event & Kegiatan Terbaru, Blog, Sisformerch, FAQ.
+- **Quick Access**: Lima kartu akses cepat (Kurikulum, Jadwal Kuliah, Info Atribut, Denah Kampus, Event) di bawah hero.
+- **Tentang Dua Kolom**: Ringkasan Program Studi dan Unitas SI dengan tautan selengkapnya.
+- **Sisformerch**: Section baru yang mengambil data dari `unitas.json` dan mengarah ke `/shop`, dengan keterangan katalog sedang disiapkan.
+
+#### 🎉 Event & Pojok Informasi
+- **Event Terbaru**: Event di beranda diurutkan dari tanggal terbaru, satu kartu utama dan dua kartu samping. Sumbernya sama dengan halaman `/events`.
+- **Cover Event**: Gambar cover dari URL penuh sekarang tampil dengan benar.
+- **Pojok Informasi**: Ambil tiga informasi aktif terbaru dari database, tidak lagi acak.
+
+#### 🎨 Desain & Interaksi Kartu
+- **Pola Hover Seragam**: Kartu di beranda (Quick Access, Event, Blog, Tentang, Sisformerch, FAQ) memakai pola hover yang sama dengan kartu Kurikulum di Pusat Informasi Akademis: naik, bayangan, border biru, bar aksen tumbuh dari kiri, judul berubah warna, dan panah bergeser.
+- **Pembersihan Elemen Dekoratif**: Tag, teks italic, divider, border berlebih, dan penomoran section dihapus dari beranda.
+- **Palet Warna**: Beranda memakai warna navy `#072B63`, aksen `#334EAC`, dan slate sebagai warna dasar.
+
+### 🐛 Bug Fixes
+- **Error Slide Hero**: Memperbaiki `Undefined array key "src"` karena key slide di `unitas.json` tidak sesuai dengan komponen.
+- **Teks Hero Tidak Terbaca**: Teks hero dibuat putih dengan overlay gelap di sisi kiri agar kontras di atas foto terang.
+- **Foto Divisi di Galeri**: Foto struktural tidak lagi tampil di galeri beranda.
+
+### 🗑️ Dihapus dari Beranda
+- **Section Departemen**: Dihapus dari beranda, data di `unitas.json` ikut dibuang.
+- **Section Features**: Kartu Sisformerch, Voting, dan Event lama dihapus dari beranda.
+- **Section Akademis Lama**: Digantikan oleh Quick Access.
+- **Galeri Highlight**: Dicabut dari beranda sementara sampai foto dokumentasi kegiatan siap. File komponennya tetap disimpan.
+
+### 📝 Catatan
+- **FAQ**: Jawaban belum diverifikasi ke pengurus. Jangan dipublikasikan sebelum dicek.
+- **Foto Hero dan Galeri**: Masih memakai dua foto dokumentasi sementara.
+- **Deskripsi Divisi PSDM, Komwira, dan PPPM**: Sudah dikonfirmasi pemilik, tapi belum tampil di beranda setelah section departemen dihapus.

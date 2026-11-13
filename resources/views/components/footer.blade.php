@@ -1,11 +1,11 @@
 @props(['variant' => 'light'])
 
 @if($variant === 'dark')
-<footer class="w-full relative z-20 bg-slate-950 text-slate-300 border-t border-slate-800 pt-16 pb-8 px-6 mt-0">
+<footer class="w-full relative z-20 bg-slate-950 text-slate-300 pt-16 pb-8 px-6 mt-0">
     <div class="max-w-7xl mx-auto">
         
         <!-- Baris Utama Footer -->
-        <div class="flex flex-wrap justify-between gap-12 pb-12 border-b border-slate-800">
+        <div class="flex flex-wrap justify-between gap-12 pb-12">
             
             <!-- Kolom 1: Logo & Sosmed -->
             <div class="flex-1 min-w-[260px] max-w-[380px]">
@@ -71,11 +71,11 @@
 </footer>
 @else
 <!-- FOOTER LIGHT GLASSMORPHISM (TAILWIND CLEAN) -->
-<footer class="w-full relative z-20 bg-white/80 backdrop-blur-xl text-slate-800 border-t border-white/40 pt-16 pb-8 px-6 mt-16 shadow-2xl">
+<footer class="w-full relative z-20 bg-white/80 backdrop-blur-xl text-slate-800 pt-16 pb-8 px-6 mt-16 shadow-2xl">
     <div class="max-w-7xl mx-auto">
         
         <!-- Baris Utama Footer -->
-        <div class="flex flex-wrap justify-between gap-12 pb-12 border-b border-slate-900/10">
+        <div class="flex flex-wrap justify-between gap-12 pb-12">
             
             <!-- Kolom 1: Logo & Sosmed -->
             <div class="flex-1 min-w-[260px] max-w-[380px]">
