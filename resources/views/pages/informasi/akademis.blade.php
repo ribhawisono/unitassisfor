@@ -1,3 +1,45 @@
+@php
+    $jadwalAll = file_exists(base_path('data/jadwal.json'))
+        ? json_decode(file_get_contents(base_path('data/jadwal.json')), true)
+        : ['kelas' => []];
+
+    $indexStatis = [];
+    $n = 0;
+    foreach ($curriculum as $sem) {
+        foreach ($sem['courses'] as $c) {
+            $indexStatis[] = [
+                'id' => 'kur-' . $n++,
+                'title' => $c['name'],
+                'excerpt' => 'Kurikulum Semester ' . $sem['semester'] . ' · Kode ' . $c['code'],
+                'content' => '',
+                'category' => 'Kurikulum',
+                'tab' => 'kurikulum',
+            ];
+        }
+    }
+
+    $jadwalGrup = [];
+    foreach ($jadwalAll['kelas'] ?? [] as $k) {
+        foreach (['kuliah', 'praktikum'] as $mode) {
+            foreach ($k[$mode] ?? [] as $j) {
+                $key = $mode . '|' . $k['semester'] . '|' . $j['mata_kuliah'];
+                if (!isset($jadwalGrup[$key])) {
+                    $jadwalGrup[$key] = [
+                        'id' => 'jdw-' . $n++,
+                        'title' => $j['mata_kuliah'],
+                        'excerpt' => ($mode === 'kuliah' ? 'Jadwal kuliah' : 'Jadwal praktikum lab') . ' Semester ' . $k['semester'],
+                        'content' => trim(($j['dosen'] ?? '') . ' ' . ($j['ruang'] ?? '')),
+                        'category' => 'Jadwal',
+                        'tab' => 'jadwal',
+                        'mode' => $mode,
+                        'semester' => (string) $k['semester'],
+                    ];
+                }
+            }
+        }
+    }
+    $indexStatis = array_merge($indexStatis, array_values($jadwalGrup));
+@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
 <head>
@@ -32,9 +74,13 @@
               activeModal: null,
               copied: false,
               allInfo: {{ Illuminate\Support\Js::from($informasi->values()) }},
+              indexStatis: {{ Illuminate\Support\Js::from($indexStatis) }},
               init() {
+                  this.$watch('activeTab', v => window.dispatchEvent(new CustomEvent('tab-berubah', { detail: v })));
                   if (window.location.hash === '#jadwal') {
                       this.activeTab = 'jadwal';
+                  } else if (window.location.hash === '#krs') {
+                      this.activeTab = 'krs';
                   }
                   const urlParams = new URLSearchParams(window.location.search);
                   const openId = urlParams.get('open');
@@ -56,20 +102,26 @@
                       setTimeout(() => this.copied = false, 2000);
                   });
               },
-              matchesSearch(info) {
-                  if (this.search === '') return true;
-                  const haystack = `${info.title || ''} ${info.excerpt || ''} ${info.content || ''}`.toLowerCase();
-                  return haystack.includes(this.search.toLowerCase());
-              },
               get searchResults() {
                   if (this.search === '') return [];
-                  return this.allInfo.filter(i => this.matchesSearch(i));
+                  const q = this.search.toLowerCase();
+                  return [...this.indexStatis, ...this.allInfo].filter(i =>
+                      `${i.title || ''} ${i.excerpt || ''} ${i.content || ''}`.toLowerCase().includes(q)
+                  );
               },
-              categoryMeta(category) {
-                  if (category === 'Panduan KRS & Praktikum') return { label: 'Panduan KRS', color: 'text-[#334EAC] bg-blue-50 border-blue-100' };
-                  if (category === 'Biaya & Syarat Ujian') return { label: 'Biaya & Ujian', color: 'text-amber-600 bg-amber-50 border-amber-100' };
-                  if (category === 'Ensiklopedi Sisfor') return { label: 'Ensiklopedi', color: 'text-indigo-600 bg-indigo-50 border-indigo-100' };
-                  return { label: category || 'Info', color: 'text-slate-600 bg-slate-100 border-slate-200' };
+              pilih(item) {
+                  if (item.tab === 'kurikulum') {
+                      this.activeTab = 'kurikulum';
+                      this.search = '';
+                  } else if (item.tab === 'jadwal') {
+                      this.activeTab = 'jadwal';
+                      this.search = '';
+                      window.dispatchEvent(new CustomEvent('jadwal-cari', {
+                          detail: { mode: item.mode, semester: item.semester, cari: item.title }
+                      }));
+                  } else {
+                      this.activeModal = item;
+                  }
               }
           }">
 
@@ -78,12 +130,12 @@
                 Pusat Informasi Akademis
             </h1>
             <p class="text-slate-500 text-sm md:text-base max-w-2xl mx-auto font-medium">
-                Temukan struktur kurikulum, panduan KRS, rincian biaya, aturan ujian, dan ensiklopedi kampus dalam satu pintu.
+                Temukan struktur kurikulum, jadwal kuliah dan praktikum, panduan KRS, rincian biaya, aturan ujian, dan ensiklopedi kampus dalam satu pintu.
             </p>
         </section>
 
         <div class="max-w-2xl mx-auto relative z-10">
-            <input type="text" x-model="search" placeholder="Cari info jadwal lab, syarat ujian, atau istilah kampus..."
+            <input type="text" x-model="search" placeholder="Cari mata kuliah, jadwal, syarat ujian, atau istilah kampus..."
                    class="w-full bg-white border border-slate-200 rounded-full px-6 py-4 text-sm font-bold text-slate-800 focus:outline-none focus:border-[#334EAC] focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm pl-14">
             <svg class="w-5 h-5 absolute left-5 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
         </div>
@@ -125,16 +177,17 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <template x-for="info in searchResults" :key="info.id">
                     <div class="relative overflow-hidden p-6 rounded-3xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-slate-500/10 hover:border-slate-400 group flex flex-col justify-between cursor-pointer"
-                         @click="activeModal = info">
+                         @click="pilih(info)">
                         <div class="absolute top-0 left-0 w-full h-1 bg-slate-400 transition-all duration-300 origin-center scale-x-75 group-hover:scale-x-100"></div>
 
                         <div class="space-y-3 pt-1">
+                            <p class="text-xs font-bold text-[#334EAC]" x-text="info.category || 'Info'"></p>
                             <h3 class="font-black text-slate-900 text-base leading-snug group-hover:text-slate-700 transition-colors line-clamp-2" x-text="info.title"></h3>
                             <p class="text-xs text-slate-500 leading-relaxed line-clamp-3" x-text="info.excerpt"></p>
                         </div>
 
                         <div class="pt-4 mt-5 border-t border-slate-100 flex items-center justify-between text-xs font-black text-slate-700">
-                            <span>Lihat Detail</span>
+                            <span x-text="info.tab ? 'Buka' : 'Lihat Detail'"></span>
                             <span class="transition-transform duration-300 group-hover:translate-x-1.5">&rarr;</span>
                         </div>
                     </div>
@@ -254,7 +307,7 @@
                     @endforeach
                 @else
                     <div class="col-span-full p-12 text-center bg-white rounded-3xl border border-slate-200 space-y-2">
-                        <p class="text-sm text-slate-500 font-bold">Belum ada informasi Panduan KRS & Praktikum.</p>
+                        <p class="text-sm text-slate-500 font-bold">Belum ada informasi Panduan KRS</p>
                         <p class="text-xs text-slate-400">Tambahkan data melalui Admin Panel &rarr; Kelola Informasi.</p>
                     </div>
                 @endif

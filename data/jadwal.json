@@ -3,10 +3,985 @@
     "semester_berjalan": "Ganjil",
     "kelas": [
         {
-            "angkatan": 2024,
+            "semester": 1,
+            "kelas": "R1A",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Jumat",
+                    "mulai": "07:30",
+                    "selesai": "09:10",
+                    "mata_kuliah": "Pemrograman 1",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Utari Sekar Putri, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-25",
+                            "2026-10-16"
+                        ],
+                        "sesudah_uts": [
+                            "2026-12-04",
+                            "2026-12-18"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 1,
+            "kelas": "R1B",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Kamis",
+                    "mulai": "07:30",
+                    "selesai": "09:10",
+                    "mata_kuliah": "Pemrograman 1",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Utari Sekar Putri, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-10-01",
+                            "2026-10-22"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-26",
+                            "2026-12-24"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 1,
+            "kelas": "R1C",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Rabu",
+                    "mulai": "12:30",
+                    "selesai": "14:10",
+                    "mata_kuliah": "Pemrograman 1",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Utari Sekar Putri, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-16",
+                            "2026-09-30"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-18",
+                            "2026-12-02"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 1,
+            "kelas": "R1D",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Rabu",
+                    "mulai": "09:10",
+                    "selesai": "10:50",
+                    "mata_kuliah": "Pemrograman 1",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Nasrulloh Isnain, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-16",
+                            "2026-09-30"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-18",
+                            "2026-12-02"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 1,
+            "kelas": "R1E",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Jumat",
+                    "mulai": "09:10",
+                    "selesai": "10:50",
+                    "mata_kuliah": "Pemrograman 1",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Nasrulloh Isnain, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-10-02",
+                            "2026-10-23"
+                        ],
+                        "sesudah_uts": [
+                            "2026-12-04",
+                            "2026-12-18"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 1,
+            "kelas": "R1F",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Jumat",
+                    "mulai": "15:30",
+                    "selesai": "17:10",
+                    "mata_kuliah": "Pemrograman 1",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Achmad Faisal, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-25",
+                            "2026-10-16"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-27",
+                            "2026-12-11"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 1,
+            "kelas": "R1G",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Selasa",
+                    "mulai": "07:30",
+                    "selesai": "09:10",
+                    "mata_kuliah": "Pemrograman 1",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Rahmat Pujiyanto, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-22",
+                            "2026-10-13"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-17",
+                            "2026-12-08"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 1,
+            "kelas": "R1H",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Selasa",
+                    "mulai": "12:30",
+                    "selesai": "14:10",
+                    "mata_kuliah": "Pemrograman 1",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Dian Nazelliana, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-15",
+                            "2026-10-06"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-24",
+                            "2026-12-15"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 1,
+            "kelas": "S1A",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Senin",
+                    "mulai": "20:10",
+                    "selesai": "21:50",
+                    "mata_kuliah": "Pemrograman 1",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Utari Sekar Putri, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-14",
+                            "2026-10-05"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-16",
+                            "2026-11-30"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 1,
+            "kelas": "S1B",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Senin",
+                    "mulai": "20:10",
+                    "selesai": "21:50",
+                    "mata_kuliah": "Pemrograman 1",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Nasrulloh Isnain, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-21",
+                            "2026-10-12"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-23",
+                            "2026-12-07"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 1,
+            "kelas": "S1C",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Selasa",
+                    "mulai": "20:10",
+                    "selesai": "21:50",
+                    "mata_kuliah": "Pemrograman 1",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Achmad Faisal, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-15",
+                            "2026-10-06"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-17",
+                            "2026-12-08"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 3,
+            "kelas": "R3A",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Senin",
+                    "mulai": "15:50",
+                    "selesai": "17:30",
+                    "mata_kuliah": "Praktikum Struktur Data",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Elnandi Nur, M.M.S.I",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-14",
+                            "2026-10-05"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-16",
+                            "2026-11-30"
+                        ]
+                    }
+                },
+                {
+                    "hari": "Selasa",
+                    "mulai": "14:10",
+                    "selesai": "15:50",
+                    "mata_kuliah": "Pemrograman Web Dasar",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Maftuhin, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-15",
+                            "2026-10-06"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-24",
+                            "2026-12-15"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 3,
+            "kelas": "R3B",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Selasa",
+                    "mulai": "15:50",
+                    "selesai": "17:30",
+                    "mata_kuliah": "Pemrograman Web Dasar",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Maftuhin, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-15",
+                            "2026-10-06"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-24",
+                            "2026-12-15"
+                        ]
+                    }
+                },
+                {
+                    "hari": "Jumat",
+                    "mulai": "17:10",
+                    "selesai": "18:50",
+                    "mata_kuliah": "Praktikum Struktur Data",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Elnandi Nur, M.M.S.I",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-10-02",
+                            "2026-10-23"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-27",
+                            "2026-12-11"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 3,
+            "kelas": "R3C",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Selasa",
+                    "mulai": "15:50",
+                    "selesai": "17:30",
+                    "mata_kuliah": "Praktikum Struktur Data",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Rina Mayanti, S.T., M.M.S.I",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-22",
+                            "2026-10-13"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-17",
+                            "2026-12-08"
+                        ]
+                    }
+                },
+                {
+                    "hari": "Rabu",
+                    "mulai": "14:10",
+                    "selesai": "15:50",
+                    "mata_kuliah": "Pemrograman Web Dasar",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Sekar Ageng Pratiwi, ST., MMSI",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-16",
+                            "2026-09-30"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-18",
+                            "2026-12-02"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 3,
+            "kelas": "R3D",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Rabu",
+                    "mulai": "15:50",
+                    "selesai": "17:30",
+                    "mata_kuliah": "Pemrograman Web Dasar",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Sekar Ageng Pratiwi, ST., MMSI",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-16",
+                            "2026-09-30"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-18",
+                            "2026-12-02"
+                        ]
+                    }
+                },
+                {
+                    "hari": "Kamis",
+                    "mulai": "09:10",
+                    "selesai": "10:50",
+                    "mata_kuliah": "Praktikum Struktur Data",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Rina Mayanti, S.T., M.M.S.I",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-10-01",
+                            "2026-10-22"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-26",
+                            "2026-12-24"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 3,
+            "kelas": "R3E",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Senin",
+                    "mulai": "15:50",
+                    "selesai": "17:30",
+                    "mata_kuliah": "Praktikum Struktur Data",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Rina Mayanti, S.T., M.M.S.I",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-21",
+                            "2026-10-12"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-23",
+                            "2026-12-07"
+                        ]
+                    }
+                },
+                {
+                    "hari": "Jumat",
+                    "mulai": "07:30",
+                    "selesai": "09:10",
+                    "mata_kuliah": "Pemrograman Web Dasar",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "M. Irfan Hidayat, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-18",
+                            "2026-10-09"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-27",
+                            "2026-12-11"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 3,
+            "kelas": "R3F",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Rabu",
+                    "mulai": "15:50",
+                    "selesai": "17:30",
+                    "mata_kuliah": "Praktikum Struktur Data",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Elnandi Nur, M.M.S.I",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-23",
+                            "2026-10-07"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-25",
+                            "2026-12-09"
+                        ]
+                    }
+                },
+                {
+                    "hari": "Jumat",
+                    "mulai": "09:10",
+                    "selesai": "10:50",
+                    "mata_kuliah": "Pemrograman Web Dasar",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "M. Irfan Hidayat, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-18",
+                            "2026-10-09"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-27",
+                            "2026-12-11"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 3,
+            "kelas": "R3G",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Selasa",
+                    "mulai": "09:10",
+                    "selesai": "10:50",
+                    "mata_kuliah": "Praktikum Struktur Data",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Rina Mayanti, S.T., M.M.S.I",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-22",
+                            "2026-10-13"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-17",
+                            "2026-12-08"
+                        ]
+                    }
+                },
+                {
+                    "hari": "Kamis",
+                    "mulai": "10:50",
+                    "selesai": "12:30",
+                    "mata_kuliah": "Pemrograman Web Dasar",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "M. Irfan Hidayat, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-10-01",
+                            "2026-10-22"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-26",
+                            "2026-12-24"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 3,
+            "kelas": "R3H",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Selasa",
+                    "mulai": "12:30",
+                    "selesai": "14:10",
+                    "mata_kuliah": "Pemrograman Web Dasar",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Rina Mayanti, S.T., M.M.S.I",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-22",
+                            "2026-10-13"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-17",
+                            "2026-12-08"
+                        ]
+                    }
+                },
+                {
+                    "hari": "Kamis",
+                    "mulai": "12:30",
+                    "selesai": "14:10",
+                    "mata_kuliah": "Pemrograman Web Dasar",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "M. Irfan Hidayat, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-10-01",
+                            "2026-10-22"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-26",
+                            "2026-12-24"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 3,
+            "kelas": "R3I",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Rabu",
+                    "mulai": "07:30",
+                    "selesai": "09:10",
+                    "mata_kuliah": "Pemrograman Web Dasar",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "M. Irfan Hidayat, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-16",
+                            "2026-09-30"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-25",
+                            "2026-12-09"
+                        ]
+                    }
+                },
+                {
+                    "hari": "Jumat",
+                    "mulai": "13:00",
+                    "selesai": "14:40",
+                    "mata_kuliah": "Praktikum Struktur Data",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Rina Mayanti, S.T., M.M.S.I",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-25",
+                            "2026-10-16"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-27",
+                            "2026-12-11"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 3,
+            "kelas": "S3A",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Rabu",
+                    "mulai": "18:30",
+                    "selesai": "20:10",
+                    "mata_kuliah": "Pemrograman Web Dasar",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Sekar Ageng Pratiwi, ST., MMSI",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-16",
+                            "2026-09-30"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-18",
+                            "2026-12-02"
+                        ]
+                    }
+                },
+                {
+                    "hari": "Kamis",
+                    "mulai": "18:30",
+                    "selesai": "20:10",
+                    "mata_kuliah": "Praktikum Struktur Data",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Elnandi Nur, M.M.S.I",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-17",
+                            "2026-10-08"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-19",
+                            "2026-12-10"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 3,
+            "kelas": "S3B",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Rabu",
+                    "mulai": "20:10",
+                    "selesai": "21:50",
+                    "mata_kuliah": "Pemrograman Web Dasar",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Maftuhin, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-16",
+                            "2026-09-30"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-25",
+                            "2026-12-09"
+                        ]
+                    }
+                },
+                {
+                    "hari": "Kamis",
+                    "mulai": "20:10",
+                    "selesai": "21:50",
+                    "mata_kuliah": "Praktikum Struktur Data",
+                    "tanda": "#)",
+                    "sks": 2,
+                    "dosen": "Elnandi Nur, M.M.S.I",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-17",
+                            "2026-10-08"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-19",
+                            "2026-12-10"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
             "semester": 5,
-            "kelas": "RG",
-            "jadwal": [
+            "kelas": "R5A",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Kamis",
+                    "mulai": "07:00",
+                    "selesai": "09:30",
+                    "mata_kuliah": "Rekayasa E-Bisnis",
+                    "tanda": "*)",
+                    "sks": 3,
+                    "dosen": "Faik, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-17",
+                            "2026-10-08"
+                        ],
+                        "sesudah_uts": [
+                            "2026-12-03",
+                            "2026-12-10"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 5,
+            "kelas": "R5B",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Kamis",
+                    "mulai": "09:30",
+                    "selesai": "12:00",
+                    "mata_kuliah": "Rekayasa E-Bisnis",
+                    "tanda": "*)",
+                    "sks": 3,
+                    "dosen": "Faik, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-17",
+                            "2026-10-08"
+                        ],
+                        "sesudah_uts": [
+                            "2026-12-03",
+                            "2026-12-10"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 5,
+            "kelas": "R5C",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Jumat",
+                    "mulai": "13:00",
+                    "selesai": "15:30",
+                    "mata_kuliah": "Rekayasa E-Bisnis",
+                    "tanda": "*)",
+                    "sks": 3,
+                    "dosen": "Faik, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-18",
+                            "2026-10-09"
+                        ],
+                        "sesudah_uts": [
+                            "2026-12-04",
+                            "2026-12-18"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 5,
+            "kelas": "R5D",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Jumat",
+                    "mulai": "15:30",
+                    "selesai": "18:00",
+                    "mata_kuliah": "Rekayasa E-Bisnis",
+                    "tanda": "*)",
+                    "sks": 3,
+                    "dosen": "Faik, M.Kom",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-18",
+                            "2026-10-09"
+                        ],
+                        "sesudah_uts": [
+                            "2026-12-04",
+                            "2026-12-18"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 5,
+            "kelas": "R5E",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Kamis",
+                    "mulai": "07:00",
+                    "selesai": "09:30",
+                    "mata_kuliah": "Rekayasa E-Bisnis",
+                    "tanda": "*)",
+                    "sks": 3,
+                    "dosen": "Dieni Mulyasari, S.Kom., M.M.",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-24",
+                            "2026-10-15"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-19",
+                            "2026-12-17"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 5,
+            "kelas": "R5F",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Kamis",
+                    "mulai": "09:30",
+                    "selesai": "12:00",
+                    "mata_kuliah": "Rekayasa E-Bisnis",
+                    "tanda": "*)",
+                    "sks": 3,
+                    "dosen": "Dieni Mulyasari, S.Kom., M.M.",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-24",
+                            "2026-10-15"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-19",
+                            "2026-12-17"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 5,
+            "kelas": "R5G",
+            "kuliah": [
                 {
                     "hari": "Senin",
                     "mulai": "07:00",
@@ -79,473 +1054,176 @@
                     "ruang": "R.4.5-1",
                     "sks": 3
                 }
-            ]
-        },
-        {
-            "angkatan": 2024,
-            "semester": 5,
-            "kelas": "RA",
-            "jadwal": [
+            ],
+            "praktikum": [
                 {
                     "hari": "Senin",
                     "mulai": "07:00",
                     "selesai": "09:30",
-                    "mata_kuliah": "Rekayasa Perangkat Lunak",
-                    "dosen": "Placeholder Dosen",
+                    "mata_kuliah": "Rekayasa E-Bisnis",
+                    "tanda": "*)#)",
+                    "sks": 3,
+                    "dosen": "Dieni Mulyasari, S.Kom., M.M.",
                     "ruang": "",
-                    "sks": 3
-                },
-                {
-                    "hari": "Senin",
-                    "mulai": "09:30",
-                    "selesai": "11:10",
-                    "mata_kuliah": "CRM (Manajemen Hubungan Pelanggan)",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
-                },
-                {
-                    "hari": "Rabu",
-                    "mulai": "13:00",
-                    "selesai": "15:30",
-                    "mata_kuliah": "Sistem Pendukung Keputusan",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 3
-                },
-                {
-                    "hari": "Rabu",
-                    "mulai": "15:30",
-                    "selesai": "17:10",
-                    "mata_kuliah": "Kewirausahaan",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-14",
+                            "2026-10-05"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-16",
+                            "2026-11-30"
+                        ]
+                    }
                 }
             ]
         },
         {
-            "angkatan": 2024,
             "semester": 5,
-            "kelas": "RB",
-            "jadwal": [
+            "kelas": "R5H",
+            "kuliah": [],
+            "praktikum": [
+                {
+                    "hari": "Senin",
+                    "mulai": "09:30",
+                    "selesai": "12:00",
+                    "mata_kuliah": "Rekayasa E-Bisnis",
+                    "tanda": "*)#)",
+                    "sks": 3,
+                    "dosen": "Dieni Mulyasari, S.Kom., M.M.",
+                    "ruang": "",
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-14",
+                            "2026-10-05"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-16",
+                            "2026-11-30"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "semester": 5,
+            "kelas": "R5I",
+            "kuliah": [],
+            "praktikum": [
                 {
                     "hari": "Selasa",
                     "mulai": "07:00",
                     "selesai": "09:30",
                     "mata_kuliah": "Rekayasa E-Bisnis",
-                    "dosen": "Placeholder Dosen",
+                    "tanda": "*)",
+                    "sks": 3,
+                    "dosen": "Faik, M.Kom",
                     "ruang": "",
-                    "sks": 3
-                },
-                {
-                    "hari": "Selasa",
-                    "mulai": "09:30",
-                    "selesai": "12:00",
-                    "mata_kuliah": "Analisa Proses Bisnis",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 3
-                },
-                {
-                    "hari": "Kamis",
-                    "mulai": "07:30",
-                    "selesai": "09:10",
-                    "mata_kuliah": "ERP (Perencanaan Sumber Daya Perusahaan)",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
-                },
-                {
-                    "hari": "Kamis",
-                    "mulai": "09:10",
-                    "selesai": "10:50",
-                    "mata_kuliah": "Kewirausahaan",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-29",
+                            "2026-10-20"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-24",
+                            "2026-12-15"
+                        ]
+                    }
                 }
             ]
         },
         {
-            "angkatan": 2024,
             "semester": 5,
-            "kelas": "RC",
-            "jadwal": [
+            "kelas": "S5A",
+            "kuliah": [],
+            "praktikum": [
                 {
-                    "hari": "Senin",
-                    "mulai": "13:00",
-                    "selesai": "15:30",
-                    "mata_kuliah": "Analisa Proses Bisnis",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 3
-                },
-                {
-                    "hari": "Senin",
-                    "mulai": "15:30",
-                    "selesai": "18:00",
+                    "hari": "Selasa",
+                    "mulai": "20:10",
+                    "selesai": "21:50",
                     "mata_kuliah": "Rekayasa E-Bisnis",
-                    "dosen": "Placeholder Dosen",
+                    "tanda": "*)",
+                    "sks": 3,
+                    "dosen": "Faik, M.Kom",
                     "ruang": "",
-                    "sks": 3
-                },
-                {
-                    "hari": "Jumat",
-                    "mulai": "07:30",
-                    "selesai": "09:10",
-                    "mata_kuliah": "Manajemen Layanan Teknologi Informasi",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
-                },
-                {
-                    "hari": "Jumat",
-                    "mulai": "09:10",
-                    "selesai": "10:50",
-                    "mata_kuliah": "CRM (Manajemen Hubungan Pelanggan)",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-22",
+                            "2026-10-13"
+                        ],
+                        "sesudah_uts": [
+                            "2026-12-01",
+                            "2026-12-22"
+                        ]
+                    }
                 }
             ]
         },
         {
-            "angkatan": 2024,
             "semester": 5,
-            "kelas": "RD",
-            "jadwal": [
-                {
-                    "hari": "Rabu",
-                    "mulai": "07:00",
-                    "selesai": "09:30",
-                    "mata_kuliah": "Rekayasa Perangkat Lunak",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 3
-                },
-                {
-                    "hari": "Rabu",
-                    "mulai": "09:30",
-                    "selesai": "12:00",
-                    "mata_kuliah": "Sistem Pendukung Keputusan",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 3
-                },
-                {
-                    "hari": "Kamis",
-                    "mulai": "13:00",
-                    "selesai": "14:40",
-                    "mata_kuliah": "ERP (Perencanaan Sumber Daya Perusahaan)",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
-                },
-                {
-                    "hari": "Kamis",
-                    "mulai": "14:40",
-                    "selesai": "16:20",
-                    "mata_kuliah": "Manajemen Layanan Teknologi Informasi",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
-                }
-            ]
-        },
-        {
-            "angkatan": 2024,
-            "semester": 5,
-            "kelas": "RE",
-            "jadwal": [
+            "kelas": "S5B",
+            "kuliah": [],
+            "praktikum": [
                 {
                     "hari": "Selasa",
-                    "mulai": "13:00",
-                    "selesai": "15:30",
-                    "mata_kuliah": "CRM (Manajemen Hubungan Pelanggan)",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
-                },
-                {
-                    "hari": "Selasa",
-                    "mulai": "15:30",
-                    "selesai": "17:10",
-                    "mata_kuliah": "Kewirausahaan",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
-                },
-                {
-                    "hari": "Jumat",
-                    "mulai": "07:00",
-                    "selesai": "09:30",
+                    "mulai": "18:30",
+                    "selesai": "20:10",
                     "mata_kuliah": "Rekayasa E-Bisnis",
-                    "dosen": "Placeholder Dosen",
+                    "tanda": "*)",
+                    "sks": 3,
+                    "dosen": "Dieni Mulyasari, S.Kom., M.M.",
                     "ruang": "",
-                    "sks": 3
-                },
-                {
-                    "hari": "Jumat",
-                    "mulai": "09:30",
-                    "selesai": "12:00",
-                    "mata_kuliah": "Analisa Proses Bisnis",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 3
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-29",
+                            "2026-10-20"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-24",
+                            "2026-12-15"
+                        ]
+                    }
                 }
             ]
         },
         {
-            "angkatan": 2024,
             "semester": 5,
-            "kelas": "RF",
-            "jadwal": [
+            "kelas": "S5C",
+            "kuliah": [],
+            "praktikum": [
                 {
-                    "hari": "Senin",
-                    "mulai": "09:30",
-                    "selesai": "12:00",
-                    "mata_kuliah": "Sistem Pendukung Keputusan",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 3
-                },
-                {
-                    "hari": "Senin",
-                    "mulai": "13:00",
-                    "selesai": "15:30",
-                    "mata_kuliah": "Rekayasa Perangkat Lunak",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 3
-                },
-                {
-                    "hari": "Rabu",
-                    "mulai": "15:30",
-                    "selesai": "17:10",
-                    "mata_kuliah": "ERP (Perencanaan Sumber Daya Perusahaan)",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
-                },
-                {
-                    "hari": "Rabu",
-                    "mulai": "17:10",
-                    "selesai": "18:50",
-                    "mata_kuliah": "CRM (Manajemen Hubungan Pelanggan)",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
-                }
-            ]
-        },
-        {
-            "angkatan": 2024,
-            "semester": 5,
-            "kelas": "RH",
-            "jadwal": [
-                {
-                    "hari": "Kamis",
-                    "mulai": "07:00",
-                    "selesai": "09:30",
-                    "mata_kuliah": "Analisa Proses Bisnis",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 3
-                },
-                {
-                    "hari": "Kamis",
-                    "mulai": "09:30",
-                    "selesai": "12:00",
-                    "mata_kuliah": "Rekayasa Perangkat Lunak",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 3
-                },
-                {
-                    "hari": "Jumat",
-                    "mulai": "13:00",
-                    "selesai": "14:40",
-                    "mata_kuliah": "Kewirausahaan",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
-                },
-                {
-                    "hari": "Jumat",
-                    "mulai": "14:40",
-                    "selesai": "16:20",
-                    "mata_kuliah": "Manajemen Layanan Teknologi Informasi",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
-                }
-            ]
-        },
-        {
-            "angkatan": 2024,
-            "semester": 5,
-            "kelas": "RI",
-            "jadwal": [
-                {
-                    "hari": "Senin",
-                    "mulai": "07:30",
-                    "selesai": "09:10",
-                    "mata_kuliah": "Manajemen Layanan Teknologi Informasi",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
-                },
-                {
-                    "hari": "Senin",
-                    "mulai": "09:10",
-                    "selesai": "10:50",
-                    "mata_kuliah": "ERP (Perencanaan Sumber Daya Perusahaan)",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
-                },
-                {
-                    "hari": "Rabu",
-                    "mulai": "13:00",
-                    "selesai": "15:30",
+                    "hari": "Selasa",
+                    "mulai": "20:10",
+                    "selesai": "21:50",
                     "mata_kuliah": "Rekayasa E-Bisnis",
-                    "dosen": "Placeholder Dosen",
+                    "tanda": "*)",
+                    "sks": 3,
+                    "dosen": "Dieni Mulyasari, S.Kom., M.M.",
                     "ruang": "",
-                    "sks": 3
-                },
-                {
-                    "hari": "Rabu",
-                    "mulai": "15:30",
-                    "selesai": "18:00",
-                    "mata_kuliah": "Sistem Pendukung Keputusan",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 3
+                    "pertemuan": {
+                        "sebelum_uts": [
+                            "2026-09-29",
+                            "2026-10-20"
+                        ],
+                        "sesudah_uts": [
+                            "2026-11-24",
+                            "2026-12-15"
+                        ]
+                    }
                 }
             ]
         },
         {
-            "angkatan": 2024,
-            "semester": 5,
-            "kelas": "SA",
-            "jadwal": [
-                {
-                    "hari": "Senin",
-                    "mulai": "18:00",
-                    "selesai": "20:30",
-                    "mata_kuliah": "Rekayasa Perangkat Lunak",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 3
-                },
-                {
-                    "hari": "Senin",
-                    "mulai": "20:30",
-                    "selesai": "22:30",
-                    "mata_kuliah": "CRM (Manajemen Hubungan Pelanggan)",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
-                },
-                {
-                    "hari": "Rabu",
-                    "mulai": "18:00",
-                    "selesai": "19:40",
-                    "mata_kuliah": "Kewirausahaan",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
-                },
-                {
-                    "hari": "Rabu",
-                    "mulai": "19:40",
-                    "selesai": "21:20",
-                    "mata_kuliah": "ERP (Perencanaan Sumber Daya Perusahaan)",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
-                }
-            ]
-        },
-        {
-            "angkatan": 2024,
-            "semester": 5,
-            "kelas": "SB",
-            "jadwal": [
-                {
-                    "hari": "Selasa",
-                    "mulai": "18:00",
-                    "selesai": "20:30",
-                    "mata_kuliah": "Sistem Pendukung Keputusan",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 3
-                },
-                {
-                    "hari": "Selasa",
-                    "mulai": "20:30",
-                    "selesai": "23:00",
-                    "mata_kuliah": "Analisa Proses Bisnis",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 3
-                },
-                {
-                    "hari": "Kamis",
-                    "mulai": "18:00",
-                    "selesai": "19:40",
-                    "mata_kuliah": "Manajemen Layanan Teknologi Informasi",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
-                },
-                {
-                    "hari": "Kamis",
-                    "mulai": "19:40",
-                    "selesai": "21:20",
-                    "mata_kuliah": "Kewirausahaan",
-                    "dosen": "Placeholder Dosen",
-                    "ruang": "",
-                    "sks": 2
-                }
-            ]
-        },
-        {
-            "angkatan": 2023,
             "semester": 7,
             "kelas": "R7A",
-            "jadwal": []
+            "kuliah": [],
+            "praktikum": []
         },
         {
-            "angkatan": 2023,
             "semester": 7,
             "kelas": "S7A",
-            "jadwal": []
-        },
-        {
-            "angkatan": 2025,
-            "semester": 3,
-            "kelas": "R3A",
-            "jadwal": []
-        },
-        {
-            "angkatan": 2025,
-            "semester": 3,
-            "kelas": "S3A",
-            "jadwal": []
-        },
-        {
-            "angkatan": 2026,
-            "semester": 1,
-            "kelas": "R1A",
-            "jadwal": []
-        },
-        {
-            "angkatan": 2026,
-            "semester": 1,
-            "kelas": "S1A",
-            "jadwal": []
+            "kuliah": [],
+            "praktikum": []
         }
     ]
 }

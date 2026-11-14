@@ -297,3 +297,45 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 - **Jadwal Placeholder**: Data kelas selain RG hanya untuk pengujian dan belum boleh dipublikasikan.
 - **Galeri Detail Event**: Foto dokumentasi di halaman detail event belum tampil karena route `/events/{slug}` masih mengirim galeri kosong.
 - **Validasi Upload**: Belum ada batas tipe dan ukuran file cover event di admin.
+
+
+## [2.5.2] - 2026-11-14
+
+### 🗓️ Jadwal Kuliah & Praktikum Lab
+
+#### 📅 Tab Jadwal di Pusat Informasi Akademis
+- **Dua Mode Jadwal**: Switch "Jadwal Kuliah" dan "Jadwal Praktikum Lab" di atas filter.
+- **Filter Semester dan Kelas**: Angkatan dihapus, pilihan sekarang semester dan kelas. Semester 1, 3, 5, dan 7 tersedia.
+- **Pencarian Lintas Kelas**: Kolom cari di tab Jadwal mencari di semua semester dan kelas, lengkap dengan semester dan kelas di tiap hasil.
+- **Praktikum per Kelas**: Setiap kelas hanya menampilkan praktikumnya sendiri, dengan ruang lab sebagai chip navy.
+- **Semua Pertemuan Ditampilkan**: Tanggal sebelum dan sesudah UTS ditampilkan dengan status "Sudah lewat", "Hari ini", atau "Akan datang".
+- **Hierarki Kartu**: Jam dan ruang di kolom kiri, nama mata kuliah dan dosen di tengah, SKS di kanan.
+- **Link Jadwal**: URL menyimpan semester, kelas, mode, hari, dan pencarian. Tombol "Salin link jadwal ini" tersedia.
+
+#### 🗂️ Data Jadwal
+- **`data/jadwal.json`**: Jadwal resmi semester 1, 3, dan 5 dari sheet jadwal lab, termasuk dosen, SKS, dan tanda UPM atau praktikum.
+- **Jadwal Kuliah**: Hanya RG yang sudah berisi data resmi. Kelas lain kosong dan menampilkan status "sedang disiapkan".
+- **Semester 7**: Kelas R7A dan S7A ditambahkan sebagai placeholder kosong.
+
+#### 🔍 Pencarian Akademis
+- **Search Atas**: Kolom pencarian utama sekarang ikut mencari kurikulum dan jadwal. Klik hasil jadwal langsung membuka tab yang tepat.
+
+### 🎨 Halaman Event
+
+- **Deskripsi Event**: Paragraf di kolom deskripsi admin tampil sebagai paragraf terpisah di halaman detail, sesuai baris kosong yang ditulis.
+- **Halaman Detail**: Cover ditampilkan di bagian atas, dengan kategori, tanggal, judul, dan excerpt.
+- **SiBelajar Goes to School**: Status diubah ke selesai, dan deskripsi diisi laporan kegiatan.
+
+### 🌐 Favicon
+
+- **Favicon di Semua Halaman**: Logo favicon ditambahkan lewat komponen navbar, sehingga tidak lagi berganti ke ikon default di halaman selain beranda.
+
+### 🐛 Bug Fixes
+- **Pencarian Jadwal**: Kata kunci seperti "Pemrograman Web" yang ada di jadwal sekarang bisa ditemukan.
+- **Urutan Kelas**: Kelas diurutkan abjad, dengan RG sebagai default.
+- **Keterangan Praktikum**: Keterangan tanda dihapus dari tampilan sesuai permintaan.
+
+### 📝 Catatan
+- **Jadwal Placeholder**: Data kelas selain RG belum resmi dan hanya untuk pengujian.
+- **Galeri Detail Event**: Foto dokumentasi di halaman detail event belum tampil karena `$photos` masih kosong.
+- **Favicon**: Di beberapa halaman, ikon bola dunia masih bisa tampil sebentar sebelum berganti. Perbaikan permanen perlu layout bersama.

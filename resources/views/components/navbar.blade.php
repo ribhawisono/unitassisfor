@@ -24,21 +24,20 @@
 
 <header class="w-full bg-white border-b border-slate-200 sticky top-0 z-50">
     <nav class="w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between mx-auto" aria-label="Navigasi Utama">
-        
+
         {{-- Brand Logo --}}
         <a href="{{ url('/') }}" class="flex items-center gap-3 group focus:outline-none rounded-xl p-1 transition-transform duration-200 hover:scale-[1.02]">
             <img src="{{ asset('images/logo-unitas.png') }}" alt="{{ $brand['alt'] ?? 'Logo Unitas SI' }}" class="h-9 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:rotate-2">
             <span class="sr-only">{{ $brand['name'] }}</span>
         </a>
 
-        {{-- Desktop Navigation Menu (Presisi & Seragam 100%) --}}
+        {{-- Desktop Navigation Menu --}}
         <ul class="hidden lg:flex items-center gap-1 xl:gap-2 text-xs xl:text-sm font-medium">
             @foreach($navItems as $item)
                 @php
                     $urlPath = ltrim(parse_url($item['url'], PHP_URL_PATH) ?? '', '/');
                     $hasDropdown = !empty($item['dropdown']);
-                    
-                    // Logic Active State yang Presisi (Gak akan bocor ke hash /#)
+
                     if ($urlPath === '' || $urlPath === '/') {
                         $isCurrent = request()->is('/') && !request()->has('hash');
                     } else {
@@ -48,7 +47,6 @@
 
                 <li class="relative group">
                     @if($hasDropdown)
-                        {{-- DROPDOWN MENU ITEM --}}
                         <div class="relative">
                             <a href="{{ url($item['url']) }}"
                                class="px-3.5 py-2 rounded-full transition-all duration-200 flex items-center gap-1 focus:outline-none {{ $isCurrent ? 'text-[#334EAC] font-black bg-blue-50 shadow-2xs' : 'text-slate-600 hover:text-[#334EAC] hover:bg-blue-50/80 font-bold' }}">
@@ -58,7 +56,7 @@
                                 </svg>
                             </a>
 
-                            {{-- DROPDOWN SUB-MENU --}}
+                            {{-- Dropdown Sub-Menu --}}
                             <ul class="absolute left-0 mt-2 w-52 bg-white border border-slate-100 rounded-2xl shadow-xl shadow-slate-200/50 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
                                 @foreach($item['dropdown'] as $sub)
                                     @php
@@ -74,7 +72,6 @@
                             </ul>
                         </div>
                     @else
-                        {{-- MENU BIASA --}}
                         <a href="{{ url($item['url']) }}"
                            class="px-3.5 py-2 rounded-full transition-all duration-200 flex items-center gap-1 focus:outline-none {{ $isCurrent ? 'text-[#334EAC] font-black bg-blue-50 shadow-2xs' : 'text-slate-600 hover:text-[#334EAC] hover:bg-blue-50/80 font-bold' }}">
                             <span>{{ $item['name'] }}</span>
@@ -106,7 +103,7 @@
                 @php
                     $urlPath = ltrim(parse_url($item['url'], PHP_URL_PATH) ?? '', '/');
                     $hasDropdown = !empty($item['dropdown']);
-                    
+
                     if ($urlPath === '' || $urlPath === '/') {
                         $isCurrent = request()->is('/');
                     } else {
@@ -161,4 +158,16 @@
             });
         }
     });
+</script>
+
+<script>
+    (function () {
+        if (!document.querySelector('link[rel="icon"]')) {
+            const l = document.createElement('link');
+            l.rel = 'icon';
+            l.type = 'image/jpeg';
+            l.href = '{{ asset('favicon.jpg') }}';
+            document.head.appendChild(l);
+        }
+    })();
 </script>
