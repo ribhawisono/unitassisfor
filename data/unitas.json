@@ -38,6 +38,13 @@
         "label": "Kegiatan & Kolaborasi Mahasiswa",
         "focus": "center 40%",
         "duration": 6000
+      },
+      {
+        "src": "images/hero-sgts.JPG",
+        "alt": "Pengabdian Masyarakat Unitas Sistem Informasi",
+        "label": "Pengabdian Masyarakat",
+        "focus": "center 70%",
+        "duration": 6000
       }
     ],
     "cta_primary": {
@@ -75,10 +82,10 @@
       "icon": "map-pin"
     },
     {
-      "title": "Event",
-      "description": "Agenda seminar, workshop, dan kumpul.",
-      "url": "/events",
-      "icon": "sparkles"
+      "title": "Tulis Artikel",
+      "description": "Kirim draf tulisanmu ke blog Unitas SI.",
+      "url": "/kontak/tulis-artikel",
+      "icon": "pen"
     }
   ],
   "navigation": [

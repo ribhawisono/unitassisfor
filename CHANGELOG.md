@@ -262,3 +262,38 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 - **FAQ**: Jawaban belum diverifikasi ke pengurus. Jangan dipublikasikan sebelum dicek.
 - **Foto Hero dan Galeri**: Masih memakai dua foto dokumentasi sementara.
 - **Deskripsi Divisi PSDM, Komwira, dan PPPM**: Sudah dikonfirmasi pemilik, tapi belum tampil di beranda setelah section departemen dihapus.
+
+
+## [2.5.1] - 2026-11-14
+
+### 🗓️ Jadwal Kuliah
+
+#### 📅 Tab Jadwal di Pusat Informasi Akademis
+- **Tab Baru**: Tab "Jadwal Kuliah" ditambahkan di `/informasi/akademis`, dan bisa dibuka langsung dari beranda lewat `#jadwal`.
+- **Filter**: Pilihan angkatan, semester, kelas, hari, dan pencarian mata kuliah atau dosen.
+- **Ingat Pilihan**: Pilihan terakhir pengguna disimpan di browser, jadi tidak perlu dipilih ulang.
+- **Jadwal Dikelompokkan per Hari**: Setiap hari menampilkan jumlah kelas, jam mulai dan selesai, mata kuliah, dosen, ruang, dan SKS.
+- **Status Kuliah**: Kelas yang sedang berlangsung atau akan datang ditandai otomatis sesuai waktu WIB.
+
+#### 🗂️ Data Jadwal
+- **`data/jadwal.json`**: Jadwal R5G semester 5 dari screenshot resmi, dengan nama dosen, ruang, dan SKS.
+- **Kelas Placeholder**: Kelas RA sampai RI dan SA sampai SB berisi jadwal acak untuk pengujian, dengan dosen `Placeholder Dosen`.
+- **Angkatan Lain**: Angkatan 2023, 2025, dan 2026 sudah punya pilihan kelas kosong dan menampilkan status "sedang disiapkan".
+
+### 📱 Tampilan Mobile
+
+- **Tab Akademis Bisa Digeser**: Di HP, tab tidak lagi mengecil dan menumpuk. Tab berjajar satu baris dan bisa digeser ke kiri dan kanan.
+- **Desktop Tetap**: Tampilan grid 5 kolom di desktop tidak berubah.
+
+### 🔗 Beranda
+
+- **Quick Access**: Kartu "Event" diganti "Tulis Artikel", karena kartu Event sudah mengulang section Event & Kegiatan Terbaru di bawahnya.
+
+### 🐛 Bug Fixes
+- **Urutan Kelas**: Kelas diurutkan abjad (RA sampai RI, RG, lalu SA dan SB), dan kode kelas R5G diganti menjadi RG sesuai kelas asli.
+- **Foto Event Tidak Tampil**: Symlink `public/storage` dibuat ulang agar file upload admin bisa diakses lewat browser.
+
+### 📝 Catatan
+- **Jadwal Placeholder**: Data kelas selain RG hanya untuk pengujian dan belum boleh dipublikasikan.
+- **Galeri Detail Event**: Foto dokumentasi di halaman detail event belum tampil karena route `/events/{slug}` masih mengirim galeri kosong.
+- **Validasi Upload**: Belum ada batas tipe dan ukuran file cover event di admin.

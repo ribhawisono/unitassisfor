@@ -7,33 +7,35 @@
 
     <title>Pusat Informasi Akademis - Unitas Sistem Informasi</title>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <!-- Alpine.js -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
-    <!-- Tailwind -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style>
         body { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; }
         [x-cloak] { display: none !important; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="w-full min-h-screen bg-slate-50 text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
 
     <x-navbar />
 
-    <main class="flex-1 py-16 px-6 max-w-7xl mx-auto w-full space-y-10" 
-          x-data="{ 
-              activeTab: 'kurikulum', 
-              search: '', 
+    <main class="flex-1 py-16 px-6 max-w-7xl mx-auto w-full space-y-10"
+          x-data="{
+              activeTab: 'kurikulum',
+              search: '',
               activeModal: null,
               copied: false,
               allInfo: {{ Illuminate\Support\Js::from($informasi->values()) }},
               init() {
+                  if (window.location.hash === '#jadwal') {
+                      this.activeTab = 'jadwal';
+                  }
                   const urlParams = new URLSearchParams(window.location.search);
                   const openId = urlParams.get('open');
                   if (openId) {
@@ -70,8 +72,7 @@
                   return { label: category || 'Info', color: 'text-slate-600 bg-slate-100 border-slate-200' };
               }
           }">
-        
-        <!-- Header Section -->
+
         <section class="text-center space-y-3">
             <h1 class="text-3xl md:text-5xl font-black text-slate-900 tracking-tight">
                 Pusat Informasi Akademis
@@ -81,40 +82,42 @@
             </p>
         </section>
 
-        <!-- Instant Search Bar -->
         <div class="max-w-2xl mx-auto relative z-10">
             <input type="text" x-model="search" placeholder="Cari info jadwal lab, syarat ujian, atau istilah kampus..."
                    class="w-full bg-white border border-slate-200 rounded-full px-6 py-4 text-sm font-bold text-slate-800 focus:outline-none focus:border-[#334EAC] focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm pl-14">
             <svg class="w-5 h-5 absolute left-5 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
         </div>
 
-        <!-- Dynamic Navigation Tabs -->
         <div class="p-1.5 bg-slate-200/60 rounded-3xl md:rounded-full max-w-4xl mx-auto w-full">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-1.5 w-full">
-                <button @click="activeTab = 'kurikulum'; search = ''" 
+            <div class="flex gap-1.5 overflow-x-auto snap-x snap-mandatory scrollbar-hide md:grid md:grid-cols-5 md:overflow-visible w-full">
+                <button @click="activeTab = 'kurikulum'; search = ''"
                         :class="activeTab === 'kurikulum' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
-                        class="w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
+                        class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
                     Kurikulum & Materi
                 </button>
-                <button @click="activeTab = 'krs'; search = ''" 
+                <button @click="activeTab = 'jadwal'; search = ''"
+                        :class="activeTab === 'jadwal' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
+                        class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
+                    Jadwal Kuliah
+                </button>
+                <button @click="activeTab = 'krs'; search = ''"
                         :class="activeTab === 'krs' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
-                        class="w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
+                        class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
                     Panduan KRS
                 </button>
-                <button @click="activeTab = 'biaya'; search = ''" 
+                <button @click="activeTab = 'biaya'; search = ''"
                         :class="activeTab === 'biaya' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
-                        class="w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
+                        class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
                     Biaya & Ujian
                 </button>
-                <button @click="activeTab = 'ensiklopedi'; search = ''" 
+                <button @click="activeTab = 'ensiklopedi'; search = ''"
                         :class="activeTab === 'ensiklopedi' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
-                        class="w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
+                        class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
                     Ensiklopedi Sisfor
                 </button>
             </div>
         </div>
 
-        <!-- HASIL PENCARIAN GLOBAL (lintas kategori, aktif saat search diisi) -->
         <section x-show="search !== ''" x-transition x-cloak class="space-y-6">
             <p class="text-xs font-bold text-slate-500 px-1">
                 Menampilkan <span x-text="searchResults.length"></span> hasil untuk "<span x-text="search"></span>" di semua kategori
@@ -144,14 +147,13 @@
             </div>
         </section>
 
-        <!-- TAB 1: KURIKULUM & MATERI PERKULIAHAN -->
         <section x-show="search === '' && activeTab === 'kurikulum'" x-transition x-cloak class="space-y-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
                 @foreach ($curriculum as $sem)
                     @php
                         $totalSksSemester = collect($sem['courses'])->sum('total_sks');
                     @endphp
-                    
+
                     <div class="relative overflow-hidden rounded-3xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/10 hover:border-[#334EAC] group flex flex-col">
                         <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out z-20"></div>
 
@@ -221,7 +223,8 @@
             </div>
         </section>
 
-        <!-- TAB 2: PANDUAN KRS & PRAKTIKUM (SOLUSI B + C: BLUE ACCENT) -->
+        <x-jadwal-kuliah />
+
         @php
             $krsData = $informasi->where('category', 'Panduan KRS & Praktikum');
         @endphp
@@ -231,8 +234,7 @@
                     @foreach ($krsData as $info)
                         <div class="relative overflow-hidden p-6 rounded-3xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-blue-500/10 hover:border-[#334EAC] group flex flex-col justify-between cursor-pointer"
                              @click="activeModal = {{ Illuminate\Support\Js::from($info) }}">
-                            
-                            <!-- Accent Top Bar -->
+
                             <div class="absolute top-0 left-0 w-full h-1 bg-[#334EAC] transition-all duration-300 origin-center scale-x-75 group-hover:scale-x-100"></div>
 
                             <div class="space-y-3 pt-1">
@@ -259,7 +261,6 @@
             </div>
         </section>
 
-        <!-- TAB 3: BIAYA & SYARAT UJIAN (SOLUSI B + C: AMBER ACCENT) -->
         @php
             $biayaData = $informasi->where('category', 'Biaya & Syarat Ujian');
         @endphp
@@ -269,8 +270,7 @@
                     @foreach ($biayaData as $info)
                         <div class="relative overflow-hidden p-6 rounded-3xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-amber-500/10 hover:border-amber-500 group flex flex-col justify-between cursor-pointer"
                              @click="activeModal = {{ Illuminate\Support\Js::from($info) }}">
-                            
-                            <!-- Accent Top Bar -->
+
                             <div class="absolute top-0 left-0 w-full h-1 bg-amber-500 transition-all duration-300 origin-center scale-x-75 group-hover:scale-x-100"></div>
 
                             <div class="space-y-3 pt-1">
@@ -297,7 +297,6 @@
             </div>
         </section>
 
-        <!-- TAB 4: ENSIKLOPEDI SISFOR (SOLUSI B + C: INDIGO ACCENT) -->
         @php
             $ensiklopediData = $informasi->where('category', 'Ensiklopedi Sisfor');
         @endphp
@@ -307,8 +306,7 @@
                     @foreach ($ensiklopediData as $info)
                         <div class="relative overflow-hidden p-6 rounded-3xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-indigo-500/10 hover:border-indigo-600 group flex flex-col justify-between cursor-pointer"
                              @click="activeModal = {{ Illuminate\Support\Js::from($info) }}">
-                            
-                            <!-- Accent Top Bar -->
+
                             <div class="absolute top-0 left-0 w-full h-1 bg-indigo-600 transition-all duration-300 origin-center scale-x-75 group-hover:scale-x-100"></div>
 
                             <div class="space-y-3 pt-1">
@@ -335,8 +333,7 @@
             </div>
         </section>
 
-        <!-- GLOBAL MODAL POP-UP (DETAIL BACA INFORMASI + COPY LINK) -->
-        <div x-show="activeModal !== null" 
+        <div x-show="activeModal !== null"
              x-transition:enter="transition ease-out duration-200"
              x-transition:enter-start="opacity-0 scale-95"
              x-transition:enter-end="opacity-100 scale-100"
@@ -345,10 +342,10 @@
              x-transition:leave-end="opacity-0 scale-95"
              x-cloak
              class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-            
-            <div @click.away="activeModal = null" 
+
+            <div @click.away="activeModal = null"
                  class="bg-white rounded-3xl border border-slate-200 max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 md:p-8 space-y-6 shadow-2xl relative">
-                
+
                 <button @click="activeModal = null" class="absolute top-6 right-6 text-slate-400 hover:text-slate-800 font-bold text-lg p-2 rounded-full hover:bg-slate-100 transition-colors cursor-pointer">
                     &times;
                 </button>
@@ -374,7 +371,6 @@
                     </div>
                 </template>
 
-                <!-- Modal Footer & Copy Link Button -->
                 <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
                     <button @click="copyLink(activeModal?.id)"
                             class="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 hover:bg-blue-100 text-[#334EAC] font-bold text-xs rounded-full transition-all cursor-pointer border border-blue-100">

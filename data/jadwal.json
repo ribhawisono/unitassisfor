@@ -1,0 +1,551 @@
+{
+    "tahun_ajaran": "2026/2027",
+    "semester_berjalan": "Ganjil",
+    "kelas": [
+        {
+            "angkatan": 2024,
+            "semester": 5,
+            "kelas": "RG",
+            "jadwal": [
+                {
+                    "hari": "Senin",
+                    "mulai": "07:00",
+                    "selesai": "09:30",
+                    "mata_kuliah": "Rekayasa E-Bisnis",
+                    "dosen": "Dieni Mulyasari S.T., M.M.",
+                    "ruang": "R.4.4-7",
+                    "sks": 3
+                },
+                {
+                    "hari": "Senin",
+                    "mulai": "09:30",
+                    "selesai": "12:00",
+                    "mata_kuliah": "Analisa Proses Bisnis",
+                    "dosen": "Sekar Ageng Pratiwi ST., MMSI",
+                    "ruang": "R.4.4-7",
+                    "sks": 3
+                },
+                {
+                    "hari": "Rabu",
+                    "mulai": "07:30",
+                    "selesai": "09:10",
+                    "mata_kuliah": "Manajemen Layanan Teknologi Informasi",
+                    "dosen": "M. Hanif Jusuf M.Kom",
+                    "ruang": "R.4.5-1",
+                    "sks": 2
+                },
+                {
+                    "hari": "Rabu",
+                    "mulai": "09:10",
+                    "selesai": "10:50",
+                    "mata_kuliah": "Kewirausahaan",
+                    "dosen": "Deni S.Pd., M.M",
+                    "ruang": "R.4.5-1",
+                    "sks": 2
+                },
+                {
+                    "hari": "Kamis",
+                    "mulai": "10:50",
+                    "selesai": "12:30",
+                    "mata_kuliah": "CRM (Manajemen Hubungan Pelanggan)",
+                    "dosen": "Ahmad Taufik M.Kom",
+                    "ruang": "R.4.5-3",
+                    "sks": 2
+                },
+                {
+                    "hari": "Kamis",
+                    "mulai": "12:30",
+                    "selesai": "14:10",
+                    "mata_kuliah": "ERP (Perencanaan Sumber Daya Perusahaan)",
+                    "dosen": "Dery Satya Pramdhana M.Kom",
+                    "ruang": "R.4.5-3",
+                    "sks": 2
+                },
+                {
+                    "hari": "Jumat",
+                    "mulai": "13:00",
+                    "selesai": "15:30",
+                    "mata_kuliah": "Rekayasa Perangkat Lunak",
+                    "dosen": "Syukriyansyah S.Pd., M.Kom",
+                    "ruang": "R.4.5-1",
+                    "sks": 3
+                },
+                {
+                    "hari": "Jumat",
+                    "mulai": "15:30",
+                    "selesai": "18:00",
+                    "mata_kuliah": "Sistem Pendukung Keputusan",
+                    "dosen": "ASEP SUMANTRI S.Kom., M.Kom",
+                    "ruang": "R.4.5-1",
+                    "sks": 3
+                }
+            ]
+        },
+        {
+            "angkatan": 2024,
+            "semester": 5,
+            "kelas": "RA",
+            "jadwal": [
+                {
+                    "hari": "Senin",
+                    "mulai": "07:00",
+                    "selesai": "09:30",
+                    "mata_kuliah": "Rekayasa Perangkat Lunak",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 3
+                },
+                {
+                    "hari": "Senin",
+                    "mulai": "09:30",
+                    "selesai": "11:10",
+                    "mata_kuliah": "CRM (Manajemen Hubungan Pelanggan)",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                },
+                {
+                    "hari": "Rabu",
+                    "mulai": "13:00",
+                    "selesai": "15:30",
+                    "mata_kuliah": "Sistem Pendukung Keputusan",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 3
+                },
+                {
+                    "hari": "Rabu",
+                    "mulai": "15:30",
+                    "selesai": "17:10",
+                    "mata_kuliah": "Kewirausahaan",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                }
+            ]
+        },
+        {
+            "angkatan": 2024,
+            "semester": 5,
+            "kelas": "RB",
+            "jadwal": [
+                {
+                    "hari": "Selasa",
+                    "mulai": "07:00",
+                    "selesai": "09:30",
+                    "mata_kuliah": "Rekayasa E-Bisnis",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 3
+                },
+                {
+                    "hari": "Selasa",
+                    "mulai": "09:30",
+                    "selesai": "12:00",
+                    "mata_kuliah": "Analisa Proses Bisnis",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 3
+                },
+                {
+                    "hari": "Kamis",
+                    "mulai": "07:30",
+                    "selesai": "09:10",
+                    "mata_kuliah": "ERP (Perencanaan Sumber Daya Perusahaan)",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                },
+                {
+                    "hari": "Kamis",
+                    "mulai": "09:10",
+                    "selesai": "10:50",
+                    "mata_kuliah": "Kewirausahaan",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                }
+            ]
+        },
+        {
+            "angkatan": 2024,
+            "semester": 5,
+            "kelas": "RC",
+            "jadwal": [
+                {
+                    "hari": "Senin",
+                    "mulai": "13:00",
+                    "selesai": "15:30",
+                    "mata_kuliah": "Analisa Proses Bisnis",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 3
+                },
+                {
+                    "hari": "Senin",
+                    "mulai": "15:30",
+                    "selesai": "18:00",
+                    "mata_kuliah": "Rekayasa E-Bisnis",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 3
+                },
+                {
+                    "hari": "Jumat",
+                    "mulai": "07:30",
+                    "selesai": "09:10",
+                    "mata_kuliah": "Manajemen Layanan Teknologi Informasi",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                },
+                {
+                    "hari": "Jumat",
+                    "mulai": "09:10",
+                    "selesai": "10:50",
+                    "mata_kuliah": "CRM (Manajemen Hubungan Pelanggan)",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                }
+            ]
+        },
+        {
+            "angkatan": 2024,
+            "semester": 5,
+            "kelas": "RD",
+            "jadwal": [
+                {
+                    "hari": "Rabu",
+                    "mulai": "07:00",
+                    "selesai": "09:30",
+                    "mata_kuliah": "Rekayasa Perangkat Lunak",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 3
+                },
+                {
+                    "hari": "Rabu",
+                    "mulai": "09:30",
+                    "selesai": "12:00",
+                    "mata_kuliah": "Sistem Pendukung Keputusan",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 3
+                },
+                {
+                    "hari": "Kamis",
+                    "mulai": "13:00",
+                    "selesai": "14:40",
+                    "mata_kuliah": "ERP (Perencanaan Sumber Daya Perusahaan)",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                },
+                {
+                    "hari": "Kamis",
+                    "mulai": "14:40",
+                    "selesai": "16:20",
+                    "mata_kuliah": "Manajemen Layanan Teknologi Informasi",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                }
+            ]
+        },
+        {
+            "angkatan": 2024,
+            "semester": 5,
+            "kelas": "RE",
+            "jadwal": [
+                {
+                    "hari": "Selasa",
+                    "mulai": "13:00",
+                    "selesai": "15:30",
+                    "mata_kuliah": "CRM (Manajemen Hubungan Pelanggan)",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                },
+                {
+                    "hari": "Selasa",
+                    "mulai": "15:30",
+                    "selesai": "17:10",
+                    "mata_kuliah": "Kewirausahaan",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                },
+                {
+                    "hari": "Jumat",
+                    "mulai": "07:00",
+                    "selesai": "09:30",
+                    "mata_kuliah": "Rekayasa E-Bisnis",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 3
+                },
+                {
+                    "hari": "Jumat",
+                    "mulai": "09:30",
+                    "selesai": "12:00",
+                    "mata_kuliah": "Analisa Proses Bisnis",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 3
+                }
+            ]
+        },
+        {
+            "angkatan": 2024,
+            "semester": 5,
+            "kelas": "RF",
+            "jadwal": [
+                {
+                    "hari": "Senin",
+                    "mulai": "09:30",
+                    "selesai": "12:00",
+                    "mata_kuliah": "Sistem Pendukung Keputusan",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 3
+                },
+                {
+                    "hari": "Senin",
+                    "mulai": "13:00",
+                    "selesai": "15:30",
+                    "mata_kuliah": "Rekayasa Perangkat Lunak",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 3
+                },
+                {
+                    "hari": "Rabu",
+                    "mulai": "15:30",
+                    "selesai": "17:10",
+                    "mata_kuliah": "ERP (Perencanaan Sumber Daya Perusahaan)",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                },
+                {
+                    "hari": "Rabu",
+                    "mulai": "17:10",
+                    "selesai": "18:50",
+                    "mata_kuliah": "CRM (Manajemen Hubungan Pelanggan)",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                }
+            ]
+        },
+        {
+            "angkatan": 2024,
+            "semester": 5,
+            "kelas": "RH",
+            "jadwal": [
+                {
+                    "hari": "Kamis",
+                    "mulai": "07:00",
+                    "selesai": "09:30",
+                    "mata_kuliah": "Analisa Proses Bisnis",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 3
+                },
+                {
+                    "hari": "Kamis",
+                    "mulai": "09:30",
+                    "selesai": "12:00",
+                    "mata_kuliah": "Rekayasa Perangkat Lunak",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 3
+                },
+                {
+                    "hari": "Jumat",
+                    "mulai": "13:00",
+                    "selesai": "14:40",
+                    "mata_kuliah": "Kewirausahaan",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                },
+                {
+                    "hari": "Jumat",
+                    "mulai": "14:40",
+                    "selesai": "16:20",
+                    "mata_kuliah": "Manajemen Layanan Teknologi Informasi",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                }
+            ]
+        },
+        {
+            "angkatan": 2024,
+            "semester": 5,
+            "kelas": "RI",
+            "jadwal": [
+                {
+                    "hari": "Senin",
+                    "mulai": "07:30",
+                    "selesai": "09:10",
+                    "mata_kuliah": "Manajemen Layanan Teknologi Informasi",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                },
+                {
+                    "hari": "Senin",
+                    "mulai": "09:10",
+                    "selesai": "10:50",
+                    "mata_kuliah": "ERP (Perencanaan Sumber Daya Perusahaan)",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                },
+                {
+                    "hari": "Rabu",
+                    "mulai": "13:00",
+                    "selesai": "15:30",
+                    "mata_kuliah": "Rekayasa E-Bisnis",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 3
+                },
+                {
+                    "hari": "Rabu",
+                    "mulai": "15:30",
+                    "selesai": "18:00",
+                    "mata_kuliah": "Sistem Pendukung Keputusan",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 3
+                }
+            ]
+        },
+        {
+            "angkatan": 2024,
+            "semester": 5,
+            "kelas": "SA",
+            "jadwal": [
+                {
+                    "hari": "Senin",
+                    "mulai": "18:00",
+                    "selesai": "20:30",
+                    "mata_kuliah": "Rekayasa Perangkat Lunak",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 3
+                },
+                {
+                    "hari": "Senin",
+                    "mulai": "20:30",
+                    "selesai": "22:30",
+                    "mata_kuliah": "CRM (Manajemen Hubungan Pelanggan)",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                },
+                {
+                    "hari": "Rabu",
+                    "mulai": "18:00",
+                    "selesai": "19:40",
+                    "mata_kuliah": "Kewirausahaan",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                },
+                {
+                    "hari": "Rabu",
+                    "mulai": "19:40",
+                    "selesai": "21:20",
+                    "mata_kuliah": "ERP (Perencanaan Sumber Daya Perusahaan)",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                }
+            ]
+        },
+        {
+            "angkatan": 2024,
+            "semester": 5,
+            "kelas": "SB",
+            "jadwal": [
+                {
+                    "hari": "Selasa",
+                    "mulai": "18:00",
+                    "selesai": "20:30",
+                    "mata_kuliah": "Sistem Pendukung Keputusan",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 3
+                },
+                {
+                    "hari": "Selasa",
+                    "mulai": "20:30",
+                    "selesai": "23:00",
+                    "mata_kuliah": "Analisa Proses Bisnis",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 3
+                },
+                {
+                    "hari": "Kamis",
+                    "mulai": "18:00",
+                    "selesai": "19:40",
+                    "mata_kuliah": "Manajemen Layanan Teknologi Informasi",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                },
+                {
+                    "hari": "Kamis",
+                    "mulai": "19:40",
+                    "selesai": "21:20",
+                    "mata_kuliah": "Kewirausahaan",
+                    "dosen": "Placeholder Dosen",
+                    "ruang": "",
+                    "sks": 2
+                }
+            ]
+        },
+        {
+            "angkatan": 2023,
+            "semester": 7,
+            "kelas": "R7A",
+            "jadwal": []
+        },
+        {
+            "angkatan": 2023,
+            "semester": 7,
+            "kelas": "S7A",
+            "jadwal": []
+        },
+        {
+            "angkatan": 2025,
+            "semester": 3,
+            "kelas": "R3A",
+            "jadwal": []
+        },
+        {
+            "angkatan": 2025,
+            "semester": 3,
+            "kelas": "S3A",
+            "jadwal": []
+        },
+        {
+            "angkatan": 2026,
+            "semester": 1,
+            "kelas": "R1A",
+            "jadwal": []
+        },
+        {
+            "angkatan": 2026,
+            "semester": 1,
+            "kelas": "S1A",
+            "jadwal": []
+        }
+    ]
+}
