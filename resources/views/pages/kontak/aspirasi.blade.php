@@ -30,39 +30,61 @@
             </div>
 
             @if (session('success'))
-                <p role="status" class="py-6 text-center font-semibold">{{ session('success') }}</p>
+                <p role="status" class="rounded-xl border border-green-200 bg-green-50 p-4 font-semibold text-green-900">{{ session('success') }}</p>
             @endif
             @if ($errors->any())
-                <ul role="alert" class="text-sm text-red-700">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+                <div role="alert" class="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+                    <p class="font-bold">Aspirasi belum terkirim. Periksa isian berikut.</p>
+                    <ul class="mt-2 list-disc pl-5">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
             @endif
 
             <form method="POST" action="{{ route('aspirasi.store', absolute: false) }}" class="space-y-6">
                 @csrf
                 <div>
                     <input type="hidden" name="anonymous" value="0">
-                    <input type="checkbox" id="anonymous" name="anonymous" value="1" @checked(old('anonymous'))>
+                    <input type="checkbox" id="anonymous" name="anonymous" value="1" @checked((string) old('anonymous') === '1')
+                           @error('anonymous') aria-invalid="true" aria-describedby="anonymous-error" @enderror>
                     <label for="anonymous">Kirim secara anonim</label>
+                    @error('anonymous')
+                        <p id="anonymous-error" class="text-sm text-red-700">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="space-y-1.5">
                         <label for="aspirasi-name" class="text-xs font-bold text-slate-700">Nama (wajib jika tidak anonim)</label>
-                        <input id="aspirasi-name" name="name" value="{{ old('name') }}" maxlength="255" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs">
+                        <input id="aspirasi-name" name="name" value="{{ old('name') }}" maxlength="255"
+                            @error('name') aria-invalid="true" aria-describedby="aspirasi-name-error" @enderror
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs">
+                        @error('name')
+                            <p id="aspirasi-name-error" class="text-sm text-red-700">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div class="space-y-1.5">
                         <label for="aspirasi-npm" class="text-xs font-bold text-slate-700">NPM (wajib jika tidak anonim)</label>
-                        <input id="aspirasi-npm" name="npm" value="{{ old('npm') }}" inputmode="numeric" maxlength="12" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs">
+                        <input id="aspirasi-npm" name="npm" value="{{ old('npm') }}" inputmode="numeric" maxlength="12"
+                            @error('npm') aria-invalid="true" aria-describedby="aspirasi-npm-error" @enderror
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs">
+                        @error('npm')
+                            <p id="aspirasi-npm-error" class="text-sm text-red-700">{{ $message }}</p>
+                        @enderror
                     </div>
                 </div>
 
                 <div class="space-y-1.5">
                     <label for="aspirasi-message" class="text-xs font-bold text-slate-700">Pesan aspirasi</label>
-                    <textarea id="aspirasi-message" name="message" rows="6" required maxlength="5000" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs">{{ old('message') }}</textarea>
+                    <textarea id="aspirasi-message" name="message" rows="6" required minlength="5" maxlength="5000"
+                        @error('message') aria-invalid="true" aria-describedby="aspirasi-message-error" @enderror
+                        class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs">{{ old('message') }}</textarea>
+                    @error('message')
+                        <p id="aspirasi-message-error" class="text-sm text-red-700">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <button type="submit" class="w-full py-3.5 rounded-full bg-[#334EAC] hover:bg-blue-800 text-white font-extrabold text-sm transition-all shadow-md">

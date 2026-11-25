@@ -6,6 +6,8 @@ use App\Models\Aspirasi;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 
 class AspirasiController extends Controller
 {
@@ -19,19 +21,41 @@ class AspirasiController extends Controller
     public function store(Request $request): RedirectResponse
     {
         // Exclude identifiers from anonymous submissions even if the browser sends them.
-        $data = $request->validate([
+        $validator = Validator::make($request->all(), [
             'anonymous' => ['required', 'boolean'],
             'name' => ['exclude_if:anonymous,1,true', 'required', 'string', 'max:255'],
             'npm' => ['exclude_if:anonymous,1,true', 'required', 'digits:12'],
-            'message' => ['required', 'string', 'max:5000'],
+            'message' => ['required', 'string', 'min:5', 'max:5000'],
+        ], [
+            'anonymous.boolean' => 'Pilihan anonim tidak valid.',
+            'name.required' => 'Isi nama jika mengirim dengan identitas.',
+            'npm.required' => 'Isi NPM jika mengirim dengan identitas.',
+            'npm.digits' => 'NPM harus terdiri dari 12 digit.',
+            'message.required' => 'Isi pesan aspirasi.',
+            'message.min' => 'Pesan aspirasi harus berisi minimal 5 karakter.',
+            'message.max' => 'Pesan aspirasi maksimal 5.000 karakter.',
         ]);
 
-        Aspirasi::create($data);
+        // Both outcomes return to the form on the same host, including behind a proxy.
+        $redirect = (new RedirectResponse(route('aspirasi.create', absolute: false), 303))
+            ->setSession($request->session());
 
-        $request->session()->flash('success', 'Aspirasi telah tersimpan dan akan ditinjau oleh pengurus Unitas SI.');
+        if ($validator->fails()) {
+            if ($request->expectsJson()) {
+                throw new ValidationException($validator);
+            }
 
-        // Keep the redirect on the same origin so the browser carries its session cookie.
-        return new RedirectResponse(route('aspirasi.create', absolute: false), 303);
+            $input = array_filter(
+                $request->only(['anonymous', 'name', 'npm', 'message']),
+                'is_scalar',
+            );
+
+            return $redirect->withErrors($validator)->withInput($input);
+        }
+
+        Aspirasi::create($validator->validated());
+
+        return $redirect->with('success', 'Aspirasi telah tersimpan dan akan ditinjau oleh pengurus Unitas SI.');
     }
 
     public function index()

@@ -36,6 +36,12 @@ class AspirasiCsrfTest extends TestCase
         $this->assertSame('/kontak/aspirasi', $form->getAttribute('action'));
         $this->assertTrue($page->baseResponse->headers->hasCacheControlDirective('no-store'));
 
+        $fieldNames = [];
+        foreach ($xpath->query('.//input | .//select | .//textarea', $form) as $field) {
+            $fieldNames[] = $field->getAttribute('name');
+        }
+        $this->assertSame(['_token', 'anonymous', 'anonymous', 'name', 'npm', 'message'], $fieldNames);
+
         $token = $xpath->evaluate('string(.//input[@name="_token"]/@value)', $form);
         $this->assertNotEmpty($token);
         $cookieName = config('session.cookie');
@@ -46,14 +52,37 @@ class AspirasiCsrfTest extends TestCase
         $this->withUnencryptedCookie($cookieName, $cookie->getValue());
         $this->app['session']->forgetDrivers();
         $url = 'https://public.example.test'.$form->getAttribute('action');
-        $fields = ['anonymous' => '1', 'message' => 'Perbarui jadwal kuliah.'];
+        $fields = [
+            'anonymous' => '0',
+            'name' => 'Nadia Putri',
+            'npm' => '202433501234',
+            'message' => 'Tolong perbarui jadwal praktikum di halaman akademik.',
+        ];
         $this->post($url, $fields)->assertStatus(419);
         $this->assertDatabaseCount('aspirasis', 0);
 
         $this->app['session']->forgetDrivers();
+        $invalidFields = array_replace($fields, ['npm' => '20243350123', 'message' => 'Halo']);
+        $this->post($url, $invalidFields + ['_token' => $token])
+            ->assertStatus(303)->assertHeader('Location', '/kontak/aspirasi');
+        $this->assertDatabaseCount('aspirasis', 0);
+
+        $this->app['session']->forgetDrivers();
+        $invalidPage = $this->get($url)->assertOk()
+            ->assertSee('Aspirasi belum terkirim.')
+            ->assertSee('id="aspirasi-npm-error"', false)
+            ->assertSee('id="aspirasi-message-error"', false)
+            ->assertSee('NPM harus terdiri dari 12 digit.')
+            ->assertSee('Pesan aspirasi harus berisi minimal 5 karakter.')
+            ->assertSee('value="Nadia Putri"', false)
+            ->assertSee('value="20243350123"', false)
+            ->assertSee('>Halo</textarea>', false);
+        $invalidPage->assertDontSee('Aspirasi telah tersimpan');
+
+        $this->app['session']->forgetDrivers();
         $response = $this->post($url, $fields + ['_token' => $token]);
         $response->assertStatus(303)->assertHeader('Location', '/kontak/aspirasi');
-        $this->assertDatabaseHas('aspirasis', ['anonymous' => true, 'message' => $fields['message']]);
+        $this->assertDatabaseHas('aspirasis', array_replace($fields, ['anonymous' => false]));
         $this->assertDatabaseCount('aspirasis', 1);
 
         $this->app['session']->forgetDrivers();
