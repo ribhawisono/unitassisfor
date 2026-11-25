@@ -5,9 +5,17 @@ namespace App\Http\Controllers;
 use App\Models\Aspirasi;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class AspirasiController extends Controller
 {
+    public function create(): Response
+    {
+        // The form contains a token bound to this browser's session.
+        return response()->view('pages.kontak.aspirasi')
+            ->header('Cache-Control', 'private, no-store');
+    }
+
     public function store(Request $request): RedirectResponse
     {
         // Exclude identifiers from anonymous submissions even if the browser sends them.
@@ -20,8 +28,10 @@ class AspirasiController extends Controller
 
         Aspirasi::create($data);
 
-        return redirect()->route('aspirasi.create')
-            ->with('success', 'Aspirasi telah tersimpan dan akan ditinjau oleh pengurus Unitas SI.');
+        $request->session()->flash('success', 'Aspirasi telah tersimpan dan akan ditinjau oleh pengurus Unitas SI.');
+
+        // Keep the redirect on the same origin so the browser carries its session cookie.
+        return new RedirectResponse(route('aspirasi.create', absolute: false), 303);
     }
 
     public function index()

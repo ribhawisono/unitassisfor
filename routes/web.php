@@ -160,9 +160,7 @@ Route::prefix('kontak')->group(function () {
         return view('pages.kontak.index', compact('kontakData'));
     });
 
-    Route::get('/aspirasi', function () {
-        return view('pages.kontak.aspirasi');
-    })->name('aspirasi.create');
+    Route::get('/aspirasi', [AspirasiController::class, 'create'])->name('aspirasi.create');
     Route::post('/aspirasi', [AspirasiController::class, 'store'])->middleware('throttle:5,1')->name('aspirasi.store');
 
     Route::get('/tulis-artikel', [ArticleSubmissionController::class, 'create'])->name('artikel.create');
