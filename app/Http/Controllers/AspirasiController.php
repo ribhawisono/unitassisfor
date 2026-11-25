@@ -3,11 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Aspirasi;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
+use PDOException;
 
 class AspirasiController extends Controller
 {
@@ -40,20 +43,40 @@ class AspirasiController extends Controller
         $redirect = (new RedirectResponse(route('aspirasi.create', absolute: false), 303))
             ->setSession($request->session());
 
+        $input = array_filter(
+            $request->only(['anonymous', 'name', 'npm', 'message']),
+            'is_scalar',
+        );
+
         if ($validator->fails()) {
             if ($request->expectsJson()) {
                 throw new ValidationException($validator);
             }
 
-            $input = array_filter(
-                $request->only(['anonymous', 'name', 'npm', 'message']),
-                'is_scalar',
-            );
-
             return $redirect->withErrors($validator)->withInput($input);
         }
 
-        Aspirasi::create($validator->validated());
+        try {
+            $aspirasi = Aspirasi::create($validator->validated());
+        } catch (PDOException $exception) {
+            // Log the driver error without Laravel's interpolated SQL and form values.
+            $driverError = $exception instanceof QueryException
+                ? $exception->getPrevious() ?? $exception
+                : $exception;
+            Log::error('Aspirasi database insert failed.', [
+                'code' => $driverError->getCode(),
+                'error' => $driverError->getMessage(),
+            ]);
+
+            return $redirect->withInput($input)->with('aspirasi_error', 'Aspirasi gagal disimpan. Coba kirim kembali.');
+        }
+
+        // Eloquent can cancel creation through a model event without throwing.
+        if (! $aspirasi->exists) {
+            Log::error('Aspirasi creation was cancelled before insertion.');
+
+            return $redirect->withInput($input)->with('aspirasi_error', 'Aspirasi gagal disimpan. Coba kirim kembali.');
+        }
 
         return $redirect->with('success', 'Aspirasi telah tersimpan dan akan ditinjau oleh pengurus Unitas SI.');
     }

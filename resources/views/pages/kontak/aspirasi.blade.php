@@ -32,6 +32,11 @@
             @if (session('success'))
                 <p role="status" class="rounded-xl border border-green-200 bg-green-50 p-4 font-semibold text-green-900">{{ session('success') }}</p>
             @endif
+            @if (session('aspirasi_error'))
+                <p role="alert" class="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+                    {{ session('aspirasi_error') }}
+                </p>
+            @endif
             @if ($errors->any())
                 <div role="alert" class="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
                     <p class="font-bold">Aspirasi belum terkirim. Periksa isian berikut.</p>

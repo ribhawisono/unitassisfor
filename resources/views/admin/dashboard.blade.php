@@ -34,7 +34,7 @@
         <main class="flex-1 p-10 space-y-8">
             <h1 class="text-3xl font-black text-slate-900">Dashboard Overview</h1>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
                 <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-2">
                     <span class="text-xs font-bold text-slate-400 uppercase">Artikel Pending</span>
                     <p class="text-4xl font-black text-amber-500">{{ $pendingCount }}</p>
@@ -47,6 +47,10 @@
                     <span class="text-xs font-bold text-slate-400 uppercase">Total Pengurus</span>
                     <p class="text-4xl font-black text-blue-600">{{ $membersCount }}</p>
                 </div>
+                <a href="{{ route('admin.aspirasi') }}" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-2">
+                    <span class="text-xs font-bold text-slate-400 uppercase">Total Aspirasi</span>
+                    <p id="aspirasi-count" class="text-4xl font-black text-blue-600">{{ $aspirasiCount }}</p>
+                </a>
             </div>
         </main>
     </div>

@@ -8,6 +8,7 @@ use App\Support\ArticleHtml;
 use App\Support\PublicSlug;
 use App\Models\ArticleSubmission;
 use App\Models\Article;
+use App\Models\Aspirasi;
 use App\Models\Member;
 use App\Models\Division;
 use App\Models\Period;
@@ -29,7 +30,11 @@ class AdminController extends Controller
         $approvedCount = ArticleSubmission::where('status', 'approved')->count();
         $membersCount = Member::count();
 
-        return view('admin.dashboard', compact('pendingCount', 'approvedCount', 'membersCount'));
+        // Read the same primary table as the inbox so the total reflects new submissions.
+        $aspirasiCount = Aspirasi::query()->useWritePdo()->count();
+
+        return response()->view('admin.dashboard', compact('pendingCount', 'approvedCount', 'membersCount', 'aspirasiCount'))
+            ->header('Cache-Control', 'private, no-store');
     }
 
     // -------------------------------------------------------------

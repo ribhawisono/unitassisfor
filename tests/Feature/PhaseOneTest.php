@@ -9,9 +9,12 @@ use App\Models\Aspirasi;
 use App\Models\Event;
 use App\Models\User;
 use Database\Seeders\LegacyContentSeeder;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use PDOException;
 use Tests\TestCase;
 use ZipArchive;
 
@@ -35,6 +38,29 @@ class PhaseOneTest extends TestCase
 
         $this->assertDatabaseHas('aspirasis', ['anonymous' => true, 'name' => null, 'npm' => null, 'message' => 'Masukan anonim.']);
         $this->assertDatabaseHas('aspirasis', ['anonymous' => false, 'name' => 'Mahasiswa', 'npm' => '202433501234']);
+    }
+
+    public function test_failed_aspirasi_insert_logs_driver_error_and_shows_failure(): void
+    {
+        $message = 'Mohon perbarui jadwal praktikum.';
+        Aspirasi::creating(static function (Aspirasi $entry): never {
+            throw new QueryException('sqlite', 'insert into aspirasis (message) values (?)', [$entry->message],
+                new PDOException('Simulated database write failure', 1));
+        });
+
+        Log::shouldReceive('error')->once()->with('Aspirasi database insert failed.', [
+            'code' => 1,
+            'error' => 'Simulated database write failure',
+        ]);
+
+        $this->post('/kontak/aspirasi', ['anonymous' => '1', 'message' => $message])
+            ->assertRedirect('/kontak/aspirasi')
+            ->assertSessionMissing('success');
+        $this->get('/kontak/aspirasi')->assertOk()
+            ->assertSee('Aspirasi gagal disimpan.')
+            ->assertSee($message)
+            ->assertDontSee('Aspirasi telah tersimpan');
+        $this->assertDatabaseCount('aspirasis', 0);
     }
 
     public function test_public_aspirasi_is_rate_limited(): void
@@ -82,6 +108,15 @@ class PhaseOneTest extends TestCase
             ->assertSeeInOrder(['Nadia Putri', '202433501234', $message, 'Aspirasi lama nomor 25.'])
             ->assertDontSee('Aspirasi lama nomor 1.');
         $this->assertTrue($page->headers->hasCacheControlDirective('no-store'));
+
+        $this->get('/admin')->assertOk()->assertViewHas('aspirasiCount', 26)
+            ->assertSee('id="aspirasi-count" class="text-4xl font-black text-blue-600">26</p>', false);
+
+        $this->artisan('unitas:debug-aspirasi')
+            ->expectsOutputToContain('Total aspirasis: 26')
+            ->expectsOutputToContain('Nadia Putri')
+            ->expectsOutputToContain('Anonim')
+            ->assertSuccessful();
 
         $this->get($inbox.'?page=2')->assertOk()
             ->assertSee('Aspirasi lama nomor 1.')

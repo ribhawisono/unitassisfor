@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Aspirasi;
 use App\Models\User;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Validator;
@@ -38,3 +39,26 @@ Artisan::command('unitas:grant-admin {email}', function () {
 
     return 0;
 })->purpose('Create or grant administrator access and set a new password');
+
+
+Artisan::command('unitas:debug-aspirasi', function () {
+    $aspirasi = new Aspirasi;
+    $connection = $aspirasi->getConnection();
+    $query = $aspirasi->newQuery()->useWritePdo();
+
+    $this->line('DB_CONNECTION aktif: '.$connection->getName().' ('.$connection->getDriverName().')');
+    $this->line('Database aktif: '.$connection->getDatabaseName());
+    $this->line('Total aspirasis: '.$query->count());
+
+    // The current schema stores name and anonymous, so derive the diagnostic labels.
+    $rows = $query->latest('id')->limit(5)->get(['id', 'name', 'npm', 'anonymous', 'created_at'])
+        ->map(fn (Aspirasi $entry) => [
+            $entry->id,
+            $entry->anonymous ? null : $entry->name,
+            $entry->anonymous ? null : $entry->npm,
+            $entry->anonymous ? 'Anonim' : 'Beridentitas',
+            $entry->created_at?->toDateTimeString(),
+        ])->all();
+
+    $this->table(['id', 'nama', 'npm', 'kategori', 'created_at'], $rows);
+})->purpose('Inspect the active Aspirasi database and the five latest submissions');
