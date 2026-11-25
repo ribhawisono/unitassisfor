@@ -4,6 +4,30 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+## [2.6.0] - 2026-11-25
+
+### 🛠️ Refactoring Phase 1 & Phase 2
+
+#### 💾 Backend, Data & Keamanan
+- **Suara Mahasiswa (Aspirasi)** — Kiriman disimpan di MySQL dengan opsi anonim. Form memakai proteksi CSRF dan pembatasan kiriman, mempertahankan isian saat gagal, dan menampilkan konfirmasi setelah data tersimpan. Perintah `php artisan unitas:debug-aspirasi` menampilkan database aktif, jumlah kiriman, dan lima entri terbaru.
+- **Event & Dokumentasi** — Data event diimpor dari `events.json` ke MySQL dengan slug dan referensi media lama. Halaman detail menampilkan galeri yang tersedia dan tombol dokumentasi Google Drive jika ada tautannya. Cover event divalidasi berdasarkan tipe dan ukuran file.
+- **Modul Akademis** — Metadata unduhan dipindahkan dari `kurikulum.json` ke MySQL. Data mata kuliah tetap dibaca dari JSON. File modul lama baru dihapus setelah file pengganti dan metadata berhasil disimpan.
+- **Kurasi & Publikasi Artikel** — Persetujuan memakai transaksi database dan tautan unik ke kiriman untuk mencegah publikasi ganda. HTML disaring dengan daftar tag yang diizinkan untuk mencegah XSS. Foto tambahan tampil di detail artikel, dan perubahan judul artikel atau event mempertahankan slug publik.
+- **Akses Admin** — Rute `/admin` memeriksa izin administrator. Login dan kiriman artikel publik diberi batas request. Akun admin dibuat atau diberi akses lewat `php artisan unitas:grant-admin <email>`.
+
+#### 🛡️ Dashboard Admin & Moderasi Aspirasi
+- **Sidebar Bersama** — Dashboard, Kurasi Artikel, dan `/admin/aspirasi` memakai layout yang sama, dengan menu aktif beraksen Royal Blue `#334EAC`.
+- **Tabel Aspirasi & Review Isi** — Kiriman terbaru tampil di atas dengan pengirim atau label Anonim, ringkasan, waktu kirim, dan status `PENDING` atau `DITINJAU`. Modal **Review Isi** menampilkan pesan lengkap serta aksi untuk menandai kiriman sebagai ditinjau atau menghapusnya setelah konfirmasi.
+- **Kartu Dashboard** — Kartu Artikel Pending, Artikel Disetujui, Total Pengurus, dan Total Aspirasi tertaut ke halaman pengelolaannya. Total Aspirasi dan inbox membaca database utama yang sama.
+
+#### 🎨 Arsitektur Frontend, Aksesibilitas & Performa
+- **Bundle Lokal & Tipografi** — Layout Blade bersama memuat Tailwind CSS v4 dan Alpine.js lewat Vite lokal. Font `Plus Jakarta Sans` dibundel sendiri dan dipakai secara global. Halaman publik memakai `lang="id"`.
+- **Navbar & Beranda** — Dropdown mendukung keyboard, Escape, dan indikator fokus. Jadwal Kuliah, Informasi Akademis, dan Agenda Unitas diprioritaskan di beranda. Voting, Open Recruitment, dan Sisformerch tetap tersedia dengan keterangan status masing-masing.
+- **Struktural Responsif** — Memperbaiki overflow horizontal pada lebar 320–1440 px. Tab divisi bisa digeser di layar sempit. Foto tim layar penuh, *glassmorphism* gelap, banner mobile 16:9, dan pergantian foto *hover* setiap 1.500 ms dipertahankan. Animasi mengikuti preferensi *reduced motion*.
+- **Optimasi Gambar** — Mengompresi 46 JPEG dari sekitar 228 MB menjadi 31 MB dengan nama file yang sama. Gambar di bawah area tampilan awal memakai *lazy loading* dan ruang gambar disiapkan sebelum file dimuat.
+
+---
+
 ## [1.0.0] - 2026-08-29
 
 ### 🚀 Initial Release & Core Features Development
