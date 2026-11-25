@@ -91,8 +91,8 @@
                         </div>
 
                         <div class="space-y-1">
-                            <label class="text-xs font-bold text-slate-700">Google Drive Folder ID (Opsional Dokumentasi)</label>
-                            <input type="text" name="drive_folder_id" placeholder="Contoh: 1E-MOE7boT9KvWdmPRkc..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
+                            <label class="text-xs font-bold text-slate-700">ID atau tautan folder Google Drive (opsional)</label>
+                            <input type="text" name="drive_folder_id" placeholder="Gunakan folder yang dapat dibuka publik" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
                         </div>
                     </div>
 

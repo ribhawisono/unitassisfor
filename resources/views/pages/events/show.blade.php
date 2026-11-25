@@ -4,8 +4,7 @@
         ->filter()
         ->values();
 
-    $cover = $event['cover_image'] ?? '';
-    $coverUrl = $cover === '' ? null : (\Illuminate\Support\Str::startsWith($cover, 'http') ? $cover : asset($cover));
+    $coverUrl = $event['cover_image'];
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
@@ -71,17 +70,26 @@
                 Dokumentasi {{ $event['title'] }}
             </h2>
 
+            @if ($documentationUrl)
+                <a href="{{ $documentationUrl }}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex rounded-xl bg-[#334EAC] px-5 py-3 text-sm font-bold text-white">
+                    Buka Dokumentasi Lengkap (Google Drive)
+                </a>
+            @endif
+
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                @forelse($photos as $index => $photo)
+                @forelse($photos as $photo)
                     <div class="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-900 border border-slate-200">
-                        <img src="{{ \Illuminate\Support\Str::startsWith($photo['url'], 'http') ? $photo['url'] : asset($photo['url']) }}"
+                        <img src="{{ $photo }}" loading="lazy"
                              alt="Dokumentasi {{ $event['title'] }}"
                              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                     </div>
                 @empty
+                    @unless ($documentationUrl)
                     <div class="col-span-full py-12 text-center text-slate-400 text-sm border border-dashed border-slate-200 rounded-2xl">
                         Belum ada foto dokumentasi untuk event ini.
                     </div>
+                    @endunless
                 @endforelse
             </div>
         </section>

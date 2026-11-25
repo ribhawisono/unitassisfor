@@ -1,19 +1,10 @@
 @php
-    $eventsPath = base_path('data/events.json');
-    $allEvents = file_exists($eventsPath) ? json_decode(file_get_contents($eventsPath), true) : [];
-
-    $latest = collect($allEvents)
-        ->filter(fn ($e) => !empty($e['date']) && !empty($e['slug']))
-        ->sortByDesc('date')
-        ->take(3)
-        ->values();
+    $latest = \App\Models\Event::query()->orderByDesc('date')->orderByDesc('id')->limit(3)->get();
 
     $featured   = $latest->first();
     $sideEvents = $latest->slice(1)->values();
 
     $bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-
-    $img = fn ($src) => \Illuminate\Support\Str::startsWith($src, 'http') ? $src : asset($src);
 
     $tgl = function ($e) use ($bulan) {
         $d = \Carbon\Carbon::parse($e['date']);
@@ -49,7 +40,7 @@
 
             @if(!empty($featured['cover_image']))
             <div class="relative z-10 w-full aspect-video max-h-72 overflow-hidden bg-[#072B63]">
-                <img src="{{ $img($featured['cover_image']) }}"
+                <img src="{{ $featured['cover_image'] }}"
                      alt="{{ $featured['title'] }}"
                      class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
             </div>

@@ -9,7 +9,7 @@ class AuthController extends Controller
 {
     public function showLoginForm()
     {
-        if (Auth::check()) {
+        if (Auth::user()?->can('access-admin')) {
             return redirect()->route('admin.dashboard');
         }
         return view('admin.login');
@@ -22,13 +22,13 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
-        if (Auth::attempt($credentials, $request->has('remember'))) {
+        if (Auth::attempt($credentials + ['is_admin' => true], $request->has('remember'))) {
             $request->session()->regenerate();
             return redirect()->intended(route('admin.dashboard'));
         }
 
         return back()->withErrors([
-            'email' => 'Email atau password lu salah, bro!',
+            'email' => 'Email atau kata sandi tidak valid.',
         ])->onlyInput('email');
     }
 

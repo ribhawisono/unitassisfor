@@ -7,9 +7,12 @@ use App\Models\Period;
 use App\Models\Division;
 use App\Models\Member;
 use App\Models\Information;
+use App\Models\Event;
+use App\Models\AcademicModule;
 use App\Http\Controllers\ArticleSubmissionController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AspirasiController;
 
 // -------------------------------------------------------------
 // HOMEPAGE (Dengan Info Corner Random dari Database)
@@ -23,15 +26,14 @@ Route::get('/', function () {
 // ROUTE AUTHENTICATION (Login & Logout)
 // -------------------------------------------------------------
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:admin-login')->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // -------------------------------------------------------------
 // HALAMAN ABOUT (Prodi, Unitas & Struktural)
 // -------------------------------------------------------------
 Route::get('/about/prodi', function () {
-    $curriculumPath = base_path('data/kurikulum.json');
-    $curriculum = file_exists($curriculumPath) ? json_decode(file_get_contents($curriculumPath), true) : [];
+    $curriculum = AcademicModule::curriculum();
     
     return view('pages.prodi', compact('curriculum'));
 });
@@ -97,8 +99,7 @@ Route::prefix('informasi')->group(function () {
 
     // Pusat Informasi Akademis (DB MySQL + JSON Kurikulum Modul)
     Route::get('/akademis', function () {
-        $curriculumPath = base_path('data/kurikulum.json');
-        $curriculum = file_exists($curriculumPath) ? json_decode(file_get_contents($curriculumPath), true) : [];
+        $curriculum = AcademicModule::curriculum();
 
         // Tarik semua data informasi yang aktif dari Database MySQL
         $informasi = Information::where('is_active', true)->latest()->get();
@@ -128,25 +129,21 @@ Route::prefix('informasi')->group(function () {
 Route::prefix('events')->group(function () {
 
     Route::get('/', function () {
-        $eventsPath = base_path('data/events.json');
-        $events = file_exists($eventsPath) ? json_decode(file_get_contents($eventsPath), true) : [];
+        $events = Event::query()->orderByDesc('id')->get()->toArray();
 
         return view('pages.events.index', compact('events'));
     });
 
     Route::get('/{slug}', function ($slug) {
-        $eventsPath = base_path('data/events.json');
-        $events = file_exists($eventsPath) ? json_decode(file_get_contents($eventsPath), true) : [];
+        $record = Event::where('slug', $slug)->firstOrFail();
+        $event = $record->toArray();
+        $photos = collect($record->gallery ?? [])
+            ->map(fn ($photo) => is_array($photo) ? ($photo['url'] ?? null) : $photo)
+            ->filter(fn ($path) => is_string($path) && filled($path))
+            ->map(fn ($path) => Event::mediaUrl($path));
+        $documentationUrl = $record->documentationUrl();
 
-        $event = collect($events)->firstWhere('slug', $slug);
-
-        if (!$event) {
-            abort(404);
-        }
-
-        $photos = [];
-
-        return view('pages.events.show', compact('event', 'photos'));
+        return view('pages.events.show', compact('event', 'photos', 'documentationUrl'));
     });
 
 });
@@ -165,10 +162,11 @@ Route::prefix('kontak')->group(function () {
 
     Route::get('/aspirasi', function () {
         return view('pages.kontak.aspirasi');
-    });
+    })->name('aspirasi.create');
+    Route::post('/aspirasi', [AspirasiController::class, 'store'])->middleware('throttle:5,1')->name('aspirasi.store');
 
     Route::get('/tulis-artikel', [ArticleSubmissionController::class, 'create'])->name('artikel.create');
-    Route::post('/tulis-artikel', [ArticleSubmissionController::class, 'store'])->name('artikel.store');
+    Route::post('/tulis-artikel', [ArticleSubmissionController::class, 'store'])->middleware('throttle:article-submissions')->name('artikel.store');
 
 });
 
@@ -219,6 +217,10 @@ Route::prefix('blog')->group(function () {
                 'read_time'   => $readTime,
                 'thumbnail'   => Str::startsWith($dbPost->photo_primary, 'images/') ? asset($dbPost->photo_primary) : asset('storage/' . $dbPost->photo_primary),
                 'content'     => $dbPost->content,
+                'photos'      => collect([$dbPost->photo_secondary, $dbPost->photo_extra])
+                    ->filter()
+                    ->map(fn ($path) => asset(Str::startsWith($path, ['images/', 'storage/']) ? $path : 'storage/'.$path))
+                    ->values()->all(),
             ];
 
             $relatedPosts = \App\Models\Article::where('slug', '!=', $slug)->take(3)->get()->map(function($r) {
@@ -251,8 +253,9 @@ Route::prefix('blog')->group(function () {
 // -------------------------------------------------------------
 // ROUTE GROUP: PANEL ADMIN UNITAS SI (Protected Auth)
 // -------------------------------------------------------------
-Route::prefix('admin')->middleware('auth')->group(function () {
+Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('admin.dashboard');
+    Route::get('/aspirasi', [AspirasiController::class, 'index'])->name('admin.aspirasi');
     
     // Kurasi Artikel Request Mahasiswa
     Route::get('/submissions', [AdminController::class, 'submissions'])->name('admin.submissions');
@@ -291,8 +294,8 @@ Route::prefix('admin')->middleware('auth')->group(function () {
 
     // Kelola Upload Modul Perkuliahan .ZIP Per Semester
     Route::get('/modul', [AdminController::class, 'modul'])->name('admin.modul');
-    Route::post('/modul/{semester}/upload', [AdminController::class, 'uploadModul'])->name('admin.modul.upload');
-    Route::delete('/modul/{semester}/delete', [AdminController::class, 'deleteModul'])->name('admin.modul.delete');
+    Route::post('/modul/{semester}/upload', [AdminController::class, 'uploadModul'])->whereNumber('semester')->name('admin.modul.upload');
+    Route::delete('/modul/{semester}/delete', [AdminController::class, 'deleteModul'])->whereNumber('semester')->name('admin.modul.delete');
 });
 
 // -------------------------------------------------------------

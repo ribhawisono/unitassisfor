@@ -62,7 +62,7 @@
                 </div>
 
                 <div class="space-y-1">
-                    <label class="text-xs font-bold text-slate-700">Google Drive Folder ID (Dokumentasi)</label>
+                    <label class="text-xs font-bold text-slate-700">ID atau tautan folder Google Drive</label>
                     <input type="text" name="drive_folder_id" value="{{ $event['drive_folder_id'] ?? '' }}" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
                 </div>
             </div>

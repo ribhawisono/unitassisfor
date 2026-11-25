@@ -16,7 +16,7 @@
 
     <x-navbar />
 
-    <main class="flex-1 py-12 px-6 max-w-4xl mx-auto w-full space-y-8" x-data="{ submitted: false }">
+    <main class="flex-1 py-12 px-6 max-w-4xl mx-auto w-full space-y-8">
         
         <div class="bg-white rounded-3xl p-8 md:p-12 border border-slate-200 shadow-xs space-y-8">
             
@@ -29,44 +29,46 @@
                 </p>
             </div>
 
-            <template x-if="!submitted">
-                <form @submit.prevent="submitted = true" class="space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="space-y-1.5">
-                            <label class="text-xs font-bold text-slate-700">Nama Pengirim *</label>
-                            <input type="text" required placeholder="Boleh samaran / anonim" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#334EAC]">
-                        </div>
+            @if (session('success'))
+                <p role="status" class="py-6 text-center font-semibold">{{ session('success') }}</p>
+            @endif
+            @if ($errors->any())
+                <ul role="alert" class="text-sm text-red-700">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            @endif
 
-                        <div class="space-y-1.5">
-                            <label class="text-xs font-bold text-slate-700">NPM *</label>
-                            <input type="text" required placeholder="Contoh: 20244350..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#334EAC]">
-                        </div>
+            <form method="POST" action="{{ route('aspirasi.store') }}" class="space-y-6">
+                @csrf
+                <div>
+                    <input type="hidden" name="anonymous" value="0">
+                    <input type="checkbox" id="anonymous" name="anonymous" value="1" @checked(old('anonymous'))>
+                    <label for="anonymous">Kirim secara anonim</label>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label for="aspirasi-name" class="text-xs font-bold text-slate-700">Nama (wajib jika tidak anonim)</label>
+                        <input id="aspirasi-name" name="name" value="{{ old('name') }}" maxlength="255" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs">
                     </div>
 
                     <div class="space-y-1.5">
-                        <label class="text-xs font-bold text-slate-700">Pesan Aspirasi *</label>
-                        <textarea rows="6" required placeholder="Tuliskan uneg-uneg, kritik membangun, atau saranmu di sini..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs font-bold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#334EAC]"></textarea>
+                        <label for="aspirasi-npm" class="text-xs font-bold text-slate-700">NPM (wajib jika tidak anonim)</label>
+                        <input id="aspirasi-npm" name="npm" value="{{ old('npm') }}" inputmode="numeric" maxlength="12" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs">
                     </div>
-
-                    <button type="submit" class="w-full py-3.5 rounded-full bg-[#334EAC] hover:bg-blue-800 text-white font-extrabold text-sm transition-all shadow-md">
-                        Kirim Aspirasi Sekarang &rarr;
-                    </button>
-                </form>
-            </template>
-
-            <!-- Success State -->
-            <template x-if="submitted">
-                <div class="py-12 text-center space-y-4">
-                    <span class="text-4xl">🎉</span>
-                    <h3 class="text-xl font-black text-slate-900">Aspirasi Berhasil Terkirim!</h3>
-                    <p class="text-xs text-slate-500 max-w-md mx-auto font-medium leading-relaxed">
-                        Terima kasih telah bersuara. Aspirasimu telah tersimpan dan akan ditinjau oleh tim Unitas SI.
-                    </p>
-                    <button @click="submitted = false" class="px-6 py-2.5 rounded-full bg-slate-100 text-slate-800 font-bold text-xs hover:bg-slate-200 transition-all">
-                        Kirim Aspirasi Lain
-                    </button>
                 </div>
-            </template>
+
+                <div class="space-y-1.5">
+                    <label for="aspirasi-message" class="text-xs font-bold text-slate-700">Pesan aspirasi</label>
+                    <textarea id="aspirasi-message" name="message" rows="6" required maxlength="5000" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs">{{ old('message') }}</textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-full bg-[#334EAC] hover:bg-blue-800 text-white font-extrabold text-sm transition-all shadow-md">
+                    Kirim Aspirasi
+                </button>
+            </form>
 
         </div>
 

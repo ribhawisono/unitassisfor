@@ -52,7 +52,7 @@
                     <p class="font-bold">Panduan Upload Modul:</p>
                     <ul class="list-disc list-inside space-y-0.5 font-medium">
                         <li>Format file yang diterima: <span class="font-black">.zip</span></li>
-                        <li>Ukuran maksimal per file: <span class="font-black">200 MB</span></li>
+                        <li>Ukuran maksimal per file: <span class="font-black">{{ number_format($uploadLimitKb / 1024, 2, ",", ".") }} MB</span></li>
                         <li>Upload ulang akan otomatis menggantikan file semester yang sama</li>
                         <li>Tombol download akan aktif di halaman Informasi Akademis setelah upload</li>
                     </ul>

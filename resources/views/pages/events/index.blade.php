@@ -18,7 +18,7 @@
 
     <main class="flex-1 py-12 px-6 max-w-7xl mx-auto w-full space-y-10" 
           x-data="{
-              events: {{ json_encode($events) }},
+              events: @js($events),
               selectedCategory: 'all',
               sortOrder: 'newest',
               currentPage: 1,
@@ -111,7 +111,7 @@
                     <div class="space-y-4">
                         <!-- Cover Image Single -->
                         <div class="relative h-52 w-full overflow-hidden bg-slate-100">
-                            <img :src="item.cover_image" :alt="item.title" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <img x-show="item.cover_image" :src="item.cover_image" :alt="item.title" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                             <span x-text="item.category" class="absolute top-4 left-4 bg-[#334EAC] text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-md"></span>
                         </div>
 

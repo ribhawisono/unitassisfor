@@ -54,8 +54,16 @@
 
             <!-- Content HTML -->
             <div class="prose prose-slate max-w-none text-slate-700 text-sm md:text-base leading-relaxed space-y-4 font-medium border-t border-slate-100 pt-6">
-                {!! $post['content'] !!}
+                {!! \App\Support\ArticleHtml::sanitize($post['content']) !!}
             </div>
+            @if (!empty($post['photos']))
+                <div class="grid gap-4 sm:grid-cols-2">
+                    @foreach ($post['photos'] as $photo)
+                        <img src="{{ $photo }}" alt="Foto tambahan untuk {{ $post['title'] }}"
+                             loading="lazy" class="w-full rounded-xl">
+                    @endforeach
+                </div>
+            @endif
         </article>
 
 <!-- Rekomendasi Artikel Lain -->

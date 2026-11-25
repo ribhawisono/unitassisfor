@@ -10,6 +10,7 @@ class Article extends Model
     use HasFactory;
 
     protected $fillable = [
+        'article_submission_id',
         'title',
         'slug',
         'excerpt',

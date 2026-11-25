@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use App\Support\ArticleHtml;
+use App\Support\PublicSlug;
 use App\Models\ArticleSubmission;
 use App\Models\Article;
 use App\Models\Member;
@@ -10,8 +13,12 @@ use App\Models\Division;
 use App\Models\Period;
 use App\Models\Information;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\File;
+use App\Models\Event;
+use App\Models\AcademicModule;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
+use RuntimeException;
+use Throwable;
 
 class AdminController extends Controller
 {
@@ -42,39 +49,42 @@ class AdminController extends Controller
 
     public function approveSubmission($id)
     {
-        $submission = ArticleSubmission::findOrFail($id);
+        DB::transaction(function () use ($id) {
+            // Claim the pending record atomically before creating its public article.
+            $submission = $this->transitionSubmission($id, 'approved');
+            $content = ArticleHtml::sanitize($submission->content);
 
-        $baseSlug = Str::slug($submission->title);
-        $slug = $baseSlug;
-        $count = 1;
-        while (Article::where('slug', $slug)->exists()) {
-            $slug = "{$baseSlug}-{$count}";
-            $count++;
-        }
-
-        Article::create([
-            'title'           => $submission->title,
-            'slug'            => $slug,
-            'excerpt'         => $submission->excerpt ?? Str::limit(strip_tags($submission->content), 120),
-            'content'         => $submission->content,
-            'author_name'     => $submission->author_name,
-            'author_npm'      => $submission->author_npm,
-            'photo_primary'   => $submission->photo_primary,
-            'photo_secondary' => $submission->photo_secondary,
-            'photo_extra'     => $submission->photo_extra,
-        ]);
-
-        $submission->update(['status' => 'approved']);
+            Article::create([
+                'article_submission_id' => $submission->id,
+                'title' => $submission->title,
+                'slug' => PublicSlug::unique($submission->title, Article::query(), 'blog', 'artikel'),
+                'excerpt' => $submission->excerpt ?? Str::limit(strip_tags($content), 120),
+                'content' => $content,
+                'author_name' => $submission->author_name,
+                'author_npm' => $submission->author_npm,
+                'photo_primary' => $submission->photo_primary,
+                'photo_secondary' => $submission->photo_secondary,
+                'photo_extra' => $submission->photo_extra,
+            ]);
+        }, 3);
 
         return redirect()->route('admin.submissions')->with('success', 'Artikel berhasil disetujui dan terbit di Blog!');
     }
 
     public function rejectSubmission($id)
     {
-        $submission = ArticleSubmission::findOrFail($id);
-        $submission->update(['status' => 'rejected']);
+        $this->transitionSubmission($id, 'rejected');
 
         return redirect()->back()->with('success', 'Artikel ditolak.');
+    }
+
+    private function transitionSubmission($id, string $status): ArticleSubmission
+    {
+        $updated = ArticleSubmission::whereKey($id)->where('status', 'pending')->update(['status' => $status]);
+        $submission = ArticleSubmission::findOrFail($id);
+        abort_unless($updated === 1, 409, 'Kiriman sudah diproses.');
+
+        return $submission;
     }
 
     // -------------------------------------------------------------
@@ -95,31 +105,25 @@ class AdminController extends Controller
     {
         $request->validate([
             'title'         => 'required|string|max:255',
-            'content'       => 'required|string',
+            'content'       => 'required|string|max:50000',
+            'excerpt'       => 'nullable|string|max:500',
             'author_name'   => 'required|string|max:255',
             'photo_primary' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'photo_secondary' => Event::IMAGE_RULE,
+            'photo_extra' => Event::IMAGE_RULE,
         ]);
 
         $photoPrimary = $request->file('photo_primary')->store('articles', 'public');
         $photoSecondary = $request->hasFile('photo_secondary') ? $request->file('photo_secondary')->store('articles', 'public') : null;
         $photoExtra = $request->hasFile('photo_extra') ? $request->file('photo_extra')->store('articles', 'public') : null;
 
-        // Bikin slug bersih & unik
-        $baseSlug = Str::slug($request->title);
-        $slug = $baseSlug;
-        $count = 1;
-        while (Article::where('slug', $slug)->exists()) {
-            $slug = "{$baseSlug}-{$count}";
-            $count++;
-        }
-
         Article::create([
             'title'           => $request->title,
-            'slug'            => $slug,
+            'slug'            => PublicSlug::unique($request->title, Article::query(), 'blog', 'artikel'),
             'excerpt'         => $request->excerpt ?? Str::limit(strip_tags($request->content), 120),
-            'content'         => $request->content,
+            'content'         => ArticleHtml::sanitize($request->content),
             'author_name'     => $request->author_name,
-            'author_npm'      => $request->author_npm ?? 'ADMIN-UNITAS',
+            'author_npm'      => 'ADMIN-UNITAS',
             'photo_primary'   => $photoPrimary,
             'photo_secondary' => $photoSecondary,
             'photo_extra'     => $photoExtra,
@@ -140,7 +144,8 @@ class AdminController extends Controller
 
         $request->validate([
             'title'         => 'required|string|max:255',
-            'content'       => 'required|string',
+            'content'       => 'required|string|max:50000',
+            'excerpt'       => 'nullable|string|max:500',
             'author_name'   => 'required|string|max:255',
             'photo_primary' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
@@ -149,19 +154,10 @@ class AdminController extends Controller
             $article->photo_primary = $request->file('photo_primary')->store('articles', 'public');
         }
 
-        $baseSlug = Str::slug($request->title);
-        $slug = $baseSlug;
-        $count = 1;
-        while (Article::where('slug', $slug)->where('id', '!=', $id)->exists()) {
-            $slug = "{$baseSlug}-{$count}";
-            $count++;
-        }
-
         $article->update([
             'title'       => $request->title,
-            'slug'        => $slug,
             'excerpt'     => $request->excerpt ?? Str::limit(strip_tags($request->content), 120),
-            'content'     => $request->content,
+            'content'     => ArticleHtml::sanitize($request->content),
             'author_name' => $request->author_name,
         ]);
 
@@ -283,112 +279,84 @@ class AdminController extends Controller
     // -------------------------------------------------------------
     public function events()
     {
-        $eventsPath = base_path('data/events.json');
-        $events = File::exists($eventsPath) ? json_decode(File::get($eventsPath), true) : [];
+        $events = Event::query()->orderByDesc('id')->get()->toArray();
 
         return view('admin.events.index', compact('events'));
     }
 
     public function storeEvent(Request $request)
     {
-        $request->validate([
-            'title'       => 'required|string|max:255',
-            'category'    => 'required|string',
-            'date'        => 'required|date',
-            'date_label'  => 'required|string',
-            'excerpt'     => 'required|string',
-            'description' => 'required|string',
-        ]);
-
-        $eventsPath = base_path('data/events.json');
-        $events = File::exists($eventsPath) ? json_decode(File::get($eventsPath), true) : [];
-
-        $coverImage = "https://placehold.co/600x400/334EAC/FFF?text=" . urlencode($request->title);
-        if ($request->hasFile('cover_image')) {
-            $path = $request->file('cover_image')->store('events', 'public');
-            $coverImage = asset('storage/' . $path);
-        }
-
-        $newEvent = [
-            'id'              => count($events) ? max(array_column($events, 'id')) + 1 : 1,
-            'slug'            => Str::slug($request->title),
-            'title'           => $request->title,
-            'category'        => $request->category,
-            'date'            => $request->date,
-            'date_label'      => $request->date_label,
-            'cover_image'     => $coverImage,
-            'excerpt'         => $request->excerpt,
-            'description'     => $request->description,
-            'drive_folder_id' => $request->drive_folder_id ?? '',
-        ];
-
-        array_unshift($events, $newEvent);
-        File::put($eventsPath, json_encode($events, JSON_PRETTY_PRINT));
+        $event = new Event;
+        $data = $this->validateEvent($request);
+        $data['slug'] = PublicSlug::unique($data['title'], Event::withTrashed(), 'events', 'event');
+        $this->saveEvent($event, $request, $data);
 
         return redirect()->back()->with('success', 'Event baru berhasil ditambahkan!');
     }
 
     public function editEvent($id)
     {
-        $eventsPath = base_path('data/events.json');
-        $events = File::exists($eventsPath) ? json_decode(File::get($eventsPath), true) : [];
-
-        $event = collect($events)->firstWhere('id', $id);
-
-        if (!$event) {
-            return redirect()->route('admin.events')->with('error', 'Event tidak ditemukan!');
-        }
+        $event = Event::findOrFail($id)->toArray();
 
         return view('admin.events.edit', compact('event'));
     }
 
     public function updateEvent(Request $request, $id)
     {
-        $request->validate([
-            'title'       => 'required|string|max:255',
-            'category'    => 'required|string',
-            'date'        => 'required|date',
-            'date_label'  => 'required|string',
-            'excerpt'     => 'required|string',
-            'description' => 'required|string',
-        ]);
-
-        $eventsPath = base_path('data/events.json');
-        $events = File::exists($eventsPath) ? json_decode(File::get($eventsPath), true) : [];
-
-        foreach ($events as &$event) {
-            if ($event['id'] == $id) {
-                $event['title']           = $request->title;
-                $event['slug']            = Str::slug($request->title);
-                $event['category']        = $request->category;
-                $event['date']            = $request->date;
-                $event['date_label']      = $request->date_label;
-                $event['excerpt']         = $request->excerpt;
-                $event['description']     = $request->description;
-                $event['drive_folder_id'] = $request->drive_folder_id ?? '';
-
-                if ($request->hasFile('cover_image')) {
-                    $path = $request->file('cover_image')->store('events', 'public');
-                    $event['cover_image'] = asset('storage/' . $path);
-                }
-                break;
-            }
-        }
-
-        File::put($eventsPath, json_encode($events, JSON_PRETTY_PRINT));
+        $event = Event::findOrFail($id);
+        $this->saveEvent($event, $request, $this->validateEvent($request));
 
         return redirect()->route('admin.events')->with('success', 'Data event berhasil diperbarui!');
     }
 
     public function destroyEvent($id)
     {
-        $eventsPath = base_path('data/events.json');
-        $events = File::exists($eventsPath) ? json_decode(File::get($eventsPath), true) : [];
-
-        $filteredEvents = array_values(array_filter($events, fn($e) => $e['id'] != $id));
-        File::put($eventsPath, json_encode($filteredEvents, JSON_PRETTY_PRINT));
+        Event::findOrFail($id)->delete();
 
         return redirect()->back()->with('success', 'Event berhasil dihapus!');
+    }
+
+    private function validateEvent(Request $request): array
+    {
+        return $request->validate([
+            'title' => 'required|string|max:255',
+            'category' => 'required|string|max:255',
+            'date' => 'required|date_format:Y-m-d',
+            'date_label' => 'required|string|max:255',
+            'excerpt' => 'required|string|max:1000',
+            'description' => 'required|string|max:15000',
+            'drive_folder_id' => ['nullable', 'string', 'max:2048', function ($attribute, $value, $fail) {
+                if (! (new Event(['drive_folder_id' => $value]))->documentationUrl()) {
+                    $fail('Masukkan ID folder atau tautan folder Google Drive yang valid.');
+                }
+            }],
+            'cover_image' => Event::IMAGE_RULE,
+        ]);
+    }
+
+    private function saveEvent(Event $event, Request $request, array $data): void
+    {
+        unset($data['cover_image']);
+        $path = null;
+
+        if ($request->hasFile('cover_image')) {
+            $path = $request->file('cover_image')->store('events', 'public');
+            if (! $path) {
+                throw ValidationException::withMessages(['cover_image' => 'Sampul gagal disimpan. Coba lagi.']);
+            }
+            $data['cover_image'] = 'storage/'.$path;
+        }
+
+        try {
+            if (! $event->fill($data)->saveOrFail()) {
+                throw new RuntimeException('Penyimpanan event dibatalkan.');
+            }
+        } catch (Throwable $error) {
+            if ($path) {
+                $this->deletePublicFile($path);
+            }
+            throw $error;
+        }
     }
 
     // -------------------------------------------------------------
@@ -482,70 +450,75 @@ class AdminController extends Controller
     // -------------------------------------------------------------
     public function modul()
     {
-        $curriculumPath = base_path('data/kurikulum.json');
-        $curriculum = File::exists($curriculumPath) ? json_decode(File::get($curriculumPath), true) : [];
+        $curriculum = AcademicModule::curriculum();
+        $uploadLimitKb = AcademicModule::uploadLimitKb();
 
-        return view('admin.modul.index', compact('curriculum'));
+        return view('admin.modul.index', compact('curriculum', 'uploadLimitKb'));
     }
 
     public function uploadModul(Request $request, $semester)
     {
+        $module = AcademicModule::findOrFail($semester);
         $request->validate([
-            'module_file' => 'required|file|mimes:zip|max:204800', // Max 200MB
+            'module_file' => 'required|file|mimes:zip|max:'.AcademicModule::uploadLimitKb(),
         ]);
 
-        $curriculumPath = base_path('data/kurikulum.json');
-        $curriculum = File::exists($curriculumPath) ? json_decode(File::get($curriculumPath), true) : [];
-
-        // Find existing module for this semester and delete old file
-        foreach ($curriculum as $sem) {
-            if ((int)$sem['semester'] === (int)$semester) {
-                if (!empty($sem['module_path']) && Storage::disk('public')->exists($sem['module_path'])) {
-                    Storage::disk('public')->delete($sem['module_path']);
-                }
-                break;
-            }
+        // Store into a new path so any failure leaves the previous download intact.
+        $path = $request->file('module_file')->store('modules', 'public');
+        if (! $path) {
+            throw ValidationException::withMessages(['module_file' => 'Modul gagal disimpan. Coba lagi.']);
         }
 
-        // Store new zip file
-        $path = $request->file('module_file')->storeAs(
-            'modules',
-            'semester-' . $semester . '-modul.zip',
-            'public'
-        );
-
-        // Update kurikulum.json
-        foreach ($curriculum as &$sem) {
-            if ((int)$sem['semester'] === (int)$semester) {
-                $sem['module_path'] = $path;
-                break;
-            }
+        try {
+            $previous = $this->replaceModulePath($module->getKey(), $path);
+        } catch (Throwable $error) {
+            $this->deletePublicFile($path);
+            throw $error;
         }
-        unset($sem);
 
-        File::put($curriculumPath, json_encode($curriculum, JSON_PRETTY_PRINT));
+        if ($previous && ! AcademicModule::where('module_path', $previous)->exists()) {
+            $this->deletePublicFile($previous);
+        }
 
         return redirect()->route('admin.modul')->with('success', "Modul Semester {$semester} berhasil diunggah!");
     }
 
     public function deleteModul($semester)
     {
-        $curriculumPath = base_path('data/kurikulum.json');
-        $curriculum = File::exists($curriculumPath) ? json_decode(File::get($curriculumPath), true) : [];
-
-        foreach ($curriculum as &$sem) {
-            if ((int)$sem['semester'] === (int)$semester) {
-                if (!empty($sem['module_path']) && Storage::disk('public')->exists($sem['module_path'])) {
-                    Storage::disk('public')->delete($sem['module_path']);
-                }
-                $sem['module_path'] = null;
-                break;
-            }
+        $module = AcademicModule::findOrFail($semester);
+        $previous = $this->replaceModulePath($module->getKey(), null);
+        if ($previous && ! AcademicModule::where('module_path', $previous)->exists()) {
+            $this->deletePublicFile($previous);
         }
-        unset($sem);
-
-        File::put($curriculumPath, json_encode($curriculum, JSON_PRETTY_PRINT));
 
         return redirect()->back()->with('success', "Modul Semester {$semester} berhasil dihapus.");
+    }
+
+    private function replaceModulePath(int $semester, ?string $path): ?string
+    {
+        return DB::transaction(function () use ($semester, $path) {
+            $module = AcademicModule::query()->lockForUpdate()->findOrFail($semester);
+            $previous = $module->module_path;
+            if (! $module->update(['module_path' => $path])) {
+                throw new RuntimeException('Penyimpanan modul dibatalkan.');
+            }
+
+            return $previous;
+        }, 3);
+    }
+
+    private function deletePublicFile(?string $path): void
+    {
+        if (! $path) {
+            return;
+        }
+
+        try {
+            if (! Storage::disk('public')->delete($path)) {
+                report(new RuntimeException("Gagal menghapus file publik: {$path}"));
+            }
+        } catch (Throwable $error) {
+            report($error);
+        }
     }
 }
