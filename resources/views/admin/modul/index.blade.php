@@ -1,35 +1,8 @@
-﻿<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+﻿<x-admin-layout>
+    <x-slot:head>
     <title>Kelola Modul Perkuliahan - Admin Unitas SI</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-</head>
-<body class="bg-slate-100 text-slate-800 font-sans">
-    <div class="flex min-h-screen">
-        <!-- Sidebar -->
-        <aside class="w-64 bg-slate-900 text-white p-6 space-y-6">
-            <h2 class="text-xl font-black text-blue-400">Admin Unitas SI</h2>
-            <nav class="space-y-2 text-sm font-bold">
-                <a href="{{ route('admin.dashboard') }}" class="block px-4 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white">Dashboard</a>
-                <a href="{{ route('admin.submissions') }}" class="block px-4 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white">Kurasi Artikel</a>
-                <a href="{{ route('admin.articles') }}" class="block px-4 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white">Artikel Admin</a>
-                <a href="{{ route('admin.events') }}" class="block px-4 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white">Kelola Event</a>
-                <a href="{{ route('admin.informasi') }}" class="block px-4 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white">Kelola Informasi</a>
-                <a href="{{ route('admin.modul') }}" class="block px-4 py-2.5 rounded-xl bg-blue-600 text-white">Modul Perkuliahan</a>
-                <a href="{{ route('admin.members') }}" class="block px-4 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white">Kelola Pengurus</a>
-                <a href="/" target="_blank" class="block px-4 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white">Lihat Website &rarr;</a>
-                <form action="{{ route('logout') }}" method="POST" class="pt-4 border-t border-slate-800">
-                    @csrf
-                    <button type="submit" class="w-full text-left px-4 py-2.5 rounded-xl text-rose-400 hover:bg-rose-950/50 hover:text-rose-300 font-bold transition-all cursor-pointer">
-                        &larr; Keluar (Logout)
-                    </button>
-                </form>
-            </nav>
-        </aside>
-        <!-- Main Content -->
-        <main class="flex-1 p-10 space-y-8">
+    </x-slot:head>
+
             <div>
                 <h1 class="text-3xl font-black text-slate-900">Kelola Modul Perkuliahan</h1>
                 <p class="text-sm text-slate-500 mt-1">Upload file <span class="font-bold text-slate-700">.zip</span> modul materi perkuliahan untuk setiap semester. File akan tersedia sebagai tombol download di halaman Informasi Akademis.</p>
@@ -46,9 +19,9 @@
                     @endforeach
                 </div>
             @endif
-            <div class="p-4 bg-blue-50 border border-blue-200 rounded-2xl flex items-start gap-3">
-                <div class="w-8 h-8 shrink-0 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-black">i</div>
-                <div class="text-xs text-blue-900 space-y-1">
+            <div class="p-4 bg-[#334EAC]/10 border border-[#334EAC] rounded-2xl flex items-start gap-3">
+                <div class="w-8 h-8 shrink-0 rounded-full bg-[#334EAC] text-white flex items-center justify-center text-sm font-black">i</div>
+                <div class="text-xs text-[#334EAC] space-y-1">
                     <p class="font-bold">Panduan Upload Modul:</p>
                     <ul class="list-disc list-inside space-y-0.5 font-medium">
                         <li>Format file yang diterima: <span class="font-black">.zip</span></li>
@@ -86,8 +59,8 @@
                                 @csrf
                                 <label class="text-xs font-bold text-slate-700">{{ $hasModule ? 'Ganti File Modul' : 'Upload File Modul' }} (.zip)</label>
                                 <input type="file" name="module_file" accept=".zip" required
-                                       class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium text-slate-700 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer">
-                                <button type="submit" class="w-full py-2.5 {{ $hasModule ? 'bg-amber-500 hover:bg-amber-600' : 'bg-blue-600 hover:bg-blue-700' }} text-white font-bold rounded-xl text-xs transition-all cursor-pointer">
+                                       class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium text-slate-700 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#334EAC] file:text-white hover:file:bg-[#334EAC] cursor-pointer">
+                                <button type="submit" class="w-full py-2.5 {{ $hasModule ? 'bg-amber-500 hover:bg-amber-600' : 'bg-[#334EAC] hover:bg-[#334EAC]' }} text-white font-bold rounded-xl text-xs transition-all cursor-pointer">
                                     {{ $hasModule ? '↑ Ganti Modul' : '↑ Upload Modul' }}
                                 </button>
                             </form>
@@ -107,7 +80,4 @@
                     </div>
                 @endforeach
             </div>
-        </main>
-    </div>
-</body>
-</html>
+</x-admin-layout>

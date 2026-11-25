@@ -1,18 +1,8 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+<x-site-layout body-class="w-full min-h-screen bg-white text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
+    <x-slot:head>
     <title>Kirim Karya Artikel - Unitas Sistem Informasi</title>
+    </x-slot:head>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style> body { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; } </style>
-</head>
-<body class="w-full min-h-screen bg-slate-50 text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
 
     <x-navbar />
 
@@ -96,7 +86,7 @@
                     </div>
                 </div>
 
-                <button type="submit" class="w-full py-3.5 rounded-full bg-[#334EAC] hover:bg-blue-800 text-white font-extrabold text-sm transition-all shadow-md">
+                <button type="submit" class="w-full py-3.5 rounded-full bg-[#334EAC] hover:bg-[#334EAC] text-white font-extrabold text-sm transition-all shadow-md">
                     Kirim Draf Artikel untuk Peninjauan &rarr;
                 </button>
             </form>
@@ -106,6 +96,4 @@
     </main>
 
     <x-footer />
-
-</body>
-</html>
+</x-site-layout>

@@ -130,7 +130,7 @@
             {{-- Image attachment if present --}}
             <template x-if="activeInfo?.image">
                 <div class="rounded-xl overflow-hidden bg-slate-50 max-h-80 flex items-center justify-center">
-                    <img :src="activeInfo.image" :alt="activeInfo.title" class="w-full h-auto max-h-80 object-cover">
+                    <img loading="lazy" decoding="async" :src="activeInfo.image" :alt="activeInfo.title" class="w-full h-auto max-h-80 object-cover">
                 </div>
             </template>
 

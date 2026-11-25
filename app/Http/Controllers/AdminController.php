@@ -40,9 +40,12 @@ class AdminController extends Controller
     // -------------------------------------------------------------
     // MODUL 1: KURASI ARTIKEL MAHASISWA
     // -------------------------------------------------------------
-    public function submissions()
+    public function submissions(Request $request)
     {
-        $submissions = ArticleSubmission::latest()->get();
+        $status = $request->query('status');
+        $submissions = ArticleSubmission::query()
+            ->when(in_array($status, ['pending', 'approved'], true), fn ($query) => $query->where('status', $status))
+            ->latest()->get();
         return view('admin.submissions.index', compact('submissions'));
     }
 

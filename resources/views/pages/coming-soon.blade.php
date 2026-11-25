@@ -1,22 +1,8 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+<x-site-layout body-class="w-full min-h-screen bg-white text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
+    <x-slot:head>
     <title>{{ $title }} - Unitas Sistem Informasi</title>
+    </x-slot:head>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Styles / Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style>
-        body { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; }
-    </style>
-</head>
-<body class="w-full min-h-screen bg-slate-50 text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
 
     <x-navbar />
 
@@ -34,16 +20,13 @@
                 </p>
             </div>
 
-            <!-- Coming Soon Banner -->
-            <div class="p-6 rounded-2xl bg-blue-50/60 border border-blue-100">
-                <span class="text-2xl md:text-3xl font-black text-[#334EAC] tracking-widest uppercase">
-                    🚀 COMING SOON 🚀
-                </span>
-            </div>
+            <p class="rounded-xl border border-[#334EAC]/15 bg-[#334EAC]/5 px-4 py-3 text-sm font-bold text-[#334EAC]">
+                {{ $status }}
+            </p>
 
             <!-- Button Back to Home (Warna Kontras & Jelas Tanpa Harus Hover) -->
             <div class="pt-2 flex justify-center">
-                <a href="{{ url('/') }}" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#334EAC] hover:bg-blue-800 text-white font-extrabold text-sm transition-all shadow-md focus:outline-none">
+                <a href="{{ url('/') }}" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#334EAC] hover:bg-[#334EAC] text-white font-extrabold text-sm transition-all shadow-md focus:outline-none">
                     <span>&larr; Kembali ke Beranda</span>
                 </a>
             </div>
@@ -53,6 +36,4 @@
     </main>
 
     <x-footer />
-
-</body>
-</html>
+</x-site-layout>

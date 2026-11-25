@@ -1,24 +1,10 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+<x-site-layout body-class="w-full min-h-screen bg-white text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
+    <x-slot:head>
     <meta name="description" content="Unit Aktivitas Mahasiswa Sistem Informasi Unindra">
 
     <title>Unitas Sistem Informasi - Unindra</title>
+    </x-slot:head>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Styles / Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style>
-        body { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; }
-    </style>
-</head>
-<body class="w-full min-h-screen bg-slate-50 text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
 
     <x-navbar />
 
@@ -116,28 +102,28 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Card 1 -->
-                <div class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/20 hover:border-[#334EAC] group flex flex-col gap-3 cursor-default">
+                <div class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group flex flex-col gap-3 cursor-default">
                     <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                     <span class="text-sm font-black text-slate-300 group-hover:text-[#334EAC] transition-colors relative z-10">01</span>
                     <h5 class="font-bold text-slate-900 text-lg leading-tight relative z-10">Pengembangan Akademik</h5>
                     <p class="text-sm text-slate-500 leading-relaxed relative z-10">Menginisiasi kegiatan kokurikuler, pelatihan teknologi, workshop, hingga kompetisi keilmuan sistem informasi.</p>
                 </div>
                 <!-- Card 2 -->
-                <div class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/20 hover:border-[#334EAC] group flex flex-col gap-3 cursor-default">
+                <div class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group flex flex-col gap-3 cursor-default">
                     <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                     <span class="text-sm font-black text-slate-300 group-hover:text-[#334EAC] transition-colors relative z-10">02</span>
                     <h5 class="font-bold text-slate-900 text-lg leading-tight relative z-10">Kepemimpinan & Organisasi</h5>
                     <p class="text-sm text-slate-500 leading-relaxed relative z-10">Menjalankan kaderisasi berjenjang yang disiplin, birokrasi, serta membentuk mental pengurus yang akuntabel.</p>
                 </div>
                 <!-- Card 3 -->
-                <div class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/20 hover:border-[#334EAC] group flex flex-col gap-3 cursor-default">
+                <div class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group flex flex-col gap-3 cursor-default">
                     <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                     <span class="text-sm font-black text-slate-300 group-hover:text-[#334EAC] transition-colors relative z-10">03</span>
                     <h5 class="font-bold text-slate-900 text-lg leading-tight relative z-10">Kreativitas & Kolaborasi</h5>
                     <p class="text-sm text-slate-500 leading-relaxed relative z-10">Mengelola arus informasi, publikasi kreatif, kemitraan strategis, hingga unit kewirausahaan mandiri.</p>
                 </div>
                 <!-- Card 4 -->
-                <div class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/20 hover:border-[#334EAC] group flex flex-col gap-3 cursor-default">
+                <div class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group flex flex-col gap-3 cursor-default">
                     <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                     <span class="text-sm font-black text-slate-300 group-hover:text-[#334EAC] transition-colors relative z-10">04</span>
                     <h5 class="font-bold text-slate-900 text-lg leading-tight relative z-10">Pengabdian Masyarakat</h5>
@@ -150,22 +136,22 @@
         <div>
             <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight mt-16 mb-6">Budaya & Nilai Organisasi</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div class="relative overflow-hidden p-5 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/20 hover:border-[#334EAC] flex flex-col gap-1 group cursor-default">
+                <div class="relative overflow-hidden p-5 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] flex flex-col gap-1 group cursor-default">
                     <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                     <h5 class="font-bold text-slate-900 group-hover:text-[#334EAC] transition-colors relative z-10">Kekeluargaan</h5>
                     <p class="text-sm text-slate-500 relative z-10">Satu kesatuan yang saling menopang tanpa sekat pemisah.</p>
                 </div>
-                <div class="relative overflow-hidden p-5 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/20 hover:border-[#334EAC] flex flex-col gap-1 group cursor-default">
+                <div class="relative overflow-hidden p-5 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] flex flex-col gap-1 group cursor-default">
                     <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                     <h5 class="font-bold text-slate-900 group-hover:text-[#334EAC] transition-colors relative z-10">Profesionalitas</h5>
                     <p class="text-sm text-slate-500 relative z-10">Berlandaskan etika kerja yang disiplin dan transparan.</p>
                 </div>
-                <div class="relative overflow-hidden p-5 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/20 hover:border-[#334EAC] flex flex-col gap-1 group cursor-default">
+                <div class="relative overflow-hidden p-5 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] flex flex-col gap-1 group cursor-default">
                     <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                     <h5 class="font-bold text-slate-900 group-hover:text-[#334EAC] transition-colors relative z-10">Kritis & Inovatif</h5>
                     <p class="text-sm text-slate-500 relative z-10">Berpikir analitis dan mencari solusi berbasis teknologi.</p>
                 </div>
-                <div class="relative overflow-hidden p-5 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/20 hover:border-[#334EAC] flex flex-col gap-1 group cursor-default">
+                <div class="relative overflow-hidden p-5 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] flex flex-col gap-1 group cursor-default">
                     <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                     <h5 class="font-bold text-slate-900 group-hover:text-[#334EAC] transition-colors relative z-10">Integritas</h5>
                     <p class="text-sm text-slate-500 relative z-10">Menjunjung tinggi komitmen moral dan tindakan nyata.</p>
@@ -201,11 +187,11 @@
                     <!-- 1. Simbol <> -->
                     <div @mouseenter="activePart = 'code'" 
                          @mouseleave="activePart = null"
-                         class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/20 hover:border-[#334EAC] group cursor-default flex items-center gap-5">
+                         class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group cursor-default flex items-center gap-5">
                         <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                         
                         <div class="w-20 h-20 shrink-0 rounded-xl p-1.5 bg-slate-50 border border-slate-200 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 relative z-10">
-                            <img src="{{ asset('images/logo-parts/simbol-code.png') }}" alt="Simbol Code" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/200x200/334EAC/FFF?text=%3C%3E'">
+                            <img src="{{ asset('images/logo-parts/simbol-code.png') }}" alt="Simbol Code" class="w-full h-full object-contain" onerror="this.onerror=null;this.src='{{ asset('images/logo-unitas.png') }}'">
                         </div>
                         
                         <div class="space-y-1 relative z-10">
@@ -219,11 +205,11 @@
                     <!-- 2. Garis Sambung / -->
                     <div @mouseenter="activePart = 'slash'" 
                          @mouseleave="activePart = null"
-                         class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/20 hover:border-[#334EAC] group cursor-default flex items-center gap-5">
+                         class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group cursor-default flex items-center gap-5">
                         <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                         
                         <div class="w-20 h-20 shrink-0 rounded-xl p-1.5 bg-slate-50 border border-slate-200 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 relative z-10">
-                            <img src="{{ asset('images/logo-parts/simbol-slash.png') }}" alt="Garis Sambung" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/200x200/334EAC/FFF?text=/'">
+                            <img src="{{ asset('images/logo-parts/simbol-slash.png') }}" alt="Garis Sambung" class="w-full h-full object-contain" onerror="this.onerror=null;this.src='{{ asset('images/logo-unitas.png') }}'">
                         </div>
                         
                         <div class="space-y-1 relative z-10">
@@ -238,7 +224,7 @@
                 <!-- KOLOM TENGAH: LOGO SHOWCASE (SYNC ZOOM) -->
                 <div class="lg:col-span-4 flex items-center justify-center py-4">
                     <div class="relative w-72 h-72 md:w-80 md:h-80 flex items-center justify-center p-6 rounded-3xl transition-all duration-500"
-                         :class="activePart !== null ? 'bg-blue-50/60 shadow-xl scale-105' : 'bg-transparent'">
+                         :class="activePart !== null ? 'bg-[#334EAC]/60 shadow-xl scale-105' : 'bg-transparent'">
                         
                         <img src="{{ asset('images/logo-parts/logo-full.png') }}" 
                              alt="Logo Unitas SI" 
@@ -247,7 +233,7 @@
                                 'scale-100 opacity-90': activePart === null
                              }"
                              class="w-full h-full object-contain transition-all duration-500 ease-out"
-                             onerror="this.src='https://placehold.co/350x350/334EAC/FFF?text=Logo+Unitas+SI'">
+                             onerror="this.onerror=null;this.src='{{ asset('images/logo-unitas.png') }}'">
                     </div>
                 </div>
 
@@ -256,11 +242,11 @@
                     <!-- 3. Nyala Api -->
                     <div @mouseenter="activePart = 'fire'" 
                          @mouseleave="activePart = null"
-                         class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/20 hover:border-[#334EAC] group cursor-default flex items-center gap-5">
+                         class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group cursor-default flex items-center gap-5">
                         <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                         
                         <div class="w-20 h-20 shrink-0 rounded-xl p-1.5 bg-slate-50 border border-slate-200 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 relative z-10">
-                            <img src="{{ asset('images/logo-parts/simbol-api.png') }}" alt="3 Nyala Api" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/200x200/334EAC/FFF?text=Api'">
+                            <img src="{{ asset('images/logo-parts/simbol-api.png') }}" alt="3 Nyala Api" class="w-full h-full object-contain" onerror="this.onerror=null;this.src='{{ asset('images/logo-unitas.png') }}'">
                         </div>
                         
                         <div class="space-y-1 relative z-10">
@@ -274,11 +260,11 @@
                     <!-- 4. Lingkaran -->
                     <div @mouseenter="activePart = 'circle'" 
                          @mouseleave="activePart = null"
-                         class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/20 hover:border-[#334EAC] group cursor-default flex items-center gap-5">
+                         class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group cursor-default flex items-center gap-5">
                         <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                         
                         <div class="w-20 h-20 shrink-0 rounded-xl p-1.5 bg-slate-50 border border-slate-200 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 relative z-10">
-                            <img src="{{ asset('images/logo-parts/simbol-lingkaran.png') }}" alt="Lingkaran" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/200x200/334EAC/FFF?text=Lingkaran'">
+                            <img src="{{ asset('images/logo-parts/simbol-lingkaran.png') }}" alt="Lingkaran" class="w-full h-full object-contain" onerror="this.onerror=null;this.src='{{ asset('images/logo-unitas.png') }}'">
                         </div>
                         
                         <div class="space-y-1 relative z-10">
@@ -295,15 +281,15 @@
             <!-- ELEMEN BAWAH: WARNA BIRU (FULL WIDTH) -->
             <div @mouseenter="activePart = 'blue'" 
                  @mouseleave="activePart = null"
-                 class="relative overflow-hidden p-6 md:p-8 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/20 hover:border-[#334EAC] group cursor-default flex flex-col md:flex-row items-center gap-6">
+                 class="relative overflow-hidden p-6 md:p-8 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group cursor-default flex flex-col md:flex-row items-center gap-6">
                 <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
 
                 <div class="flex items-center gap-3 shrink-0 relative z-10">
                     <div class="w-16 h-16 md:w-20 md:h-20 rounded-xl p-1.5 bg-slate-50 border border-slate-200 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                        <img src="{{ asset('images/logo-parts/simbol-warna1.png') }}" alt="Warna Biru Tua" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/200x200/334EAC/FFF?text=Biru+1'">
+                        <img src="{{ asset('images/logo-parts/simbol-warna1.png') }}" alt="Warna Biru Tua" class="w-full h-full object-contain" onerror="this.onerror=null;this.src='{{ asset('images/logo-unitas.png') }}'">
                     </div>
                     <div class="w-16 h-16 md:w-20 md:h-20 rounded-xl p-1.5 bg-slate-50 border border-slate-200 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                        <img src="{{ asset('images/logo-parts/simbol-warna2.png') }}" alt="Warna Biru Muda" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/200x200/0284C7/FFF?text=Biru+2'">
+                        <img src="{{ asset('images/logo-parts/simbol-warna2.png') }}" alt="Warna Biru Muda" class="w-full h-full object-contain" onerror="this.onerror=null;this.src='{{ asset('images/logo-unitas.png') }}'">
                     </div>
                 </div>
 
@@ -337,28 +323,28 @@
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
             
             <!-- Stat 1 -->
-            <div class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/20 hover:border-[#334EAC] group flex flex-col gap-2 cursor-default">
+            <div class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group flex flex-col gap-2 cursor-default">
                 <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                 <span class="text-xs font-bold text-slate-400 uppercase tracking-widest relative z-10">Tahun Berdiri</span>
                 <span class="text-3xl font-black text-slate-900 relative z-10">2024</span>
             </div>
 
             <!-- Stat 2 -->
-            <div class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/20 hover:border-[#334EAC] group flex flex-col gap-2 cursor-default">
+            <div class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group flex flex-col gap-2 cursor-default">
                 <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                 <span class="text-xs font-bold text-slate-400 uppercase tracking-widest relative z-10">Periode Aktif</span>
                 <span class="text-3xl font-black text-[#334EAC] relative z-10">2026/2027</span>
             </div>
 
             <!-- Stat 3 -->
-            <div class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/20 hover:border-[#334EAC] group flex flex-col gap-2 cursor-default">
+            <div class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group flex flex-col gap-2 cursor-default">
                 <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                 <span class="text-xs font-bold text-slate-400 uppercase tracking-widest relative z-10">Pengurus Aktif</span>
                 <span class="text-3xl font-black text-slate-900 relative z-10">18 <span class="text-base font-semibold text-slate-500">Orang</span></span>
             </div>
 
             <!-- Stat 4 -->
-            <div class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/20 hover:border-[#334EAC] group flex flex-col gap-2 cursor-default">
+            <div class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group flex flex-col gap-2 cursor-default">
                 <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                 <span class="text-xs font-bold text-slate-400 uppercase tracking-widest relative z-10">Struktur Divisi</span>
                 <span class="text-3xl font-black text-slate-900 relative z-10">3 <span class="text-base font-semibold text-slate-500">Divisi</span></span>
@@ -367,7 +353,7 @@
         </div>
 
         {{-- Footer CTA dengan Efek Hover Kartu Premium --}}
-        <div class="relative overflow-hidden p-6 md:p-8 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/10 hover:border-[#334EAC] group flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="relative overflow-hidden p-6 md:p-8 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#334EAC]/10 hover:border-[#334EAC] group flex flex-col sm:flex-row items-center justify-between gap-6">
             <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
 
             <div class="relative z-10">
@@ -376,7 +362,7 @@
             </div>
             
             <a href="{{ url('/about/struktural') }}" 
-               class="relative z-10 inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[#334EAC] text-white font-bold text-xs tracking-wider uppercase shadow-sm hover:bg-blue-800 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 shrink-0">
+               class="relative z-10 inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[#334EAC] text-white font-bold text-xs tracking-wider uppercase shadow-sm hover:bg-[#334EAC] hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 shrink-0">
                 Lihat Struktural Organisasi
             </a>
         </div>
@@ -387,6 +373,4 @@
     </main>
 
     <x-footer />
-
-</body>
-</html>
+</x-site-layout>

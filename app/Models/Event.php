@@ -20,7 +20,8 @@ class Event extends Model
 
     public function getCoverImageAttribute(?string $path): ?string
     {
-        return $path ? self::mediaUrl($path) : null;
+        // Legacy records can still carry external placeholder URLs.
+        return $path && parse_url($path, PHP_URL_HOST) !== 'placehold.co' ? self::mediaUrl($path) : null;
     }
 
     public static function mediaUrl(string $path): string

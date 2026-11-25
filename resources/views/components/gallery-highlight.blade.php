@@ -38,7 +38,7 @@
         @foreach($validGallery as $item)
             <article class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col">
                 <div class="aspect-[4/3] w-full overflow-hidden bg-slate-100">
-                    <img src="{{ asset($item['image']) }}"
+                    <img loading="lazy" decoding="async" src="{{ asset($item['image']) }}"
                          alt="{{ $item['title'] }}"
                          class="w-full h-full object-cover object-center">
                 </div>
@@ -63,4 +63,3 @@
     </div>
 </section>
 @endif
-

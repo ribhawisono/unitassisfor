@@ -1,12 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<x-admin-layout>
+    <x-slot:head>
     <title>Edit Informasi - Admin Unitas SI</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-</head>
-<body class="bg-slate-100 text-slate-800 font-sans p-10">
+    </x-slot:head>
+
     <div class="max-w-3xl mx-auto bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
         <div class="flex justify-between items-center border-b pb-4">
             <h1 class="text-xl font-black text-slate-900">Edit Data Informasi</h1>
@@ -57,23 +53,22 @@
                     <input type="file" name="image_path" accept="image/*" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
                     @if($info->image_path)
                         <p class="text-[11px] text-slate-500 mt-1">
-                            File saat ini: <a href="{{ asset('storage/' . $info->image_path) }}" target="_blank" class="text-blue-600 underline font-bold">Lihat Lampiran</a>
+                            File saat ini: <a href="{{ asset('storage/' . $info->image_path) }}" target="_blank" class="text-[#334EAC] underline font-bold">Lihat Lampiran</a>
                         </p>
                     @endif
                 </div>
 
                 <div class="pt-4 flex items-center space-x-3">
-                    <input type="checkbox" id="is_active" name="is_active" value="1" {{ $info->is_active ? 'checked' : '' }} class="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
+                    <input type="checkbox" id="is_active" name="is_active" value="1" {{ $info->is_active ? 'checked' : '' }} class="w-4 h-4 text-[#334EAC] rounded border-slate-300 focus:ring-[#334EAC]">
                     <label for="is_active" class="text-xs font-bold text-slate-700 cursor-pointer">
                         Tampilkan di Homepage (Status Aktif)
                     </label>
                 </div>
             </div>
 
-            <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs transition-all cursor-pointer">
+            <button type="submit" class="w-full py-3 bg-[#334EAC] hover:bg-[#334EAC] text-white font-bold rounded-xl text-xs transition-all cursor-pointer">
                 Simpan Perubahan Informasi &rarr;
             </button>
         </form>
     </div>
-</body>
-</html>
+</x-admin-layout>

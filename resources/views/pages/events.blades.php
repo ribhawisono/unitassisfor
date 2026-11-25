@@ -1,28 +1,5 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Daftar Kegiatan dan Dokumentasi Event Unitas Sistem Informasi Unindra">
-
-    <title>Event & Kegiatan - Unitas Sistem Informasi</title>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Alpine.js -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
-    <!-- Styles / Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style>
-        body { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; }
-    </style>
-</head>
-<body class="w-full min-h-screen bg-slate-50 text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
-
+<x-site-layout body-class="min-h-screen bg-white text-slate-800 flex flex-col">
+    <x-slot:head><title>Event & Kegiatan - Unitas Sistem Informasi</title></x-slot:head>
     <x-navbar />
 
     <main class="flex-1 py-12 px-6 max-w-7xl mx-auto w-full space-y-16">
@@ -77,7 +54,7 @@
                 @foreach($gallery as $gal)
                     <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition-all group">
                         <div class="relative h-48 w-full bg-slate-100 overflow-hidden">
-                            <img src="{{ $gal['image'] ?? '' }}" 
+                            <img loading="lazy" decoding="async" src="{{ $gal['image'] ?? '' }}"
                                  alt="{{ $gal['title'] ?? 'Dokumentasi' }}" 
                                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                         </div>
@@ -94,6 +71,4 @@
     </main>
 
     <x-footer />
-
-</body>
-</html>
+</x-site-layout>

@@ -63,7 +63,7 @@
                     {{-- Thumbnail photo or navy box --}}
                     <a href="{{ url('/blog/' . ($post['slug'] ?? '')) }}" class="block overflow-hidden aspect-video w-full bg-slate-100" tabindex="-1" aria-hidden="true">
                         @if(!empty($post['thumbnail']))
-                            <img src="{{ $post['thumbnail'] }}"
+                            <img loading="lazy" decoding="async" src="{{ $post['thumbnail'] }}"
                                  alt="{{ $post['title'] }}"
                                  class="w-full h-full object-cover object-center"
                                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">

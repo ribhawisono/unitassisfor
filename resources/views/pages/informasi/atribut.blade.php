@@ -1,27 +1,10 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+<x-site-layout body-class="w-full min-h-screen bg-white text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
+    <x-slot:head>
     <meta name="description" content="Informasi dan Jadwal Pengambilan Atribut Mahasiswa Sistem Informasi Unindra">
 
     <title>Pengambilan Atribut - Unitas Sistem Informasi</title>
+    </x-slot:head>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Alpine.js -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
-    <!-- Styles / Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style>
-        body { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; }
-    </style>
-</head>
-<body class="w-full min-h-screen bg-slate-50 text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
 
     <x-navbar />
 
@@ -40,15 +23,15 @@
         <!-- Banner Status & Info Lokasi -->
         <section class="bg-[#334EAC] text-white rounded-3xl p-8 shadow-xl grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
             <div class="space-y-1">
-                <span class="text-[11px] font-bold text-blue-200 uppercase tracking-widest">Periode Layanan</span>
+                <span class="text-[11px] font-bold text-[#334EAC] uppercase tracking-widest">Periode Layanan</span>
                 <p class="text-lg font-extrabold">{{ $atributData['status_info']['periode'] ?? '-' }}</p>
             </div>
             <div class="space-y-1">
-                <span class="text-[11px] font-bold text-blue-200 uppercase tracking-widest">Lokasi Pengambilan</span>
+                <span class="text-[11px] font-bold text-[#334EAC] uppercase tracking-widest">Lokasi Pengambilan</span>
                 <p class="text-sm font-bold leading-snug">{{ $atributData['status_info']['lokasi'] ?? '-' }}</p>
             </div>
             <div class="space-y-1">
-                <span class="text-[11px] font-bold text-blue-200 uppercase tracking-widest">Jam Operasional</span>
+                <span class="text-[11px] font-bold text-[#334EAC] uppercase tracking-widest">Jam Operasional</span>
                 <p class="text-sm font-bold">{{ $atributData['status_info']['jam_operasional'] ?? '-' }}</p>
             </div>
         </section>
@@ -62,8 +45,8 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 @foreach(($atributData['steps'] ?? []) as $st)
-                    <div class="bg-white rounded-3xl p-6 border-2 border-slate-200/80 shadow-xs hover:border-blue-300 transition-all space-y-3 relative overflow-hidden group">
-                        <div class="w-10 h-10 rounded-2xl bg-blue-50 text-[#334EAC] font-black text-lg flex items-center justify-center border border-blue-100 group-hover:bg-[#334EAC] group-hover:text-white transition-colors">
+                    <div class="bg-white rounded-3xl p-6 border-2 border-slate-200/80 shadow-xs hover:border-[#334EAC] transition-all space-y-3 relative overflow-hidden group">
+                        <div class="w-10 h-10 rounded-2xl bg-[#334EAC]/10 text-[#334EAC] font-black text-lg flex items-center justify-center border border-[#334EAC]/10 group-hover:bg-[#334EAC] group-hover:text-white transition-colors">
                             0{{ $st['step'] }}
                         </div>
                         <h3 class="font-extrabold text-slate-900 text-base leading-snug">
@@ -102,6 +85,4 @@
     </main>
 
     <x-footer />
-
-</body>
-</html>
+</x-site-layout>

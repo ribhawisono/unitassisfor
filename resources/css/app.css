@@ -65,3 +65,37 @@
 ::-webkit-scrollbar-thumb:hover {
     background: #94a3b8;
 }
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+}
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid #334EAC;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal-up {
+        opacity: 1;
+        transform: none;
+    }
+}

@@ -89,4 +89,19 @@ class AspirasiController extends Controller
         return response()->view('admin.aspirasi.index', ['aspirasis' => $aspirasis])
             ->header('Cache-Control', 'private, no-store');
     }
+
+    public function review(Aspirasi $aspirasi): RedirectResponse
+    {
+        $aspirasi->status = Aspirasi::REVIEWED;
+        $aspirasi->saveOrFail();
+
+        return redirect()->route('admin.aspirasi', status: 303)->with('success', 'Aspirasi ditandai sudah ditinjau.');
+    }
+
+    public function destroy(Aspirasi $aspirasi): RedirectResponse
+    {
+        $aspirasi->deleteOrFail();
+
+        return redirect()->route('admin.aspirasi', status: 303)->with('success', 'Aspirasi telah dihapus.');
+    }
 }

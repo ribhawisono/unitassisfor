@@ -2,7 +2,7 @@
   "brand": {
     "name": "Unitas Sistem Informasi",
     "short_name": "Unitas SI",
-    "logo": "images/logo-unitas.svg",
+    "logo": "images/logo-unitas.png",
     "alt": "Logo Unitas SI"
   },
   "about": {
@@ -40,7 +40,7 @@
         "duration": 6000
       },
       {
-        "src": "images/hero-sgts.JPG",
+        "src": "images/hero-sgts.jpg",
         "alt": "Pengabdian Masyarakat Unitas Sistem Informasi",
         "label": "Pengabdian Masyarakat",
         "focus": "center 70%",

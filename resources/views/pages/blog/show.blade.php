@@ -1,18 +1,8 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+<x-site-layout body-class="w-full min-h-screen bg-white text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
+    <x-slot:head>
     <title>{{ $post['title'] }} - Unitas Sistem Informasi</title>
+    </x-slot:head>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style> body { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; } </style>
-</head>
-<body class="w-full min-h-screen bg-slate-50 text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
 
     <x-navbar />
 
@@ -29,7 +19,7 @@
         <article class="bg-white rounded-3xl p-8 md:p-12 border border-slate-200 shadow-xs space-y-8">
             <div class="space-y-4">
                 <div class="flex items-center gap-3">
-                    <span class="px-3.5 py-1 rounded-full text-xs font-black bg-blue-50 text-[#334EAC] border border-blue-100 uppercase">
+                    <span class="px-3.5 py-1 rounded-full text-xs font-black bg-[#334EAC]/10 text-[#334EAC] border border-[#334EAC]/10 uppercase">
                         {{ $post['category'] }}
                     </span>
                     <span class="text-xs font-bold text-slate-400 font-mono">{{ $post['date_label'] }}</span>
@@ -75,7 +65,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     @foreach($relatedPosts as $rel)
-                        <a href="{{ url('/blog/' . $rel['slug']) }}" class="group relative overflow-hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-xs transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/20 hover:border-[#334EAC] space-y-3 block">
+                        <a href="{{ url('/blog/' . $rel['slug']) }}" class="group relative overflow-hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-xs transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] space-y-3 block">
                             
                             {{-- Garis Aksen Hover Bergerak dari Atas --}}
                             <div class="absolute top-0 inset-x-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out z-20"></div>
@@ -95,6 +85,4 @@
     </main>
 
     <x-footer />
-
-</body>
-</html>
+</x-site-layout>

@@ -254,6 +254,8 @@ Route::prefix('blog')->group(function () {
 Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('admin.dashboard');
     Route::get('/aspirasi', [AspirasiController::class, 'index'])->name('admin.aspirasi');
+    Route::patch('/aspirasi/{aspirasi}/review', [AspirasiController::class, 'review'])->name('admin.aspirasi.review');
+    Route::delete('/aspirasi/{aspirasi}', [AspirasiController::class, 'destroy'])->name('admin.aspirasi.destroy');
     
     // Kurasi Artikel Request Mahasiswa
     Route::get('/submissions', [AdminController::class, 'submissions'])->name('admin.submissions');
@@ -302,20 +304,23 @@ Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function
 Route::get('/voting', function () {
     return view('pages.coming-soon', [
         'title' => 'E-Voting Pilkoor',
-        'subtitle' => 'Pemungutan suara online transparan dan terverifikasi untuk pemilihan Koordinator Unitas SI akan segera dimulai.'
+        'subtitle' => 'Jadwal pemilihan Koordinator Unitas SI dan ketentuan pemilih akan diumumkan di halaman ini.',
+        'status' => 'Pemungutan suara belum dibuka',
     ]);
 });
 
 Route::get('/oprec', function () {
     return view('pages.coming-soon', [
         'title' => 'Open Recruitment',
-        'subtitle' => 'Pendaftaran anggota dan kepengurusan Unitas Sistem Informasi akan segera dibuka. Siapkan dirimu!'
+        'subtitle' => 'Kenali divisi dan kegiatan Unitas SI sambil menunggu pengumuman jadwal dan persyaratan pendaftaran.',
+        'status' => 'Pendaftaran belum dibuka',
     ]);
 });
 
 Route::get('/shop', function () {
     return view('pages.coming-soon', [
         'title' => 'Sisformerch',
-        'subtitle' => 'Official Merchandise resmi Unitas Sistem Informasi sedang dalam tahap persiapan katalog.'
+        'subtitle' => 'Informasi produk dan cara pemesanan merchandise Unitas SI akan tersedia di halaman ini.',
+        'status' => 'Katalog sedang disiapkan',
     ]);
 });

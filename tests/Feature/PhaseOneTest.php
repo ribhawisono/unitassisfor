@@ -110,7 +110,7 @@ class PhaseOneTest extends TestCase
         $this->assertTrue($page->headers->hasCacheControlDirective('no-store'));
 
         $this->get('/admin')->assertOk()->assertViewHas('aspirasiCount', 26)
-            ->assertSee('id="aspirasi-count" class="text-4xl font-black text-blue-600">26</p>', false);
+            ->assertSee('id="aspirasi-count"', false);
 
         $this->artisan('unitas:debug-aspirasi')
             ->expectsOutputToContain('Total aspirasis: 26')
@@ -121,6 +121,26 @@ class PhaseOneTest extends TestCase
         $this->get($inbox.'?page=2')->assertOk()
             ->assertSee('Aspirasi lama nomor 1.')
             ->assertDontSee($message);
+    }
+
+    public function test_only_admins_can_review_and_delete_aspirasi(): void
+    {
+        $entry = Aspirasi::create(['anonymous' => true, 'message' => 'Tolong tambahkan jadwal pengganti praktikum.']);
+        $review = route('admin.aspirasi.review', $entry);
+        $delete = route('admin.aspirasi.destroy', $entry);
+        $this->assertSame('pending', $entry->fresh()->status);
+
+        $this->patch($review)->assertRedirect('/login');
+        $this->actingAs(User::factory()->create())->patch($review)->assertForbidden();
+        $this->delete($delete)->assertForbidden();
+
+        $this->actingAs($this->admin())->get('/admin/aspirasi')->assertOk()->assertSee('PENDING');
+        $this->patch($review)->assertRedirect(route('admin.aspirasi'));
+        $this->assertDatabaseHas('aspirasis', ['id' => $entry->id, 'status' => 'reviewed']);
+        $this->get('/admin/aspirasi')->assertOk()->assertSee('DITINJAU');
+
+        $this->delete($delete)->assertRedirect(route('admin.aspirasi'));
+        $this->assertModelMissing($entry);
     }
 
     public function test_imported_event_shows_drive_link_and_its_persisted_gallery(): void

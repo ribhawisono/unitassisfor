@@ -10,12 +10,24 @@
         $jsonData = $data;
     }
 
-    $quickAccess = $jsonData['quick_access'] ?? [];
+    $items = collect($jsonData['quick_access'] ?? [])->keyBy('url');
+    $quickAccess = collect([
+        $items->pull('/informasi/akademis#jadwal'),
+        $items->pull('/informasi/akademis'),
+        ['title' => 'Agenda Unitas', 'description' => 'Jadwal dan dokumentasi kegiatan mahasiswa.', 'url' => '/events', 'icon' => 'calendar'],
+    ])->filter()->map(function ($item) {
+        if ($item['url'] === '/informasi/akademis') {
+            $item['title'] = 'Informasi Akademis';
+        }
+
+        return $item;
+    })->concat($items->values());
 @endphp
 
-@if(!empty($quickAccess))
-<section class="w-full max-w-[1440px] px-6 lg:px-12 py-16 mx-auto" aria-label="Akses Cepat Informasi">
-    <div class="flex overflow-x-auto pb-4 md:grid md:grid-cols-5 gap-4 scrollbar-hide snap-x snap-mandatory">
+@if($quickAccess->isNotEmpty())
+<section class="w-full max-w-[1440px] px-6 lg:px-12 py-8 md:py-12 mx-auto" aria-label="Akses Cepat Informasi">
+    <h2 class="mb-4 text-xl font-extrabold text-slate-900">Informasi Mahasiswa</h2>
+    <div class="flex overflow-x-auto pb-4 md:grid md:grid-cols-3 xl:grid-cols-6 gap-4 scrollbar-hide snap-x snap-mandatory">
         @foreach($quickAccess as $item)
             <a href="{{ url($item['url']) }}"
                class="group relative overflow-hidden snap-start shrink-0 w-[240px] md:w-auto p-6 rounded-xl bg-white border border-slate-200 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:border-[#334EAC] flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#334EAC]">
@@ -49,9 +61,9 @@
                     </div>
 
                     {{-- Title --}}
-                    <h2 class="text-sm font-semibold text-slate-900 leading-snug transition-colors group-hover:text-[#334EAC]">
+                    <h3 class="text-sm font-semibold text-slate-900 leading-snug transition-colors group-hover:text-[#334EAC]">
                         {{ $item['title'] }}
-                    </h2>
+                    </h3>
 
                     {{-- One-line Description --}}
                     <p class="text-xs text-slate-600 mt-1 line-clamp-1">
@@ -63,4 +75,3 @@
     </div>
 </section>
 @endif
-

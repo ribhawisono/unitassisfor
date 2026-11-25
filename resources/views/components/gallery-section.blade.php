@@ -53,8 +53,7 @@
                     x-transition:enter-end="transform opacity-100 scale-100"
                     class="group relative overflow-hidden rounded-2xl bg-slate-100 shadow-sm hover:shadow-lg transition-all duration-300">
                     
-                    <img 
-                        src="{{ asset($item['image']) }}" 
+                    <img loading="lazy" decoding="async" src="{{ asset($item['image']) }}"
                         alt="{{ $item['title'] }}" 
                         class="w-full h-56 md:h-64 object-cover group-hover:scale-105 transition-transform duration-500">
                     
@@ -77,7 +76,7 @@
     {{-- TOMBOL SEE MORE GALLERY --}}
     <div class="mt-12 text-center">
         <a href="{{ url('/events') }}" 
-           class="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-white border border-slate-200 text-[#334EAC] font-bold text-xs tracking-wider uppercase shadow-sm hover:shadow-md hover:bg-blue-50 transition-all duration-200">
+           class="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-white border border-slate-200 text-[#334EAC] font-bold text-xs tracking-wider uppercase shadow-sm hover:shadow-md hover:bg-[#334EAC]/10 transition-all duration-200">
             Lihat Semua Event
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />

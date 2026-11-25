@@ -1,12 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<x-admin-layout>
+    <x-slot:head>
     <title>Edit Artikel - Admin Unitas SI</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-</head>
-<body class="bg-slate-100 text-slate-800 font-sans p-10">
+    </x-slot:head>
+
     <div class="max-w-3xl mx-auto bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
         <div class="flex justify-between items-center border-b pb-4">
             <h1 class="text-xl font-black text-slate-900">Edit Artikel Resmi</h1>
@@ -37,10 +33,9 @@
                 <input type="file" name="photo_primary" accept="image/*" class="w-full bg-slate-50 border rounded-xl p-2 text-xs">
             </div>
 
-            <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs">
+            <button type="submit" class="w-full py-3 bg-[#334EAC] hover:bg-[#334EAC] text-white font-bold rounded-xl text-xs">
                 Simpan Perubahan Artikel &rarr;
             </button>
         </form>
     </div>
-</body>
-</html>
+</x-admin-layout>

@@ -40,30 +40,22 @@
     }
     $indexStatis = array_merge($indexStatis, array_values($jadwalGrup));
 @endphp
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+<x-site-layout body-class="w-full min-h-screen bg-white text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
+    <x-slot:head>
     <meta name="description" content="Pusat Informasi Akademis, KRS, Biaya Kuliah, Ujian, dan Ensiklopedi Sistem Informasi Unindra">
 
     <title>Pusat Informasi Akademis - Unitas Sistem Informasi</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style>
-        body { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; }
+
         [x-cloak] { display: none !important; }
         .scrollbar-hide::-webkit-scrollbar { display: none; }
         .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
-</head>
-<body class="w-full min-h-screen bg-slate-50 text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
+    </x-slot:head>
+
 
     <x-navbar />
 
@@ -136,7 +128,7 @@
 
         <div class="max-w-2xl mx-auto relative z-10">
             <input type="text" x-model="search" placeholder="Cari mata kuliah, jadwal, syarat ujian, atau istilah kampus..."
-                   class="w-full bg-white border border-slate-200 rounded-full px-6 py-4 text-sm font-bold text-slate-800 focus:outline-none focus:border-[#334EAC] focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm pl-14">
+                   class="w-full bg-white border border-slate-200 rounded-full px-6 py-4 text-sm font-bold text-slate-800 focus:outline-none focus:border-[#334EAC] focus:ring-4 focus:ring-[#334EAC]/10 transition-all shadow-sm pl-14">
             <svg class="w-5 h-5 absolute left-5 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
         </div>
 
@@ -207,14 +199,14 @@
                         $totalSksSemester = collect($sem['courses'])->sum('total_sks');
                     @endphp
 
-                    <div class="relative overflow-hidden rounded-3xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/10 hover:border-[#334EAC] group flex flex-col">
+                    <div class="relative overflow-hidden rounded-3xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#334EAC]/10 hover:border-[#334EAC] group flex flex-col">
                         <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out z-20"></div>
 
                         <div class="px-7 py-5 flex items-center justify-between border-b bg-slate-50 border-slate-100 relative z-10">
                             <h3 class="text-lg font-black tracking-tight uppercase text-slate-900 group-hover:text-[#334EAC] transition-colors">
                                 Semester {{ $sem['semester'] }}
                             </h3>
-                            <span class="text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-blue-50 text-[#334EAC] border border-blue-100">
+                            <span class="text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-[#334EAC]/10 text-[#334EAC] border border-[#334EAC]/10">
                                 {{ $totalSksSemester }} Total SKS
                             </span>
                         </div>
@@ -231,13 +223,13 @@
                                 </thead>
                                 <tbody class="divide-y divide-slate-100 text-xs">
                                     @foreach ($sem['courses'] as $course)
-                                        <tr class="hover:bg-blue-50/70 transition-colors">
+                                        <tr class="hover:bg-[#334EAC]/70 transition-colors">
                                             <td class="py-3 px-3 font-mono font-bold text-slate-400">{{ $course['code'] }}</td>
                                             <td class="py-3 px-3 font-bold text-slate-800">{{ $course['name'] }}</td>
                                             <td class="py-3 px-3 text-center">
                                                 <div class="flex flex-wrap items-center justify-center gap-1">
                                                     @if ($course['teori'] > 0)
-                                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100">{{ $course['teori'] }} SKS Teori</span>
+                                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#334EAC]/10 text-[#334EAC] border border-[#334EAC]/10">{{ $course['teori'] }} SKS Teori</span>
                                                     @endif
                                                     @if ($course['praktikum'] > 0)
                                                         <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-100">{{ $course['praktikum'] }} SKS Praktikum</span>
@@ -262,7 +254,7 @@
                             <span class="text-slate-500 font-medium">Materi Perkuliahan Semester {{ $sem['semester'] }}</span>
                             @if (!empty($sem['module_path']))
                                 <a href="{{ asset('storage/' . $sem['module_path']) }}" download
-                                   class="inline-flex items-center gap-1.5 font-bold text-white bg-[#334EAC] hover:bg-blue-800 px-3.5 py-1.5 rounded-full transition-all shadow-sm">
+                                   class="inline-flex items-center gap-1.5 font-bold text-white bg-[#334EAC] hover:bg-[#334EAC] px-3.5 py-1.5 rounded-full transition-all shadow-sm">
                                     &darr; Download Modul
                                 </a>
                             @else
@@ -285,7 +277,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @if ($krsData->count() > 0)
                     @foreach ($krsData as $info)
-                        <div class="relative overflow-hidden p-6 rounded-3xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-blue-500/10 hover:border-[#334EAC] group flex flex-col justify-between cursor-pointer"
+                        <div class="relative overflow-hidden p-6 rounded-3xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#334EAC]/10 hover:border-[#334EAC] group flex flex-col justify-between cursor-pointer"
                              @click="activeModal = {{ Illuminate\Support\Js::from($info) }}">
 
                             <div class="absolute top-0 left-0 w-full h-1 bg-[#334EAC] transition-all duration-300 origin-center scale-x-75 group-hover:scale-x-100"></div>
@@ -357,13 +349,13 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @if ($ensiklopediData->count() > 0)
                     @foreach ($ensiklopediData as $info)
-                        <div class="relative overflow-hidden p-6 rounded-3xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-indigo-500/10 hover:border-indigo-600 group flex flex-col justify-between cursor-pointer"
+                        <div class="relative overflow-hidden p-6 rounded-3xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#334EAC]/10 hover:border-[#334EAC] group flex flex-col justify-between cursor-pointer"
                              @click="activeModal = {{ Illuminate\Support\Js::from($info) }}">
 
-                            <div class="absolute top-0 left-0 w-full h-1 bg-indigo-600 transition-all duration-300 origin-center scale-x-75 group-hover:scale-x-100"></div>
+                            <div class="absolute top-0 left-0 w-full h-1 bg-[#334EAC] transition-all duration-300 origin-center scale-x-75 group-hover:scale-x-100"></div>
 
                             <div class="space-y-3 pt-1">
-                                <h3 class="font-black text-slate-900 text-base leading-snug group-hover:text-indigo-600 transition-colors line-clamp-2">
+                                <h3 class="font-black text-slate-900 text-base leading-snug group-hover:text-[#334EAC] transition-colors line-clamp-2">
                                     {{ $info->title }}
                                 </h3>
                                 <p class="text-xs text-slate-500 leading-relaxed line-clamp-3">
@@ -371,7 +363,7 @@
                                 </p>
                             </div>
 
-                            <div class="pt-4 mt-5 border-t border-slate-100 flex items-center justify-between text-xs font-black text-indigo-600">
+                            <div class="pt-4 mt-5 border-t border-slate-100 flex items-center justify-between text-xs font-black text-[#334EAC]">
                                 <span>Penjelasan Istilah</span>
                                 <span class="transition-transform duration-300 group-hover:translate-x-1.5">&rarr;</span>
                             </div>
@@ -419,14 +411,14 @@
                     <div class="space-y-2 pt-2">
                         <p class="text-xs font-bold text-slate-500">Lampiran Infografis / Dokumen:</p>
                         <a :href="'/storage/' + activeModal?.image_path" target="_blank" class="block rounded-2xl overflow-hidden border border-slate-200 hover:opacity-90 transition-opacity">
-                            <img :src="'/storage/' + activeModal?.image_path" alt="Lampiran" class="w-full h-auto object-cover max-h-80">
+                            <img loading="lazy" decoding="async" :src="'/storage/' + activeModal?.image_path" alt="Lampiran" class="w-full h-auto object-cover max-h-80">
                         </a>
                     </div>
                 </template>
 
                 <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
                     <button @click="copyLink(activeModal?.id)"
-                            class="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 hover:bg-blue-100 text-[#334EAC] font-bold text-xs rounded-full transition-all cursor-pointer border border-blue-100">
+                            class="inline-flex items-center gap-2 px-4 py-2 bg-[#334EAC]/10 hover:bg-[#334EAC]/10 text-[#334EAC] font-bold text-xs rounded-full transition-all cursor-pointer border border-[#334EAC]/10">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
                         <span x-text="copied ? 'Link Berhasil Disalin! ✓' : 'Salin Link WhatsApp'"></span>
                     </button>
@@ -441,6 +433,4 @@
     </main>
 
     <x-footer />
-
-</body>
-</html>
+</x-site-layout>

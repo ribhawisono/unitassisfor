@@ -1,16 +1,12 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<x-admin-layout>
+    <x-slot:head>
     <title>Review Artikel - Admin Unitas SI</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-</head>
-<body class="bg-slate-100 text-slate-800 font-sans p-8">
+    </x-slot:head>
+
     <div class="max-w-4xl mx-auto bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
         <div class="flex justify-between items-center border-b pb-4">
             <div>
-                <span class="text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full uppercase">Review Request Blog</span>
+                <span class="text-xs font-bold text-[#334EAC] bg-[#334EAC]/10 px-3 py-1 rounded-full uppercase">Review Request Blog</span>
                 <h1 class="text-2xl font-black text-slate-900 mt-2">{{ $submission->title }}</h1>
                 <p class="text-xs text-slate-500 font-medium mt-1">Oleh: {{ $submission->author_name }} (NPM: {{ $submission->author_npm }})</p>
             </div>
@@ -55,5 +51,4 @@
             </form>
         </div>
     </div>
-</body>
-</html>
+</x-admin-layout>

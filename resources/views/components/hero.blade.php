@@ -33,9 +33,11 @@
 
         {{-- Slide foto --}}
         <template x-for="(slide, i) in slides" :key="i">
-            <div :style="`position: absolute; inset: 0; z-index: 0; transition: opacity 1000ms ease, clip-path 1000ms ease; opacity: ${index === i ? 1 : 0}; clip-path: ${index === i ? 'inset(0 0 0 0)' : (i % 2 === 0 ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)')};`">
+            <div :style="`position: absolute; inset: 0; z-index: 0; transition: ${reduce ? 'none' : 'opacity 1000ms ease, clip-path 1000ms ease'}; opacity: ${index === i ? 1 : 0}; clip-path: ${index === i ? 'inset(0 0 0 0)' : (i % 2 === 0 ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)')};`">
                 <img :src="slide.src"
                      :alt="index === i ? slide.alt : ''"
+                     :loading="i === 0 ? 'eager' : 'lazy'"
+                     :fetchpriority="i === 0 ? 'high' : 'auto'"
                      class="transition-transform duration-700 ease-out group-hover:scale-105"
                      :style="`width: 100%; height: 100%; object-fit: cover; object-position: ${slide.focus};`"
                      decoding="async">

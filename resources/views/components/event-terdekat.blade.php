@@ -40,7 +40,7 @@
 
             @if(!empty($featured['cover_image']))
             <div class="relative z-10 w-full aspect-video max-h-72 overflow-hidden bg-[#072B63]">
-                <img src="{{ $featured['cover_image'] }}"
+                <img loading="lazy" decoding="async" src="{{ $featured['cover_image'] }}"
                      alt="{{ $featured['title'] }}"
                      class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
             </div>
