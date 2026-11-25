@@ -58,8 +58,12 @@ class AspirasiController extends Controller
         return $redirect->with('success', 'Aspirasi telah tersimpan dan akan ditinjau oleh pengurus Unitas SI.');
     }
 
-    public function index()
+    public function index(): Response
     {
-        return view('admin.aspirasi.index', ['aspirasis' => Aspirasi::latest('id')->paginate(25)]);
+        // The inbox must see committed submissions even if a read replica is behind.
+        $aspirasis = Aspirasi::query()->useWritePdo()->latest('id')->paginate(25);
+
+        return response()->view('admin.aspirasi.index', ['aspirasis' => $aspirasis])
+            ->header('Cache-Control', 'private, no-store');
     }
 }

@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\AcademicModule;
 use App\Models\Article;
 use App\Models\ArticleSubmission;
+use App\Models\Aspirasi;
 use App\Models\Event;
 use App\Models\User;
 use Database\Seeders\LegacyContentSeeder;
@@ -52,6 +53,39 @@ class PhaseOneTest extends TestCase
         $this->actingAs(User::factory()->create())->get('/admin')->assertForbidden();
         $this->actingAs($this->admin())->get('/admin')->assertOk();
         $this->get('/admin/aspirasi')->assertOk();
+    }
+
+    public function test_new_public_aspirasi_is_first_in_the_authenticated_inbox(): void
+    {
+        // Fill one page so the new submission must move an older record to page two.
+        for ($index = 1; $index <= 25; $index++) {
+            Aspirasi::create(['anonymous' => true, 'message' => "Aspirasi lama nomor {$index}."]);
+        }
+
+        $inbox = '/admin/aspirasi';
+        $this->get($inbox)->assertRedirect('/login');
+        $message = 'Mohon tambahkan jadwal praktikum terbaru di halaman akademik.';
+        $submission = [
+            'anonymous' => '0',
+            'name' => 'Nadia Putri',
+            'npm' => '202433501234',
+            'message' => $message,
+        ];
+
+        $this->post('/kontak/aspirasi', $submission)
+            ->assertRedirect('/kontak/aspirasi')
+            ->assertSessionHas('success');
+        $this->assertDatabaseHas('aspirasis', $submission);
+
+        $page = $this->actingAs($this->admin())->get($inbox)
+            ->assertOk()
+            ->assertSeeInOrder(['Nadia Putri', '202433501234', $message, 'Aspirasi lama nomor 25.'])
+            ->assertDontSee('Aspirasi lama nomor 1.');
+        $this->assertTrue($page->headers->hasCacheControlDirective('no-store'));
+
+        $this->get($inbox.'?page=2')->assertOk()
+            ->assertSee('Aspirasi lama nomor 1.')
+            ->assertDontSee($message);
     }
 
     public function test_imported_event_shows_drive_link_and_its_persisted_gallery(): void
