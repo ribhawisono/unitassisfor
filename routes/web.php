@@ -153,12 +153,7 @@ Route::prefix('events')->group(function () {
 // -------------------------------------------------------------
 Route::prefix('kontak')->group(function () {
 
-    Route::get('/', function () {
-        $kontakPath = base_path('data/kontak.json');
-        $kontakData = file_exists($kontakPath) ? json_decode(file_get_contents($kontakPath), true) : [];
-
-        return view('pages.kontak.index', compact('kontakData'));
-    });
+    Route::view('/', 'pages.kontak.index');
 
     Route::get('/aspirasi', [AspirasiController::class, 'create'])->name('aspirasi.create');
     Route::post('/aspirasi', [AspirasiController::class, 'store'])->middleware('throttle:5,1')->name('aspirasi.store');
@@ -173,46 +168,18 @@ Route::prefix('kontak')->group(function () {
 // -------------------------------------------------------------
 Route::prefix('blog')->group(function () {
 
-    Route::get('/', function () {
-        $dbArticles = \App\Models\Article::latest()->get()->map(function ($item) {
-            $wordCount = str_word_count(strip_tags($item->content));
-            $readTime = max(1, ceil($wordCount / 200)) . ' min read';
-
-            return [
-                'id'          => 'db-' . $item->id,
-                'slug'        => $item->slug,
-                'title'       => $item->title,
-                'category'    => 'Mahasiswa',
-                'author'      => $item->author_name,
-                'date_label'  => $item->created_at->format('d M Y'),
-                'read_time'   => $readTime,
-                'thumbnail'   => Str::startsWith($item->photo_primary, 'images/') ? asset($item->photo_primary) : asset('storage/' . $item->photo_primary),
-                'excerpt'     => $item->excerpt,
-                'content'     => $item->content,
-            ];
-        });
-
-        $blogPath = base_path('data/blog.json');
-        $jsonArticles = file_exists($blogPath) ? json_decode(file_get_contents($blogPath), true) : [];
-
-        $posts = collect($dbArticles)->concat($jsonArticles);
-
-        return view('pages.blog.index', compact('posts'));
-    });
+    Route::get('/', [\App\Http\Controllers\BlogController::class, 'index'])->name('blog.index');
 
     Route::get('/{slug}', function ($slug) {
         $dbPost = \App\Models\Article::where('slug', $slug)->first();
 
         if ($dbPost) {
-            $wordCount = str_word_count(strip_tags($dbPost->content));
-            $readTime = max(1, ceil($wordCount / 200)) . ' min read';
-
             $post = [
                 'title'       => $dbPost->title,
                 'category'    => 'Mahasiswa',
                 'author'      => $dbPost->author_name,
                 'date_label'  => $dbPost->created_at->format('d M Y'),
-                'read_time'   => $readTime,
+                'read_time'   => $dbPost->reading_minutes.' min read',
                 'thumbnail'   => Str::startsWith($dbPost->photo_primary, 'images/') ? asset($dbPost->photo_primary) : asset('storage/' . $dbPost->photo_primary),
                 'content'     => $dbPost->content,
                 'photos'      => collect([$dbPost->photo_secondary, $dbPost->photo_extra])
@@ -260,6 +227,7 @@ Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function
     // Kurasi Artikel Request Mahasiswa
     Route::get('/submissions', [AdminController::class, 'submissions'])->name('admin.submissions');
     Route::get('/submissions/{id}', [AdminController::class, 'showSubmission'])->name('admin.submissions.show');
+    Route::get('/submissions/{submission}/photos/{field}', [AdminController::class, 'submissionPhoto'])->name('admin.submissions.photo');
     Route::post('/submissions/{id}/approve', [AdminController::class, 'approveSubmission'])->name('admin.submissions.approve');
     Route::post('/submissions/{id}/reject', [AdminController::class, 'rejectSubmission'])->name('admin.submissions.reject');
 

@@ -8,7 +8,7 @@
 
                 <!-- Filter Tab Periode -->
                 <form action="{{ route('admin.members') }}" method="GET" class="flex items-center gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-xs">
-                    <span class="text-xs font-extrabold text-slate-400 uppercase px-2">Filter Periode:</span>
+                    <span class="text-xs font-extrabold text-slate-600 uppercase px-2">Filter Periode:</span>
                     <select name="period_id" onchange="this.form.submit()" class="bg-slate-50 border border-slate-200 text-xs font-bold text-[#334EAC] rounded-xl px-3 py-1.5 focus:outline-none cursor-pointer">
                         @foreach($periods as $p)
                             <option value="{{ $p->id }}" {{ $selectedPeriodId == $p->id ? 'selected' : '' }}>
@@ -19,34 +19,28 @@
                 </form>
             </div>
 
-            @if(session('success'))
-                <div class="p-4 bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold rounded-xl">
-                    {{ session('success') }}
-                </div>
-            @endif
-
             <!-- Form Tambah Pengurus Baru -->
             <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                 <h2 class="text-base font-extrabold text-slate-800">Tambah Pengurus Baru</h2>
                 
-                <form action="{{ route('admin.members.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+                <form action="{{ route('admin.members.store') }}" method="POST" enctype="multipart/form-data" x-data="{ period: @js((string) old('period_id', $selectedPeriodId)) }" class="space-y-4">
                     @csrf
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Nama Lengkap *</label>
-                            <input type="text" name="name" required placeholder="Contoh: Lorenzo Calvin" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
+                            <input type="text" name="name" value="{{ old('name') }}" required placeholder="Contoh: Lorenzo Calvin" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
                         </div>
 
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Jabatan / Role *</label>
-                            <input type="text" name="role" required placeholder="Contoh: Anggota PSDM" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
+                            <input type="text" name="role" value="{{ old('role') }}" required placeholder="Contoh: Anggota PSDM" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Periode *</label>
-                            <select name="period_id" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
+                            <select name="period_id" x-model="period" @change="$refs.division.value = ''" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
                                 @foreach($periods as $p)
                                     <option value="{{ $p->id }}" {{ $selectedPeriodId == $p->id ? 'selected' : '' }}>{{ $p->label }}</option>
                                 @endforeach
@@ -55,9 +49,10 @@
 
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Divisi *</label>
-                            <select name="division_id" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
-                                @foreach($divisions as $d)
-                                    <option value="{{ $d->id }}">{{ $d->name }}</option>
+                            <select name="division_id" x-ref="division" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
+                                <option value="">Pilih divisi</option>
+                            @foreach($divisions as $d)
+                                    <option value="{{ $d->id }}" :disabled="!@js($d->periods->modelKeys()).includes(Number(period))" :hidden="!@js($d->periods->modelKeys()).includes(Number(period))" @selected(old('division_id', '') == $d->id)>{{ $d->name }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -77,7 +72,7 @@
 
                     <div class="space-y-1">
                         <label class="text-xs font-bold text-slate-700">Tupoksi (Pisahkan dengan koma)</label>
-                        <input type="text" name="tupoksi" placeholder="Contoh: Mengelola event, Melakukan rekrutmen" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
+                        <input type="text" name="tupoksi" value="{{ is_string(old('tupoksi')) ? old('tupoksi') : '' }}" placeholder="Contoh: Mengelola event, Melakukan rekrutmen" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
                     </div>
 
                     <button type="submit" class="px-6 py-2.5 bg-[#334EAC] hover:bg-[#334EAC] text-white font-bold rounded-xl text-xs transition-all">
@@ -87,7 +82,7 @@
             </div>
 
             <!-- Tabel Daftar Pengurus -->
-            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-xs" tabindex="0" aria-label="Tabel members">
                 <div class="p-4 bg-slate-50 border-b border-slate-200 font-extrabold text-xs text-slate-600">
                     Menampilkan Pengurus: <span class="text-[#334EAC]">{{ $periods->firstWhere('id', $selectedPeriodId)?->label }}</span> (Total: {{ $members->count() }} orang)
                 </div>
@@ -112,7 +107,7 @@
                                 <td class="p-4 font-bold text-slate-900">{{ $m->name }}</td>
                                 <td class="p-4">
                                     <span class="font-bold text-slate-800">{{ $m->role }}</span><br>
-                                    <span class="text-slate-400">{{ $m->division?->name }}</span>
+                                    <span class="text-slate-600">{{ $m->division?->name }}</span>
                                 </td>
                                 <td class="p-4 font-semibold text-slate-600">{{ $m->period?->label }}</td>
                                 <td class="p-4 text-right space-x-2">
@@ -126,7 +121,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="p-8 text-center text-slate-400 font-medium">Belum ada pengurus di periode ini.</td>
+                                <td colspan="5" class="p-8 text-center text-slate-600 font-medium">Belum ada pengurus di periode ini.</td>
                             </tr>
                         @endforelse
                     </tbody>

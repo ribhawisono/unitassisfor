@@ -6,10 +6,6 @@
         <p class="mt-2 text-sm text-slate-600">Baca kiriman mahasiswa dan tandai pesan yang telah ditinjau.</p>
     </div>
 
-    @if (session('success'))
-        <p role="status" class="rounded-xl border border-[#334EAC]/20 bg-white p-4 font-semibold text-[#334EAC]">{{ session('success') }}</p>
-    @endif
-
     <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white" tabindex="0" aria-label="Tabel aspirasi">
         <table class="w-full min-w-[44rem] text-left text-sm">
             <thead class="border-b border-slate-200 bg-slate-50 text-slate-700">

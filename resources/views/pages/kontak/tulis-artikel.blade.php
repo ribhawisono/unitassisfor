@@ -43,46 +43,46 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="space-y-1.5">
-                        <label class="text-xs font-bold text-slate-700">Nama Penulis *</label>
-                        <input type="text" name="author_name" value="{{ old('author_name') }}" required placeholder="Nama lengkap kamu" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#334EAC]">
+                        <label for="author_name" class="text-xs font-bold text-slate-700">Nama Penulis *</label>
+                        <input type="text" id="author_name" name="author_name" value="{{ old('author_name') }}" required placeholder="Nama lengkap kamu" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#334EAC]">
                     </div>
 
                     <div class="space-y-1.5">
-                        <label class="text-xs font-bold text-slate-700">NPM SI Unindra *</label>
-                        <input type="text" name="author_npm" value="{{ old('author_npm') }}" required placeholder="Contoh: 202433500123" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#334EAC]">
+                        <label for="author_npm" class="text-xs font-bold text-slate-700">NPM SI Unindra *</label>
+                        <input type="text" id="author_npm" name="author_npm" value="{{ old('author_npm') }}" required placeholder="Contoh: 202433500123" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#334EAC]">
                     </div>
                 </div>
 
                 <div class="space-y-1.5">
-                    <label class="text-xs font-bold text-slate-700">Judul Artikel *</label>
-                    <input type="text" name="title" value="{{ old('title') }}" required placeholder="Contoh: Mengembangkan Sistem Informasi Modern" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#334EAC]">
+                    <label for="title" class="text-xs font-bold text-slate-700">Judul Artikel *</label>
+                    <input type="text" id="title" name="title" value="{{ old('title') }}" required placeholder="Contoh: Mengembangkan Sistem Informasi Modern" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#334EAC]">
                 </div>
 
                 <div class="space-y-1.5">
-                    <label class="text-xs font-bold text-slate-700">Ringkasan Singkat (Excerpt)</label>
-                    <input type="text" name="excerpt" value="{{ old('excerpt') }}" placeholder="Ringkasan 1-2 kalimat untuk preview card..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#334EAC]">
+                    <label for="excerpt" class="text-xs font-bold text-slate-700">Ringkasan Singkat (Excerpt)</label>
+                    <input type="text" id="excerpt" name="excerpt" value="{{ old('excerpt') }}" placeholder="Ringkasan 1-2 kalimat untuk preview card..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#334EAC]">
                 </div>
 
                 <div class="space-y-1.5">
-                    <label class="text-xs font-bold text-slate-700">Isi Artikel / Draf Tulisan *</label>
-                    <textarea name="content" rows="10" required placeholder="Tuliskan artikel lengkapmu di sini..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#334EAC]">{{ old('content') }}</textarea>
+                    <label for="content" class="text-xs font-bold text-slate-700">Isi Artikel / Draf Tulisan *</label>
+                    <textarea id="content" name="content" rows="10" required placeholder="Tuliskan artikel lengkapmu di sini..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#334EAC]">{{ old('content') }}</textarea>
                 </div>
 
                 <!-- 3 Slot Upload Gambar -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 border-t border-slate-100 pt-6">
                     <div class="space-y-1.5">
-                        <label class="text-xs font-bold text-slate-700">Foto Utama (Header) *</label>
-                        <input type="file" name="photo_primary" required accept="image/*" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium text-slate-700 focus:outline-none">
+                        <label for="photo_primary" class="text-xs font-bold text-slate-700">Foto Utama (Header) *</label>
+                        <input type="file" id="photo_primary" name="photo_primary" required accept="image/*" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium text-slate-700 focus:outline-none">
                     </div>
 
                     <div class="space-y-1.5">
-                        <label class="text-xs font-bold text-slate-700">Foto Tengah (Opsional)</label>
-                        <input type="file" name="photo_secondary" accept="image/*" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium text-slate-700 focus:outline-none">
+                        <label for="photo_secondary" class="text-xs font-bold text-slate-700">Foto Tengah (Opsional)</label>
+                        <input type="file" id="photo_secondary" name="photo_secondary" accept="image/*" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium text-slate-700 focus:outline-none">
                     </div>
 
                     <div class="space-y-1.5">
-                        <label class="text-xs font-bold text-slate-700">Foto Tambahan (Opsional)</label>
-                        <input type="file" name="photo_extra" accept="image/*" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium text-slate-700 focus:outline-none">
+                        <label for="photo_extra" class="text-xs font-bold text-slate-700">Foto Tambahan (Opsional)</label>
+                        <input type="file" id="photo_extra" name="photo_extra" accept="image/*" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium text-slate-700 focus:outline-none">
                     </div>
                 </div>
 

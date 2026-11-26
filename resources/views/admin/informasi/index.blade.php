@@ -5,20 +5,6 @@
 
             <h1 class="text-3xl font-black text-slate-900">Kelola Information Corner</h1>
 
-            @if(session('success'))
-                <div class="p-4 bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold rounded-xl">
-                    {{ session('success') }}
-                </div>
-            @endif
-
-            @if(isset($errors) && $errors->any())
-                <div class="p-4 bg-rose-100 border border-rose-300 text-rose-800 text-xs font-bold rounded-xl space-y-1">
-                    @foreach ($errors->all() as $error)
-                        <p>&bull; {{ $error }}</p>
-                    @endforeach
-                </div>
-            @endif
-
             <!-- Form Tambah Informasi -->
             <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                 <h2 class="text-base font-extrabold text-slate-800">Tambah Informasi Baru</h2>
@@ -28,27 +14,27 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Judul Informasi *</label>
-                            <input type="text" name="title" required placeholder="Contoh: Jadwal Praktikum Lab Pemrograman Web" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
+                            <input type="text" name="title" value="{{ old('title') }}" required placeholder="Contoh: Jadwal Praktikum Lab Pemrograman Web" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
                         </div>
 
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Kategori *</label>
                             <select name="category" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
-                                <option value="Panduan KRS & Praktikum">Panduan KRS & Praktikum</option>
-                                <option value="Biaya & Syarat Ujian">Biaya & Syarat Ujian</option>
-                                <option value="Ensiklopedi Sisfor">Ensiklopedi Sisfor</option>
+                                <option value="Panduan KRS & Praktikum" @selected(old('category') === 'Panduan KRS & Praktikum')>Panduan KRS & Praktikum</option>
+                                <option value="Biaya & Syarat Ujian" @selected(old('category') === 'Biaya & Syarat Ujian')>Biaya & Syarat Ujian</option>
+                                <option value="Ensiklopedi Sisfor" @selected(old('category') === 'Ensiklopedi Sisfor')>Ensiklopedi Sisfor</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="space-y-1">
                         <label class="text-xs font-bold text-slate-700">Ringkasan Singkat (Excerpt) *</label>
-                        <input type="text" name="excerpt" required placeholder="Ringkasan singkat untuk kartu preview..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
+                        <input type="text" name="excerpt" value="{{ old('excerpt') }}" required placeholder="Ringkasan singkat untuk kartu preview..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
                     </div>
 
                     <div class="space-y-1">
                         <label class="text-xs font-bold text-slate-700">Deskripsi Lengkap (Content) (Opsional)</label>
-                        <textarea name="content" rows="4" placeholder="Penjelasan detail informasi, instruksi lab, atau panduan..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs font-medium"></textarea>
+                        <textarea name="content" rows="4" placeholder="Penjelasan detail informasi, instruksi lab, atau panduan..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs font-medium">{{ old('content') }}</textarea>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
@@ -58,7 +44,8 @@
                         </div>
 
                         <div class="pt-4 flex items-center space-x-3">
-                            <input type="checkbox" id="is_active" name="is_active" value="1" checked class="w-4 h-4 text-[#334EAC] rounded border-slate-300 focus:ring-[#334EAC]">
+                            <input type="hidden" name="is_active" value="0">
+                            <input type="checkbox" id="is_active" name="is_active" value="1" @checked(old('is_active', true)) class="w-4 h-4 text-[#334EAC] rounded border-slate-300 focus:ring-[#334EAC]">
                             <label for="is_active" class="text-xs font-bold text-slate-700 cursor-pointer">
                                 Tampilkan di Homepage (Status Aktif)
                             </label>
@@ -72,7 +59,7 @@
             </div>
 
             <!-- Tabel Daftar Informasi -->
-            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-xs" tabindex="0" aria-label="Tabel informasi">
                 <table class="w-full text-left text-xs">
                     <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase">
                         <tr>
@@ -113,7 +100,7 @@
                                             <span>Lihat File</span>
                                         </a>
                                     @else
-                                        <span class="text-slate-400 italic text-[11px]">-</span>
+                                        <span class="text-slate-600 italic text-[11px]">-</span>
                                     @endif
                                 </td>
                                 <td class="p-4 text-right space-x-2 whitespace-nowrap">
@@ -131,7 +118,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="p-8 text-center text-slate-400 font-medium">Belum ada data informasi.</td>
+                                <td colspan="5" class="p-8 text-center text-slate-600 font-medium">Belum ada data informasi.</td>
                             </tr>
                         @endforelse
                     </tbody>

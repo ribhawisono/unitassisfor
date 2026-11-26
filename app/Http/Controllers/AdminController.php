@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Support\ArticleHtml;
+use App\Support\ArticleMedia;
+use App\Support\AdminMedia;
+use Illuminate\Validation\Rule;
 use App\Support\PublicSlug;
 use App\Models\ArticleSubmission;
 use App\Models\Article;
@@ -55,33 +58,69 @@ class AdminController extends Controller
         return view('admin.submissions.show', compact('submission'));
     }
 
+    public function submissionPhoto(ArticleSubmission $submission, string $field)
+    {
+        abort_unless(in_array($field, ArticleMedia::FIELDS, true) && $submission->status !== 'rejected', 404);
+        $path = $submission->$field;
+        abort_unless($path, 404);
+        $disk = Storage::disk(str_starts_with($path, 'pending/') ? 'local' : 'public');
+        abort_unless($disk->exists($path), 404);
+
+        return $disk->response($path, null, ['Cache-Control' => 'private, no-store'], 'inline');
+    }
+
     public function approveSubmission($id)
     {
-        DB::transaction(function () use ($id) {
-            // Claim the pending record atomically before creating its public article.
-            $submission = $this->transitionSubmission($id, 'approved');
-            $content = ArticleHtml::sanitize($submission->content);
-
-            Article::create([
-                'article_submission_id' => $submission->id,
-                'title' => $submission->title,
-                'slug' => PublicSlug::unique($submission->title, Article::query(), 'blog', 'artikel'),
-                'excerpt' => $submission->excerpt ?? Str::limit(strip_tags($content), 120),
-                'content' => $content,
-                'author_name' => $submission->author_name,
-                'author_npm' => $submission->author_npm,
-                'photo_primary' => $submission->photo_primary,
-                'photo_secondary' => $submission->photo_secondary,
-                'photo_extra' => $submission->photo_extra,
-            ]);
-        }, 3);
+        $published = [];
+        try {
+            DB::transaction(function () use ($id, &$published) {
+                $submission = $this->transitionSubmission($id, 'approved');
+                $content = ArticleHtml::validated($submission->content);
+                foreach (ArticleMedia::FIELDS as $field) {
+                    $path = $submission->$field;
+                    // Existing submissions already reference public files. New drafts use pending/.
+                    if (! $path || ! str_starts_with($path, 'pending/')) {
+                        continue;
+                    }
+                    $copy = $published[$path] ??= 'submissions/'.Str::uuid().'.'.pathinfo($path, PATHINFO_EXTENSION);
+                    $bytes = Storage::disk('local')->get($path);
+                    if ($bytes === null || ! Storage::disk('public')->put($copy, $bytes)) {
+                        throw ValidationException::withMessages([$field => 'Foto belum dapat diterbitkan. Coba kembali.']);
+                    }
+                    $submission->$field = $copy;
+                }
+                if (! $submission->save()) {
+                    throw new RuntimeException('Penyimpanan foto artikel dibatalkan.');
+                }
+                $article = new Article($submission->only(['title', 'author_name', 'author_npm', ...ArticleMedia::FIELDS]));
+                $article->article_submission_id = $submission->id;
+                $article->content = $content;
+                $article->excerpt = $submission->excerpt ?? Str::limit(strip_tags($content), 120);
+                PublicSlug::unique($article->title, Article::query(), 'blog', 'artikel', $article);
+            }, 5);
+        } catch (Throwable $error) {
+            foreach ($published as $path) {
+                ArticleMedia::remove('public', $path);
+            }
+            throw $error;
+        }
+        foreach (array_keys($published) as $path) {
+            ArticleMedia::remove('local', $path);
+        }
 
         return redirect()->route('admin.submissions')->with('success', 'Artikel berhasil disetujui dan terbit di Blog!');
     }
 
     public function rejectSubmission($id)
     {
-        $this->transitionSubmission($id, 'rejected');
+        $submission = DB::transaction(fn () => $this->transitionSubmission($id, 'rejected'));
+        foreach (array_filter($submission->only(ArticleMedia::FIELDS)) as $path) {
+            if (str_starts_with($path, 'pending/')) {
+                ArticleMedia::remove('local', $path);
+            } elseif (str_starts_with($path, 'submissions/') && ! ArticleMedia::publicPhotoInUse($path)) {
+                ArticleMedia::remove('public', $path);
+            }
+        }
 
         return redirect()->back()->with('success', 'Artikel ditolak.');
     }
@@ -111,7 +150,7 @@ class AdminController extends Controller
 
     public function storeArticle(Request $request)
     {
-        $request->validate([
+        $data = $request->validate([
             'title'         => 'required|string|max:255',
             'content'       => 'required|string|max:50000',
             'excerpt'       => 'nullable|string|max:500',
@@ -121,21 +160,10 @@ class AdminController extends Controller
             'photo_extra' => Event::IMAGE_RULE,
         ]);
 
-        $photoPrimary = $request->file('photo_primary')->store('articles', 'public');
-        $photoSecondary = $request->hasFile('photo_secondary') ? $request->file('photo_secondary')->store('articles', 'public') : null;
-        $photoExtra = $request->hasFile('photo_extra') ? $request->file('photo_extra')->store('articles', 'public') : null;
-
-        Article::create([
-            'title'           => $request->title,
-            'slug'            => PublicSlug::unique($request->title, Article::query(), 'blog', 'artikel'),
-            'excerpt'         => $request->excerpt ?? Str::limit(strip_tags($request->content), 120),
-            'content'         => ArticleHtml::sanitize($request->content),
-            'author_name'     => $request->author_name,
-            'author_npm'      => 'ADMIN-UNITAS',
-            'photo_primary'   => $photoPrimary,
-            'photo_secondary' => $photoSecondary,
-            'photo_extra'     => $photoExtra,
-        ]);
+        $data['content'] = ArticleHtml::validated($data['content']);
+        $data['excerpt'] = $data['excerpt'] ?? Str::limit(strip_tags($data['content']), 120);
+        $data['author_npm'] = 'ADMIN-UNITAS';
+        AdminMedia::save(new Article, $data, $request, ArticleMedia::FIELDS, 'articles');
 
         return redirect()->route('admin.articles')->with('success', 'Artikel resmi berhasil diterbitkan!');
     }
@@ -150,7 +178,7 @@ class AdminController extends Controller
     {
         $article = Article::findOrFail($id);
 
-        $request->validate([
+        $data = $request->validate([
             'title'         => 'required|string|max:255',
             'content'       => 'required|string|max:50000',
             'excerpt'       => 'nullable|string|max:500',
@@ -158,23 +186,16 @@ class AdminController extends Controller
             'photo_primary' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
-        if ($request->hasFile('photo_primary')) {
-            $article->photo_primary = $request->file('photo_primary')->store('articles', 'public');
-        }
-
-        $article->update([
-            'title'       => $request->title,
-            'excerpt'     => $request->excerpt ?? Str::limit(strip_tags($request->content), 120),
-            'content'     => ArticleHtml::sanitize($request->content),
-            'author_name' => $request->author_name,
-        ]);
+        $data['content'] = ArticleHtml::validated($data['content']);
+        $data['excerpt'] = $data['excerpt'] ?? Str::limit(strip_tags($data['content']), 120);
+        AdminMedia::save($article, $data, $request, ['photo_primary'], 'articles');
 
         return redirect()->route('admin.articles')->with('success', 'Artikel berhasil diperbarui!');
     }
 
     public function destroyArticle($id)
     {
-        Article::findOrFail($id)->delete();
+        AdminMedia::destroy(Article::findOrFail($id), ArticleMedia::FIELDS);
         return redirect()->back()->with('success', 'Artikel berhasil dihapus.');
     }
 
@@ -184,7 +205,7 @@ class AdminController extends Controller
     public function members(Request $request)
     {
         $periods = Period::all();
-        $divisions = Division::all();
+        $divisions = Division::with('periods:id')->get();
 
         $activePeriod = Period::where('is_active', true)->first();
         $selectedPeriodId = $request->get('period_id', $activePeriod?->id ?? $periods->first()?->id);
@@ -200,33 +221,18 @@ class AdminController extends Controller
 
     public function storeMember(Request $request)
     {
-        $request->validate([
+        $data = $request->validate([
             'name'            => 'required|string|max:255',
             'role'            => 'required|string|max:255',
             'period_id'       => 'required|exists:periods,id',
-            'division_id'     => 'required|exists:divisions,id',
+            'division_id'     => ['required', 'integer', Rule::exists('division_period', 'division_id')->where('period_id', $request->integer('period_id'))],
+            'tupoksi'         => 'nullable|string|max:5000',
             'photo_primary'   => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
             'photo_secondary' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
-        $photoPrimary = $request->file('photo_primary')->store('members', 'public');
-        $photoSecondary = $request->hasFile('photo_secondary') 
-            ? $request->file('photo_secondary')->store('members', 'public') 
-            : null;
-
-        $tupoksiArray = $request->tupoksi 
-            ? array_values(array_filter(array_map('trim', explode(',', $request->tupoksi)))) 
-            : [];
-
-        Member::create([
-            'period_id'       => $request->period_id,
-            'division_id'     => $request->division_id,
-            'role'            => $request->role,
-            'name'            => $request->name,
-            'photo_primary'   => $photoPrimary,
-            'photo_secondary' => $photoSecondary,
-            'tupoksi'         => $tupoksiArray,
-        ]);
+        $data['tupoksi'] = array_values(array_filter(array_map('trim', explode(',', $data['tupoksi'] ?? ''))));
+        AdminMedia::save(new Member, $data, $request, ['photo_primary', 'photo_secondary'], 'members');
 
         return redirect()->back()->with('success', 'Pengurus berhasil ditambahkan!');
     }
@@ -235,7 +241,7 @@ class AdminController extends Controller
     {
         $member = Member::findOrFail($id);
         $periods = Period::all();
-        $divisions = Division::all();
+        $divisions = Division::with('periods:id')->get();
 
         return view('admin.members.edit', compact('member', 'periods', 'divisions'));
     }
@@ -244,41 +250,25 @@ class AdminController extends Controller
     {
         $member = Member::findOrFail($id);
 
-        $request->validate([
+        $data = $request->validate([
             'name'            => 'required|string|max:255',
             'role'            => 'required|string|max:255',
             'period_id'       => 'required|exists:periods,id',
-            'division_id'     => 'required|exists:divisions,id',
+            'division_id'     => ['required', 'integer', Rule::exists('division_period', 'division_id')->where('period_id', $request->integer('period_id'))],
+            'tupoksi'         => 'nullable|string|max:5000',
             'photo_primary'   => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'photo_secondary' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
-        if ($request->hasFile('photo_primary')) {
-            $member->photo_primary = $request->file('photo_primary')->store('members', 'public');
-        }
-
-        if ($request->hasFile('photo_secondary')) {
-            $member->photo_secondary = $request->file('photo_secondary')->store('members', 'public');
-        }
-
-        $tupoksiArray = $request->tupoksi 
-            ? array_values(array_filter(array_map('trim', explode(',', $request->tupoksi)))) 
-            : [];
-
-        $member->update([
-            'period_id'   => $request->period_id,
-            'division_id' => $request->division_id,
-            'role'        => $request->role,
-            'name'        => $request->name,
-            'tupoksi'     => $tupoksiArray,
-        ]);
+        $data['tupoksi'] = array_values(array_filter(array_map('trim', explode(',', $data['tupoksi'] ?? ''))));
+        AdminMedia::save($member, $data, $request, ['photo_primary', 'photo_secondary'], 'members');
 
         return redirect()->route('admin.members', ['period_id' => $request->period_id])->with('success', 'Data pengurus berhasil diubah!');
     }
 
     public function destroyMember($id)
     {
-        Member::findOrFail($id)->delete();
+        AdminMedia::destroy(Member::findOrFail($id), ['photo_primary', 'photo_secondary']);
         return redirect()->back()->with('success', 'Pengurus berhasil dihapus.');
     }
 
@@ -296,8 +286,7 @@ class AdminController extends Controller
     {
         $event = new Event;
         $data = $this->validateEvent($request);
-        $data['slug'] = PublicSlug::unique($data['title'], Event::withTrashed(), 'events', 'event');
-        $this->saveEvent($event, $request, $data);
+        AdminMedia::save($event, $data, $request, ['cover_image'], 'events');
 
         return redirect()->back()->with('success', 'Event baru berhasil ditambahkan!');
     }
@@ -312,7 +301,7 @@ class AdminController extends Controller
     public function updateEvent(Request $request, $id)
     {
         $event = Event::findOrFail($id);
-        $this->saveEvent($event, $request, $this->validateEvent($request));
+        AdminMedia::save($event, $this->validateEvent($request), $request, ['cover_image'], 'events');
 
         return redirect()->route('admin.events')->with('success', 'Data event berhasil diperbarui!');
     }
@@ -342,31 +331,6 @@ class AdminController extends Controller
         ]);
     }
 
-    private function saveEvent(Event $event, Request $request, array $data): void
-    {
-        unset($data['cover_image']);
-        $path = null;
-
-        if ($request->hasFile('cover_image')) {
-            $path = $request->file('cover_image')->store('events', 'public');
-            if (! $path) {
-                throw ValidationException::withMessages(['cover_image' => 'Sampul gagal disimpan. Coba lagi.']);
-            }
-            $data['cover_image'] = 'storage/'.$path;
-        }
-
-        try {
-            if (! $event->fill($data)->saveOrFail()) {
-                throw new RuntimeException('Penyimpanan event dibatalkan.');
-            }
-        } catch (Throwable $error) {
-            if ($path) {
-                $this->deletePublicFile($path);
-            }
-            throw $error;
-        }
-    }
-
     // -------------------------------------------------------------
     // MODUL 5: MANAJEMEN INFORMASI (FULL CRUD)
     // -------------------------------------------------------------
@@ -378,7 +342,7 @@ class AdminController extends Controller
 
     public function storeInformasi(Request $request)
     {
-        $request->validate([
+        $data = $request->validate([
             'title'      => 'required|string|max:255',
             'category'   => 'required|string|max:255',
             'excerpt'    => 'required|string',
@@ -386,19 +350,8 @@ class AdminController extends Controller
             'image_path' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
-        $imagePath = null;
-        if ($request->hasFile('image_path')) {
-            $imagePath = $request->file('image_path')->store('informasi', 'public');
-        }
-
-        Information::create([
-            'title'      => $request->title,
-            'category'   => $request->category,
-            'excerpt'    => $request->excerpt,
-            'content'    => $request->content,
-            'image_path' => $imagePath,
-            'is_active'  => $request->has('is_active') ? $request->boolean('is_active') : true,
-        ]);
+        $data['is_active'] = $request->boolean('is_active');
+        AdminMedia::save(new Information, $data, $request, ['image_path'], 'informasi');
 
         return redirect()->back()->with('success', 'Informasi baru berhasil ditambahkan!');
     }
@@ -413,7 +366,7 @@ class AdminController extends Controller
     {
         $info = Information::findOrFail($id);
 
-        $request->validate([
+        $data = $request->validate([
             'title'      => 'required|string|max:255',
             'category'   => 'required|string|max:255',
             'excerpt'    => 'required|string',
@@ -421,34 +374,15 @@ class AdminController extends Controller
             'image_path' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
-        if ($request->hasFile('image_path')) {
-            if ($info->image_path && Storage::disk('public')->exists($info->image_path)) {
-                Storage::disk('public')->delete($info->image_path);
-            }
-            $info->image_path = $request->file('image_path')->store('informasi', 'public');
-        }
-
-        $info->update([
-            'title'      => $request->title,
-            'category'   => $request->category,
-            'excerpt'    => $request->excerpt,
-            'content'    => $request->content,
-            'image_path' => $info->image_path,
-            'is_active'  => $request->boolean('is_active'),
-        ]);
+        $data['is_active'] = $request->boolean('is_active');
+        AdminMedia::save($info, $data, $request, ['image_path'], 'informasi');
 
         return redirect()->route('admin.informasi')->with('success', 'Data informasi berhasil diperbarui!');
     }
 
     public function destroyInformasi($id)
     {
-        $info = Information::findOrFail($id);
-
-        if ($info->image_path && Storage::disk('public')->exists($info->image_path)) {
-            Storage::disk('public')->delete($info->image_path);
-        }
-
-        $info->delete();
+        AdminMedia::destroy(Information::findOrFail($id), ['image_path']);
 
         return redirect()->back()->with('success', 'Informasi berhasil dihapus!');
     }

@@ -12,6 +12,17 @@ class ArticleHtml
 {
     private const TAGS = ['p', 'br', 'strong', 'em', 'ul', 'ol', 'li', 'h2', 'h3', 'blockquote'];
 
+    public static function validated(string $content): string
+    {
+        $html = self::sanitize($content);
+        $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        if (! preg_match('/[^\s\p{Z}\p{Cf}]/u', $text)) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['content' => 'Isi artikel harus memuat teks yang dapat dibaca.']);
+        }
+
+        return $html;
+    }
+
     public static function sanitize(string $content): string
     {
         if (strip_tags($content) === $content) {

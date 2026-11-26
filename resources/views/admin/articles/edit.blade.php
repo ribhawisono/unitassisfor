@@ -15,17 +15,17 @@
 
             <div class="space-y-1">
                 <label class="text-xs font-bold text-slate-700">Judul Artikel *</label>
-                <input type="text" name="title" value="{{ $article->title }}" required class="w-full bg-slate-50 border rounded-xl px-4 py-2.5 text-xs font-bold">
+                <input type="text" name="title" value="{{ old('title', $article->title) }}" required class="w-full bg-slate-50 border rounded-xl px-4 py-2.5 text-xs font-bold">
             </div>
 
             <div class="space-y-1">
                 <label class="text-xs font-bold text-slate-700">Nama Penulis / Redaksi *</label>
-                <input type="text" name="author_name" value="{{ $article->author_name }}" required class="w-full bg-slate-50 border rounded-xl px-4 py-2.5 text-xs font-bold">
+                <input type="text" name="author_name" value="{{ old('author_name', $article->author_name) }}" required class="w-full bg-slate-50 border rounded-xl px-4 py-2.5 text-xs font-bold">
             </div>
 
             <div class="space-y-1">
                 <label class="text-xs font-bold text-slate-700">Isi Konten *</label>
-                <textarea name="content" rows="8" required class="w-full bg-slate-50 border rounded-xl p-4 text-xs font-medium">{{ $article->content }}</textarea>
+                <textarea name="content" rows="8" required class="w-full bg-slate-50 border rounded-xl p-4 text-xs font-medium">{{ old('content', $article->content) }}</textarea>
             </div>
 
             <div class="space-y-1">

@@ -7,18 +7,6 @@
                 <h1 class="text-3xl font-black text-slate-900">Kelola Modul Perkuliahan</h1>
                 <p class="text-sm text-slate-500 mt-1">Upload file <span class="font-bold text-slate-700">.zip</span> modul materi perkuliahan untuk setiap semester. File akan tersedia sebagai tombol download di halaman Informasi Akademis.</p>
             </div>
-            @if(session('success'))
-                <div class="p-4 bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold rounded-xl">
-                    ✓ {{ session('success') }}
-                </div>
-            @endif
-            @if(isset($errors) && $errors->any())
-                <div class="p-4 bg-rose-100 border border-rose-300 text-rose-800 text-xs font-bold rounded-xl space-y-1">
-                    @foreach ($errors->all() as $error)
-                        <p>&bull; {{ $error }}</p>
-                    @endforeach
-                </div>
-            @endif
             <div class="p-4 bg-[#334EAC]/10 border border-[#334EAC] rounded-2xl flex items-start gap-3">
                 <div class="w-8 h-8 shrink-0 rounded-full bg-[#334EAC] text-white flex items-center justify-center text-sm font-black">i</div>
                 <div class="text-xs text-[#334EAC] space-y-1">
@@ -34,7 +22,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
                 @foreach($curriculum as $sem)
                     @php
-                        $hasModule = !empty($sem['module_path']);
+                        $hasModule = !empty($sem['module_path']) && Storage::disk('public')->exists($sem['module_path']);
                         $downloadUrl = $hasModule ? asset('storage/' . $sem['module_path']) : null;
                     @endphp
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">

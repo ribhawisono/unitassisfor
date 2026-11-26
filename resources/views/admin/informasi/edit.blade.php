@@ -9,14 +9,6 @@
             <a href="{{ route('admin.informasi') }}" class="text-xs font-bold text-slate-500 hover:text-slate-800">&larr; Batal</a>
         </div>
 
-        @if(isset($errors) && $errors->any())
-            <div class="p-4 bg-rose-100 border border-rose-300 text-rose-800 text-xs font-bold rounded-xl space-y-1">
-                @foreach ($errors->all() as $error)
-                    <p>&bull; {{ $error }}</p>
-                @endforeach
-            </div>
-        @endif
-
         <form action="{{ route('admin.informasi.update', $info->id) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
             @csrf
             @method('PUT')
@@ -24,14 +16,14 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="space-y-1">
                     <label class="text-xs font-bold text-slate-700">Judul Informasi *</label>
-                    <input type="text" name="title" value="{{ $info->title }}" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
+                    <input type="text" name="title" value="{{ old('title', $info->title) }}" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
                 </div>
 
                 <div class="space-y-1">
                     <label class="text-xs font-bold text-slate-700">Kategori *</label>
                     <select name="category" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
                         @foreach(['Panduan KRS & Praktikum', 'Biaya & Syarat Ujian', 'Ensiklopedi Sisfor'] as $cat)
-                            <option value="{{ $cat }}" {{ $info->category == $cat ? 'selected' : '' }}>{{ $cat }}</option>
+                            <option value="{{ $cat }}" @selected(old('category', $info->category) == $cat)>{{ $cat }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -39,12 +31,12 @@
 
             <div class="space-y-1">
                 <label class="text-xs font-bold text-slate-700">Ringkasan Singkat (Excerpt) *</label>
-                <input type="text" name="excerpt" value="{{ $info->excerpt }}" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
+                <input type="text" name="excerpt" value="{{ old('excerpt', $info->excerpt) }}" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
             </div>
 
             <div class="space-y-1">
                 <label class="text-xs font-bold text-slate-700">Deskripsi Lengkap (Content) (Opsional)</label>
-                <textarea name="content" rows="5" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs font-medium">{{ $info->content }}</textarea>
+                <textarea name="content" rows="5" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs font-medium">{{ old('content', $info->content) }}</textarea>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
@@ -59,7 +51,8 @@
                 </div>
 
                 <div class="pt-4 flex items-center space-x-3">
-                    <input type="checkbox" id="is_active" name="is_active" value="1" {{ $info->is_active ? 'checked' : '' }} class="w-4 h-4 text-[#334EAC] rounded border-slate-300 focus:ring-[#334EAC]">
+                    <input type="hidden" name="is_active" value="0">
+                            <input type="checkbox" id="is_active" name="is_active" value="1" @checked(old('is_active', $info->is_active)) class="w-4 h-4 text-[#334EAC] rounded border-slate-300 focus:ring-[#334EAC]">
                     <label for="is_active" class="text-xs font-bold text-slate-700 cursor-pointer">
                         Tampilkan di Homepage (Status Aktif)
                     </label>

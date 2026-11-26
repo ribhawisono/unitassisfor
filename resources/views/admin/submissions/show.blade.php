@@ -38,8 +38,8 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
                     <span class="text-[10px] font-bold text-slate-500 block mb-1">Foto Utama (Header):</span>
-                    @if($submission->photo_primary)
-                        <img src="{{ asset('storage/' . $submission->photo_primary) }}" class="rounded-xl border border-slate-200 object-cover h-40 w-full">
+                    @if($submission->status !== 'rejected' && $submission->photo_primary)
+                        <img src="{{ route('admin.submissions.photo', [$submission, 'photo_primary']) }}" class="rounded-xl border border-slate-200 object-cover h-40 w-full">
                     @else
                         <div class="h-40 bg-slate-100 rounded-xl border border-dashed flex items-center justify-center text-xs text-slate-400 font-bold">Gak ada foto</div>
                     @endif
@@ -47,8 +47,8 @@
 
                 <div>
                     <span class="text-[10px] font-bold text-slate-500 block mb-1">Foto Tengah:</span>
-                    @if($submission->photo_secondary)
-                        <img src="{{ asset('storage/' . $submission->photo_secondary) }}" class="rounded-xl border border-slate-200 object-cover h-40 w-full">
+                    @if($submission->status !== 'rejected' && $submission->photo_secondary)
+                        <img src="{{ route('admin.submissions.photo', [$submission, 'photo_secondary']) }}" class="rounded-xl border border-slate-200 object-cover h-40 w-full">
                     @else
                         <div class="h-40 bg-slate-100 rounded-xl border border-dashed flex items-center justify-center text-xs text-slate-400 font-bold">Gak ada foto</div>
                     @endif
@@ -56,8 +56,8 @@
 
                 <div>
                     <span class="text-[10px] font-bold text-slate-500 block mb-1">Foto Tambahan:</span>
-                    @if($submission->photo_extra)
-                        <img src="{{ asset('storage/' . $submission->photo_extra) }}" class="rounded-xl border border-slate-200 object-cover h-40 w-full">
+                    @if($submission->status !== 'rejected' && $submission->photo_extra)
+                        <img src="{{ route('admin.submissions.photo', [$submission, 'photo_extra']) }}" class="rounded-xl border border-slate-200 object-cover h-40 w-full">
                     @else
                         <div class="h-40 bg-slate-100 rounded-xl border border-dashed flex items-center justify-center text-xs text-slate-400 font-bold">Gak ada foto</div>
                     @endif

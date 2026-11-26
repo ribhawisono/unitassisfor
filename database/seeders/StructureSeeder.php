@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use App\Models\Period;
 use App\Models\Division;
 use App\Models\Member;
@@ -171,5 +172,8 @@ class StructureSeeder extends Seeder
                 'tupoksi'         => [],
             ]);
         }
+        // A fresh install seeds members after the migration that backfills these pairs.
+        $columns = ['division_id', 'period_id'];
+        DB::table('division_period')->insertOrIgnoreUsing($columns, DB::table('members')->select($columns)->distinct());
     }
 }

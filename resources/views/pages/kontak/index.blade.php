@@ -28,8 +28,8 @@
                     <h3 class="text-lg font-black text-slate-900">Email Resmi</h3>
                     <p class="text-xs text-slate-500 font-medium">Kirim surat resmi atau pertanyaan kemitraan.</p>
                 </div>
-                <a href="mailto:{{ $kontakData['email'] ?? '#' }}" class="inline-block text-xs font-black text-[#334EAC] hover:underline break-all">
-                    {{ $kontakData['email'] ?? 'unitas.si@unindra.ac.id' }}
+                <a href="mailto:{{ $kontakData['email'] }}" class="inline-block text-xs font-black text-[#334EAC] hover:underline break-all">
+                    {{ $kontakData['email'] }}
                 </a>
             </div>
 
@@ -42,7 +42,7 @@
                     <h3 class="text-lg font-black text-slate-900">WhatsApp Official</h3>
                     <p class="text-xs text-slate-500 font-medium">Layanan respon cepat seputar kegiatan & informasi.</p>
                 </div>
-                <a href="https://wa.me/{{ $kontakData['whatsapp'] ?? '' }}" target="_blank" class="inline-block text-xs font-black text-emerald-600 hover:underline">
+                <a href="https://wa.me/{{ $kontakData['whatsapp'] }}" target="_blank" class="inline-block text-xs font-black text-emerald-600 hover:underline">
                     Hubungi via WhatsApp &rarr;
                 </a>
             </div>

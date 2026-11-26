@@ -24,6 +24,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        \Illuminate\Support\Facades\View::composer(['components.footer', 'pages.kontak.index'], function ($view) {
+            $view->with('kontakData', json_decode(file_get_contents(base_path('data/kontak.json')), true, flags: JSON_THROW_ON_ERROR));
+        });
+
         Gate::define('access-admin', fn (User $user): bool => $user->is_admin === true);
 
         RateLimiter::for('admin-login', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));

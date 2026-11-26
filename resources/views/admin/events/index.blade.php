@@ -5,12 +5,6 @@
 
             <h1 class="text-3xl font-black text-slate-900">Kelola Event & Kegiatan Unitas SI</h1>
 
-            @if(session('success'))
-                <div class="p-4 bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold rounded-xl">
-                    {{ session('success') }}
-                </div>
-            @endif
-
             <!-- Form Tambah Event -->
             <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                 <h2 class="text-base font-extrabold text-slate-800">Tambah Event Baru</h2>
@@ -20,17 +14,17 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Nama Event *</label>
-                            <input type="text" name="title" required placeholder="Contoh: AIMPACT 2026" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
+                            <input type="text" name="title" value="{{ old('title') }}" required placeholder="Contoh: AIMPACT 2026" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
                         </div>
 
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Kategori *</label>
                             <select name="category" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
-                                <option value="Seminar">Seminar</option>
-                                <option value="Keakraban">Keakraban</option>
-                                <option value="Organisasi">Organisasi</option>
-                                <option value="Kaderisasi">Kaderisasi</option>
-                                <option value="Pengabdian">Pengabdian</option>
+                                <option value="Seminar" @selected(old('category') === 'Seminar')>Seminar</option>
+                                <option value="Keakraban" @selected(old('category') === 'Keakraban')>Keakraban</option>
+                                <option value="Organisasi" @selected(old('category') === 'Organisasi')>Organisasi</option>
+                                <option value="Kaderisasi" @selected(old('category') === 'Kaderisasi')>Kaderisasi</option>
+                                <option value="Pengabdian" @selected(old('category') === 'Pengabdian')>Pengabdian</option>
                             </select>
                         </div>
                     </div>
@@ -38,23 +32,23 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Tanggal * (Format YYYY-MM-DD)</label>
-                            <input type="date" name="date" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
+                            <input type="date" name="date" value="{{ old('date') }}" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
                         </div>
 
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Tampilan Tgl * (Misal: 28 Juni 2026)</label>
-                            <input type="text" name="date_label" required placeholder="28 Juni 2026" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
+                            <input type="text" name="date_label" value="{{ old('date_label') }}" required placeholder="28 Juni 2026" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
                         </div>
                     </div>
 
                     <div class="space-y-1">
                         <label class="text-xs font-bold text-slate-700">Ringkasan Singkat (Excerpt) *</label>
-                        <input type="text" name="excerpt" required placeholder="Seminar nasional seputar AI..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
+                        <input type="text" name="excerpt" value="{{ old('excerpt') }}" required placeholder="Seminar nasional seputar AI..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
                     </div>
 
                     <div class="space-y-1">
                         <label class="text-xs font-bold text-slate-700">Deskripsi Lengkap *</label>
-                        <textarea name="description" rows="4" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs font-medium"></textarea>
+                        <textarea name="description" rows="4" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs font-medium">{{ old('description') }}</textarea>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -65,7 +59,7 @@
 
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">ID atau tautan folder Google Drive (opsional)</label>
-                            <input type="text" name="drive_folder_id" placeholder="Gunakan folder yang dapat dibuka publik" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
+                            <input type="text" name="drive_folder_id" value="{{ old('drive_folder_id') }}" placeholder="Gunakan folder yang dapat dibuka publik" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
                         </div>
                     </div>
 
@@ -76,7 +70,7 @@
             </div>
 
             <!-- Tabel Daftar Event -->
-            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-xs" tabindex="0" aria-label="Tabel events">
                 <table class="w-full text-left text-xs">
                     <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase">
                         <tr>
@@ -106,7 +100,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="p-8 text-center text-slate-400 font-medium">Belum ada event.</td>
+                                <td colspan="4" class="p-8 text-center text-slate-600 font-medium">Belum ada event.</td>
                             </tr>
                         @endforelse
                     </tbody>

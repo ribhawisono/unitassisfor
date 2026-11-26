@@ -5,13 +5,7 @@
 
             <h1 class="text-3xl font-black text-slate-900">Kurasi Artikel Mahasiswa</h1>
 
-            @if(session('success'))
-                <div class="p-4 bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold rounded-xl">
-                    {{ session('success') }}
-                </div>
-            @endif
-
-            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-xs" tabindex="0" aria-label="Tabel admin">
                 <table class="w-full text-left text-xs">
                     <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase">
                         <tr>
@@ -26,7 +20,7 @@
                             <tr class="hover:bg-slate-50">
                                 <td class="p-4 font-bold">
                                     {{ $sub->author_name }}<br>
-                                    <span class="text-slate-400 font-normal">{{ $sub->author_npm }}</span>
+                                    <span class="text-slate-600 font-normal">{{ $sub->author_npm }}</span>
                                 </td>
                                 <td class="p-4 font-bold text-slate-800">{{ $sub->title }}</td>
                                 <td class="p-4">
@@ -46,13 +40,13 @@
                                             <button type="submit" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg text-xs">Tolak</button>
                                         </form>
                                     @else
-                                        <span class="text-slate-400 font-medium">Selesai</span>
+                                        <span class="text-slate-600 font-medium">Selesai</span>
                                     @endif
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="p-8 text-center text-slate-400 font-medium">Belum ada kiriman artikel.</td>
+                                <td colspan="4" class="p-8 text-center text-slate-600 font-medium">Belum ada kiriman artikel.</td>
                             </tr>
                         @endforelse
                     </tbody>

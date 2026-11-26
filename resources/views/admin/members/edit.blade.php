@@ -9,24 +9,24 @@
             <a href="{{ route('admin.members') }}" class="text-xs font-bold text-slate-500 hover:text-slate-800">&larr; Batal</a>
         </div>
 
-        <form action="{{ route('admin.members.update', $member->id) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+        <form action="{{ route('admin.members.update', $member->id) }}" method="POST" enctype="multipart/form-data" x-data="{ period: @js((string) old('period_id', $member->period_id)) }" class="space-y-4">
             @csrf
             @method('PUT')
 
             <div class="space-y-1">
                 <label class="text-xs font-bold text-slate-700">Nama Lengkap</label>
-                <input type="text" name="name" value="{{ $member->name }}" required class="w-full bg-slate-50 border rounded-xl px-4 py-2.5 text-xs font-bold">
+                <input type="text" name="name" value="{{ old('name', $member->name) }}" required class="w-full bg-slate-50 border rounded-xl px-4 py-2.5 text-xs font-bold">
             </div>
 
             <div class="space-y-1">
                 <label class="text-xs font-bold text-slate-700">Jabatan / Role</label>
-                <input type="text" name="role" value="{{ $member->role }}" required class="w-full bg-slate-50 border rounded-xl px-4 py-2.5 text-xs font-bold">
+                <input type="text" name="role" value="{{ old('role', $member->role) }}" required class="w-full bg-slate-50 border rounded-xl px-4 py-2.5 text-xs font-bold">
             </div>
 
             <div class="grid grid-cols-2 gap-4">
                 <div class="space-y-1">
                     <label class="text-xs font-bold text-slate-700">Periode</label>
-                    <select name="period_id" class="w-full bg-slate-50 border rounded-xl px-4 py-2.5 text-xs font-bold">
+                    <select name="period_id" x-model="period" @change="$refs.division.value = ''" class="w-full bg-slate-50 border rounded-xl px-4 py-2.5 text-xs font-bold">
                         @foreach($periods as $p)
                             <option value="{{ $p->id }}" {{ $member->period_id == $p->id ? 'selected' : '' }}>{{ $p->label }}</option>
                         @endforeach
@@ -35,9 +35,10 @@
 
                 <div class="space-y-1">
                     <label class="text-xs font-bold text-slate-700">Divisi</label>
-                    <select name="division_id" class="w-full bg-slate-50 border rounded-xl px-4 py-2.5 text-xs font-bold">
-                        @foreach($divisions as $d)
-                            <option value="{{ $d->id }}" {{ $member->division_id == $d->id ? 'selected' : '' }}>{{ $d->name }}</option>
+                    <select name="division_id" x-ref="division" required class="w-full bg-slate-50 border rounded-xl px-4 py-2.5 text-xs font-bold">
+                        <option value="">Pilih divisi</option>
+                            @foreach($divisions as $d)
+                            <option value="{{ $d->id }}" :disabled="!@js($d->periods->modelKeys()).includes(Number(period))" :hidden="!@js($d->periods->modelKeys()).includes(Number(period))" @selected(old('division_id', $member->division_id) == $d->id)>{{ $d->name }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -55,7 +56,7 @@
 
             <div class="space-y-1">
                 <label class="text-xs font-bold text-slate-700">Tupoksi (Pisahkan koma)</label>
-                <input type="text" name="tupoksi" value="{{ implode(', ', $member->tupoksi ?? []) }}" class="w-full bg-slate-50 border rounded-xl px-4 py-2.5 text-xs font-bold">
+                <input type="text" name="tupoksi" value="{{ is_string(old('tupoksi')) ? old('tupoksi') : implode(', ', $member->tupoksi ?? []) }}" class="w-full bg-slate-50 border rounded-xl px-4 py-2.5 text-xs font-bold">
             </div>
 
             <button type="submit" class="w-full py-3 bg-[#334EAC] hover:bg-[#334EAC] text-white font-bold rounded-xl text-xs">

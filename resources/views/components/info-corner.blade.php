@@ -5,20 +5,18 @@
 @if($infoCorner && $infoCorner->isNotEmpty())
 <section class="relative w-full max-w-[1440px] px-6 lg:px-12 py-16 mx-auto overflow-hidden" aria-labelledby="info-corner-title"
          x-data="{
-            openModal: false,
             activeInfo: null,
             openDetail(item) {
                 this.activeInfo = item;
-                this.openModal = true;
+                this.$nextTick(() => this.$refs.detail.showModal());
                 document.body.classList.add('overflow-hidden');
             },
             closeDetail() {
-                this.openModal = false;
+                this.$refs.detail.close();
                 this.activeInfo = null;
                 document.body.classList.remove('overflow-hidden');
             }
-         }"
-         @keydown.escape.window="closeDetail()">
+         }">
 
     {{-- Header Section --}}
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 md:mb-10 gap-4">
@@ -52,8 +50,7 @@
                 $month = $item->created_at ? $item->created_at->format('M') : 'Info';
             @endphp
 
-            <article class="rounded-xl p-6 bg-white shadow-sm flex flex-col justify-between cursor-pointer"
-                     @click="openDetail({{ Illuminate\Support\Js::from($itemPayload) }})">
+            <article class="relative rounded-xl p-6 bg-white shadow-sm flex flex-col justify-between">
 
                 <div class="space-y-4">
                     {{-- Date Block & Category Text --}}
@@ -74,7 +71,10 @@
 
                     {{-- Title --}}
                     <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug line-clamp-2">
-                        {{ $item->title }}
+                        <button type="button" aria-haspopup="dialog" class="text-left after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-[#334EAC]"
+                                @click="openDetail({{ Illuminate\Support\Js::from($itemPayload) }})">
+                            {{ $item->title }}
+                        </button>
                     </h3>
 
                     {{-- Excerpt --}}
@@ -99,19 +99,9 @@
     </div>
 
     {{-- Detail Modal --}}
-    <div x-show="openModal"
-         x-cloak
-         x-transition:enter="transition ease-out duration-200"
-         x-transition:enter-start="opacity-0 scale-95"
-         x-transition:enter-end="opacity-100 scale-100"
-         x-transition:leave="transition ease-in duration-150"
-         x-transition:leave-start="opacity-100 scale-100"
-         x-transition:leave-end="opacity-0 scale-95"
-         class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900">
-
-        <div @click.outside="closeDetail()"
-             class="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl bg-white text-slate-900 shadow-lg p-6 sm:p-8 space-y-6">
-
+    <dialog x-ref="detail" @cancel.prevent="closeDetail()" @click.self="closeDetail()" aria-labelledby="info-detail-title"
+            class="fixed inset-0 m-auto max-h-[85vh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 text-slate-900 shadow-lg backdrop:bg-slate-900/75 sm:p-8">
+        <div class="space-y-6">
             {{-- Close Button --}}
             <button type="button"
                     @click="closeDetail()"
@@ -123,7 +113,7 @@
             {{-- Header Modal --}}
             <div class="space-y-2 pr-8">
                 <p class="text-sm font-semibold text-[#334EAC]" x-text="activeInfo?.category"></p>
-                <h3 class="text-xl sm:text-2xl font-black text-slate-900 leading-snug" x-text="activeInfo?.title"></h3>
+                <h3 id="info-detail-title" class="text-xl sm:text-2xl font-black text-slate-900 leading-snug" x-text="activeInfo?.title"></h3>
                 <p class="text-xs font-semibold text-slate-600" x-text="activeInfo?.date ? 'Dipublikasikan pada ' + activeInfo.date : ''"></p>
             </div>
 
@@ -154,6 +144,6 @@
                 </button>
             </div>
         </div>
-    </div>
+    </dialog>
 </section>
 @endif

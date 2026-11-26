@@ -7,7 +7,7 @@
     if (!$posts) {
         $dbArticles = collect();
         if (class_exists(\App\Models\Article::class)) {
-            $dbArticles = \App\Models\Article::latest()->get()->map(function ($item) {
+            $dbArticles = \App\Models\Article::latest()->orderByDesc('id')->limit(3)->get(['id', 'slug', 'title', 'created_at', 'photo_primary', 'excerpt'])->map(function ($item) {
                 return [
                     'id'          => 'db-' . $item->id,
                     'slug'        => $item->slug,

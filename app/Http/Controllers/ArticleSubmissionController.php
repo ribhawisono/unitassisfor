@@ -33,7 +33,7 @@ class ArticleSubmissionController extends Controller
             'photo_primary.required' => 'Foto utama wajib diunggah.',
         ]);
 
-        $data['content'] = ArticleHtml::sanitize($data['content']);
+        $data['content'] = ArticleHtml::validated($data['content']);
         $data['status'] = 'pending';
         $uploads = [];
 
@@ -44,7 +44,7 @@ class ArticleSubmissionController extends Controller
                     continue;
                 }
 
-                $path = $request->file($field)->store('submissions', 'public');
+                $path = $request->file($field)->store('pending', 'local');
                 if (! $path) {
                     throw ValidationException::withMessages([$field => 'Foto gagal disimpan. Coba lagi.']);
                 }
@@ -53,10 +53,12 @@ class ArticleSubmissionController extends Controller
                 $data[$field] = $path;
             }
 
-            ArticleSubmission::create($data);
+            if (! ArticleSubmission::create($data)->exists) {
+                throw new \RuntimeException('Penyimpanan kiriman dibatalkan.');
+            }
         } catch (Throwable $error) {
             if ($uploads) {
-                Storage::disk('public')->delete($uploads);
+                Storage::disk('local')->delete($uploads);
             }
             throw $error;
         }
