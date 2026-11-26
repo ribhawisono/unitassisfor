@@ -1,9 +1,7 @@
 @props(['data' => null])
 
 @php
-    $jsonData = $data ?? (file_exists(base_path('data/unitas.json'))
-        ? json_decode(file_get_contents(base_path('data/unitas.json')), true)
-        : []);
+    $jsonData = $data ?? app(\App\Services\SiteSettings::class)->unitas();
 
     $heroData     = $jsonData['hero'] ?? [];
     $badge        = $heroData['badge']   ?? 'Selamat datang di Unitas SI';
@@ -87,7 +85,7 @@
         <div style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px 24px;">
             <p class="text-xs sm:text-sm font-medium text-white">
                 <span x-text="slides[index]?.label"></span>
-                <span x-text="`(${index + 1}/${slides.length})`"></span>
+                <span x-show="slides.length" x-text="`(${index + 1}/${slides.length})`"></span>
             </p>
 
             <div style="display: flex; align-items: center; gap: 8px;">

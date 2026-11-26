@@ -3,12 +3,7 @@
 ])
 
 @php
-    if (!$data) {
-        $jsonPath = base_path('data/unitas.json');
-        $jsonData = file_exists($jsonPath) ? json_decode(file_get_contents($jsonPath), true) : [];
-    } else {
-        $jsonData = $data;
-    }
+    $jsonData = $data ?? app(\App\Services\SiteSettings::class)->unitas();
 
     $prodi = $jsonData['about'] ?? [
         'label'       => 'PROGRAM STUDI',

@@ -1,0 +1,29 @@
+<x-admin-layout>
+    <h1 class="text-2xl font-bold">Pengaturan Website</h1>
+    <p class="text-sm text-slate-600">Simpan tiap bagian setelah mengubahnya. Perubahan langsung tampil di halaman publik.</p>
+    @php($activeTab = collect($groups)->search(fn($keys) => in_array(old('key'), $keys, true)) ?: 'Identitas')
+    <div x-data="{ tab: @js($activeTab) }" class="min-w-0 space-y-6">
+        <div class="flex flex-wrap gap-2 overflow-x-auto" role="tablist" aria-label="Bagian pengaturan">
+            @foreach($groups as $label=>$keys)
+                <button type="button" role="tab" @click="tab = @js($label)" :aria-selected="tab === @js($label)" :class="tab === @js($label) ? 'bg-[#334EAC] text-white' : 'bg-white'" class="rounded-lg border px-4 py-2 text-sm">{{ $label }}</button>
+            @endforeach
+        </div>
+        @foreach($groups as $label=>$keys)
+            <section x-show="tab === @js($label)" class="space-y-6" aria-label="{{ $label }}">
+                @foreach($keys as $key)
+                    <form data-settings-form method="POST" action="{{ route('admin.settings.update') }}" class="min-w-0 space-y-4 rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
+                        @csrf @method('PUT')
+                        <h2 class="font-bold">{{ ['navigation'=>'Navigasi','hero'=>'Homepage Hero','footer'=>'Footer','profile_unitas'=>'Profil Unitas','profile_prodi'=>'Profil Program Studi'][$key] ?? ucwords(str_replace('_',' ',$key)) }}</h2>
+                        <input type="hidden" name="key" value="{{ $key }}">
+                        <input type="hidden" name="version" value="{{ $versions[$key] ?? 0 }}">
+                        @include('admin.settings.fields',['fields'=>old('key') === $key ? old('value',$values[$key]) : $values[$key], 'prefix'=>'value', 'fieldId'=>$key, 'defaults'=>$defaults[$key]])
+                        @if(array_is_list($values[$key]))
+                            <label class="flex gap-2 text-sm"><input type="checkbox" name="empty_list" value="1"> Kosongkan daftar ini</label>
+                        @endif
+                        <button class="rounded-lg bg-[#334EAC] px-5 py-2.5 font-semibold text-white">Simpan bagian</button>
+                    </form>
+                @endforeach
+            </section>
+        @endforeach
+    </div>
+</x-admin-layout>

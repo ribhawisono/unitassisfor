@@ -29,12 +29,14 @@
                 </p>
             </div>
 
+            @if($status)
             <p class="rounded-xl border border-[#334EAC]/15 bg-[#334EAC]/5 px-4 py-3 text-sm font-bold text-[#334EAC]">
                 {{ $status }}
             </p>
+            @endif
 
             <div class="flex flex-wrap justify-center gap-3">
-                <a href="{{ route($actionRoute) }}" class="rounded-xl bg-[#334EAC] px-5 py-3 text-sm font-bold text-white focus-visible:ring-2 focus-visible:ring-[#334EAC] focus-visible:ring-offset-2">{{ $actionLabel }}</a>
+                <a href="{{ ($destination ?? route($actionRoute)) }}" class="rounded-xl bg-[#334EAC] px-5 py-3 text-sm font-bold text-white focus-visible:ring-2 focus-visible:ring-[#334EAC] focus-visible:ring-offset-2">{{ $actionLabel }}</a>
                 <a href="{{ route('events.index') }}" class="rounded-xl border border-slate-200 px-5 py-3 text-sm font-bold text-[#334EAC] focus-visible:ring-2 focus-visible:ring-[#334EAC]">Lihat kegiatan</a>
             </div>
 

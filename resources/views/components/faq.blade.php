@@ -3,31 +3,9 @@
 ])
 
 @php
-    if (!$data) {
-        $jsonPath = base_path('data/unitas.json');
-        $jsonData = file_exists($jsonPath) ? json_decode(file_get_contents($jsonPath), true) : [];
-    } else {
-        $jsonData = $data;
-    }
+    $jsonData = $data ?? app(\App\Services\SiteSettings::class)->unitas();
 
-    $faqs = $jsonData['faq'] ?? [
-        [
-            'question' => 'Gimana cara bergabung menjadi anggota Unitas SI?',
-            'answer' => 'Kamu bisa mendaftar saat masa Open Recruitment (Oprec) dibuka untuk mahasiswa aktif Program Studi Sistem Informasi. Ikuti akun media sosial kami agar tidak ketinggalan pengumumannya.',
-        ],
-        [
-            'question' => 'Kapan Open Recruitment pengurus Unitas SI diadakan?',
-            'answer' => 'Open Recruitment biasanya dibuka pada awal semester ganjil setelah masa pengenalan kampus selesai. Informasi jadwal lengkap dan link pendaftaran akan dibagikan di website dan media sosial resmi.',
-        ],
-        [
-            'question' => 'Bagaimana cara mengambil atribut resmi mahasiswa SI?',
-            'answer' => 'Pengambilan atribut seperti PDH atau jaket himpunan dikoordinasikan langsung melalui Divisi Komwira. Kamu bisa cek jadwal pengambilan dan konfirmasi pesanan di menu Informasi Atribut.',
-        ],
-        [
-            'question' => 'Bisa nggak mahasiswa umum mengirim artikel atau karya tulis ke website ini?',
-            'answer' => 'Bisa banget! Kamu bisa mengirimkan draf artikel melalui menu Partisipasi lalu pilih Tulis Artikel. Tulisan yang lolos kurasi tim redaksi akan dipublikasikan di halaman blog resmi kami.',
-        ],
-    ];
+    $faqs = $jsonData['faq'] ?? [];
 @endphp
 
 @if(!empty($faqs))

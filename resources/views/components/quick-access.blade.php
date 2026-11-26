@@ -3,25 +3,9 @@
 ])
 
 @php
-    if (!$data) {
-        $jsonPath = base_path('data/unitas.json');
-        $jsonData = file_exists($jsonPath) ? json_decode(file_get_contents($jsonPath), true) : [];
-    } else {
-        $jsonData = $data;
-    }
+    $jsonData = $data ?? app(\App\Services\SiteSettings::class)->unitas();
 
-    $items = collect($jsonData['quick_access'] ?? [])->keyBy('url');
-    $quickAccess = collect([
-        $items->pull('/informasi/akademis#jadwal'),
-        $items->pull('/informasi/akademis'),
-        ['title' => 'Agenda Unitas', 'description' => 'Jadwal dan dokumentasi kegiatan mahasiswa.', 'url' => '/events', 'icon' => 'calendar'],
-    ])->filter()->map(function ($item) {
-        if ($item['url'] === '/informasi/akademis') {
-            $item['title'] = 'Informasi Akademis';
-        }
-
-        return $item;
-    })->concat($items->values());
+    $quickAccess = collect($jsonData['quick_access'] ?? []);
 @endphp
 
 @if($quickAccess->isNotEmpty())

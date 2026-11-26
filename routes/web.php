@@ -220,6 +220,8 @@ Route::prefix('blog')->group(function () {
 // -------------------------------------------------------------
 Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('admin.dashboard');
+    Route::get('/settings', [\App\Http\Controllers\SiteSettingsController::class, 'index'])->name('admin.settings');
+    Route::put('/settings', [\App\Http\Controllers\SiteSettingsController::class, 'update'])->name('admin.settings.update');
     Route::get('/aspirasi', [AspirasiController::class, 'index'])->name('admin.aspirasi');
     Route::patch('/aspirasi/{aspirasi}/review', [AspirasiController::class, 'review'])->name('admin.aspirasi.review');
     Route::delete('/aspirasi/{aspirasi}', [AspirasiController::class, 'destroy'])->name('admin.aspirasi.destroy');
@@ -269,35 +271,11 @@ Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function
 // -------------------------------------------------------------
 // ROUTE LAINNYA (Coming Soon)
 // -------------------------------------------------------------
-Route::get('/voting', function () {
-    return view('pages.coming-soon', [
-        'title' => 'E-Voting Pilkoor',
-        'icon' => 'vote',
-        'actionLabel' => 'Hubungi pengurus',
-        'actionRoute' => 'contact.index',
-        'subtitle' => 'Jadwal pemilihan Koordinator Unitas SI dan ketentuan pemilih akan diumumkan di halaman ini.',
-        'status' => 'Pemungutan suara belum dibuka',
-    ]);
-});
-
-Route::get('/oprec', function () {
-    return view('pages.coming-soon', [
-        'title' => 'Open Recruitment',
-        'icon' => 'users',
-        'actionLabel' => 'Kenali Unitas SI',
-        'actionRoute' => 'about.unitas',
-        'subtitle' => 'Kenali divisi dan kegiatan Unitas SI sambil menunggu pengumuman jadwal dan persyaratan pendaftaran.',
-        'status' => 'Pendaftaran belum dibuka',
-    ]);
-});
-
-Route::get('/shop', function () {
-    return view('pages.coming-soon', [
-        'title' => 'Sisformerch',
-        'icon' => 'bag',
-        'actionLabel' => 'Hubungi pengurus',
-        'actionRoute' => 'contact.index',
-        'subtitle' => 'Informasi produk dan cara pemesanan merchandise Unitas SI akan tersedia di halaman ini.',
-        'status' => 'Katalog sedang disiapkan',
-    ]);
-});
+foreach (['voting'=>'vote','oprec'=>'users','shop'=>'bag'] as $feature=>$icon) {
+    Route::get('/'.$feature, function (\App\Services\SiteSettings $settings) use ($feature,$icon) {
+        $value=$settings->get('feature_'.$feature);
+        return view('pages.coming-soon',['title'=>$value['title'],'icon'=>$icon,'subtitle'=>$value['description'],'status'=>$value['coming_soon'] ? $value['status'] : null,'actionLabel'=>$value['coming_soon'] ? 'Hubungi pengurus' : $value['cta'],'actionRoute'=>'contact.index','destination'=>$value['coming_soon'] ? null : $value['destination']]);
+    })->name('feature.'.$feature);
+}
+Route::redirect('/recruitment','/oprec');
+Route::redirect('/store','/shop');

@@ -1,6 +1,5 @@
 @php
-    $jsonPath = base_path('data/unitas.json');
-    $jsonData = file_exists($jsonPath) ? json_decode(file_get_contents($jsonPath), true) : [];
+    $jsonData = app(\App\Services\SiteSettings::class)->unitas();
     $merch = collect($jsonData['features'] ?? [])->firstWhere('id', 'sisformerch');
 @endphp
 
@@ -18,7 +17,7 @@
             <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
                 {{ $merch['description'] }}
             </p>
-            <p class="text-xs font-semibold text-slate-500">Katalog sedang dalam tahap persiapan.</p>
+            <p class="text-xs font-semibold text-slate-500">{{ app(\App\Services\SiteSettings::class)->get('feature_shop')['coming_soon'] ? app(\App\Services\SiteSettings::class)->get('feature_shop')['status'] : 'Lihat katalog dan cara pemesanan.' }}</p>
         </div>
 
         <span class="relative z-10 inline-flex items-center gap-2 text-sm font-semibold text-[#334EAC] whitespace-nowrap">
