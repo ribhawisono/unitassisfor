@@ -1,3 +1,17 @@
+## [2.8.0] – 2026-11-26
+
+### 🛠️ CMS Dinamis & Peningkatan Pengalaman Phase 5
+
+#### ⚙️ Pengaturan Website & Konten Akademik
+- **Pengaturan Website** — Identitas, homepage, profil, kontak, dan ketersediaan fitur dapat dikelola dari admin. Nilai memakai fallback bertingkat dari database, JSON lama, lalu nilai aman per pengaturan. Toggle Voting, Open Recruitment, dan Sisformerch mengarahkan mahasiswa ke halaman pengantar dengan tautan resmi saat fitur dibuka.
+- **Jadwal & Kalender Akademik** — Jadwal kelas, tanggal pertemuan sebelum dan sesudah UTS, kalender akademik, tautan grup mahasiswa, serta FAQ dikelola melalui tabel dan layar admin terpisah. Importer data lama dapat dijalankan ulang tanpa menimpa perubahan pengurus, dan konflik waktu ditampilkan sebagai peringatan.
+
+#### 🔎 Pencarian & Penyaringan Reaktif
+- **Blog, Event & Bank Modul** — Pencarian, filter, pengurutan, dan pagination diperbarui tanpa memuat ulang halaman. Perubahan teks pencarian memperbarui URL aktif, sedangkan filter kategori, urutan, semester, dan halaman tersimpan dalam riwayat browser. Navigasi Back/Forward, hasil HTML server, pagination blog dari database dan arsip JSON, serta fallback tampilan tanpa JavaScript tetap didukung.
+- **Status Pemuatan** — Hasil menyediakan skeleton, jumlah hasil yang diumumkan ke pembaca layar, pembatalan request lama, dan aksi coba lagi ketika permintaan gagal.
+
+---
+
 # 📜 Changelog Web Unitas SI
 
 Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen ini.

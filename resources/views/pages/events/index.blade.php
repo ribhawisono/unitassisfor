@@ -1,155 +1,43 @@
 <x-site-layout body-class="w-full min-h-screen bg-white text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
     <x-slot:head>
-    <title>Event & Kegiatan - Unitas Sistem Informasi</title>
+        <title>Event & Kegiatan - Unitas Sistem Informasi</title>
     </x-slot:head>
-
 
     <x-navbar />
 
-    <main class="flex-1 py-12 px-6 max-w-7xl mx-auto w-full space-y-10" 
-          x-data="{
-              events: @js($events),
-              selectedCategory: 'all',
-              sortOrder: 'newest',
-              currentPage: 1,
-              itemsPerPage: 3,
+    <main x-data="reactiveCatalog({ pageName: 'page' })" class="mx-auto w-full max-w-7xl flex-1 space-y-10 px-6 py-12">
+        <header class="space-y-3 text-center">
+            <h1 class="text-3xl font-black text-slate-900 md:text-5xl">Event & Kegiatan Unitas</h1>
+            <p class="text-sm text-slate-500 md:text-base">Kumpulan program kerja, dokumentasi, dan kegiatan mahasiswa Sistem Informasi Unindra.</p>
+        </header>
 
-              get filteredEvents() {
-                  let list = [...this.events];
-
-                  if (this.selectedCategory !== 'all') {
-                      list = list.filter(e => e.category.toLowerCase() === this.selectedCategory.toLowerCase());
-                  }
-
-                  if (this.sortOrder === 'newest') {
-                      list.sort((a, b) => new Date(b.date) - new Date(a.date));
-                  } else {
-                      list.sort((a, b) => new Date(a.date) - new Date(b.date));
-                  }
-
-                  return list;
-              },
-
-              get totalPages() {
-                  return Math.ceil(this.filteredEvents.length / this.itemsPerPage) || 1;
-              },
-
-              get paginatedEvents() {
-                  let start = (this.currentPage - 1) * this.itemsPerPage;
-                  return this.filteredEvents.slice(start, start + this.itemsPerPage);
-              },
-
-              nextPage() {
-                  if (this.currentPage < this.totalPages) this.currentPage++;
-              },
-
-              prevPage() {
-                  if (this.currentPage > 1) this.currentPage--;
-              }
-          }">
-        
-        <!-- Header Section -->
-        <section class="text-center space-y-3">
-            <h1 class="text-3xl md:text-5xl font-black text-slate-900 tracking-tight">
-                Event & Kegiatan Unitas
-            </h1>
-            <p class="text-slate-500 text-sm md:text-base max-w-2xl mx-auto font-medium">
-                Kumpulan program kerja, dokumentasi, dan kegiatan mahasiswa Sistem Informasi Unindra.
-            </p>
-        </section>
-
-        <!-- Control Bar: Filter Category & Sorting -->
-        <section class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
-            <!-- Filter Kategori Kapsul -->
-            <div class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto scrollbar-hide py-1">
-                <button @click="selectedCategory = 'all'; currentPage = 1" 
-                        :class="selectedCategory === 'all' ? 'bg-[#334EAC] text-white font-black' : 'text-slate-600 hover:bg-slate-100 font-bold'"
-                        class="px-4 py-2 rounded-full text-xs transition-all whitespace-nowrap">
-                    Semua
-                </button>
-                <button @click="selectedCategory = 'keakraban'; currentPage = 1" 
-                        :class="selectedCategory === 'keakraban' ? 'bg-[#334EAC] text-white font-black' : 'text-slate-600 hover:bg-slate-100 font-bold'"
-                        class="px-4 py-2 rounded-full text-xs transition-all whitespace-nowrap">
-                    Keakraban
-                </button>
-                <button @click="selectedCategory = 'seminar'; currentPage = 1" 
-                        :class="selectedCategory === 'seminar' ? 'bg-[#334EAC] text-white font-black' : 'text-slate-600 hover:bg-slate-100 font-bold'"
-                        class="px-4 py-2 rounded-full text-xs transition-all whitespace-nowrap">
-                    Seminar
-                </button>
-                <button @click="selectedCategory = 'kaderisasi'; currentPage = 1" 
-                        :class="selectedCategory === 'kaderisasi' ? 'bg-[#334EAC] text-white font-black' : 'text-slate-600 hover:bg-slate-100 font-bold'"
-                        class="px-4 py-2 rounded-full text-xs transition-all whitespace-nowrap">
-                    Kaderisasi
-                </button>
-            </div>
-
-            <!-- Sorting Dropdown -->
-            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
-                <span class="text-xs font-bold text-slate-400">Urutkan:</span>
-                <select x-model="sortOrder" @change="currentPage = 1" class="bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#334EAC]">
-                    <option value="newest">Terbaru</option>
-                    <option value="oldest">Terlama</option>
+        <form x-ref="filters" @submit.prevent="submit(false)" method="GET" action="{{ route('events.index') }}" class="flex flex-wrap items-end gap-3 rounded-2xl border border-slate-200 bg-white p-4">
+            <label class="grid min-w-0 flex-1 gap-1 text-sm font-semibold">
+                Cari kegiatan
+                <input name="q" type="search" value="{{ $q }}" @input.debounce.300ms="submit(true)" class="min-w-0 rounded-lg border p-3">
+            </label>
+            <label class="grid gap-1 text-sm font-semibold">
+                Kategori
+                <select name="category" @change="submit(false)" class="rounded-lg border p-3">
+                    <option value="">Semua</option>
+                    @foreach ($categories as $value)
+                        <option value="{{ $value }}" @selected($category === $value)>{{ $value }}</option>
+                    @endforeach
                 </select>
-            </div>
-        </section>
+            </label>
+            <label class="grid gap-1 text-sm font-semibold">
+                Urutan
+                <select name="sort" @change="submit(false)" class="rounded-lg border p-3">
+                    <option value="newest" @selected($sort === 'newest')>Terbaru</option>
+                    <option value="oldest" @selected($sort === 'oldest')>Terlama</option>
+                </select>
+            </label>
+            <button class="rounded-lg bg-[#334EAC] px-5 py-3 font-semibold text-white">Cari</button>
+        </form>
 
-        <!-- Grid Cards Event (Dynamic via Alpine) -->
-        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 min-h-[380px] items-start">
-            <template x-for="item in paginatedEvents" :key="item.id">
-                <a :href="'{{ url('/events') }}/' + item.slug" class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:border-[#334EAC] transition-all duration-300 flex flex-col justify-between group h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334EAC]">
-                    <div class="space-y-4">
-                        <!-- Cover Image Single -->
-                        <div class="relative h-52 w-full overflow-hidden bg-slate-100">
-                            <img loading="lazy" decoding="async" x-show="item.cover_image" :src="item.cover_image" :alt="item.title" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                            <span x-text="item.category" class="absolute top-4 left-4 bg-[#334EAC] text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-md"></span>
-                        </div>
-
-                        <!-- Info Ringkas -->
-                        <div class="px-6 space-y-2">
-                            <span x-text="item.date_label || item.date" class="text-[11px] font-bold text-slate-400 font-mono"></span>
-                            <h2 x-text="item.title" class="text-xl font-black text-slate-900 group-hover:text-[#334EAC] transition-colors leading-snug"></h2>
-                            <p x-text="item.excerpt" class="text-xs text-slate-500 font-medium leading-relaxed line-clamp-2"></p>
-                        </div>
-                    </div>
-
-                    <div class="p-6 pt-4 text-xs font-bold text-[#334EAC] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                        <span>Lihat Detail & Dokumentasi</span>
-                        &rarr;
-                    </div>
-                </a>
-            </template>
-
-            <!-- State Kalo Data Kosong -->
-            <div x-show="filteredEvents.length === 0" class="col-span-full py-16 text-center text-slate-400 font-bold text-sm">
-                Tidak ada kegiatan pada kategori ini.
-                <button @click="selectedCategory = 'all'; currentPage = 1" class="mt-3 block mx-auto text-[#334EAC] underline focus-visible:ring-2 focus-visible:ring-[#334EAC]">Lihat semua kegiatan</button>
-            </div>
-        </section>
-
-        <!-- Pagination Controls (Prev & Next) -->
-        <section x-show="filteredEvents.length > 0" class="flex items-center justify-between border-t border-slate-200 pt-6">
-            <span class="text-xs font-bold text-slate-500">
-                Halaman <span x-text="currentPage"></span> dari <span x-text="totalPages"></span>
-            </span>
-
-            <div class="flex items-center gap-2">
-                <button @click="prevPage()" 
-                        :disabled="currentPage === 1"
-                        :class="currentPage === 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-[#334EAC] hover:text-white'"
-                        class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-extrabold text-slate-700 transition-all">
-                    &larr; Previous
-                </button>
-
-                <button @click="nextPage()" 
-                        :disabled="currentPage === totalPages"
-                        :class="currentPage === totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-[#334EAC] hover:text-white'"
-                        class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-extrabold text-slate-700 transition-all">
-                    Next &rarr;
-                </button>
-            </div>
-        </section>
-
+        <x-reactive-results :total="$events->total()">
+            @include('partials.events-results')
+        </x-reactive-results>
     </main>
 
     <x-footer />

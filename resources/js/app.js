@@ -1,5 +1,7 @@
 import './bootstrap';
 import Alpine from 'alpinejs';
+import reactiveCatalog from './reactive-catalog';
+Alpine.data('reactiveCatalog', reactiveCatalog);
 
 Alpine.data('adminNavigation', () => ({
     open: false,

@@ -98,16 +98,7 @@ Route::get('/about/struktural', function () {
 Route::prefix('informasi')->group(function () {
 
     // Pusat Informasi Akademis (DB MySQL + JSON Kurikulum Modul)
-    Route::get('/akademis', function () {
-        $curriculum = AcademicModule::curriculum();
-
-        // Tarik semua data informasi yang aktif dari Database MySQL
-        $informasi = Information::where('is_active', true)->latest()->get();
-        $academicFaqs = app(\App\Services\AcademicResolver::class)->faqs('akademis');
-        $academicTimelines = app(\App\Services\AcademicResolver::class)->timelines();
-        $academicGroups = app(\App\Services\AcademicResolver::class)->groups();
-        return view('pages.informasi.akademis', compact('curriculum', 'informasi','academicFaqs','academicTimelines','academicGroups'));
-    });
+    Route::get('/akademis', [\App\Http\Controllers\PublicCatalogController::class,'academic'])->name('academic.index');
 
     Route::get('/denah-kampus', function () {
         $denahPath = base_path('data/denah.json');
@@ -130,11 +121,7 @@ Route::prefix('informasi')->group(function () {
 // -------------------------------------------------------------
 Route::prefix('events')->group(function () {
 
-    Route::get('/', function () {
-        $events = Event::query()->orderByDesc('id')->get()->toArray();
-
-        return view('pages.events.index', compact('events'));
-    })->name('events.index');
+    Route::get('/', [\App\Http\Controllers\PublicCatalogController::class,'events'])->name('events.index');
 
     Route::get('/{slug}', function ($slug) {
         $record = Event::where('slug', $slug)->firstOrFail();
@@ -170,7 +157,7 @@ Route::prefix('kontak')->group(function () {
 // -------------------------------------------------------------
 Route::prefix('blog')->group(function () {
 
-    Route::get('/', [\App\Http\Controllers\BlogController::class, 'index'])->name('blog.index');
+    Route::get('/', [\App\Http\Controllers\PublicCatalogController::class, 'blog'])->name('blog.index');
 
     Route::get('/{slug}', function ($slug) {
         $dbPost = \App\Models\Article::where('slug', $slug)->first();
