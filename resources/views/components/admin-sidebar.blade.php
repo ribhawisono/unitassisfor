@@ -2,6 +2,8 @@
     $links = [
         ['admin.dashboard', 'admin.dashboard', 'Dashboard'],
         ['admin.settings', 'admin.settings*', 'Pengaturan Website'],
+        ['admin.academic.index', 'admin.academic.*', 'Periode Akademik', 'terms'],
+        ['admin.academic.index', 'admin.academic.*', 'Kelas', 'classes'],
         ['admin.academic.index', 'admin.academic.*', 'Jadwal Akademik', 'schedules'],
         ['admin.academic.index', 'admin.academic.*', 'Kalender Akademik', 'timelines'],
         ['admin.academic.index', 'admin.academic.*', 'Grup Mahasiswa', 'groups'],

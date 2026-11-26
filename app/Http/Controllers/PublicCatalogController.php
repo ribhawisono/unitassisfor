@@ -186,8 +186,8 @@ class PublicCatalogController extends Controller
 
         $informasi = Information::where('is_active', true)->latest()->get();
         $academicFaqs = app(AcademicResolver::class)->faqs('akademis');
-        $academicTimelines = app(AcademicResolver::class)->timelines();
-        $academicGroups = app(AcademicResolver::class)->groups();
+        $academicTimelines = collect(app(AcademicResolver::class)->timelines());
+        $academicGroups = collect(app(AcademicResolver::class)->groups());
 
         return view('pages.informasi.akademis', $data + compact(
             'informasi',

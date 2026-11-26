@@ -214,9 +214,6 @@
           </div>
         </section>
         <x-jadwal-kuliah />
-        <section class="space-y-4"><h2 class="text-xl font-bold">Kalender Akademik</h2>@forelse($academicTimelines as $item)<article class="rounded-xl border p-4"><h3 class="font-semibold">{{ $item->title }}</h3><p>{{ $item->starts_on }} — {{ $item->ends_on }}</p><p>{{ $item->description }}</p>@if($item->source_url)<a class="text-[#334EAC] underline" href="{{ $item->source_url }}" rel="noopener">Sumber resmi</a>@endif</article>@empty<p class="text-slate-600">Kalender akademik belum diumumkan.</p>@endforelse</section>
-        <section class="space-y-3"><h2 class="text-xl font-bold">Grup Mahasiswa</h2>@forelse($academicGroups as $group)<a href="{{ $group->url }}" rel="noopener" class="block break-words rounded-xl border p-4 text-[#334EAC]">{{ $group->title }}</a>@empty<p class="text-slate-600">Tautan grup resmi belum tersedia.</p>@endforelse</section>
-
         @php
             $krsData = $informasi->where('category', 'Panduan KRS & Praktikum');
         @endphp
@@ -251,6 +248,45 @@
                     </div>
                 @endif
             </div>
+
+            @if ($academicTimelines->isNotEmpty())
+                <section class="space-y-4" aria-labelledby="kalender-akademik-heading">
+                    <h2 id="kalender-akademik-heading" class="text-xl font-black text-slate-900">Kalender Akademik</h2>
+                    <div class="grid gap-4 md:grid-cols-2">
+                        @foreach ($academicTimelines as $item)
+                            <article class="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                                <div>
+                                    <h3 class="font-bold text-slate-900">{{ $item->title }}</h3>
+                                    <p class="mt-1 text-sm font-semibold text-[#334EAC]">{{ $item->starts_on }} — {{ $item->ends_on }}</p>
+                                </div>
+                                @if ($item->description)
+                                    <p class="text-sm leading-relaxed text-slate-600">{{ $item->description }}</p>
+                                @endif
+                                @if ($item->source_url)
+                                    <a class="inline-flex items-center gap-2 text-sm font-semibold text-[#334EAC] underline underline-offset-4" href="{{ $item->source_url }}" target="_blank" rel="noopener noreferrer">
+                                        Sumber resmi
+                                        <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6m-11 4L20 4M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>
+                                    </a>
+                                @endif
+                            </article>
+                        @endforeach
+                    </div>
+                </section>
+            @endif
+
+            @if ($academicGroups->isNotEmpty())
+                <section class="space-y-4" aria-labelledby="grup-mahasiswa-heading">
+                    <h2 id="grup-mahasiswa-heading" class="text-xl font-black text-slate-900">Grup Mahasiswa</h2>
+                    <div class="grid gap-4 md:grid-cols-2">
+                        @foreach ($academicGroups as $group)
+                            <a href="{{ $group->url }}" target="_blank" rel="noopener noreferrer" class="flex min-w-0 items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 font-semibold text-[#334EAC] shadow-sm transition hover:border-[#334EAC] hover:shadow-md">
+                                <span class="break-words">{{ $group->title }}</span>
+                                <svg aria-hidden="true" class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6m-11 4L20 4M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>
+                            </a>
+                        @endforeach
+                    </div>
+                </section>
+            @endif
         </section>
 
         @php
