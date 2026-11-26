@@ -43,8 +43,10 @@ Route::get('/about/unitas', function () {
 })->name('about.unitas');
 
 Route::get('/about/struktural', function () {
-    $periods = Period::all();
+    $periods = Period::where('is_published', true)->get();
     $allPeriodData = [];
+    $selectedPeriod = request('periode') ? $periods->firstWhere('slug', request('periode')) : ($periods->firstWhere('is_active', true) ?? $periods->first());
+    abort_if(request('periode') && !$selectedPeriod, 404);
 
     foreach ($periods as $p) {
         $slug = $p->slug;
@@ -57,7 +59,7 @@ Route::get('/about/struktural', function () {
             if ($currentPeriod) {
                 $members = Member::with('division')->where('period_id', $currentPeriod->id)->get();
                 $divisionIds = $members->pluck('division_id')->unique();
-                $divisions = Division::whereIn('id', $divisionIds)->get();
+                $divisions = $currentPeriod->divisions()->get();
 
                 $periodData = [
                     'divisions' => $divisions->map(fn($d) => [
@@ -84,12 +86,12 @@ Route::get('/about/struktural', function () {
         'periods' => $periods->map(fn($p) => [
             'id' => $p->slug,
             'label' => $p->label,
-            'active' => (bool)$p->is_active
+            'active' => (bool)$p->is_active, 'cabinet_name' => $p->cabinet_name, 'status' => $p->status
         ])->toArray(),
         'data' => $allPeriodData
     ];
 
-    return view('pages.struktural', compact('structure'));
+    return view('pages.struktural', compact('structure', 'selectedPeriod'));
 });
 
 // -------------------------------------------------------------
@@ -209,6 +211,10 @@ Route::prefix('blog')->group(function () {
 // -------------------------------------------------------------
 Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('admin.dashboard');
+    Route::get('/periods', [\App\Http\Controllers\PeriodController::class, 'index'])->name('admin.periods');
+    Route::post('/periods', [\App\Http\Controllers\PeriodController::class, 'save'])->name('admin.periods.store');
+    Route::put('/periods/{period}', [\App\Http\Controllers\PeriodController::class, 'save'])->name('admin.periods.update');
+    Route::post('/periods/{period}/activate', [\App\Http\Controllers\PeriodController::class, 'activate'])->name('admin.periods.activate');
     Route::get('/settings', [\App\Http\Controllers\SiteSettingsController::class, 'index'])->name('admin.settings');
     Route::get('/academic/{kind}', [\App\Http\Controllers\AcademicAdminController::class, 'index'])->name('admin.academic.index');
     Route::post('/academic/{kind}', [\App\Http\Controllers\AcademicAdminController::class, 'save'])->name('admin.academic.store');

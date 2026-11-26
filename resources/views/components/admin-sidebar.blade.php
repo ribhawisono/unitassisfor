@@ -14,6 +14,7 @@
         ['admin.events', 'admin.events*', 'Kelola Event'],
         ['admin.informasi', 'admin.informasi*', 'Kelola Informasi'],
         ['admin.modul', 'admin.modul*', 'Modul Perkuliahan'],
+        ['admin.periods', 'admin.periods*', 'Periode Kepengurusan'],
         ['admin.members', 'admin.members*', 'Kelola Pengurus'],
     ];
 @endphp

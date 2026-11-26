@@ -1,11 +1,6 @@
 @php
-$periods = [
-['id' => '2024-2025', 'label' => '2024/25'],
-['id' => '2025-2026', 'label' => '2025/26'],
-['id' => '2026-2027', 'label' => '2026/27']
-];
-
-$defaultPeriod = '2025-2026';
+$periods = $structure['periods'];
+$defaultPeriod = $selectedPeriod?->slug ?? '';
 
 $divisionalCovers = [
 '2025-2026' => [
@@ -22,94 +17,7 @@ $divisionalCovers = [
 ]
 ];
 
-$allStructureData = [
-'2024-2025' => [
-'divisions' => [
-['id' => 'koordinator', 'name' => 'Koordinator & BPH'],
-['id' => 'kaderisasi', 'name' => 'Kaderisasi'],
-['id' => 'kewirausahaan', 'name' => 'Kewirausahaan'],
-['id' => 'kominfo', 'name' => 'Kominfo'],
-],
-'members' => [
-['id' => 1, 'division' => 'koordinator', 'role' => 'Koordinator', 'name' => 'M Roihan Hidayatullah', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 2, 'division' => 'koordinator', 'role' => 'Sekretaris', 'name' => 'Jane Janitra M A', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 3, 'division' => 'koordinator', 'role' => 'Bendahara', 'name' => 'M Asriel Amri', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 4, 'division' => 'kaderisasi', 'role' => 'Kepala Divisi Kaderisasi', 'name' => 'Manda Christoffel Kowaas', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 5, 'division' => 'kaderisasi', 'role' => 'Anggota Kaderisasi', 'name' => 'Narendro Ageng Winarsis', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 6, 'division' => 'kewirausahaan', 'role' => 'Kepala Divisi Kewirausahaan', 'name' => 'Deden Taufiqurrahman', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 7, 'division' => 'kominfo', 'role' => 'Kepala Divisi Kominfo', 'name' => 'Fazri Aziz Siregar', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 8, 'division' => 'kominfo', 'role' => 'Anggota Kominfo', 'name' => 'Naufal Rafi Mudzafar', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-]
-],
-'2025-2026' => $structure['data']['2025-2026'] ?? [
-'divisions' => [
-['id' => 'koordinator', 'name' => 'Koordinator & BPH'],
-['id' => 'psdm', 'name' => 'PSDM'],
-['id' => 'komwira', 'name' => 'KOMWIRA'],
-['id' => 'pppm', 'name' => 'PPPM']
-],
-'members' => $structure['data']['2025-2026']['members'] ?? []
-],
-'2026-2027' => [
-'divisions' => [
-['id' => 'koordinator', 'name' => 'Koordinator & BPH'],
-['id' => 'psdm', 'name' => 'PSDM'],
-['id' => 'komwira', 'name' => 'KOMWIRA'],
-['id' => 'pppm', 'name' => 'PPPM']
-],
-'members' => [
-['id' => 101, 'division' => 'koordinator', 'role' => 'Koordinator', 'name' => 'M. Daffa Athaya', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 102, 'division' => 'koordinator', 'role' => 'Wakil Koordinator', 'name' => 'M. Fathan Arbiansyah', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 103, 'division' => 'koordinator', 'role' => 'Sekretaris', 'name' => 'Syahla Asyifa Nova', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 104, 'division' => 'koordinator', 'role' => 'Bendahara', 'name' => 'Rahma Arsyita Saputri', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 105, 'division' => 'psdm', 'role' => 'Kepala Divisi PSDM', 'name' => 'Alferdo Khevel Lilo', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 106, 'division' => 'psdm', 'role' => 'Anggota PSDM', 'name' => 'Daffa Imam P', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 107, 'division' => 'psdm', 'role' => 'Anggota PSDM', 'name' => 'M. Ivan Satrio', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 108, 'division' => 'psdm', 'role' => 'Anggota PSDM', 'name' => 'Mutiara Aulia', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 109, 'division' => 'komwira', 'role' => 'Kepala Divisi KOMWIRA', 'name' => 'Afif Faturrahmanudin', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 110, 'division' => 'komwira', 'role' => 'Anggota KOMWIRA', 'name' => 'Nabil Nur Syaban', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 111, 'division' => 'komwira', 'role' => 'Anggota KOMWIRA', 'name' => 'Ardita Putri Maharani', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 112, 'division' => 'komwira', 'role' => 'Anggota KOMWIRA', 'name' => 'TB. Adam Santana', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 113, 'division' => 'komwira', 'role' => 'Anggota KOMWIRA', 'name' => 'Gilang Reihan', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 114, 'division' => 'pppm', 'role' => 'Kepala Divisi PPPM', 'name' => 'Wardatun Nazwa Rohmah', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 115, 'division' => 'pppm', 'role' => 'Anggota PPPM', 'name' => 'Aldea Salwa Nur Safitri', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 116, 'division' => 'pppm', 'role' => 'Anggota PPPM', 'name' => 'Andhika Ricky', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 117, 'division' => 'pppm', 'role' => 'Anggota PPPM', 'name' => 'Rapiza Akbar', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-['id' => 118, 'division' => 'pppm', 'role' => 'Anggota PPPM', 'name' => 'Ferdy Irmansyah', 'photo_primary' => '', 'photo_secondary' => '', 'tupoksi' => []],
-]
-]
-];
-
-$divisionInfo = [
-'psdm' => [
-'name' => 'PSDM (Pengembangan Sumber Daya Manusia)',
-'tupoksi' => [
-"Mengelola proses perekrutan dan pembinaan anggota baru.",
-"Menyediakan sarana pengembangan diri bagi anggota.",
-"Menyelenggarakan kokulikuler.",
-"Membentuk kader yang berkomitmen dan siap melanjutkan kepengurusan."
-]
-],
-'komwira' => [
-'name' => 'KOMWIRA (Komunikasi, Media, dan Wirausaha)',
-'tupoksi' => [
-"Menyampaikan informasi organisasi kepada anggota maupun pihak luar.",
-"Mengelola media sosial dan platform komunikasi organisasi.",
-"Membuat konten publikasi (poster, berita, dokumentasi).",
-"Mendokumentasikan seluruh kegiatan organisasi.",
-"Merancang program usaha untuk mendukung dana organisasi."
-]
-],
-'pppm' => [
-'name' => 'PPPM (Penelitian, Pengembangan, dan Pengabdian Masyarakat)',
-'tupoksi' => [
-"Mengembangkan inovasi berbasis teknologi dan Sistem Informasi.",
-"Melakukan kajian terhadap isu-isu teknologi, pendidikan, dan masyarakat.",
-"Menyelenggarakan seminar, diskusi ilmiah, atau forum akademik.",
-"Merancang dan melaksanakan kegiatan pengabdian kepada masyarakat."
-]
-]
-];
+$allStructureData = $structure['data'];
 @endphp
 
 <!-- WRAPPER UTAMA -->
@@ -152,15 +60,19 @@ $divisionInfo = [
                 Mengenal jajaran pengurus, pembagian divisi, dan tugas pokok pengurus Unitas Sistem Informasi Universitas Indraprasta PGRI.
             </p>
 
+            @if($selectedPeriod?->cabinet_name)<p class="text-xl font-bold text-white">{{ $selectedPeriod->cabinet_name }}</p>@endif
+            @if($selectedPeriod && !$selectedPeriod->is_active)<span class="inline-block rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs text-white">Arsip Demisioner</span>@endif
+            @if(count($periods) > 1)
             <div class="inline-flex items-center gap-3 bg-white/20 backdrop-blur-xl px-5 py-2.5 rounded-2xl border border-white/40 shadow-2xl mt-2">
                 <span class="text-xs font-bold text-white uppercase tracking-wider drop-shadow-sm">PERIODE:</span>
-                <select x-model="selectedPeriod"
+                <select x-model="selectedPeriod" @change="window.location.href = '?periode=' + encodeURIComponent(selectedPeriod)"
                     class="bg-transparent text-sm font-extrabold text-white focus-visible:ring-2 focus-visible:ring-[#334EAC] cursor-pointer">
                     @foreach($periods as $p)
-                    <option value="{{ $p['id'] }}" class="bg-slate-900 text-white font-semibold">{{ $p['label'] }}</option>
+                    <option value="{{ $p['id'] }}" class="bg-slate-900 text-white font-semibold">{{ $p['label'] }} ({{ $p['active'] ? 'Aktif' : 'Demisioner' }})</option>
                     @endforeach
                 </select>
             </div>
+            @endif
         </div>
 
         {{-- ========================================== --}}
@@ -168,7 +80,7 @@ $divisionInfo = [
         {{-- ========================================== --}}
         <div x-show="selectedPeriod === '2024-2025'" class="space-y-12" x-cloak>
             @php
-            $data24 = $allStructureData['2024-2025'];
+            $data24 = $allStructureData['2024-2025'] ?? ['divisions'=>[], 'members'=>[]];
             @endphp
 
             <div class="flex max-w-full gap-2 overflow-x-auto px-1 py-2 mt-6 md:mt-0 mb-8 md:mb-12 md:items-center md:justify-center md:gap-3 md:flex-wrap">
@@ -220,7 +132,7 @@ $divisionInfo = [
         {{-- KONDISI B: LOGIC LAYOUT PERIODE 2025-2026 & 2026-2027 --}}
         {{-- ======================================================== --}}
         <div x-show="selectedPeriod !== '2024-2025'" class="space-y-10 md:space-y-12" x-cloak>
-            @foreach(['2025-2026', '2026-2027'] as $pKey)
+            @foreach(array_diff(array_keys($allStructureData), ['2024-2025']) as $pKey)
             <div x-show="selectedPeriod === '{{ $pKey }}'" class="space-y-10 md:space-y-12" x-cloak>
                 @php
                 $divs = $allStructureData[$pKey]['divisions'] ?? [];

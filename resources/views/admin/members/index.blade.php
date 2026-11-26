@@ -12,17 +12,66 @@
                     <select name="period_id" onchange="this.form.submit()" class="bg-slate-50 border border-slate-200 text-xs font-bold text-[#334EAC] rounded-xl px-3 py-1.5 focus:outline-none cursor-pointer">
                         @foreach($periods as $p)
                             <option value="{{ $p->id }}" {{ $selectedPeriodId == $p->id ? 'selected' : '' }}>
-                                {{ $p->label }} {{ $p->is_active ? '(Aktif)' : '' }}
+                                {{ $p->label }} {{ $p->is_active ? '(Aktif)' : '(Demisioner)' }}
                             </option>
                         @endforeach
                     </select>
                 </form>
             </div>
 
+            <div x-data><button type="button" @click="$refs.createMember.showModal()" class="rounded-lg bg-[#334EAC] px-4 py-3 text-white">+ Tambah Pengurus</button>
+            <!-- Tabel Daftar Pengurus -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-xs" tabindex="0" aria-label="Tabel members">
+                <div class="p-4 bg-slate-50 border-b border-slate-200 font-extrabold text-xs text-slate-600">
+                    Menampilkan Pengurus: <span class="text-[#334EAC]">{{ $periods->firstWhere('id', $selectedPeriodId)?->label }}</span> (Total: {{ $members->count() }} orang)
+                </div>
+                <table class="w-full text-left text-xs">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase">
+                        <tr>
+                            <th class="p-4">Foto Formal</th>
+                            <th class="p-4">Nama</th>
+                            <th class="p-4">Jabatan / Divisi</th>
+                            <th class="p-4">Periode</th>
+                            <th class="p-4 text-right">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        @forelse($members as $m)
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-4">
+                                    <img src="{{ \Illuminate\Support\Str::startsWith($m->photo_primary, 'images/') ? asset($m->photo_primary) : asset('storage/' . $m->photo_primary) }}"
+                                         class="w-10 h-10 rounded-full object-cover border border-slate-200 shadow-xs"
+                                         onerror="this.onerror=null;this.src='{{ asset('images/logo-unitas.png') }}'">
+                                </td>
+                                <td class="p-4 font-bold text-slate-900">{{ $m->name }}</td>
+                                <td class="p-4">
+                                    <span class="font-bold text-slate-800">{{ $m->role }}</span><br>
+                                    <span class="text-slate-600">{{ $m->division?->name }}</span>
+                                </td>
+                                <td class="p-4 font-semibold text-slate-600">{{ $m->period?->label }}</td>
+                                <td class="p-4 text-right space-x-2">
+                                    <a href="{{ route('admin.members.edit', $m->id) }}" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs">Edit</a>
+                                    <form action="{{ route('admin.members.destroy', $m->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Hapus pengurus ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg text-xs">Hapus</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" class="p-8 text-center text-slate-600 font-medium">Belum ada pengurus di periode ini.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+<dialog x-ref="createMember" class="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-2xl backdrop:bg-slate-950/60" @click.self="$el.close()">
+<button type="button" @click="$refs.createMember.close()" class="m-4 text-[#334EAC]">Batal</button>
             <!-- Form Tambah Pengurus Baru -->
             <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                 <h2 class="text-base font-extrabold text-slate-800">Tambah Pengurus Baru</h2>
-                
+
                 <form action="{{ route('admin.members.store') }}" method="POST" enctype="multipart/form-data" x-data="{ period: @js((string) old('period_id', $selectedPeriodId)) }" class="space-y-4">
                     @csrf
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -81,50 +130,4 @@
                 </form>
             </div>
 
-            <!-- Tabel Daftar Pengurus -->
-            <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-xs" tabindex="0" aria-label="Tabel members">
-                <div class="p-4 bg-slate-50 border-b border-slate-200 font-extrabold text-xs text-slate-600">
-                    Menampilkan Pengurus: <span class="text-[#334EAC]">{{ $periods->firstWhere('id', $selectedPeriodId)?->label }}</span> (Total: {{ $members->count() }} orang)
-                </div>
-                <table class="w-full text-left text-xs">
-                    <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase">
-                        <tr>
-                            <th class="p-4">Foto Formal</th>
-                            <th class="p-4">Nama</th>
-                            <th class="p-4">Jabatan / Divisi</th>
-                            <th class="p-4">Periode</th>
-                            <th class="p-4 text-right">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100">
-                        @forelse($members as $m)
-                            <tr class="hover:bg-slate-50">
-                                <td class="p-4">
-                                    <img src="{{ \Illuminate\Support\Str::startsWith($m->photo_primary, 'images/') ? asset($m->photo_primary) : asset('storage/' . $m->photo_primary) }}" 
-                                         class="w-10 h-10 rounded-full object-cover border border-slate-200 shadow-xs"
-                                         onerror="this.onerror=null;this.src='{{ asset('images/logo-unitas.png') }}'">
-                                </td>
-                                <td class="p-4 font-bold text-slate-900">{{ $m->name }}</td>
-                                <td class="p-4">
-                                    <span class="font-bold text-slate-800">{{ $m->role }}</span><br>
-                                    <span class="text-slate-600">{{ $m->division?->name }}</span>
-                                </td>
-                                <td class="p-4 font-semibold text-slate-600">{{ $m->period?->label }}</td>
-                                <td class="p-4 text-right space-x-2">
-                                    <a href="{{ route('admin.members.edit', $m->id) }}" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs">Edit</a>
-                                    <form action="{{ route('admin.members.destroy', $m->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Hapus pengurus ini?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg text-xs">Hapus</button>
-                                    </form>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="5" class="p-8 text-center text-slate-600 font-medium">Belum ada pengurus di periode ini.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-</x-admin-layout>
+</dialog></div></x-admin-layout>

@@ -3,7 +3,7 @@
     <title>Edit Pengurus - Admin Unitas SI</title>
     </x-slot:head>
 
-    <div class="max-w-2xl mx-auto bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+    <dialog x-data x-init="$el.showModal()" @cancel.prevent="window.location.href = '{{ route('admin.members') }}'" class="m-auto max-h-[90vh] w-[calc(100%-2rem)] overflow-y-auto backdrop:bg-slate-950/60"><div class="max-w-2xl mx-auto bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
         <div class="flex justify-between items-center border-b pb-4">
             <h1 class="text-xl font-black text-slate-900">Edit Data Pengurus</h1>
             <a href="{{ route('admin.members') }}" class="text-xs font-bold text-slate-500 hover:text-slate-800">&larr; Batal</a>
@@ -64,4 +64,4 @@
             </button>
         </form>
     </div>
-</x-admin-layout>
+</dialog></x-admin-layout>
