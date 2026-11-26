@@ -52,9 +52,6 @@ Route::get('/about/struktural', function () {
         $slug = $p->slug;
         $periodData = ['divisions' => [], 'members' => []];
 
-        if ($slug === '2024-2025' && Storage::exists("structure/2024-2025.json")) {
-            $periodData = json_decode(Storage::get("structure/2024-2025.json"), true);
-        } else {
             $currentPeriod = Period::where('slug', $slug)->first();
             if ($currentPeriod) {
                 $members = Member::with('division')->where('period_id', $currentPeriod->id)->get();
@@ -64,7 +61,7 @@ Route::get('/about/struktural', function () {
                 $periodData = [
                     'divisions' => $divisions->map(fn($d) => [
                         'id' => $d->slug,
-                        'name' => $d->name
+                        'name' => $d->name, 'banner' => $d->pivot->banner_image ? (Str::startsWith($d->pivot->banner_image, 'images/') ? asset($d->pivot->banner_image) : Storage::disk('public')->url($d->pivot->banner_image)) : asset('images/logo-unitas.png')
                     ])->toArray(),
                     'members' => $members->map(fn($m) => [
                         'id' => $m->id,
@@ -77,7 +74,6 @@ Route::get('/about/struktural', function () {
                     ])->toArray()
                 ];
             }
-        }
 
         $allPeriodData[$slug] = $periodData;
     }
@@ -211,6 +207,7 @@ Route::prefix('blog')->group(function () {
 // -------------------------------------------------------------
 Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('admin.dashboard');
+    Route::post('/periods/{period}/divisions/{division}/banner', [\App\Http\Controllers\PeriodController::class, 'banner'])->whereNumber('division')->name('admin.periods.banner');
     Route::get('/periods', [\App\Http\Controllers\PeriodController::class, 'index'])->name('admin.periods');
     Route::post('/periods', [\App\Http\Controllers\PeriodController::class, 'save'])->name('admin.periods.store');
     Route::put('/periods/{period}', [\App\Http\Controllers\PeriodController::class, 'save'])->name('admin.periods.update');

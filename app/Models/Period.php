@@ -10,7 +10,7 @@ class Period extends Model
 
     public function divisions()
     {
-        return $this->belongsToMany(Division::class);
+        return $this->belongsToMany(Division::class)->withPivot('banner_image');
     }
 
     public function members()

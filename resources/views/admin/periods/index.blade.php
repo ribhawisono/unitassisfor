@@ -13,4 +13,17 @@
 <label class="grid gap-1 text-sm">Salin Struktur Divisi dari Periode Sebelumnya<select name="clone_from" class="rounded-lg border p-3"><option value="">Tidak menyalin</option>@foreach($periods as $p)<option value="{{ $p->id }}">{{ $p->name }}</option>@endforeach</select></label>
 <label class="flex items-center gap-2"><input type="hidden" name="is_published" value="0"><input type="checkbox" name="is_published" value="1" x-model="form.is_published">Publikasikan</label>
 <div class="flex justify-end gap-3"><button type="button" @click="open=false" class="rounded-lg border px-4 py-2">Batal</button><button class="rounded-lg bg-[#334EAC] px-4 py-2 text-white">Simpan</button></div></form></dialog>
+<section class="space-y-4"><h2 class="text-lg font-bold">Foto Divisi per Periode</h2>
+@foreach($periods as $p)
+<details class="rounded-xl border bg-white p-4"><summary class="cursor-pointer font-semibold">{{ $p->name ?? $p->label }}</summary>
+<div class="mt-4 max-w-full overflow-x-auto"><table class="w-full min-w-[600px] text-left text-sm"><thead><tr><th>Divisi</th><th>Foto saat ini</th><th>Tindakan</th></tr></thead><tbody>
+@foreach($p->divisions as $division)<tr class="border-t"><td class="p-3">{{ $division->name }}</td><td class="p-3"><img class="h-16 w-28 rounded-lg object-cover" alt="Foto {{ $division->name }}" src="{{ $division->pivot->banner_image ? (str_starts_with($division->pivot->banner_image,'images/') ? asset($division->pivot->banner_image) : Storage::disk('public')->url($division->pivot->banner_image)) : asset('images/logo-unitas.png') }}"></td><td x-data class="p-3">
+<button type="button" class="text-[#334EAC] underline" @click="$refs.photo.showModal()">Kelola foto</button>
+<dialog x-ref="photo" class="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-xl bg-white p-6 backdrop:bg-slate-950/60" @click.self="$el.close()">
+<h3 class="mb-4 font-bold">{{ $p->name ?? $p->label }} · {{ $division->name }}</h3>
+<form method="POST" enctype="multipart/form-data" action="{{ route('admin.periods.banner',[$p,$division->id]) }}" class="space-y-4">@csrf
+<label class="grid gap-2">Foto divisi (JPG, PNG, WebP; maksimal 2 MB)<input name="banner_image" type="file" accept="image/jpeg,image/png,image/webp" class="w-full min-w-0"></label>
+<div class="flex flex-wrap gap-3"><button type="button" @click="$refs.photo.close()" class="rounded-lg border px-4 py-2">Batal</button><button class="rounded-lg bg-[#334EAC] px-4 py-2 text-white">Simpan</button><button name="reset" value="1" class="text-red-700 underline">Reset ke logo</button></div></form></dialog>
+</td></tr>@endforeach
+</tbody></table></div></details>@endforeach</section>
 </div></x-admin-layout>

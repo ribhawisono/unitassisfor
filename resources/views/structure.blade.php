@@ -2,21 +2,7 @@
 $periods = $structure['periods'];
 $defaultPeriod = $selectedPeriod?->slug ?? '';
 
-$divisionalCovers = [
-'2025-2026' => [
-'koordinator' => asset('images/divisi/2025/koordinator-group.jpg'),
-'psdm' => asset('images/divisi/2025/psdm-group.JPG'),
-'komwira' => asset('images/divisi/2025/komwira-group.JPG'),
-'pppm' => asset('images/divisi/2025/pppm-group.jpg'),
-],
-'2026-2027' => [
-'koordinator' => asset('images/divisi/2026/koordinator-group.jpg'),
-'psdm' => asset('images/divisi/2026/psdm-group.jpg'),
-'komwira' => asset('images/divisi/2026/komwira-group.jpg'),
-'pppm' => asset('images/divisi/2026/pppm-group.jpg'),
-]
-];
-
+$divisionalCovers = collect($structure['data'])->map(fn($data) => collect($data['divisions'])->pluck('banner', 'id')->all())->all();
 $allStructureData = $structure['data'];
 @endphp
 
@@ -25,7 +11,7 @@ $allStructureData = $structure['data'];
     id="struktur"
     x-data="{ 
         selectedPeriod: @js($defaultPeriod),
-        activeDiv: 'koordinator',
+        activeDiv: @js($structure['data'][$defaultPeriod]['divisions'][0]['id'] ?? ''),
         covers: @js($divisionalCovers)
      }"
     x-init="$watch('selectedPeriod', value => { activeDiv = 'koordinator'; })">

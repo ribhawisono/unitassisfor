@@ -13,19 +13,19 @@ class StructureSeeder extends Seeder
     public function run(): void
     {
         // 1. Buat Data Periode
-        $period2024 = Period::create([
+        $period2024 = self::period([
             'slug' => '2024-2025',
             'label' => '2024/2025',
             'is_active' => false,
         ]);
 
-        $period2025 = Period::create([
+        $period2025 = self::period([
             'slug' => '2025-2026',
             'label' => '2025/2026',
             'is_active' => true,
         ]);
 
-        $period2026 = Period::create([
+        $period2026 = self::period([
             'slug' => '2026-2027',
             'label' => '2026/2027',
             'is_active' => false,
@@ -35,10 +35,10 @@ class StructureSeeder extends Seeder
         // 2. PERIODE 2024-2025
         // ==========================================
         $divs2024 = [
-            'koordinator' => Division::create(['slug' => 'koordinator-24', 'name' => 'Koordinator & BPH']),
-            'psdm'        => Division::create(['slug' => 'psdm-24', 'name' => 'PSDM']),
-            'komwira'     => Division::create(['slug' => 'komwira-24', 'name' => 'Kewirausahaan']),
-            'kominfo'     => Division::create(['slug' => 'kominfo-24', 'name' => 'Kominfo']),
+            'koordinator' => self::division(['slug' => 'koordinator-24', 'name' => 'Koordinator & BPH']),
+            'psdm'        => self::division(['slug' => 'psdm-24', 'name' => 'PSDM']),
+            'komwira'     => self::division(['slug' => 'komwira-24', 'name' => 'Kewirausahaan']),
+            'kominfo'     => self::division(['slug' => 'kominfo-24', 'name' => 'Kominfo']),
         ];
 
         $members2024 = [
@@ -53,7 +53,7 @@ class StructureSeeder extends Seeder
         ];
 
         foreach ($members2024 as $m) {
-            Member::create([
+            self::member([
                 'period_id'       => $period2024->id,
                 'division_id'     => $divs2024[$m['div']]->id,
                 'role'            => $m['role'],
@@ -68,10 +68,10 @@ class StructureSeeder extends Seeder
         // 3. PERIODE 2025-2026 (FULL 34 ANGGOTA AWAL)
         // ==========================================
         $divs2025 = [
-            'koordinator' => Division::create(['slug' => 'koordinator', 'name' => 'Koordinator & BPH']),
-            'psdm'        => Division::create(['slug' => 'psdm', 'name' => 'PSDM']),
-            'komwira'     => Division::create(['slug' => 'komwira', 'name' => 'KOMWIRA']),
-            'pppm'        => Division::create(['slug' => 'pppm', 'name' => 'PPPM']),
+            'koordinator' => self::division(['slug' => 'koordinator', 'name' => 'Koordinator & BPH']),
+            'psdm'        => self::division(['slug' => 'psdm', 'name' => 'PSDM']),
+            'komwira'     => self::division(['slug' => 'komwira', 'name' => 'KOMWIRA']),
+            'pppm'        => self::division(['slug' => 'pppm', 'name' => 'PPPM']),
         ];
 
         $members2025 = [
@@ -119,7 +119,7 @@ class StructureSeeder extends Seeder
         ];
 
         foreach ($members2025 as $member) {
-            Member::create([
+            self::member([
                 'period_id'       => $period2025->id,
                 'division_id'     => $divs2025[$member['division']]->id,
                 'role'            => $member['role'],
@@ -162,7 +162,7 @@ class StructureSeeder extends Seeder
         ];
 
         foreach ($members2026 as $m) {
-            Member::create([
+            self::member([
                 'period_id'       => $period2026->id,
                 'division_id'     => $divs2025[$m['div']]->id,
                 'role'            => $m['role'],
@@ -175,5 +175,12 @@ class StructureSeeder extends Seeder
         // A fresh install seeds members after the migration that backfills these pairs.
         $columns = ['division_id', 'period_id'];
         DB::table('division_period')->insertOrIgnoreUsing($columns, DB::table('members')->select($columns)->distinct());
+    }
+    private static function period(array $data) {
+        return Period::firstOrCreate(['slug'=>$data['slug']], $data + ['name'=>$data['label'], 'status'=>$data['is_active']?'active':'demisioner', 'is_published'=>true]);
+    }
+    private static function division(array $data) { return Division::firstOrCreate(['slug'=>$data['slug']], $data); }
+    private static function member(array $data) {
+        return Member::firstOrCreate(['period_id'=>$data['period_id'], 'name'=>$data['name'], 'role'=>$data['role']], $data);
     }
 }
