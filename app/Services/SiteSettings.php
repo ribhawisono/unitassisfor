@@ -87,7 +87,7 @@ class SiteSettings
     public function unitas(): array
     {
         $values=$this->all();
-        $values['faq']=$values['faq'] ?? $this->fallback('faq');
+        $values['faq']=app(AcademicResolver::class)->faqs('home');
         return $values;
     }
 

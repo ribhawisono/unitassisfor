@@ -62,3 +62,9 @@ Artisan::command('unitas:debug-aspirasi', function () {
 
     $this->table(['id', 'nama', 'npm', 'kategori', 'created_at'], $rows);
 })->purpose('Inspect the active Aspirasi database and the five latest submissions');
+
+Artisan::command('academic:import-legacy', function () {
+    $counts = app(\App\Services\LegacyAcademicImporter::class)->import();
+    foreach ($counts as $key => $count) $this->line($key.': '.$count);
+    $this->info('Import selesai; perubahan admin tidak ditimpa pada proses berikutnya.');
+})->purpose('Import jadwal dan FAQ dari berkas JSON lama secara idempoten');

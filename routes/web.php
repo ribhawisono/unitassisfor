@@ -34,8 +34,8 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 // -------------------------------------------------------------
 Route::get('/about/prodi', function () {
     $curriculum = AcademicModule::curriculum();
-    
-    return view('pages.prodi', compact('curriculum'));
+    $academicFaqs = app(\App\Services\AcademicResolver::class)->faqs('prodi');
+    return view('pages.prodi', compact('curriculum','academicFaqs'));
 });
 
 Route::get('/about/unitas', function () {
@@ -103,8 +103,10 @@ Route::prefix('informasi')->group(function () {
 
         // Tarik semua data informasi yang aktif dari Database MySQL
         $informasi = Information::where('is_active', true)->latest()->get();
-        
-        return view('pages.informasi.akademis', compact('curriculum', 'informasi'));
+        $academicFaqs = app(\App\Services\AcademicResolver::class)->faqs('akademis');
+        $academicTimelines = app(\App\Services\AcademicResolver::class)->timelines();
+        $academicGroups = app(\App\Services\AcademicResolver::class)->groups();
+        return view('pages.informasi.akademis', compact('curriculum', 'informasi','academicFaqs','academicTimelines','academicGroups'));
     });
 
     Route::get('/denah-kampus', function () {
@@ -221,6 +223,11 @@ Route::prefix('blog')->group(function () {
 Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('admin.dashboard');
     Route::get('/settings', [\App\Http\Controllers\SiteSettingsController::class, 'index'])->name('admin.settings');
+    Route::get('/academic/{kind}', [\App\Http\Controllers\AcademicAdminController::class, 'index'])->name('admin.academic.index');
+    Route::post('/academic/{kind}', [\App\Http\Controllers\AcademicAdminController::class, 'save'])->name('admin.academic.store');
+    Route::put('/academic/{kind}/{id}', [\App\Http\Controllers\AcademicAdminController::class, 'save'])->whereNumber('id')->name('admin.academic.update');
+    Route::delete('/academic/{kind}/{id}', [\App\Http\Controllers\AcademicAdminController::class, 'delete'])->whereNumber('id')->name('admin.academic.delete');
+
     Route::put('/settings', [\App\Http\Controllers\SiteSettingsController::class, 'update'])->name('admin.settings.update');
     Route::get('/aspirasi', [AspirasiController::class, 'index'])->name('admin.aspirasi');
     Route::patch('/aspirasi/{aspirasi}/review', [AspirasiController::class, 'review'])->name('admin.aspirasi.review');

@@ -279,6 +279,8 @@
         </section>
 
         <x-jadwal-kuliah />
+        <section class="space-y-4"><h2 class="text-xl font-bold">Kalender Akademik</h2>@forelse($academicTimelines as $item)<article class="rounded-xl border p-4"><h3 class="font-semibold">{{ $item->title }}</h3><p>{{ $item->starts_on }} — {{ $item->ends_on }}</p><p>{{ $item->description }}</p>@if($item->source_url)<a class="text-[#334EAC] underline" href="{{ $item->source_url }}" rel="noopener">Sumber resmi</a>@endif</article>@empty<p class="text-slate-600">Kalender akademik belum diumumkan.</p>@endforelse</section>
+        <section class="space-y-3"><h2 class="text-xl font-bold">Grup Mahasiswa</h2>@forelse($academicGroups as $group)<a href="{{ $group->url }}" rel="noopener" class="block break-words rounded-xl border p-4 text-[#334EAC]">{{ $group->title }}</a>@empty<p class="text-slate-600">Tautan grup resmi belum tersedia.</p>@endforelse</section>
 
         @php
             $krsData = $informasi->where('category', 'Panduan KRS & Praktikum');

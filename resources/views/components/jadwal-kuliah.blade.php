@@ -1,7 +1,5 @@
 @php
-    $jadwalPath = base_path('data/jadwal.json');
-    $jadwalData = file_exists($jadwalPath) ? json_decode(file_get_contents($jadwalPath), true) : [];
-    $jadwalData['kelas'] = $jadwalData['kelas'] ?? [];
+    $jadwalData = app(\App\Services\AcademicResolver::class)->schedules();
 @endphp
 
 <section x-show="search === '' && activeTab === 'jadwal'" x-transition x-cloak id="jadwal" role="tabpanel" aria-labelledby="tab-jadwal" class="space-y-6"

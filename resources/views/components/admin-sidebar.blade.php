@@ -2,6 +2,10 @@
     $links = [
         ['admin.dashboard', 'admin.dashboard', 'Dashboard'],
         ['admin.settings', 'admin.settings*', 'Pengaturan Website'],
+        ['admin.academic.index', 'admin.academic.*', 'Jadwal Akademik', 'schedules'],
+        ['admin.academic.index', 'admin.academic.*', 'Kalender Akademik', 'timelines'],
+        ['admin.academic.index', 'admin.academic.*', 'Grup Mahasiswa', 'groups'],
+        ['admin.academic.index', 'admin.academic.*', 'FAQ Akademik', 'faqs'],
         ['admin.submissions', 'admin.submissions*', 'Kurasi Artikel'],
         ['admin.aspirasi', 'admin.aspirasi*', 'Aspirasi Mahasiswa'],
         ['admin.articles', 'admin.articles*', 'Artikel Admin'],
@@ -23,10 +27,11 @@
     <aside class="hidden min-h-screen w-56 space-y-4 bg-slate-900 p-6 text-white lg:block">
         <p class="text-lg font-extrabold">Admin Unitas SI</p>
     <nav class="space-y-1 text-sm font-semibold" aria-label="Navigasi admin">
-        @foreach ($links as [$route, $pattern, $label])
-        <a href="{{ route($route) }}" @if (request()->routeIs($pattern)) aria-current="page" @endif
+        @foreach ($links as $link)
+        @php([$route, $pattern, $label] = $link)
+        <a href="{{ route($route, isset($link[3]) ? ['kind'=>$link[3]] : []) }}" @if ((request()->routeIs($pattern) && (!isset($link[3]) || request()->route('kind')===$link[3]))) aria-current="page" @endif
 
-           @class(['block rounded-lg px-3 py-2 focus-visible:ring-2 focus-visible:ring-[#334EAC]', 'bg-[#334EAC] text-white' => request()->routeIs($pattern), 'text-slate-300 hover:bg-slate-800 hover:text-white' => !request()->routeIs($pattern)])>
+           @class(['block rounded-lg px-3 py-2 focus-visible:ring-2 focus-visible:ring-[#334EAC]', 'bg-[#334EAC] text-white' => (request()->routeIs($pattern) && (!isset($link[3]) || request()->route('kind')===$link[3])), 'text-slate-300 hover:bg-slate-800 hover:text-white' => !(request()->routeIs($pattern) && (!isset($link[3]) || request()->route('kind')===$link[3]))])>
             {{ $label }}
         </a>
         @endforeach
@@ -46,10 +51,11 @@
             </button>
         </div>
     <nav class="space-y-1 text-sm font-semibold" aria-label="Navigasi admin">
-        @foreach ($links as [$route, $pattern, $label])
-        <a href="{{ route($route) }}" @if (request()->routeIs($pattern)) aria-current="page" @endif
+        @foreach ($links as $link)
+        @php([$route, $pattern, $label] = $link)
+        <a href="{{ route($route, isset($link[3]) ? ['kind'=>$link[3]] : []) }}" @if ((request()->routeIs($pattern) && (!isset($link[3]) || request()->route('kind')===$link[3]))) aria-current="page" @endif
 
-           @class(['block rounded-lg px-3 py-2 focus-visible:ring-2 focus-visible:ring-[#334EAC]', 'bg-[#334EAC] text-white' => request()->routeIs($pattern), 'text-slate-300 hover:bg-slate-800 hover:text-white' => !request()->routeIs($pattern)])>
+           @class(['block rounded-lg px-3 py-2 focus-visible:ring-2 focus-visible:ring-[#334EAC]', 'bg-[#334EAC] text-white' => (request()->routeIs($pattern) && (!isset($link[3]) || request()->route('kind')===$link[3])), 'text-slate-300 hover:bg-slate-800 hover:text-white' => !(request()->routeIs($pattern) && (!isset($link[3]) || request()->route('kind')===$link[3]))])>
             {{ $label }}
         </a>
         @endforeach

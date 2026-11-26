@@ -60,6 +60,7 @@
             </div>
         </section>
 
+        @if(!empty($academicFaqs))<section class="mx-auto max-w-5xl space-y-3 border-t border-slate-200 py-10" aria-label="FAQ Program Studi dan Mahasiswa Baru"><h2 class="text-2xl font-bold">Pertanyaan Mahasiswa Baru</h2>@foreach($academicFaqs as $faq)<details class="rounded-xl border p-4"><summary class="cursor-pointer font-semibold">{{ $faq['question'] }}</summary><p class="mt-3 text-sm text-slate-600">{{ $faq['answer'] }}</p></details>@endforeach</section>@endif
     </main>
 
     <x-footer />
