@@ -22,7 +22,7 @@
             </a>
         </div>
 
-        <article class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
+        <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
             @if($coverUrl)
                 <div class="w-full aspect-video max-h-96 bg-slate-100 overflow-hidden">
                     <img src="{{ $coverUrl }}" alt="{{ $event['title'] }}" class="w-full h-full object-cover object-center">
@@ -75,7 +75,11 @@
                 @empty
                     @unless ($documentationUrl)
                     <div class="col-span-full py-12 text-center text-slate-400 text-sm border border-dashed border-slate-200 rounded-2xl">
-                        Belum ada foto dokumentasi untuk event ini.
+                        @if ($documentationUrl)
+                            Dokumentasi tersedia di Google Drive melalui tombol di atas.
+                        @else
+                            Dokumentasi belum tersedia.
+                        @endif
                     </div>
                     @endunless
                 @endforelse

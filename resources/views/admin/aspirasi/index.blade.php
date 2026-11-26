@@ -89,7 +89,9 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="px-4 py-10 text-center text-slate-600">Belum ada aspirasi yang diterima.</td></tr>
+                    <tr><td colspan="5" class="px-4 py-10 text-center text-slate-600">Belum ada aspirasi yang diterima.
+                        <p class="mt-2">Kiriman dari formulir Aspirasi akan muncul di sini.</p>
+                        <a href="{{ route('aspirasi.create') }}" class="mt-2 inline-block text-[#334EAC] underline">Buka formulir Aspirasi</a></td></tr>
                 @endforelse
             </tbody>
         </table>

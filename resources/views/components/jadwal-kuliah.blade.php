@@ -4,7 +4,7 @@
     $jadwalData['kelas'] = $jadwalData['kelas'] ?? [];
 @endphp
 
-<section x-show="search === '' && activeTab === 'jadwal'" x-transition x-cloak id="jadwal" class="space-y-6"
+<section x-show="search === '' && activeTab === 'jadwal'" x-transition x-cloak id="jadwal" role="tabpanel" aria-labelledby="tab-jadwal" class="space-y-6"
          x-data="jadwalKuliah(@js($jadwalData))"
          @jadwal-cari.window="terima($event.detail)"
          @tab-berubah.window="tabBerubah($event.detail)">
@@ -27,7 +27,7 @@
 
         <button type="button" @click="salinLink()"
                 class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-[#334EAC] hover:border-[#334EAC] transition-colors">
-            <span x-text="tersalin ? 'Link tersalin ✓' : 'Salin link jadwal ini'"></span>
+            <svg x-show="tersalin" x-cloak aria-hidden="true" class="inline-block h-6 w-6 shrink-0 align-middle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg><span x-text="tersalin ? 'Link tersalin' : 'Salin link jadwal ini'"></span>
         </button>
     </div>
 

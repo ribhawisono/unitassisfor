@@ -22,7 +22,7 @@
             <!-- Email Card -->
             <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-xs space-y-4 hover:border-[#334EAC] transition-all">
                 <div class="w-12 h-12 rounded-2xl bg-[#334EAC]/10 text-[#334EAC] flex items-center justify-center font-black text-xl">
-                    ✉️
+                    <svg  aria-hidden="true" class="inline-block h-6 w-6 shrink-0 align-middle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
                 </div>
                 <div class="space-y-1">
                     <h3 class="text-lg font-black text-slate-900">Email Resmi</h3>
@@ -36,11 +36,11 @@
             <!-- WhatsApp Card -->
             <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-xs space-y-4 hover:border-[#334EAC] transition-all">
                 <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-black text-xl">
-                    💬
+                    <svg  aria-hidden="true" class="inline-block h-6 w-6 shrink-0 align-middle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11.5Z"/></svg>
                 </div>
                 <div class="space-y-1">
                     <h3 class="text-lg font-black text-slate-900">WhatsApp Official</h3>
-                    <p class="text-xs text-slate-500 font-medium">Layanan respon cepat seputar kegiatan & informasi.</p>
+                    <p class="text-xs text-slate-500 font-medium">Tanyakan informasi kegiatan melalui WhatsApp pengurus.</p>
                 </div>
                 <a href="https://wa.me/{{ $kontakData['whatsapp'] }}" target="_blank" class="inline-block text-xs font-black text-emerald-600 hover:underline">
                     Hubungi via WhatsApp &rarr;
@@ -50,7 +50,7 @@
             <!-- Sekretariat Card -->
             <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-xs space-y-4 hover:border-[#334EAC] transition-all">
                 <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center font-black text-xl">
-                    📍
+                    <svg  aria-hidden="true" class="inline-block h-6 w-6 shrink-0 align-middle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
                 </div>
                 <div class="space-y-1">
                     <h3 class="text-lg font-black text-slate-900">Sekretariat Unitas</h3>

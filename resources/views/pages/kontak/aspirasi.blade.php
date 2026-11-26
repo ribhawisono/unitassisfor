@@ -8,7 +8,7 @@
 
     <main class="flex-1 py-12 px-6 max-w-4xl mx-auto w-full space-y-8">
         
-        <div class="bg-white rounded-3xl p-8 md:p-12 border border-slate-200 shadow-xs space-y-8">
+        <div class="bg-white rounded-2xl p-5 sm:p-8 border border-slate-200 shadow-xs space-y-8">
             
             <div class="text-center space-y-3 border-b border-slate-100 pb-6">
                 <h1 class="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
@@ -38,22 +38,23 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('aspirasi.store', absolute: false) }}" class="space-y-6">
+            <form x-data="{ anonymous: @js((string) old('anonymous') === '1') }" method="POST" action="{{ route('aspirasi.store', absolute: false) }}" class="space-y-6">
                 @csrf
                 <div>
                     <input type="hidden" name="anonymous" value="0">
-                    <input type="checkbox" id="anonymous" name="anonymous" value="1" @checked((string) old('anonymous') === '1')
+                    <input type="checkbox" id="anonymous" x-model="anonymous" name="anonymous" value="1" @checked((string) old('anonymous') === '1')
                            @error('anonymous') aria-invalid="true" aria-describedby="anonymous-error" @enderror>
                     <label for="anonymous">Kirim secara anonim</label>
+                    <p class="mt-2 text-sm text-slate-600">Nama dan NPM tidak disimpan untuk kiriman anonim</p>
                     @error('anonymous')
                         <p id="anonymous-error" class="text-sm text-red-700">{{ $message }}</p>
                     @enderror
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div x-show="!anonymous" class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="space-y-1.5">
                         <label for="aspirasi-name" class="text-xs font-bold text-slate-700">Nama (wajib jika tidak anonim)</label>
-                        <input id="aspirasi-name" name="name" value="{{ old('name') }}" maxlength="255"
+                        <input id="aspirasi-name" :disabled="anonymous" name="name" value="{{ old('name') }}" maxlength="255"
                             @error('name') aria-invalid="true" aria-describedby="aspirasi-name-error" @enderror
                             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs">
                         @error('name')
@@ -63,7 +64,7 @@
 
                     <div class="space-y-1.5">
                         <label for="aspirasi-npm" class="text-xs font-bold text-slate-700">NPM (wajib jika tidak anonim)</label>
-                        <input id="aspirasi-npm" name="npm" value="{{ old('npm') }}" inputmode="numeric" maxlength="12"
+                        <input id="aspirasi-npm" :disabled="anonymous" name="npm" value="{{ old('npm') }}" inputmode="numeric" maxlength="12"
                             @error('npm') aria-invalid="true" aria-describedby="aspirasi-npm-error" @enderror
                             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs">
                         @error('npm')

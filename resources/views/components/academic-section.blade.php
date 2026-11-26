@@ -21,7 +21,7 @@
 
                 <div class="space-y-3 relative z-10">
                     <div class="w-12 h-12 rounded-xl bg-[#334EAC]/10 text-[#334EAC] flex items-center justify-center font-black text-xl group-hover:scale-110 transition-transform">
-                        📚
+                        <svg  aria-hidden="true" class="inline-block h-6 w-6 shrink-0 align-middle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14m0-14C9 4 5 4 2 5v15c4-1 7-1 10 1 3-2 6-2 10-1V5c-3-1-7-1-10 2Z"/></svg>
                     </div>
                     <div>
                         <h3 class="font-extrabold text-base text-slate-900 group-hover:text-[#334EAC] transition-colors">
@@ -44,7 +44,7 @@
 
                 <div class="space-y-3 relative z-10">
                     <div class="w-12 h-12 rounded-xl bg-[#334EAC]/10 text-[#334EAC] flex items-center justify-center font-black text-xl group-hover:scale-110 transition-transform">
-                        👕
+                        <svg  aria-hidden="true" class="inline-block h-6 w-6 shrink-0 align-middle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 6 4-3 5-3-2v11H8V10l-3 2-3-5 6-4a4 4 0 0 0 8 0Z"/></svg>
                     </div>
                     <div>
                         <h3 class="font-extrabold text-base text-slate-900 group-hover:text-[#334EAC] transition-colors">

@@ -16,7 +16,7 @@
         </div>
 
         <!-- Detail Artikel -->
-        <article class="bg-white rounded-3xl p-8 md:p-12 border border-slate-200 shadow-xs space-y-8">
+        <article class="bg-white rounded-2xl p-8 md:p-12 border border-slate-200 shadow-xs space-y-8">
             <div class="space-y-4">
                 <div class="flex items-center gap-3">
                     <span class="px-3.5 py-1 rounded-full text-xs font-black bg-[#334EAC]/10 text-[#334EAC] border border-[#334EAC]/10 uppercase">
@@ -55,6 +55,10 @@
                 </div>
             @endif
         </article>
+        <p class="rounded-xl border border-slate-200 p-5 text-sm">
+            Punya tulisan untuk dibagikan?
+            <a href="{{ route('artikel.create') }}" class="font-bold text-[#334EAC] underline focus-visible:ring-2 focus-visible:ring-[#334EAC]">Kirim artikel ke Unitas SI</a>
+        </p>
 
 <!-- Rekomendasi Artikel Lain -->
         @if(!empty($relatedPosts))
@@ -65,7 +69,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     @foreach($relatedPosts as $rel)
-                        <a href="{{ url('/blog/' . $rel['slug']) }}" class="group relative overflow-hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-xs transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] space-y-3 block">
+                        <a href="{{ url('/blog/' . $rel['slug']) }}" class="group relative overflow-hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] space-y-3 block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334EAC]">
                             
                             {{-- Garis Aksen Hover Bergerak dari Atas --}}
                             <div class="absolute top-0 inset-x-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out z-20"></div>

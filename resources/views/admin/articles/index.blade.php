@@ -36,7 +36,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="p-8 text-center text-slate-600 font-medium">Belum ada artikel resmi buatan admin.</td>
+                                <td colspan="4" class="p-8 text-center text-slate-600 font-medium">Belum ada artikel terbit.</td>
                             </tr>
                         @endforelse
                     </tbody>

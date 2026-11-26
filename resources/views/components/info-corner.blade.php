@@ -50,7 +50,7 @@
                 $month = $item->created_at ? $item->created_at->format('M') : 'Info';
             @endphp
 
-            <article class="relative rounded-xl p-6 bg-white shadow-sm flex flex-col justify-between">
+            <article class="relative rounded-xl p-5 sm:p-6 bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
 
                 <div class="space-y-4">
                     {{-- Date Block & Category Text --}}

@@ -60,20 +60,21 @@
     <x-navbar />
 
     <main class="flex-1 py-16 px-6 max-w-7xl mx-auto w-full space-y-10"
+          @hashchange.window="readTab()" @popstate.window="readTab()"
           x-data="{
               activeTab: 'kurikulum',
               search: '',
               activeModal: null,
               copied: false,
+              copyError: '',
               allInfo: {{ Illuminate\Support\Js::from($informasi->values()) }},
               indexStatis: {{ Illuminate\Support\Js::from($indexStatis) }},
               init() {
-                  this.$watch('activeTab', v => window.dispatchEvent(new CustomEvent('tab-berubah', { detail: v })));
-                  if (window.location.hash === '#jadwal') {
-                      this.activeTab = 'jadwal';
-                  } else if (window.location.hash === '#krs') {
-                      this.activeTab = 'krs';
-                  }
+                  this.readTab();
+                  this.$watch('activeTab', v => {
+                      if (window.location.hash !== '#' + v) history.pushState(null, '', '#' + v);
+                      window.dispatchEvent(new CustomEvent('tab-berubah', { detail: v }));
+                  });
                   const urlParams = new URLSearchParams(window.location.search);
                   const openId = urlParams.get('open');
                   if (openId) {
@@ -86,13 +87,22 @@
                       }
                   }
               },
-              copyLink(id) {
+              readTab() {
+                  const tab = location.hash.slice(1);
+                  this.activeTab = ['kurikulum', 'jadwal', 'krs', 'biaya', 'ensiklopedi'].includes(tab) ? tab : 'kurikulum';
+              },
+              async copyLink(id) {
                   if (!id) return;
+                  this.copyError = '';
+                  this.copied = false;
                   const link = `${window.location.origin}${window.location.pathname}?open=${id}`;
-                  navigator.clipboard.writeText(link).then(() => {
+                  try {
+                      await navigator.clipboard.writeText(link);
                       this.copied = true;
                       setTimeout(() => this.copied = false, 2000);
-                  });
+                  } catch {
+                      this.copyError = 'Tautan gagal disalin. Salin alamat berikut secara manual: ' + link;
+                  }
               },
               get searchResults() {
                   if (this.search === '') return [];
@@ -122,7 +132,7 @@
                 Pusat Informasi Akademis
             </h1>
             <p class="text-slate-500 text-sm md:text-base max-w-2xl mx-auto font-medium">
-                Temukan struktur kurikulum, jadwal kuliah dan praktikum, panduan KRS, rincian biaya, aturan ujian, dan ensiklopedi kampus dalam satu pintu.
+                Cari jadwal kuliah, materi per semester, panduan KRS, dan informasi ujian.
             </p>
         </section>
 
@@ -133,28 +143,28 @@
         </div>
 
         <div class="p-1.5 bg-slate-200/60 rounded-3xl md:rounded-full max-w-4xl mx-auto w-full">
-            <div class="flex gap-1.5 overflow-x-auto snap-x snap-mandatory scrollbar-hide md:grid md:grid-cols-5 md:overflow-visible w-full">
-                <button @click="activeTab = 'kurikulum'; search = ''"
+            <div role="tablist" aria-label="Informasi akademis" class="flex gap-1.5 overflow-x-auto snap-x snap-mandatory scrollbar-hide md:grid md:grid-cols-5 md:overflow-visible w-full">
+                <button role="tab" id="tab-kurikulum" aria-controls="kurikulum" :aria-selected="activeTab === 'kurikulum'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'kurikulum'; search = ''"
                         :class="activeTab === 'kurikulum' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
                         class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
                     Kurikulum & Materi
                 </button>
-                <button @click="activeTab = 'jadwal'; search = ''"
+                <button role="tab" id="tab-jadwal" aria-controls="jadwal" :aria-selected="activeTab === 'jadwal'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'jadwal'; search = ''"
                         :class="activeTab === 'jadwal' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
                         class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
                     Jadwal Kuliah
                 </button>
-                <button @click="activeTab = 'krs'; search = ''"
+                <button role="tab" id="tab-krs" aria-controls="krs" :aria-selected="activeTab === 'krs'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'krs'; search = ''"
                         :class="activeTab === 'krs' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
                         class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
                     Panduan KRS
                 </button>
-                <button @click="activeTab = 'biaya'; search = ''"
+                <button role="tab" id="tab-biaya" aria-controls="biaya" :aria-selected="activeTab === 'biaya'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'biaya'; search = ''"
                         :class="activeTab === 'biaya' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
                         class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
                     Biaya & Ujian
                 </button>
-                <button @click="activeTab = 'ensiklopedi'; search = ''"
+                <button role="tab" id="tab-ensiklopedi" aria-controls="ensiklopedi" :aria-selected="activeTab === 'ensiklopedi'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'ensiklopedi'; search = ''"
                         :class="activeTab === 'ensiklopedi' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
                         class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
                     Ensiklopedi Sisfor
@@ -192,7 +202,7 @@
             </div>
         </section>
 
-        <section x-show="search === '' && activeTab === 'kurikulum'" x-transition x-cloak class="space-y-8">
+        <section x-show="search === '' && activeTab === 'kurikulum'" x-transition x-cloak class="space-y-8" id="kurikulum" role="tabpanel" aria-labelledby="tab-kurikulum">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
                 @foreach ($curriculum as $sem)
                     @php
@@ -273,7 +283,7 @@
         @php
             $krsData = $informasi->where('category', 'Panduan KRS & Praktikum');
         @endphp
-        <section x-show="search === '' && activeTab === 'krs'" x-transition x-cloak class="space-y-6">
+        <section x-show="search === '' && activeTab === 'krs'" x-transition x-cloak class="space-y-6" id="krs" role="tabpanel" aria-labelledby="tab-krs">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @if ($krsData->count() > 0)
                     @foreach ($krsData as $info)
@@ -309,7 +319,7 @@
         @php
             $biayaData = $informasi->where('category', 'Biaya & Syarat Ujian');
         @endphp
-        <section x-show="search === '' && activeTab === 'biaya'" x-transition x-cloak class="space-y-6">
+        <section x-show="search === '' && activeTab === 'biaya'" x-transition x-cloak class="space-y-6" id="biaya" role="tabpanel" aria-labelledby="tab-biaya">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @if ($biayaData->count() > 0)
                     @foreach ($biayaData as $info)
@@ -345,7 +355,7 @@
         @php
             $ensiklopediData = $informasi->where('category', 'Ensiklopedi Sisfor');
         @endphp
-        <section x-show="search === '' && activeTab === 'ensiklopedi'" x-transition x-cloak class="space-y-6">
+        <section x-show="search === '' && activeTab === 'ensiklopedi'" x-transition x-cloak class="space-y-6" id="ensiklopedi" role="tabpanel" aria-labelledby="tab-ensiklopedi">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @if ($ensiklopediData->count() > 0)
                     @foreach ($ensiklopediData as $info)
@@ -416,11 +426,12 @@
                     </div>
                 </template>
 
-                <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                <p x-show="copyError" x-text="copyError" role="alert" class="break-all text-sm text-rose-700"></p>
+                <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                     <button @click="copyLink(activeModal?.id)"
                             class="inline-flex items-center gap-2 px-4 py-2 bg-[#334EAC]/10 hover:bg-[#334EAC]/10 text-[#334EAC] font-bold text-xs rounded-full transition-all cursor-pointer border border-[#334EAC]/10">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
-                        <span x-text="copied ? 'Link Berhasil Disalin! ✓' : 'Salin Link WhatsApp'"></span>
+<svg x-show="copied" x-cloak aria-hidden="true" class="inline-block h-6 w-6 shrink-0 align-middle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg><svg x-show="!copied" aria-hidden="true" class="inline-block h-6 w-6 shrink-0 align-middle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+                        <span x-text="copied ? 'Tautan tersalin' : 'Salin tautan informasi'"></span>
                     </button>
 
                     <button @click="activeModal = null" class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-full transition-all cursor-pointer">

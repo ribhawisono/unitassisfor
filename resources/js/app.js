@@ -1,5 +1,31 @@
 import './bootstrap';
 import Alpine from 'alpinejs';
 
+Alpine.data('adminNavigation', () => ({
+    open: false,
+    media: null,
+    onResize: null,
+    init() {
+        this.media = window.matchMedia('(min-width: 1024px)');
+        this.onResize = () => { if (this.media.matches) this.close(false); };
+        this.media.addEventListener('change', this.onResize);
+    },
+    show() {
+        this.open = true;
+        this.$refs.drawer.showModal();
+        document.body.style.overflow = 'hidden';
+    },
+    close(restoreFocus = true) {
+        this.$refs.drawer.close();
+        this.open = false;
+        document.body.style.overflow = '';
+        if (restoreFocus) this.$refs.toggle.focus();
+    },
+    destroy() {
+        this.media.removeEventListener('change', this.onResize);
+        document.body.style.overflow = '';
+    },
+}));
+
 window.Alpine = Alpine;
 Alpine.start();

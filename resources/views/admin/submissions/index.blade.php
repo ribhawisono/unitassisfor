@@ -35,7 +35,12 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="p-8 text-center text-slate-600 font-medium">Belum ada kiriman artikel.</td>
+                                <td colspan="4" class="p-8 text-center text-slate-600 font-medium">@if (request('status'))
+                                    Tidak ada kiriman pada status ini.
+                                    <a href="{{ route('admin.submissions') }}" class="block mt-2 text-[#334EAC] underline">Lihat semua kiriman</a>
+                                @else
+                                    Belum ada kiriman artikel.
+                                @endif</td>
                             </tr>
                         @endforelse
                     </tbody>

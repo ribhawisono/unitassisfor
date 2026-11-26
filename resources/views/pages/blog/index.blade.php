@@ -35,7 +35,7 @@
         <!-- Grid Cards Blog -->
         <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 min-h-[380px] items-start">
             @forelse ($posts as $post)
-                <a href="{{ url('/blog/'.$post['slug']) }}" class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:border-[#334EAC] transition-all duration-300 flex flex-col justify-between group h-full">
+                <a href="{{ url('/blog/'.$post['slug']) }}" class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:border-[#334EAC] transition-all duration-300 flex flex-col justify-between group h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334EAC]">
                     <div class="space-y-4">
                         <div class="relative h-48 w-full overflow-hidden bg-slate-100">
                             <img loading="lazy" decoding="async" src="{{ asset($post['thumbnail']) }}" alt="{{ $post['title'] }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
@@ -61,6 +61,12 @@
 
             <div class="col-span-full py-16 text-center text-slate-400 font-bold text-sm">
                 Artikel tidak ditemukan.
+                @if ($search !== '' || $category !== '')
+                    <p class="mt-2">Pencarian {{ $search }} {{ $category }}</p>
+                    <a href="{{ route('blog.index') }}" class="mt-3 inline-block text-[#334EAC] underline focus-visible:ring-2 focus-visible:ring-[#334EAC]">Hapus filter</a>
+                @else
+                    <a href="{{ route('artikel.create') }}" class="mt-3 block text-[#334EAC] underline focus-visible:ring-2 focus-visible:ring-[#334EAC]">Kirim artikel pertama</a>
+                @endif
             </div>
             @endforelse
         </section>

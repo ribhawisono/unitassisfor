@@ -4,6 +4,23 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+## [2.7.0] - 2026-11-26
+
+### 🛠️ Refactoring Phase 3 & Penyempurnaan Phase 4
+
+#### 💾 Publikasi, Media & Keamanan
+- **Draf & Artikel** — Informasi nonaktif tersimpan sebagai draf. Artikel kosong ditolak setelah sanitasi, dan publikasi serentak memakai percobaan ulang slug unik.
+- **Media Kiriman** — Foto artikel baru disimpan privat, ditampilkan melalui preview admin, lalu dipublikasikan saat disetujui. Penggantian gambar mempertahankan file lama sampai metadata berhasil tersimpan.
+- **Data & Performa** — Pasangan periode–divisi disimpan untuk validasi pengurus. Blog memakai pagination server, durasi baca tersimpan, dan query beranda dibatasi. Kontak memakai sumber data bersama, serta dependensi keamanan diperbarui.
+
+#### 🎨 Navigasi, Formulir & Aksesibilitas
+- **Menu Admin** — Sidebar desktop memakai breakpoint 1024 px. Menu mobile dibuka melalui dialog dengan backdrop, pengelolaan fokus, dan dukungan Escape.
+- **Kiriman Mahasiswa** — Form artikel menampilkan batas file, nama berkas, error per isian, dan langkah setelah pengiriman. Pilihan Aspirasi anonim menonaktifkan bidang identitas.
+- **Akademis & Alur Publik** — Tab tersinkron dengan hash URL dan riwayat browser. Salin tautan memiliki pesan kegagalan. Empty state menawarkan tindakan pemulihan, Coming Soon memiliki tujuan lanjutan, dan halaman artikel mengarah ke formulir kontribusi.
+- **Ikon & Tata Letak** — Sembilan emoji atau simbol centang diganti SVG. Copy terpilih diperjelas, border dan radius kartu diselaraskan, serta padding formulir mobile dikurangi.
+
+---
+
 ## [2.6.0] - 2026-11-25
 
 ### 🛠️ Refactoring Phase 1 & Phase 2

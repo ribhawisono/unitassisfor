@@ -97,7 +97,7 @@
         <!-- Grid Cards Event (Dynamic via Alpine) -->
         <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 min-h-[380px] items-start">
             <template x-for="item in paginatedEvents" :key="item.id">
-                <a :href="'{{ url('/events') }}/' + item.slug" class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:border-[#334EAC] transition-all duration-300 flex flex-col justify-between group h-full">
+                <a :href="'{{ url('/events') }}/' + item.slug" class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:border-[#334EAC] transition-all duration-300 flex flex-col justify-between group h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334EAC]">
                     <div class="space-y-4">
                         <!-- Cover Image Single -->
                         <div class="relative h-52 w-full overflow-hidden bg-slate-100">
@@ -123,11 +123,12 @@
             <!-- State Kalo Data Kosong -->
             <div x-show="filteredEvents.length === 0" class="col-span-full py-16 text-center text-slate-400 font-bold text-sm">
                 Tidak ada kegiatan pada kategori ini.
+                <button @click="selectedCategory = 'all'; currentPage = 1" class="mt-3 block mx-auto text-[#334EAC] underline focus-visible:ring-2 focus-visible:ring-[#334EAC]">Lihat semua kegiatan</button>
             </div>
         </section>
 
         <!-- Pagination Controls (Prev & Next) -->
-        <section class="flex items-center justify-between border-t border-slate-200 pt-6">
+        <section x-show="filteredEvents.length > 0" class="flex items-center justify-between border-t border-slate-200 pt-6">
             <span class="text-xs font-bold text-slate-500">
                 Halaman <span x-text="currentPage"></span> dari <span x-text="totalPages"></span>
             </span>

@@ -40,7 +40,7 @@ Route::get('/about/prodi', function () {
 
 Route::get('/about/unitas', function () {
     return view('pages.unitas');
-});
+})->name('about.unitas');
 
 Route::get('/about/struktural', function () {
     $periods = Period::all();
@@ -132,7 +132,7 @@ Route::prefix('events')->group(function () {
         $events = Event::query()->orderByDesc('id')->get()->toArray();
 
         return view('pages.events.index', compact('events'));
-    });
+    })->name('events.index');
 
     Route::get('/{slug}', function ($slug) {
         $record = Event::where('slug', $slug)->firstOrFail();
@@ -153,7 +153,7 @@ Route::prefix('events')->group(function () {
 // -------------------------------------------------------------
 Route::prefix('kontak')->group(function () {
 
-    Route::view('/', 'pages.kontak.index');
+    Route::view('/', 'pages.kontak.index')->name('contact.index');
 
     Route::get('/aspirasi', [AspirasiController::class, 'create'])->name('aspirasi.create');
     Route::post('/aspirasi', [AspirasiController::class, 'store'])->middleware('throttle:5,1')->name('aspirasi.store');
@@ -272,6 +272,9 @@ Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function
 Route::get('/voting', function () {
     return view('pages.coming-soon', [
         'title' => 'E-Voting Pilkoor',
+        'icon' => 'vote',
+        'actionLabel' => 'Hubungi pengurus',
+        'actionRoute' => 'contact.index',
         'subtitle' => 'Jadwal pemilihan Koordinator Unitas SI dan ketentuan pemilih akan diumumkan di halaman ini.',
         'status' => 'Pemungutan suara belum dibuka',
     ]);
@@ -280,6 +283,9 @@ Route::get('/voting', function () {
 Route::get('/oprec', function () {
     return view('pages.coming-soon', [
         'title' => 'Open Recruitment',
+        'icon' => 'users',
+        'actionLabel' => 'Kenali Unitas SI',
+        'actionRoute' => 'about.unitas',
         'subtitle' => 'Kenali divisi dan kegiatan Unitas SI sambil menunggu pengumuman jadwal dan persyaratan pendaftaran.',
         'status' => 'Pendaftaran belum dibuka',
     ]);
@@ -288,6 +294,9 @@ Route::get('/oprec', function () {
 Route::get('/shop', function () {
     return view('pages.coming-soon', [
         'title' => 'Sisformerch',
+        'icon' => 'bag',
+        'actionLabel' => 'Hubungi pengurus',
+        'actionRoute' => 'contact.index',
         'subtitle' => 'Informasi produk dan cara pemesanan merchandise Unitas SI akan tersedia di halaman ini.',
         'status' => 'Katalog sedang disiapkan',
     ]);

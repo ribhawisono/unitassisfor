@@ -29,7 +29,7 @@
                         <div class="px-5 py-4 flex items-center justify-between border-b border-slate-100 bg-slate-50">
                             <h3 class="text-base font-black text-slate-900">Semester {{ $sem['semester'] }}</h3>
                             @if($hasModule)
-                                <span class="px-2.5 py-1 bg-emerald-100 text-emerald-700 rounded-lg text-[10px] font-extrabold uppercase">✓ Tersedia</span>
+                                <span class="px-2.5 py-1 bg-emerald-100 text-emerald-700 rounded-lg text-[10px] font-extrabold uppercase"><svg  aria-hidden="true" class="inline-block h-6 w-6 shrink-0 align-middle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Tersedia</span>
                             @else
                                 <span class="px-2.5 py-1 bg-slate-200 text-slate-500 rounded-lg text-[10px] font-extrabold uppercase">Belum ada</span>
                             @endif
