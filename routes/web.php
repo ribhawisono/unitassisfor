@@ -43,7 +43,7 @@ Route::get('/about/unitas', function () {
 })->name('about.unitas');
 
 Route::get('/about/struktural', function () {
-    $periods = Period::where('is_published', true)->get();
+    $periods = Period::where('is_published', true)->with(['divisions', 'members.division'])->get();
     $allPeriodData = [];
     $selectedPeriod = request('periode') ? $periods->firstWhere('slug', request('periode')) : ($periods->firstWhere('is_active', true) ?? $periods->first());
     abort_if(request('periode') && !$selectedPeriod, 404);
@@ -52,11 +52,11 @@ Route::get('/about/struktural', function () {
         $slug = $p->slug;
         $periodData = ['divisions' => [], 'members' => []];
 
-            $currentPeriod = Period::where('slug', $slug)->first();
+            $currentPeriod = $p;
             if ($currentPeriod) {
-                $members = Member::with('division')->where('period_id', $currentPeriod->id)->get();
+                $members = $currentPeriod->members;
                 $divisionIds = $members->pluck('division_id')->unique();
-                $divisions = $currentPeriod->divisions()->get();
+                $divisions = $currentPeriod->divisions;
 
                 $periodData = [
                     'divisions' => $divisions->map(fn($d) => [
@@ -174,7 +174,7 @@ Route::prefix('blog')->group(function () {
                 'content'     => $dbPost->content,
                 'photos'      => collect([$dbPost->photo_secondary, $dbPost->photo_extra])
                     ->filter()
-                    ->map(fn ($path) => asset(Str::startsWith($path, ['images/', 'storage/']) ? $path : 'storage/'.$path))
+                    ->map(fn ($path) => \App\Services\SeoMetadata::image($path))
                     ->values()->all(),
             ];
 
@@ -183,7 +183,7 @@ Route::prefix('blog')->group(function () {
                     'title'     => $r->title,
                     'category'  => $r->category,
                     'slug'      => $r->slug,
-                    'thumbnail' => Str::startsWith($r->photo_primary, 'images/') ? asset($r->photo_primary) : asset('storage/' . $r->photo_primary),
+                    'thumbnail' => \App\Services\SeoMetadata::image($r->photo_primary),
                     'excerpt'   => $r->excerpt
                 ];
             });

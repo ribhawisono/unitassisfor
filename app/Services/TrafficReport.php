@@ -12,7 +12,7 @@ class TrafficReport
     {
         $range = is_string($input) && array_key_exists($input, self::RANGES) ? $input : '7d';
         $end = today();
-        $start = $range === '365d' ? today()->startOfMonth()->subMonths(11) : today()->subDays((int) $range - 1);
+        $start = today()->subDays((int) $range - 1);
         $query = PageView::whereBetween('viewed_date', [$start->toDateString(), $end->toDateString()]);
         $total = (clone $query)->count();
         $daily = (clone $query)->selectRaw('viewed_date, COUNT(*) as total')->groupBy('viewed_date')->pluck('total', 'viewed_date');

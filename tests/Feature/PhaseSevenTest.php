@@ -33,13 +33,14 @@ class PhaseSevenTest extends TestCase
         $this->get('/sitemap.xml')->assertOk();
         $this->assertSame($count, PageView::count());
         $this->withServerVariables(['REMOTE_ADDR' => '8.8.8.8'])->withHeaders(['User-Agent' => 'Student Browser', 'X-Vercel-IP-City' => 'Jakarta', 'X-Vercel-IP-Country' => 'ID'])->get('/');
-        $this->assertDatabaseHas('page_views', ['location' => 'Jakarta, ID']);
+        $this->assertDatabaseMissing('page_views', ['location' => 'Jakarta, ID']);
     }
 
     public function test_dashboard_ranges_and_bucket_counts(): void
     {
+        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-11-27 12:00:00'));
         $this->actingAs(User::factory()->create(['is_admin' => true]));
-        foreach (['7d' => 7, '14d' => 14, '30d' => 30, '90d' => 13, '365d' => 12] as $range => $count) {
+        foreach (['7d' => 7, '14d' => 14, '30d' => 30, '90d' => 13, '365d' => 13] as $range => $count) {
             $this->get('/admin/dashboard?range='.$range)->assertOk()->assertSee('Pengunjung Unik Hari Ini')->assertSee('Tren Kunjungan Website')->assertSee('Top 5 Halaman Terpopuler')->assertSee('Periode Kepengurusan Aktif');
             $this->assertCount($count, app(TrafficReport::class)->forRange($range)['buckets']);
         }
@@ -299,5 +300,116 @@ class PhaseSevenTest extends TestCase
         $this->assertSame([], \App\Models\AcademicModule::curriculum()[0]['courses']);
         $this->assertSame([], ContentMigration::campuses());
         $this->assertSame([], ContentMigration::attributes());
+    }
+
+    public function test_article_media_urls_match_across_public_surfaces(): void
+    {
+        $main = Article::create(['title' => 'Media consistency main', 'slug' => 'media-main', 'content' => 'Konten artikel',
+            'author_name' => 'Admin', 'author_npm' => 'ADMIN', 'photo_primary' => 'images/main.jpg']);
+        $related = Article::create(['title' => 'Media related', 'slug' => 'media-related', 'content' => 'Konten terkait',
+            'author_name' => 'Admin', 'author_npm' => 'ADMIN', 'photo_primary' => 'images/related.jpg']);
+        foreach (['images/check.jpg', '/images/check.jpg', 'storage/articles/check.jpg', 'articles/check.jpg', 'https://cdn.example.org/check.jpg'] as $path) {
+            $main->update(['photo_primary' => $path, 'photo_secondary' => $path, 'photo_extra' => $path]);
+            $related->update(['photo_primary' => $path]);
+            $expected = \App\Services\SeoMetadata::image($path);
+            foreach (['/', '/blog?q=Media', '/blog/media-main'] as $url) {
+                $this->get($url)->assertOk()->assertSee($expected)->assertDontSee('storage/storage/');
+            }
+            $this->get('/blog/media-main')->assertViewHas('post', fn ($post) => $post['photos'] === [$expected, $expected])
+                ->assertViewHas('relatedPosts', fn ($posts) => collect($posts)->firstWhere('slug', 'media-related')['thumbnail'] === $expected);
+        }
+    }
+
+    public function test_full_backup_streams_multiple_ordered_chunks(): void
+    {
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        for ($i = 0; $i < 501; $i++) {
+            DB::table('aspirasis')->insert(['anonymous' => true, 'message' => 'Pesan '.$i, 'created_at' => now(), 'updated_at' => now()]);
+        }
+        $period = $this->governancePeriod('2026/2027');
+        $division = \App\Models\Division::create(['name' => 'PSDM', 'slug' => 'psdm']);
+        $period->divisions()->attach($division);
+        $response = $this->get('/admin/settings/export')->assertOk();
+        $queries = [];
+        DB::listen(function ($query) use (&$queries) {
+            if (str_contains($query->sql, 'aspirasis')) $queries[] = $query->sql;
+        });
+        $payload = json_decode($response->streamedContent(), true, 512, JSON_THROW_ON_ERROR);
+        $this->assertCount(501, $payload['tables']['aspirasis']);
+        $this->assertSame(range(1, 501), array_column($payload['tables']['aspirasis'], 'id'));
+        $this->assertCount(3, $queries);
+        foreach ($queries as $sql) $this->assertStringContainsString('limit 250', strtolower($sql));
+        $this->assertSame($period->id, $payload['tables']['division_period'][0]['period_id']);
+        $this->assertSame('3.0.0', $payload['metadata']['app_version']);
+    }
+
+    public function test_settings_overlay_preserves_saved_scalars_and_explicit_lists(): void
+    {
+        $settings = app(\App\Services\SiteSettings::class);
+        $fallback = $settings->defaults();
+        foreach ([
+            'hero' => ['cta_primary' => ['text' => 'Teks tersimpan'], 'slides' => []],
+            'feature_voting' => ['coming_soon' => false],
+            'navigation' => [],
+        ] as $key => $value) {
+            \App\Models\SiteSetting::create(['key' => $key, 'value' => $value, 'version' => 1]);
+        }
+        $hero = $settings->get('hero');
+        $this->assertSame('Teks tersimpan', $hero['cta_primary']['text']);
+        $this->assertSame($fallback['hero']['cta_primary']['url'], $hero['cta_primary']['url']);
+        $this->assertSame([], $hero['slides']);
+        $this->assertSame([], $settings->get('navigation'));
+        $this->assertFalse($settings->get('feature_voting')['coming_soon']);
+        $this->get('/')->assertOk()->assertSee('Teks tersimpan');
+    }
+
+    public function test_rolling_year_includes_exactly_365_dates_including_leap_year(): void
+    {
+        foreach (['2026-11-27', '2024-03-01'] as $date) {
+            $this->travelTo(\Illuminate\Support\Carbon::parse($date));
+            PageView::query()->delete();
+            foreach ([364, 365] as $days) {
+                PageView::create(['path' => '/', 'visitor_hash' => hash('sha256', (string) $days), 'location' => 'Lokal',
+                    'viewed_date' => today()->subDays($days), 'created_at' => now()]);
+            }
+            $report = app(TrafficReport::class)->forRange('365d');
+            $this->assertSame(today()->subDays(364)->toDateString(), $report['start']->toDateString());
+            $this->assertSame(1, $report['total']);
+            $this->assertSame(1, array_sum(array_column($report['buckets'], 'total')));
+        }
+    }
+
+    public function test_location_headers_require_trusted_proxy_and_public_client_ip(): void
+    {
+        \Illuminate\Http\Middleware\TrustProxies::at(['10.0.0.1']);
+        try {
+            $this->withHeaders(['User-Agent' => 'Student Browser', 'X-Vercel-IP-City' => 'Jakarta', 'X-Vercel-IP-Country' => 'ID']);
+            $this->withServerVariables(['REMOTE_ADDR' => '8.8.8.8'])->get('/')->assertOk();
+            $this->assertSame('Lokal / Jaringan Kampus', PageView::latest('id')->first()->location);
+            $this->withServerVariables(['REMOTE_ADDR' => '10.0.0.1'])->withHeader('X-Forwarded-For', '8.8.8.8')->get('/')->assertOk();
+            $this->assertSame('Jakarta, ID', PageView::latest('id')->first()->location);
+            $this->assertSame(hash('sha256', '8.8.8.8|Student Browser|'.today()->toDateString()), PageView::latest('id')->first()->visitor_hash);
+            $this->withHeader('X-Forwarded-For', '192.168.1.5')->get('/')->assertOk();
+            $this->assertSame('Lokal / Jaringan Kampus', PageView::latest('id')->first()->location);
+            $this->withHeaders(['X-Forwarded-For' => '8.8.8.8', 'X-Vercel-IP-City' => '', 'X-Vercel-IP-Country' => '', 'CF-IPCountry' => 'ID'])->get('/')->assertOk();
+            $this->assertSame('ID', PageView::latest('id')->first()->location);
+        } finally {
+            \Illuminate\Http\Middleware\TrustProxies::at([]);
+            \Illuminate\Http\Request::setTrustedProxies([], \Illuminate\Http\Request::HEADER_X_FORWARDED_FOR | \Illuminate\Http\Request::HEADER_X_FORWARDED_PROTO);
+        }
+    }
+
+    public function test_admin_articles_paginate_at_25_records(): void
+    {
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        for ($i = 1; $i <= 26; $i++) {
+            Article::create(['title' => 'Article '.$i, 'slug' => 'pagination-'.$i, 'content' => 'Konten artikel',
+                'author_name' => 'Admin', 'author_npm' => 'ADMIN', 'photo_primary' => 'images/check.jpg']);
+        }
+        $this->get('/admin/articles')->assertOk()
+            ->assertViewHas('articles', fn ($articles) => $articles->count() === 25 && $articles->total() === 26)
+            ->assertSee('page=2', false);
+        $this->get('/admin/articles?page=2')->assertOk()
+            ->assertViewHas('articles', fn ($articles) => $articles->count() === 1);
     }
 }

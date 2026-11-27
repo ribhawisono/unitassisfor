@@ -143,7 +143,7 @@ class AdminController extends Controller
     // -------------------------------------------------------------
     public function articles()
     {
-        $articles = Article::latest()->get();
+        $articles = Article::latest()->orderByDesc('id')->paginate(25);
         return view('admin.articles.index', compact('articles'));
     }
 

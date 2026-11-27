@@ -15,24 +15,59 @@ class HandoverController extends Controller
     {
         $input = $request->validate(['period' => 'nullable|integer|exists:periods,id']);
         $metadata = ['exported_at' => now()->toAtomString(), 'app_version' => '3.0.0'];
-        // A single read transaction keeps related records together. Credentials and session data are excluded.
+        if (empty($input['period'])) {
+            return response()->streamDownload(
+                fn () => $this->streamFullSnapshot($metadata),
+                'unitas-si-backup-'.today()->toDateString().'.json',
+                ['Content-Type' => 'application/json', 'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff'],
+            );
+        }
         $payload = DB::transaction(function () use ($input, $metadata) {
-            if (! empty($input['period'])) {
-                $period = Period::with(['divisions', 'members'])->findOrFail($input['period']);
-
-                return ['metadata' => $metadata, 'period' => $period->makeHidden(['divisions', 'members'])->toArray(), 'divisions' => $period->divisions->toArray(), 'members' => $period->members->toArray()];
-            }
-            $tables = [];
-            foreach (self::TABLES as $table) {
-                $tables[$table] = DB::table($table)->get()->all();
-            }
-
-            return ['metadata' => $metadata, 'tables' => $tables];
+            $period = Period::with(['divisions', 'members'])->findOrFail($input['period']);
+            return ['metadata' => $metadata, 'period' => $period->makeHidden(['divisions', 'members'])->toArray(),
+                'divisions' => $period->divisions->toArray(), 'members' => $period->members->toArray()];
         });
-        $name = isset($payload['period']) ? 'unitas-si-kepengurusan-'.Str::slug($payload['period']['name']) : 'unitas-si-backup';
+        $name = 'unitas-si-kepengurusan-'.Str::slug($payload['period']['name']);
 
         return response()->streamDownload(function () use ($payload) {
             echo json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
         }, $name.'-'.today()->toDateString().'.json', ['Content-Type' => 'application/json', 'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
+    }
+
+    private function streamFullSnapshot(array $metadata): void
+    {
+        // Keep reads in one transaction, and encode rows individually to bound PHP memory.
+        // A repeatable-read database isolation level provides a consistent cross-table snapshot.
+        DB::transaction(function () use ($metadata) {
+            $flags = JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR;
+            echo '{"metadata":'.json_encode($metadata, $flags).',"tables":{';
+            foreach (self::TABLES as $index => $table) {
+                if ($index > 0) {
+                    echo ',';
+                }
+                echo json_encode($table, $flags).':[';
+                $keys = match ($table) {
+                    'site_settings' => ['key'],
+                    'academic_modules' => ['semester'],
+                    'content_imports', 'academic_import_scopes' => ['scope'],
+                    'division_period' => ['period_id', 'division_id'],
+                    default => ['id'],
+                };
+                $query = DB::table($table);
+                foreach ($keys as $key) {
+                    $query->orderBy($key);
+                }
+                $first = true;
+                foreach ($query->lazy(250) as $row) {
+                    if (! $first) {
+                        echo ',';
+                    }
+                    echo json_encode($row, $flags);
+                    $first = false;
+                }
+                echo ']';
+            }
+            echo '}}';
+        });
     }
 }

@@ -63,9 +63,7 @@ class PublicCatalogController extends Controller
                     'category' => $article->category,
                     'read_time' => $article->read_time ?: $article->reading_minutes.' min read',
                     'date_label' => $article->date_label ?: $article->created_at->format('d M Y'),
-                    'thumbnail' => Str::startsWith($article->photo_primary, ['images/', 'storage/'])
-                        ? $article->photo_primary
-                        : 'storage/'.$article->photo_primary,
+                    'thumbnail' => \App\Services\SeoMetadata::image($article->photo_primary),
                 ]);
         }
 

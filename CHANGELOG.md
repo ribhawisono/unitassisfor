@@ -5,6 +5,7 @@
 - Metadata SEO dan OpenGraph dinamis, sitemap XML, serta ekspor JSON serah terima lengkap dan per periode kepengurusan.
 
 ### Changed
+- **QA Pra-rilis (Batch 7.1–7.3)** — Validasi MySQL, aktivasi periode, publikasi akademik, fallback CMS, URL media, ekspor JSON bertahap, analytics, dan aksesibilitas UI diperkuat.
 - Bobot navigasi desktop menjadi semibold dengan perilaku dropdown dan aksesibilitas tetap terjaga.
 
 ## [2.9.1] – 2026-11-27

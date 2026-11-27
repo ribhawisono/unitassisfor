@@ -29,7 +29,7 @@ class TrackPublicPageView
         try {
             $date = now()->toDateString();
             $location = 'Lokal / Jaringan Kampus';
-            if (filter_var($request->ip(), FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+            if ($request->isFromTrustedProxy() && filter_var($request->ip(), FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
                 $city = rawurldecode($request->header('X-Vercel-IP-City', ''));
                 $country = $request->header('X-Vercel-IP-Country', '');
                 $location = ($city && $country) ? "$city, $country" : ($request->header('CF-IPCountry') ?: $location);
