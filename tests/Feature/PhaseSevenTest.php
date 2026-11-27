@@ -78,4 +78,104 @@ class PhaseSevenTest extends TestCase
         $this->assertArrayHasKey('members',$data);
         $this->assertArrayHasKey('divisions',$data);
     }
+
+    public function test_information_text_limits_apply_to_create_and_update(): void
+    {
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        $valid = ['title' => 'Pengumuman', 'category' => 'Akademik',
+            'excerpt' => str_repeat('a', 255), 'content' => str_repeat('界', 16000)];
+        $this->post('/admin/informasi', $valid)->assertRedirect()->assertSessionHasNoErrors();
+        $record = \App\Models\Information::firstOrFail();
+        foreach (['excerpt' => str_repeat('a', 256), 'content' => str_repeat('界', 16001)] as $field => $value) {
+            $invalid = array_replace($valid, [$field => $value]);
+            $this->postJson('/admin/informasi', $invalid)->assertUnprocessable()->assertJsonValidationErrors($field);
+            $this->putJson('/admin/informasi/'.$record->id, $invalid)->assertUnprocessable()->assertJsonValidationErrors($field);
+        }
+        $this->assertDatabaseCount('information', 1);
+        $this->assertSame($valid['excerpt'], $record->fresh()->excerpt);
+        $this->assertSame($valid['content'], $record->fresh()->content);
+        $this->put('/admin/informasi/'.$record->id, array_replace($valid, ['content' => null]))
+            ->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertNull($record->fresh()->content);
+    }
+
+    private function academicFixtures(): array
+    {
+        $term = \Illuminate\Support\Facades\DB::table('academic_terms')->insertGetId([
+            'academic_year' => '2026/2027', 'term' => 'ganjil',
+        ]);
+        $class = \Illuminate\Support\Facades\DB::table('academic_classes')->insertGetId([
+            'term_id' => $term, 'semester' => 1, 'code' => 'A',
+        ]);
+        return [$term, $class];
+    }
+
+    public function test_academic_optional_fields_and_sort_order_are_normalized(): void
+    {
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        [$term, $class] = $this->academicFixtures();
+        $cases = [
+            'schedules' => ['class_id' => $class, 'type' => 'kuliah', 'course_name' => 'Basis Data',
+                'lecturer' => '', 'room' => '', 'sks' => 3, 'weekday' => 'Senin', 'starts_at' => '08:00', 'ends_at' => '10:00'],
+            'timelines' => ['term_id' => $term, 'type' => 'krs', 'title' => 'KRS', 'starts_on' => '2026-11-01', 'ends_on' => '2026-11-02'],
+            'faqs' => ['placement' => 'home', 'question' => 'Bagaimana mengisi KRS?', 'answer' => 'Hubungi bagian akademik.'],
+        ];
+        foreach ($cases as $kind => $payload) {
+            $table = $kind === 'faqs' ? 'faqs' : 'academic_'.$kind;
+            $this->post('/admin/academic/'.$kind, $payload + ['sort_order' => ''])
+                ->assertRedirect()->assertSessionHasNoErrors();
+            $row = \Illuminate\Support\Facades\DB::table($table)->first();
+            $this->assertSame(0, (int) $row->sort_order);
+            if ($kind === 'schedules') {
+                $this->assertSame('', $row->lecturer);
+                $this->assertSame('', $row->room);
+            }
+            $this->put('/admin/academic/'.$kind.'/'.$row->id, $payload + ['sort_order' => null])
+                ->assertRedirect()->assertSessionHasNoErrors();
+            foreach ([-1, 1000000] as $invalid) {
+                $this->postJson('/admin/academic/'.$kind, $payload + ['sort_order' => $invalid])
+                    ->assertUnprocessable()->assertJsonValidationErrors('sort_order');
+            }
+            $this->put('/admin/academic/'.$kind.'/'.$row->id, $payload + ['sort_order' => 999999])
+                ->assertRedirect()->assertSessionHasNoErrors();
+        }
+    }
+
+    public function test_academic_composite_uniqueness_allows_unchanged_updates(): void
+    {
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        [$term, $class] = $this->academicFixtures();
+        $cases = [
+            'terms' => [$term, 'academic_year', ['academic_year' => '2026/2027', 'term' => 'ganjil']],
+            'classes' => [$class, 'code', ['term_id' => $term, 'semester' => 1, 'code' => 'A']],
+        ];
+        foreach ($cases as $kind => [$id, $field, $payload]) {
+            $this->postJson('/admin/academic/'.$kind, $payload)->assertUnprocessable()->assertJsonValidationErrors($field);
+            $this->put('/admin/academic/'.$kind.'/'.$id, $payload)->assertRedirect()->assertSessionHasNoErrors();
+        }
+        $this->post('/admin/academic/terms', ['academic_year' => '2026/2027', 'term' => 'genap'])
+            ->assertRedirect()->assertSessionHasNoErrors();
+        $this->post('/admin/academic/classes', ['term_id' => $term, 'semester' => 2, 'code' => 'A'])
+            ->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertDatabaseCount('academic_terms', 2);
+        $this->assertDatabaseCount('academic_classes', 2);
+    }
+
+    public function test_academic_unique_insert_races_return_validation_errors(): void
+    {
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        [$term] = $this->academicFixtures();
+        // Simulate a competing writer winning after validation but before transaction insert.
+        $connection = \Illuminate\Support\Facades\DB::connection();
+        \Illuminate\Support\Facades\DB::shouldReceive('connection')->andReturn($connection);
+        \Illuminate\Support\Facades\DB::shouldReceive('transaction')->twice()->andThrow(
+            new \Illuminate\Database\UniqueConstraintViolationException(
+                $connection->getName(), 'insert into academic data', [], new \PDOException('Duplicate entry')
+            )
+        );
+        $this->postJson('/admin/academic/terms', ['academic_year' => '2027/2028', 'term' => 'ganjil'])
+            ->assertUnprocessable()->assertJsonValidationErrors('academic_year');
+        $this->postJson('/admin/academic/classes', ['term_id' => $term, 'semester' => 1, 'code' => 'B'])
+            ->assertUnprocessable()->assertJsonValidationErrors('code');
+    }
 }

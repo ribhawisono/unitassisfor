@@ -349,8 +349,8 @@ class AdminController extends Controller
         $data = $request->validate([
             'title'      => 'required|string|max:255',
             'category'   => 'required|string|max:255',
-            'excerpt'    => 'required|string',
-            'content'    => 'nullable|string',
+            'excerpt'    => 'required|string|max:255',
+            'content'    => 'nullable|string|max:16000',
             'image_path' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
@@ -373,8 +373,8 @@ class AdminController extends Controller
         $data = $request->validate([
             'title'      => 'required|string|max:255',
             'category'   => 'required|string|max:255',
-            'excerpt'    => 'required|string',
-            'content'    => 'nullable|string',
+            'excerpt'    => 'required|string|max:255',
+            'content'    => 'nullable|string|max:16000',
             'image_path' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
