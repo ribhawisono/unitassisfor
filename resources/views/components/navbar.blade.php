@@ -30,7 +30,7 @@
                  width="44" height="44" class="h-9 w-9 object-contain sm:h-11 sm:w-11">
         </a>
 
-        <ul class="hidden items-center justify-end gap-1 text-sm font-medium lg:flex">
+        <ul class="hidden items-center justify-end gap-1 text-sm font-semibold lg:flex">
             @foreach ($navItems as $item)
                 <x-nav-item :item="$item" :id="'desktop-nav-'.$loop->index" :focus="$focus" />
             @endforeach

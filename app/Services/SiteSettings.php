@@ -52,7 +52,7 @@ class SiteSettings
         if (Schema::hasTable('site_settings')) {
             foreach (SiteSetting::all() as $row) {
                 if (array_key_exists($row->key, $values)) {
-                    $values[$row->key] = $row->value;
+                    $values[$row->key] = $this->overlaySaved($row->value, $values[$row->key]);
                 }
             }
         }
@@ -61,6 +61,21 @@ class SiteSettings
         }
 
         return $values;
+    }
+
+    private function overlaySaved(mixed $saved, mixed $fallback): mixed
+    {
+        // Scalar values and whole lists are deliberate replacements, including false and [].
+        if (! is_array($saved) || ! is_array($fallback)
+            || array_is_list($saved) || array_is_list($fallback)) {
+            return $saved;
+        }
+        foreach ($fallback as $key => $value) {
+            $saved[$key] = array_key_exists($key, $saved)
+                ? $this->overlaySaved($saved[$key], $value)
+                : $value;
+        }
+        return $saved;
     }
 
     private function mergeFallback(mixed $legacy, array $safe): array

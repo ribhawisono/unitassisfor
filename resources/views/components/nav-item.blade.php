@@ -16,7 +16,7 @@
     @if(!$mobile && $dropdown) @mouseenter="if (matchMedia('(hover: hover)').matches) enter()" @mouseleave="leave()" @endif @click.outside="open = false"
     @keydown.escape="if (open) { $event.preventDefault(); $event.stopPropagation(); open = false; $refs.disclosure.focus() }"
     @focusout="if (!$el.contains($event.relatedTarget)) open = false">
-    <div @class(['inline-flex min-h-10 items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg', 'w-full justify-between' => $mobile, 'bg-[#334EAC]/10 text-[#334EAC]' => $current])>
+    <div @class(['inline-flex min-h-10 items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-lg', 'w-full justify-between' => $mobile, 'bg-[#334EAC]/10 text-[#334EAC]' => $current])>
         <a href="{{ url($item['url']) }}" @if ($current) aria-current="page" @endif
            class="inline-flex items-center rounded-lg hover:text-[#334EAC] {{ $focus }}">
             {{ $item['name'] }}

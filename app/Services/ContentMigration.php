@@ -27,9 +27,15 @@ class ContentMigration
             $now = ['created_at' => now(), 'updated_at' => now()];
             if ($scope === 'kurikulum') {
                 foreach (self::legacy('kurikulum') as $semester) {
-                    DB::table('academic_modules')->insertOrIgnore(['semester' => $semester['semester'], 'module_path' => $semester['module_path'] ?? null] + $now);
+                    if (! DB::table('academic_modules')->where('semester', $semester['semester'])->exists()) {
+                        DB::table('academic_modules')->insert(['semester' => $semester['semester'], 'module_path' => $semester['module_path'] ?? null] + $now);
+                    }
                     foreach ($semester['courses'] as $i => $c) {
-                        DB::table('academic_courses')->insertOrIgnore(['semester' => $semester['semester'], 'code' => $c['code'], 'name' => $c['name'], 'teori_sks' => $c['teori'], 'praktikum_sks' => $c['praktikum'], 'praktek_sks' => $c['praktek'], 'total_sks' => $c['total_sks'], 'sort_order' => $i, 'is_published' => true] + $now);
+                        // Keep admin edits, but let invalid new rows fail and roll back the import.
+                        if (DB::table('academic_courses')->where('semester', $semester['semester'])->where('code', $c['code'])->exists()) {
+                            continue;
+                        }
+                        DB::table('academic_courses')->insert(['semester' => $semester['semester'], 'code' => $c['code'], 'name' => $c['name'], 'teori_sks' => $c['teori'], 'praktikum_sks' => $c['praktikum'], 'praktek_sks' => $c['praktek'], 'total_sks' => $c['total_sks'], 'sort_order' => $i, 'is_published' => true] + $now);
                     }
                 }
             }
@@ -80,7 +86,7 @@ class ContentMigration
 
     public static function campuses(): array
     {
-        if (! self::imported('campus')) {
+        if (! self::imported('campus') && ! DB::table('campuses')->exists()) {
             return self::legacy('denah');
         }
         $facilities = DB::table('campus_facilities')->orderBy('sort_order')->orderBy('id')->get()->groupBy('campus_id');
@@ -90,7 +96,7 @@ class ContentMigration
 
     public static function attributes(): array
     {
-        if (! self::imported('campus')) {
+        if (! self::imported('campus') && ! DB::table('attribute_guides')->exists()) {
             return self::legacy('atribut');
         }
         $g = DB::table('attribute_guides')->where('is_published', true)->latest('id')->first();

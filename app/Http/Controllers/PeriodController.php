@@ -4,6 +4,8 @@ use App\Models\Period;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 class PeriodController extends Controller
 {
  public function index() { return view('admin.periods.index',['periods'=>Period::with('divisions')->withCount(['members','divisions'])->orderByDesc('id')->get()]); }
@@ -22,16 +24,25 @@ class PeriodController extends Controller
  public function activate(Period $period) {
   DB::transaction(function() use($period) {
    // Lock the complete period set in a consistent order before switching the active pointer.
-   Period::orderBy('id')->lockForUpdate()->get();
-   Period::query()->update(['status'=>'demisioner','is_active'=>false]);
-   $period->update(['status'=>'active','is_active'=>true,'is_published'=>true]);
+   $periods = Period::query()->orderBy('id')->lockForUpdate()->get(['id']);
+   abort_unless($periods->contains('id', $period->id), 404);
+   Period::query()->where('id', '!=', $period->id)->update(['status'=>'demisioner','is_active'=>false]);
+   Period::query()->whereKey($period->id)->update(['status'=>'active','is_active'=>true,'is_published'=>true]);
   },5);
   return back()->with('success','Periode aktif diperbarui.');
  }
  public function banner(Request $request, Period $period, int $division) {
   abort_unless($period->divisions()->where('divisions.id',$division)->exists(),404);
-  $request->validate(['banner_image'=>'required_without:reset|nullable|image|mimes:jpg,jpeg,png,webp|max:2048','reset'=>'nullable|boolean']);
-  $path=$request->boolean('reset')?null:$request->file('banner_image')->store('division-banners','public');
+  $request->validate([
+   'reset' => ['nullable', 'boolean'],
+   'banner_image' => [Rule::requiredIf(fn () => ! $request->boolean('reset')), 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+  ]);
+  $path = null;
+  if (! $request->boolean('reset')) {
+   $path = $request->file('banner_image')->store('division-banners', 'public');
+   // A failed filesystem write must leave the existing pivot and photo intact.
+   if (! $path) throw ValidationException::withMessages(['banner_image' => 'Foto gagal disimpan. Silakan coba lagi.']);
+  }
   try {
    $old=DB::transaction(function() use($period,$division,$path) {
     $row=DB::table('division_period')->where('period_id',$period->id)->where('division_id',$division)->lockForUpdate()->first();

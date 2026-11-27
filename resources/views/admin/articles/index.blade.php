@@ -42,4 +42,5 @@
                     </tbody>
                 </table>
             </div>
+{{ $articles->links() }}
 </x-admin-layout>

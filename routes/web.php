@@ -43,7 +43,7 @@ Route::get('/about/unitas', function () {
 })->name('about.unitas');
 
 Route::get('/about/struktural', function () {
-    $periods = Period::where('is_published', true)->get();
+    $periods = Period::where('is_published', true)->with(['divisions', 'members.division'])->get();
     $allPeriodData = [];
     $selectedPeriod = request('periode') ? $periods->firstWhere('slug', request('periode')) : ($periods->firstWhere('is_active', true) ?? $periods->first());
     abort_if(request('periode') && !$selectedPeriod, 404);
@@ -52,11 +52,11 @@ Route::get('/about/struktural', function () {
         $slug = $p->slug;
         $periodData = ['divisions' => [], 'members' => []];
 
-            $currentPeriod = Period::where('slug', $slug)->first();
+            $currentPeriod = $p;
             if ($currentPeriod) {
-                $members = Member::with('division')->where('period_id', $currentPeriod->id)->get();
+                $members = $currentPeriod->members;
                 $divisionIds = $members->pluck('division_id')->unique();
-                $divisions = $currentPeriod->divisions()->get();
+                $divisions = $currentPeriod->divisions;
 
                 $periodData = [
                     'divisions' => $divisions->map(fn($d) => [
@@ -165,15 +165,16 @@ Route::prefix('blog')->group(function () {
         if ($dbPost) {
             $post = [
                 'title'       => $dbPost->title,
+                'excerpt' => $dbPost->excerpt,
                 'category'    => $dbPost->category,
                 'author'      => $dbPost->author_name,
                 'date_label'  => $dbPost->date_label ?: $dbPost->created_at->format('d M Y'),
                 'read_time'   => $dbPost->read_time ?: $dbPost->reading_minutes.' min read',
-                'thumbnail'   => Str::startsWith($dbPost->photo_primary, 'images/') ? asset($dbPost->photo_primary) : asset('storage/' . $dbPost->photo_primary),
+                'thumbnail'   => \App\Services\SeoMetadata::image($dbPost->photo_primary),
                 'content'     => $dbPost->content,
                 'photos'      => collect([$dbPost->photo_secondary, $dbPost->photo_extra])
                     ->filter()
-                    ->map(fn ($path) => asset(Str::startsWith($path, ['images/', 'storage/']) ? $path : 'storage/'.$path))
+                    ->map(fn ($path) => \App\Services\SeoMetadata::image($path))
                     ->values()->all(),
             ];
 
@@ -182,7 +183,7 @@ Route::prefix('blog')->group(function () {
                     'title'     => $r->title,
                     'category'  => $r->category,
                     'slug'      => $r->slug,
-                    'thumbnail' => Str::startsWith($r->photo_primary, 'images/') ? asset($r->photo_primary) : asset('storage/' . $r->photo_primary),
+                    'thumbnail' => \App\Services\SeoMetadata::image($r->photo_primary),
                     'excerpt'   => $r->excerpt
                 ];
             });
@@ -211,6 +212,8 @@ Route::prefix('blog')->group(function () {
 // -------------------------------------------------------------
 Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('admin.dashboard');
+    Route::get('/dashboard', [AdminController::class, 'index'])->name('admin.dashboard.analytics');
+    Route::get('/settings/export', [\App\Http\Controllers\HandoverController::class, 'export'])->name('admin.settings.export');
     Route::get('/content/{kind}', [\App\Http\Controllers\ContentAdminController::class,'index'])->name('admin.content.index');
     Route::post('/content/{kind}', [\App\Http\Controllers\ContentAdminController::class,'save'])->name('admin.content.store');
     Route::put('/content/{kind}/{id}', [\App\Http\Controllers\ContentAdminController::class,'save'])->whereNumber('id')->name('admin.content.update');
@@ -285,3 +288,5 @@ foreach (['voting'=>'vote','oprec'=>'users','shop'=>'bag'] as $feature=>$icon) {
 }
 Route::redirect('/recruitment','/oprec');
 Route::redirect('/store','/shop');
+
+Route::get('/sitemap.xml', \App\Http\Controllers\SitemapController::class)->name('sitemap');

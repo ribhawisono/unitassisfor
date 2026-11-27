@@ -27,7 +27,7 @@ use Throwable;
 class AdminController extends Controller
 {
     // Dashboard Overview
-    public function index()
+    public function index(Request $request, \App\Services\TrafficReport $reports)
     {
         $pendingCount = ArticleSubmission::where('status', 'pending')->count();
         $approvedCount = ArticleSubmission::where('status', 'approved')->count();
@@ -36,7 +36,11 @@ class AdminController extends Controller
         // Read the same primary table as the inbox so the total reflects new submissions.
         $aspirasiCount = Aspirasi::query()->useWritePdo()->count();
 
-        return response()->view('admin.dashboard', compact('pendingCount', 'approvedCount', 'membersCount', 'aspirasiCount'))
+        $traffic = $reports->forRange($request->query('range'));
+        $activePeriod = Period::where('status', 'active')->first();
+        $activeTerm = app(\App\Services\AcademicResolver::class)->activeTerm();
+        $activeMembers = $activePeriod ? $activePeriod->members()->count() : 0;
+        return response()->view('admin.dashboard', compact('pendingCount', 'approvedCount', 'membersCount', 'aspirasiCount', 'traffic', 'activePeriod', 'activeTerm', 'activeMembers'))
             ->header('Cache-Control', 'private, no-store');
     }
 
@@ -139,7 +143,7 @@ class AdminController extends Controller
     // -------------------------------------------------------------
     public function articles()
     {
-        $articles = Article::latest()->get();
+        $articles = Article::latest()->orderByDesc('id')->paginate(25);
         return view('admin.articles.index', compact('articles'));
     }
 
@@ -345,8 +349,8 @@ class AdminController extends Controller
         $data = $request->validate([
             'title'      => 'required|string|max:255',
             'category'   => 'required|string|max:255',
-            'excerpt'    => 'required|string',
-            'content'    => 'nullable|string',
+            'excerpt'    => 'required|string|max:255',
+            'content'    => 'nullable|string|max:16000',
             'image_path' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
@@ -369,8 +373,8 @@ class AdminController extends Controller
         $data = $request->validate([
             'title'      => 'required|string|max:255',
             'category'   => 'required|string|max:255',
-            'excerpt'    => 'required|string',
-            'content'    => 'nullable|string',
+            'excerpt'    => 'required|string|max:255',
+            'content'    => 'nullable|string|max:16000',
             'image_path' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 

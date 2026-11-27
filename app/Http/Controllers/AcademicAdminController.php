@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -217,7 +219,7 @@ class AcademicAdminController extends Controller
                 'starts_at' => 'required|date_format:H:i',
                 'ends_at' => 'required|date_format:H:i|after:starts_at',
                 'note' => 'nullable|string|max:1000',
-                'sort_order' => 'nullable|integer|min:0',
+                'sort_order' => 'nullable|integer|between:0,999999',
                 'dates_before' => 'nullable|string',
                 'dates_after' => 'nullable|string',
             ],
@@ -230,7 +232,7 @@ class AcademicAdminController extends Controller
                 'description' => 'nullable|string|max:5000',
                 'source_url' => 'nullable|url:https|max:2048',
                 'is_published' => 'boolean',
-                'sort_order' => 'nullable|integer|min:0',
+                'sort_order' => 'nullable|integer|between:0,999999',
             ],
             'groups' => [
                 'class_id' => 'nullable|exists:academic_classes,id',
@@ -243,12 +245,31 @@ class AcademicAdminController extends Controller
                 'placement' => 'required|in:home,akademis,prodi,maba',
                 'question' => 'required|string|max:255',
                 'answer' => 'required|string|max:5000',
-                'sort_order' => 'nullable|integer|min:0',
+                'sort_order' => 'nullable|integer|between:0,999999',
                 'is_published' => 'boolean',
             ],
         };
 
+        if ($kind === 'terms') {
+            $rules['academic_year'] = ['required', 'string', 'max:20',
+                Rule::unique('academic_terms', 'academic_year')
+                    ->where('term', $request->input('term'))->ignore($id)];
+        } elseif ($kind === 'classes') {
+            $rules['code'] = ['required', 'string', 'max:30',
+                Rule::unique('academic_classes', 'code')
+                    ->where('term_id', $request->input('term_id'))
+                    ->where('semester', $request->input('semester'))->ignore($id)];
+        }
+
         $data = $request->validate($rules);
+        // Explicit nulls bypass database defaults; normalize optional form fields before writing.
+        if ($kind === 'schedules') {
+            $data['lecturer'] = $data['lecturer'] ?? '';
+            $data['room'] = $data['room'] ?? '';
+        }
+        if (in_array($kind, ['schedules', 'timelines', 'faqs'], true)) {
+            $data['sort_order'] = $data['sort_order'] ?? 0;
+        }
         if (in_array($kind, ['timelines', 'groups', 'faqs'], true)) {
             // The hidden 0 value lets an unchecked inline publish toggle clear an existing true value.
             $data['is_published'] = $request->boolean('is_published');
@@ -288,27 +309,42 @@ class AcademicAdminController extends Controller
             $warning = $classConflict || $lecturerConflict;
         }
 
-        DB::transaction(function () use ($table, $kind, $data, $dates, &$id) {
-            $data['updated_at'] = now();
-            if ($id === null) {
-                $id = DB::table($table)->insertGetId($data + ['created_at' => now()]);
-            } else {
-                DB::table($table)->where('id', $id)->update($data);
-            }
+        try {
+            DB::transaction(function () use ($table, $kind, $data, $dates, &$id) {
+                $data['updated_at'] = now();
+                if ($id === null) {
+                    $id = DB::table($table)->insertGetId($data + ['created_at' => now()]);
+                } else {
+                    DB::table($table)->where('id', $id)->update($data);
+                }
 
-            if ($kind === 'schedules') {
-                DB::table('academic_schedule_dates')->where('schedule_id', $id)->delete();
-                foreach ($dates as $phase => $meetingDates) {
-                    foreach (array_unique($meetingDates) as $meetingDate) {
-                        DB::table('academic_schedule_dates')->insert([
-                            'schedule_id' => $id,
-                            'phase' => $phase,
-                            'meeting_date' => $meetingDate,
-                        ]);
+                if ($kind === 'schedules') {
+                    DB::table('academic_schedule_dates')->where('schedule_id', $id)->delete();
+                    foreach ($dates as $phase => $meetingDates) {
+                        foreach (array_unique($meetingDates) as $meetingDate) {
+                            DB::table('academic_schedule_dates')->insert([
+                                'schedule_id' => $id,
+                                'phase' => $phase,
+                                'meeting_date' => $meetingDate,
+                            ]);
+                        }
                     }
                 }
+            });
+        } catch (UniqueConstraintViolationException $exception) {
+            // Validation can race with another writer; the unique index remains authoritative.
+            $field = match ($kind) {
+                'terms' => 'academic_year',
+                'classes' => 'code',
+                default => null,
+            };
+            if ($field === null) {
+                throw $exception;
             }
-        });
+            throw ValidationException::withMessages([
+                $field => 'Kombinasi data akademik tersebut sudah digunakan.',
+            ]);
+        }
 
         return redirect()->route('admin.academic.index', ['kind' => $kind])
             ->with('success', 'Data akademik tersimpan.')

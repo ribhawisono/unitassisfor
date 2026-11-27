@@ -14,7 +14,7 @@
                     'title'       => $item->title,
                     'category'    => $item->category,
                     'date'        => $item->created_at ? $item->created_at->format('d M Y') : '',
-                    'thumbnail'   => $item->photo_primary ? (\Illuminate\Support\Str::startsWith($item->photo_primary, 'images/') ? asset($item->photo_primary) : asset('storage/' . $item->photo_primary)) : null,
+                    'thumbnail'   => \App\Services\SeoMetadata::image($item->photo_primary),
                     'excerpt'     => $item->excerpt,
                 ];
             });
@@ -29,7 +29,7 @@
                 'title'     => $item['title'] ?? '',
                 'category'  => $item['category'] ?? 'Blog',
                 'date'      => $item['date_label'] ?? $item['date'] ?? '',
-                'thumbnail' => !empty($item['thumbnail']) ? asset($item['thumbnail']) : null,
+                'thumbnail' => \App\Services\SeoMetadata::image($item['thumbnail'] ?? null),
                 'excerpt'   => $item['excerpt'] ?? '',
             ];
         });

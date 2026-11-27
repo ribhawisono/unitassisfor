@@ -1,6 +1,6 @@
 @php
     $links = [
-        ['admin.dashboard', 'admin.dashboard', 'Dashboard'],
+        ['admin.dashboard', 'admin.dashboard*', 'Dashboard'],
         ['admin.settings', 'admin.settings*', 'Pengaturan Website'],
         ['admin.academic.index', 'admin.academic.*', 'Periode Akademik', 'terms'],
         ['admin.academic.index', 'admin.academic.*', 'Kelas', 'classes'],

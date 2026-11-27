@@ -24,15 +24,15 @@
         <!-- Banner Status & Info Lokasi -->
         <section class="bg-[#334EAC] text-white rounded-3xl p-8 shadow-xl grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
             <div class="space-y-1">
-                <span class="text-[11px] font-bold text-[#334EAC] uppercase tracking-widest">Periode Layanan</span>
+                <span class="text-[11px] font-bold text-white uppercase tracking-widest">Periode Layanan</span>
                 <p class="text-lg font-extrabold">{{ $atributData['status_info']['periode'] ?? '-' }}</p>
             </div>
             <div class="space-y-1">
-                <span class="text-[11px] font-bold text-[#334EAC] uppercase tracking-widest">Lokasi Pengambilan</span>
+                <span class="text-[11px] font-bold text-white uppercase tracking-widest">Lokasi Pengambilan</span>
                 <p class="text-sm font-bold leading-snug">{{ $atributData['status_info']['lokasi'] ?? '-' }}</p>
             </div>
             <div class="space-y-1">
-                <span class="text-[11px] font-bold text-[#334EAC] uppercase tracking-widest">Jam Operasional</span>
+                <span class="text-[11px] font-bold text-white uppercase tracking-widest">Jam Operasional</span>
                 <p class="text-sm font-bold">{{ $atributData['status_info']['jam_operasional'] ?? '-' }}</p>
             </div>
         </section>
