@@ -1,3 +1,12 @@
+## [2.9.1] – 2026-11-27
+
+### Penyempurnaan Navigasi
+
+- **Sidebar Admin** — Menu dikelompokkan ke Utama, Akademik & Perkuliahan, Publikasi & Kampus, dan Organisasi. Kelompok rute aktif terbuka otomatis; drawer mobile memakai navigasi yang sama.
+- **Navbar Publik** — Tinggi, perataan, dan jarak ikon diseragamkan. Dropdown desktop mendukung hover dengan jeda tutup 150 ms, area penghubung pointer, dan satu submenu aktif, serta tetap mendukung klik dan keyboard.
+
+---
+
 ## [2.9.0] – 2026-11-26
 
 ### Phase 6 — Tata Kelola Periode & Konten Dinamis
