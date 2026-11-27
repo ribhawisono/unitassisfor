@@ -16,7 +16,7 @@ class AcademicModule extends Model
 
     public static function curriculum(): array
     {
-        if (ContentMigration::imported('kurikulum')) {
+        if (ContentMigration::imported('kurikulum') || DB::table('academic_courses')->exists()) {
             $courses = DB::table('academic_courses')->where('is_published', true)->orderBy('sort_order')->orderBy('id')->get()->groupBy('semester');
             $curriculum = collect(range(1, 8))->map(fn ($semester) => ['semester' => $semester, 'courses' => $courses->get($semester, collect())->map(fn ($c) => ['code' => $c->code, 'name' => $c->name, 'teori' => $c->teori_sks, 'praktikum' => $c->praktikum_sks, 'praktek' => $c->praktek_sks, 'total_sks' => $c->total_sks])->all()])->all();
         } else {

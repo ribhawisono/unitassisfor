@@ -86,7 +86,7 @@ class ContentMigration
 
     public static function campuses(): array
     {
-        if (! self::imported('campus')) {
+        if (! self::imported('campus') && ! DB::table('campuses')->exists()) {
             return self::legacy('denah');
         }
         $facilities = DB::table('campus_facilities')->orderBy('sort_order')->orderBy('id')->get()->groupBy('campus_id');
@@ -96,7 +96,7 @@ class ContentMigration
 
     public static function attributes(): array
     {
-        if (! self::imported('campus')) {
+        if (! self::imported('campus') && ! DB::table('attribute_guides')->exists()) {
             return self::legacy('atribut');
         }
         $g = DB::table('attribute_guides')->where('is_published', true)->latest('id')->first();

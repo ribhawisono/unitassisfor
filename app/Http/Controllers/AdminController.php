@@ -38,7 +38,7 @@ class AdminController extends Controller
 
         $traffic = $reports->forRange($request->query('range'));
         $activePeriod = Period::where('status', 'active')->first();
-        $activeTerm = DB::table('academic_terms')->whereNotNull('published_at')->where('published_at', '<=', now())->orderByDesc('published_at')->first();
+        $activeTerm = app(\App\Services\AcademicResolver::class)->activeTerm();
         $activeMembers = $activePeriod ? $activePeriod->members()->count() : 0;
         return response()->view('admin.dashboard', compact('pendingCount', 'approvedCount', 'membersCount', 'aspirasiCount', 'traffic', 'activePeriod', 'activeTerm', 'activeMembers'))
             ->header('Cache-Control', 'private, no-store');
