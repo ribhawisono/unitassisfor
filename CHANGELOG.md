@@ -1,3 +1,15 @@
+## [2.9.0] – 2026-11-26
+
+### Phase 6 — Tata Kelola Periode & Konten Dinamis
+
+- **Periode Kepengurusan** — Aktivasi periode mengarsipkan periode sebelumnya sebagai Demisioner. Struktur divisi dapat disalin tanpa menyalin foto; arsip pengurus dan banner divisi dikelola per periode.
+- **Kurikulum** — Mata kuliah delapan semester tersimpan di database dengan pengelolaan SKS, urutan, dan publikasi melalui tabel serta modal admin.
+- **Denah & Atribut Mahasiswa** — Kampus, fasilitas, panduan pengambilan atribut, tahapan, dan FAQ dapat diperbarui melalui admin tanpa mengedit JSON.
+- **Arsip Artikel & Event** — Importer mempertahankan slug, kategori, tanggal, dan referensi media. Setelah impor, daftar publik menggunakan database tanpa penggabungan ulang arsip JSON.
+- **Migrasi Aman** — Perintah impor dapat dijalankan ulang tanpa menimpa perubahan pengurus. Sumber JSON tetap menjadi fallback sebelum impor selesai.
+
+---
+
 ## [2.8.0] – 2026-11-26
 
 ### 🛠️ CMS Dinamis & Peningkatan Pengalaman Phase 5

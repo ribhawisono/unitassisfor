@@ -47,6 +47,7 @@
                                 <span>{{ $kampus['address'] }}</span>
                             </p>
 
+                            @if(!empty($kampus['facilities']))
                             <!-- Fasilitas List -->
                             <div class="space-y-2 pt-2 border-t border-slate-100">
                                 <span class="text-[11px] font-black uppercase tracking-wider text-slate-400">Fasilitas Utama:</span>
@@ -58,9 +59,11 @@
                                     @endforeach
                                 </div>
                             </div>
+                            @endif
                         </div>
                     </div>
 
+                    @if(!empty($kampus['maps_iframe']))
                     <!-- Maps Embed Placeholder Footer -->
                     <div class="p-6 pt-4">
                         <div class="rounded-2xl overflow-hidden border border-slate-200 h-44 w-full bg-slate-100 relative">
@@ -72,6 +75,7 @@
                         </div>
                     </div>
 
+                    @endif
                 </div>
             @endforeach
         </section>

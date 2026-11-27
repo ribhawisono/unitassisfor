@@ -13,13 +13,14 @@
         <!-- Header Section -->
         <section class="text-center space-y-3">
             <h1 class="text-3xl md:text-5xl font-black text-slate-900 tracking-tight">
-                Pengambilan Atribut Mahasiswa
+                {{ $atributData['title'] ?? 'Pengambilan Atribut Mahasiswa' }}
             </h1>
             <p class="text-slate-500 text-sm md:text-base max-w-2xl mx-auto font-medium">
                 {{ $atributData['description'] ?? 'Panduan resmi dan alur pengambilan jaket almamater serta atribut perkuliahan.' }}
             </p>
         </section>
 
+        @if(collect($atributData['status_info'] ?? [])->filter()->isNotEmpty())
         <!-- Banner Status & Info Lokasi -->
         <section class="bg-[#334EAC] text-white rounded-3xl p-8 shadow-xl grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
             <div class="space-y-1">
@@ -36,11 +37,13 @@
             </div>
         </section>
 
+        @endif
+        @if(!empty($atributData['steps']))
         <!-- Timeline Steps Flow -->
         <section class="space-y-8">
             <div class="border-b border-slate-200 pb-4">
                 <h2 class="text-2xl font-black text-slate-900">Alur & Tahapan Pengambilan</h2>
-                <p class="text-slate-500 text-xs md:text-sm mt-0.5">Ikuti 4 langkah mudah berikut saat datang ke lokasi pengambilan.</p>
+                <p class="text-slate-500 text-xs md:text-sm mt-0.5">Ikuti tahapan berikut saat datang ke lokasi pengambilan.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -60,6 +63,8 @@
             </div>
         </section>
 
+        @endif
+        @if(!empty($atributData['faq']))
         <!-- FAQ Section -->
         <section class="bg-white rounded-3xl p-8 md:p-12 border border-slate-200 shadow-xs space-y-6">
             <div class="border-b border-slate-100 pb-4">
@@ -82,6 +87,7 @@
             </div>
         </section>
 
+        @endif
     </main>
 
     <x-footer />

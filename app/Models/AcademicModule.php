@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Services\ContentMigration;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class AcademicModule extends Model
 {
@@ -14,10 +16,15 @@ class AcademicModule extends Model
 
     public static function curriculum(): array
     {
-        $curriculum = json_decode(file_get_contents(base_path('data/kurikulum.json')), true, flags: JSON_THROW_ON_ERROR);
+        if (ContentMigration::imported('kurikulum')) {
+            $courses = DB::table('academic_courses')->where('is_published', true)->orderBy('sort_order')->orderBy('id')->get()->groupBy('semester');
+            $curriculum = collect(range(1, 8))->map(fn ($semester) => ['semester' => $semester, 'courses' => $courses->get($semester, collect())->map(fn ($c) => ['code' => $c->code, 'name' => $c->name, 'teori' => $c->teori_sks, 'praktikum' => $c->praktikum_sks, 'praktek' => $c->praktek_sks, 'total_sks' => $c->total_sks])->all()])->all();
+        } else {
+            $curriculum = ContentMigration::legacy('kurikulum');
+        }
         $paths = self::pluck('module_path', 'semester');
 
-        // Course details remain static. The database owns all mutable file references.
+        // Module file metadata remains independent of course publication and ordering.
         foreach ($curriculum as &$semester) {
             $semester['module_path'] = $paths->get($semester['semester']);
         }

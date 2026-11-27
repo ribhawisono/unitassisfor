@@ -7,12 +7,12 @@
     if (!$posts) {
         $dbArticles = collect();
         if (class_exists(\App\Models\Article::class)) {
-            $dbArticles = \App\Models\Article::latest()->orderByDesc('id')->limit(3)->get(['id', 'slug', 'title', 'created_at', 'photo_primary', 'excerpt'])->map(function ($item) {
+            $dbArticles = \App\Models\Article::latest()->orderByDesc('id')->limit(3)->get(['id', 'slug', 'title', 'created_at', 'photo_primary', 'excerpt', 'category'])->map(function ($item) {
                 return [
                     'id'          => 'db-' . $item->id,
                     'slug'        => $item->slug,
                     'title'       => $item->title,
-                    'category'    => 'Mahasiswa',
+                    'category'    => $item->category,
                     'date'        => $item->created_at ? $item->created_at->format('d M Y') : '',
                     'thumbnail'   => $item->photo_primary ? (\Illuminate\Support\Str::startsWith($item->photo_primary, 'images/') ? asset($item->photo_primary) : asset('storage/' . $item->photo_primary)) : null,
                     'excerpt'     => $item->excerpt,
@@ -21,7 +21,7 @@
         }
 
         $blogPath = base_path('data/blog.json');
-        $jsonArticles = file_exists($blogPath) ? json_decode(file_get_contents($blogPath), true) : [];
+        $jsonArticles = !\App\Services\ContentMigration::imported('blog') && file_exists($blogPath) ? json_decode(file_get_contents($blogPath), true) : [];
         $mappedJson = collect($jsonArticles)->map(function ($item) {
             return [
                 'id'        => $item['id'] ?? null,
