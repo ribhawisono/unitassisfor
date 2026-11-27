@@ -27,7 +27,7 @@ use Throwable;
 class AdminController extends Controller
 {
     // Dashboard Overview
-    public function index()
+    public function index(Request $request, \App\Services\TrafficReport $reports)
     {
         $pendingCount = ArticleSubmission::where('status', 'pending')->count();
         $approvedCount = ArticleSubmission::where('status', 'approved')->count();
@@ -36,7 +36,11 @@ class AdminController extends Controller
         // Read the same primary table as the inbox so the total reflects new submissions.
         $aspirasiCount = Aspirasi::query()->useWritePdo()->count();
 
-        return response()->view('admin.dashboard', compact('pendingCount', 'approvedCount', 'membersCount', 'aspirasiCount'))
+        $traffic = $reports->forRange($request->query('range'));
+        $activePeriod = Period::where('status', 'active')->first();
+        $activeTerm = DB::table('academic_terms')->whereNotNull('published_at')->where('published_at', '<=', now())->orderByDesc('published_at')->first();
+        $activeMembers = $activePeriod ? $activePeriod->members()->count() : 0;
+        return response()->view('admin.dashboard', compact('pendingCount', 'approvedCount', 'membersCount', 'aspirasiCount', 'traffic', 'activePeriod', 'activeTerm', 'activeMembers'))
             ->header('Cache-Control', 'private, no-store');
     }
 

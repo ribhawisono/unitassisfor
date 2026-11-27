@@ -1,4 +1,4 @@
-<x-site-layout body-class="w-full min-h-screen bg-white text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
+<x-site-layout :seo="['title'=>$post['title'], 'description'=>\Illuminate\Support\Str::limit(strip_tags($post['excerpt'] ?? $post['description'] ?? $post['content'] ?? ''), 160), 'image'=>\App\Services\SeoMetadata::image($post['thumbnail'] ?? null), 'type'=>'article']" body-class="w-full min-h-screen bg-white text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
     <x-slot:head>
     <title>{{ $post['title'] }} - Unitas Sistem Informasi</title>
     </x-slot:head>
