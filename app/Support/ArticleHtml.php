@@ -10,7 +10,7 @@ use DOMXPath;
 
 class ArticleHtml
 {
-    private const TAGS = ['p', 'br', 'strong', 'em', 'ul', 'ol', 'li', 'h2', 'h3', 'blockquote'];
+    private const TAGS = ['p', 'br', 'strong', 'em', 'ul', 'ol', 'li', 'h2', 'h3', 'blockquote', 'b', 'i', 'u', 's'];
 
     public static function validated(string $content): string
     {
@@ -52,6 +52,7 @@ class ArticleHtml
                 $children = self::children($node);
                 $html .= match (true) {
                     $tag === 'br' => '<br>',
+                    $tag === 'a' => self::link($node, $children),
                     in_array($tag, self::TAGS, true) => "<{$tag}>{$children}</{$tag}>",
                     default => $children,
                 };
@@ -59,5 +60,17 @@ class ArticleHtml
         }
 
         return $html;
+    }
+    private static function link(DOMElement $node, string $children): string
+    {
+        $href = trim($node->getAttribute('href'));
+        // DOM has decoded entities already. Reject controls and all executable URL schemes.
+        if ($href === '' || preg_match('/[\x00-\x20\x7f]/', $href)) return $children;
+        $scheme = strtolower((string) parse_url($href, PHP_URL_SCHEME));
+        $safe = in_array($scheme, ['https', 'http', 'mailto'], true)
+            || str_starts_with($href, '#')
+            || (str_starts_with($href, '/') && !str_starts_with($href, '//') && !str_contains($href, '\\'));
+        if (! $safe) return $children;
+        return '<a href="'.e($href).'" target="_blank" rel="noopener noreferrer">'.$children.'</a>';
     }
 }

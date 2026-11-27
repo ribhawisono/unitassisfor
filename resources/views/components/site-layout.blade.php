@@ -18,5 +18,6 @@
 </head>
 <body class="{{ $bodyClass }}">
     {{ $slot }}
+    <x-scroll-to-top />
 </body>
 </html>

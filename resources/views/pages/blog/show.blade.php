@@ -43,7 +43,7 @@
             </div>
 
             <!-- Content HTML -->
-            <div class="prose prose-slate max-w-none text-slate-700 text-sm md:text-base leading-relaxed space-y-4 font-medium border-t border-slate-100 pt-6">
+            <div class="rich-content prose prose-slate max-w-none text-slate-700 text-sm md:text-base leading-relaxed space-y-4 font-medium border-t border-slate-100 pt-6">
                 {!! \App\Support\ArticleHtml::sanitize($post['content']) !!}
             </div>
             @if (!empty($post['photos']))

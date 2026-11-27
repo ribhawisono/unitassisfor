@@ -1,3 +1,13 @@
+## [3.1.0] – 2026-11-27
+
+### Added
+- Editor Quill v2 lokal dengan toolbar rich text, kanvas luas, dan sanitasi HTML untuk artikel, event, serta informasi akademis.
+- Tombol kembali ke atas pada halaman publik dan admin untuk layar mobile.
+
+### Changed
+- Filter Blog/Event diseragamkan dengan kategori, urutan, pencarian, dan tombol Cari; tata letak filter mobile serta area tap navigasi diperbaiki.
+- Form konten diperlebar dan tipografi rich text publik mendukung heading, daftar, kutipan, dan tautan aman.
+
 ## [3.0.0] – 2026-11-27
 
 ### Added

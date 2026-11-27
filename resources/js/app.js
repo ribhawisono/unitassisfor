@@ -1,5 +1,7 @@
 import './bootstrap';
 import Alpine from 'alpinejs';
+import richEditor from './rich-editor';
+Alpine.data('richEditor', richEditor);
 import reactiveCatalog from './reactive-catalog';
 Alpine.data('reactiveCatalog', reactiveCatalog);
 

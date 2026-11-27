@@ -16,15 +16,15 @@
     @if(!$mobile && $dropdown) @mouseenter="if (matchMedia('(hover: hover)').matches) enter()" @mouseleave="leave()" @endif @click.outside="open = false"
     @keydown.escape="if (open) { $event.preventDefault(); $event.stopPropagation(); open = false; $refs.disclosure.focus() }"
     @focusout="if (!$el.contains($event.relatedTarget)) open = false">
-    <div @class(['inline-flex min-h-10 items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-lg', 'w-full justify-between' => $mobile, 'bg-[#334EAC]/10 text-[#334EAC]' => $current])>
+    <div @class(['text-sm font-semibold', 'inline-flex min-h-10 items-center gap-1.5 px-3 py-2 rounded-lg' => !$mobile, 'flex w-full min-w-0 items-center rounded-xl' => $mobile, 'bg-[#334EAC]/10 text-[#334EAC]' => $current])>
         <a href="{{ url($item['url']) }}" @if ($current) aria-current="page" @endif
-           class="inline-flex items-center rounded-lg hover:text-[#334EAC] {{ $focus }}">
+           @class(['hover:text-[#334EAC]', $focus, 'inline-flex items-center rounded-lg' => !$mobile, 'flex w-full min-w-0 items-center justify-between px-4 py-3 rounded-xl' => $mobile])>
             {{ $item['name'] }}
         </a>
         @if ($dropdown)
             <button type="button" x-ref="disclosure" @click="open = !open"
                     :aria-expanded="open.toString()" aria-controls="{{ $id }}" aria-label="Submenu {{ $item['name'] }}"
-                    class="inline-flex items-center rounded-lg text-[#334EAC] {{ $focus }}">
+                    @class(['inline-flex items-center rounded-lg text-[#334EAC]', $focus, 'shrink-0 p-3' => $mobile])>
                 <svg aria-hidden="true" :class="open ? 'rotate-180' : ''" class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
                     <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/>
                 </svg>
@@ -39,7 +39,7 @@
                 @php($active = request()->is(trim(parse_url($sub['url'], PHP_URL_PATH) ?? '', '/')))
                 <li>
                     <a href="{{ url($sub['url']) }}" @if ($active) aria-current="page" @endif
-                       @class(['block rounded-lg px-3 py-2 hover:bg-[#334EAC]/10 hover:text-[#334EAC]', $focus, 'bg-[#334EAC]/10 text-[#334EAC]' => $active])>
+                       @class(['hover:bg-[#334EAC]/10 hover:text-[#334EAC]', 'block rounded-lg px-3 py-2' => !$mobile, 'flex w-full items-center justify-between px-4 py-3 rounded-xl' => $mobile, $focus, 'bg-[#334EAC]/10 text-[#334EAC]' => $active])>
                         {{ $sub['name'] }}
                     </a>
                 </li>
