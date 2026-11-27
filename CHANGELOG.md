@@ -1,3 +1,16 @@
+# 📜 Changelog Web Unitas SI
+
+Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen ini.
+
+---
+
+## [3.1.1] – 2026-11-27
+
+### Fixed
+- **Normalisasi Spasi & Tipografi Mobile Blog** — Menormalkan karakter non-breaking space (` ` / `\u{00A0}`) dari editor Quill menjadi spasi standar pada `ArticleHtml`, serta mengganti aturan CSS `overflow-wrap: anywhere` menjadi `word-break: normal; overflow-wrap: break-word` dan menyesuaikan padding mobile di detail artikel agar judul serta paragraf tidak terpotong di tengah kata pada layar smartphone.
+
+---
+
 ## [3.1.0] – 2026-11-27
 
 ### Added
@@ -8,6 +21,8 @@
 - Filter Blog/Event diseragamkan dengan kategori, urutan, pencarian, dan tombol Cari; tata letak filter mobile serta area tap navigasi diperbaiki.
 - Form konten diperlebar dan tipografi rich text publik mendukung heading, daftar, kutipan, dan tautan aman.
 
+---
+
 ## [3.0.0] – 2026-11-27
 
 ### Added
@@ -17,6 +32,8 @@
 ### Changed
 - **QA Pra-rilis (Batch 7.1–7.3)** — Validasi MySQL, aktivasi periode, publikasi akademik, fallback CMS, URL media, ekspor JSON bertahap, analytics, dan aksesibilitas UI diperkuat.
 - Bobot navigasi desktop menjadi semibold dengan perilaku dropdown dan aksesibilitas tetap terjaga.
+
+---
 
 ## [2.9.1] – 2026-11-27
 
@@ -50,12 +67,6 @@
 #### 🔎 Pencarian & Penyaringan Reaktif
 - **Blog, Event & Bank Modul** — Pencarian, filter, pengurutan, dan pagination diperbarui tanpa memuat ulang halaman. Perubahan teks pencarian memperbarui URL aktif, sedangkan filter kategori, urutan, semester, dan halaman tersimpan dalam riwayat browser. Navigasi Back/Forward, hasil HTML server, pagination blog dari database dan arsip JSON, serta fallback tampilan tanpa JavaScript tetap didukung.
 - **Status Pemuatan** — Hasil menyediakan skeleton, jumlah hasil yang diumumkan ke pembaca layar, pembatalan request lama, dan aksi coba lagi ketika permintaan gagal.
-
----
-
-# 📜 Changelog Web Unitas SI
-
-Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen ini.
 
 ---
 
@@ -100,133 +111,144 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
-## [1.0.0] - 2026-08-29
+## [2.5.2] - 2026-11-14
 
-### 🚀 Initial Release & Core Features Development
+### 🗓️ Jadwal Kuliah & Praktikum Lab
 
-#### 🌐 Navigasi & Tampilan Utama
-- **Navbar & Footer**: Pembuatan komponen navigasi utama bergaya kapsul/pill dengan dropdown interaktif berbasis Alpine.js.
-- **Halaman Statis & Informasi**: Integrasi halaman profil Unitas SI, profil Program Studi Sistem Informasi, dan struktur organisasi.
+#### 📅 Tab Jadwal di Pusat Informasi Akademis
+- **Dua Mode Jadwal**: Switch "Jadwal Kuliah" dan "Jadwal Praktikum Lab" di atas filter.
+- **Filter Semester dan Kelas**: Angkatan dihapus, pilihan sekarang semester dan kelas. Semester 1, 3, 5, dan 7 tersedia.
+- **Pencarian Lintas Kelas**: Kolom cari di tab Jadwal mencari di semua semester dan kelas, lengkap dengan semester dan kelas di tiap hasil.
+- **Praktikum per Kelas**: Setiap kelas hanya menampilkan praktikumnya sendiri, dengan ruang lab sebagai chip navy.
+- **Semua Pertemuan Ditampilkan**: Tanggal sebelum dan sesudah UTS ditampilkan dengan status "Sudah lewat", "Hari ini", atau "Akan datang".
+- **Hierarki Kartu**: Jam dan ruang di kolom kiri, nama mata kuliah dan dosen di tengah, SKS di kanan.
+- **Link Jadwal**: URL menyimpan semester, kelas, mode, hari, dan pencarian. Tombol "Salin link jadwal ini" tersedia.
 
-#### 🏛️ Modul Informasi Kampus (`/informasi`)
-- **Akademis & Kurikulum**: Halaman informasi KRS, alur pembayaran biaya kuliah, aturan akademik, serta daftar mata kuliah Prodi SI.
-- **Denah Kampus**: Visualisasi peta lokasi Kampus A, B, dan C Unindra.
-- **Pengambilan Atribut**: Informasi panduan dan jadwal lengkap pengambilan atribut mahasiswa.
+#### 🗂️ Data Jadwal
+- **`data/jadwal.json`**: Jadwal resmi semester 1, 3, dan 5 dari sheet jadwal lab, termasuk dosen, SKS, dan tanda UPM atau praktikum.
+- **Jadwal Kuliah**: Hanya RG yang sudah berisi data resmi. Kelas lain kosong dan menampilkan status "sedang disiapkan".
+- **Semester 7**: Kelas R7A dan S7A ditambahkan sebagai placeholder kosong.
 
-#### 🎉 Modul Event & Dokumentasi (`/events`)
-- **Daftar Kegiatan**: Sistem katalog program kerja Unitas SI lengkap dengan filter kategori, sorting (terbaru/terlama), dan paginasi *client-side*.
-- **Detail Event & Galeri**: Halaman spesifik per event (`/events/{slug}`) memuat deskripsi lengkap dan galeri dokumentasi foto.
+#### 🔍 Pencarian Akademis
+- **Search Atas**: Kolom pencarian utama sekarang ikut mencari kurikulum dan jadwal. Klik hasil jadwal langsung membuka tab yang tepat.
 
-#### 📰 Modul Blog & Artikel (`/blog`)
-- **Katalog Artikel**: Halaman daftar artikel dengan *search bar* instan, filter kategori, estimasi waktu baca, serta halaman detail postingan (`/blog/{slug}`).
+### 🎨 Halaman Event
 
-#### 💬 Modul Kontak & Ruang Interaksi (`/kontak`)
-- **Hubungi Kami**: Halaman informasi kanal resmi (Email Unitas, WhatsApp Official, dan lokasi Sekretariat).
-- **Suara Mahasiswa (Aspirasi)**: Form interaktif pengiriman kritik, saran, dan keluhan mahasiswa dengan validasi input NPM wajib dan state sukses.
-- **Tulis & Kirim Artikel**: Form submission draf tulisan mahasiswa yang memerlukan kurasi/persetujuan admin sebelum diterbitkan ke Blog.
+- **Deskripsi Event**: Paragraf di kolom deskripsi admin tampil sebagai paragraf terpisah di halaman detail, sesuai baris kosong yang ditulis.
+- **Halaman Detail**: Cover ditampilkan di bagian atas, dengan kategori, tanggal, judul, dan excerpt.
+- **SiBelajar Goes to School**: Status diubah ke selesai, dan deskripsi diisi laporan kegiatan.
 
-#### ⏳ Modul Coming Soon & Perangkat Sistem
-- **Halaman Coming Soon**: Desain placeholder bersih dan kontras untuk modul **Open Recruitment (`/oprec`)** dan **Sisformerch (`/shop`)**.
-- **Dokumentasi & Konfigurasi**: Pembuatan file `ARCHITECTURE.md` dan `CHANGELOG.md`, serta konfigurasi `.gitignore` untuk proteksi file aset berskala besar.
+### 🌐 Favicon
 
----
+- **Favicon di Semua Halaman**: Logo favicon ditambahkan lewat komponen navbar, sehingga tidak lagi berganti ke ikon default di halaman selain beranda.
 
-## [1.1.0] - 2026-08-29
+### 🐛 Bug Fixes
+- **Pencarian Jadwal**: Kata kunci seperti "Pemrograman Web" yang ada di jadwal sekarang bisa ditemukan.
+- **Urutan Kelas**: Kelas diurutkan abjad, dengan RG sebagai default.
+- **Keterangan Praktikum**: Keterangan tanda dihapus dari tampilan sesuai permintaan.
 
-### 🚀 Core Features Development & Data Updates
-
-#### 🏛️ Pembaruan Struktur Pengurus
-- **Data Pengurus 2025/2026**: Menambahkan data dan foto pengurus periode 2025/2026 pada Koordinator & BPH, PSDM, serta PPPM.
-- **Manajemen Aset Foto**: Memperbarui path dan file gambar formal serta pose untuk anggota divisi yang sudah lengkap (divisi Komwira menyusul menunggu kelengkapan foto).
-
----
-
-## [2.0.0] - 2026-08-30
-
-### 🚀 Major Visual, Structural & Feature Overhaul
-
-#### 🏛️ Modul Organisasi & Pengurus
-- **Pemisahan Periode Layout**: Memisahkan logika layout struktur pengurus antara periode 2024–2025 (grid center) dan periode 2025–2026 hingga 2026–2027 (hierarki struktural lengkap Kepala Divisi di atas dan anggota di bawah).
-- **Pembaruan Data Pengurus**: Menambahkan data lengkap struktur kepengurusan baru untuk periode 2026/2027 (Koordinator M. Daffa Athaya, BPH, PSDM, KOMWIRA, dan PPPM) serta merapikan data periode 2024/2025.
-- **Asset Foto & Efek Hover**: Memperbaiki path foto sekunder/pose serta menyempurnakan animasi *hover* berganti foto pada pengurus periode aktif tanpa ada elemen yang patah.
-
-#### 🌐 Navigasi & Tampilan Utama (`Navbar & Hero`)
-- **Perubahan CTA Hero**: Mengubah tombol aksi utama (*Call to Action*) di bagian *hero* halaman utama dari "Lihat Struktural Organisasi" menjadi "About Us".
-- **Rebranding Menu Hubungi Kami**: Mengganti nama menu "Hubungi Kami" menjadi **"Partisipasi"** sebagai pusat interaksi mahasiswa.
-- **Modul Partisipasi & Interaksi**: Memindahkan dan mewadahi fitur-fitur interaktif baru seperti *voting pilkoor* dan *open recruitment* (oprec) ke dalam kanal Partisipasi.
-
-#### 📄 Integrasi Konten & Halaman Statis
-- **Integrasi Laman Informasi**: Memasukkan dan menyelaraskan data penting yang ditarik langsung dari laman informasi ke dalam struktur web.
-- **Perombakan About & Prodi**: Merombak total narasi serta tata letak pada halaman profil organisasi (*About Unitas*) dan profil Program Studi agar tampil lebih tajam dan representatif.
-
-#### 📰 Modul Blog & Artikel
-- **Efek Hover Kartu Terkait**: Menambahkan animasi *hover* eksklusif (garis aksen biru dari atas, efek naik, dan bayangan *glow*) pada kartu "Artikel Terkait Lainnya" di halaman detail blog (`show.blade.php`).
-
-#### 🛠️ Desain Sistem Global & Footer Profesional
-- **Desain Sistem (`app.css`)**: Menambahkan kelas utilitas global untuk *glassmorphism* halus, *smooth scroll*, dan *scrollbar* minimalis yang konsisten di seluruh halaman.
-- **Perombakan Total Footer**: 
-  - Menghapus menu navigasi footer yang menumpuk.
-  - Menyematkan ikon media sosial resmi berbasis SVG murni khusus untuk **Instagram, TikTok, dan YouTube**.
-  - Mengaktifkan tautan langsung (*clickable*) ke nomor WhatsApp organisasi (`+6289638943275`) dan email resmi (`unitassi@unindra.ac.id`).
-  - Memperbarui teks *copyright* menjadi `© 2025–2026 Unitas Sistem Informasi. All rights reserved.` serta merapikan struktur tata letaknya menggunakan fleksibilitas murni agar sejajar sempurna.
+### 📝 Catatan
+- **Jadwal Placeholder**: Data kelas selain RG belum resmi dan hanya untuk pengujian.
+- **Galeri Detail Event**: Foto dokumentasi di halaman detail event belum tampil karena `$photos` masih kosong.
+- **Favicon**: Di beberapa halaman, ikon bola dunia masih bisa tampil sebentar sebelum berganti. Perbaikan permanen perlu layout bersama.
 
 ---
 
-## [2.2.0] - 2026-09-10
+## [2.5.1] - 2026-11-14
 
-### 🛠️ Refactoring Struktural & Desain Visual
+### 🗓️ Jadwal Kuliah
 
-#### 🏛️ Halaman Struktural Organisasi (`/struktur`)
-- **Refactoring Layout**: Melakukan refactoring total pada struktur layout halaman untuk periode 2025–2026 dan 2026–2027. CSS dan logika Alpine.js disederhanakan untuk menghilangkan kompleksitas dan memperbaiki *rendering* tampilan.
-- **Perubahan Dasar Layout**:
-  - Wrapper utama diubah menjadi `bg-transparent` dan `relative` untuk menghilangkan lapisan latar belakang `bg-slate-950` yang menyebabkan duplikasi visual dan menimpa *background* divisual.
-  - Lapisan gambar latar belakang (Layer 1) dan *scrim* (Layer 2) di-upgrade menjadi elemen dengan `z-0` (lapisan terbawah) dan sepenuhnya menggunakan `fixed inset-0`. Sebelumnya, *scrim* menggunakan `z-10` dan elemen *wrapper* tidak memiliki `z-index`, menyebabkan konflik visual dengan *fixed background*.
-- **Perbaikan Visual & Z-Index**:
-  - Menambahkan logika `x-show` yang didorong ke lapisan paling dalam (Lapisan 1 dan 2) agar *background* dan *scrim* dapat merender dengan benar tanpa terhalang oleh elemen konten (`relative z-10`).
-  - Menambahkan penanganan `onerror` pada elemen `<img>` untuk menampilkan *placeholder* gambar jika file aset tidak ditemukan, mencegah elemen menjadi hilang atau patah.
+#### 📅 Tab Jadwal di Pusat Informasi Akademis
+- **Tab Baru**: Tab "Jadwal Kuliah" ditambahkan di `/informasi/akademis`, dan bisa dibuka langsung dari beranda lewat `#jadwal`.
+- **Filter**: Pilihan angkatan, semester, kelas, hari, dan pencarian mata kuliah atau dosen.
+- **Ingat Pilihan**: Pilihan terakhir pengguna disimpan di browser, jadi tidak perlu dipilih ulang.
+- **Jadwal Dikelompokkan per Hari**: Setiap hari menampilkan jumlah kelas, jam mulai dan selesai, mata kuliah, dosen, ruang, dan SKS.
+- **Status Kuliah**: Kelas yang sedang berlangsung atau akan datang ditandai otomatis sesuai waktu WIB.
 
-#### 🎨 Gaya & Estetika (`app.css`)
-- **Desain Ulang Hero Section**:
-  - Mengganti warna `hero-glass-container` dari transparan menjadi biru tua (`bg-blue-950/40`) untuk menciptakan kontras yang lebih tajam dan mewah terhadap *background* foto yang cerah.
-  - Menghapus *scrollbar* bawaan sistem (`scrollbar-hide`) secara global di seluruh tubuh halaman untuk estetika visual yang bersih.
-  - **Modern Dual-Layer Drop Shadow**: Penggunaan teknik `.text-clean-readable` untuk menghadirkan tipografi tajam, estetik, dan mudah dibaca di atas background dengan tekstur ramai.
-  - **Master Glass Containment**: Pembungkusan kelompok header, dropdown periode, filter divisi, dan tupoksi ke dalam single glass container (`bg-slate-900/60 backdrop-blur-md rounded-3xl`).
-  - **Micro-interaction & Layout Fixes**: Meringkas format label periode menjadi versi modern (2025/26), serta membersihkan *whitespace/seam* di bawah header.
+#### 🗂️ Data Jadwal
+- **`data/jadwal.json`**: Jadwal R5G semester 5 dari screenshot resmi, dengan nama dosen, ruang, dan SKS.
+- **Kelas Placeholder**: Kelas RA sampai RI dan SA sampai SB berisi jadwal acak untuk pengujian, dengan dosen `Placeholder Dosen`.
+- **Angkatan Lain**: Angkatan 2023, 2025, dan 2026 sudah punya pilihan kelas kosong dan menampilkan status "sedang disiapkan".
 
-#### 🛡️ Admin Panel, Auth & Keamanan
-- **Authentication Middleware**: Mengamankan seluruh grup rute `/admin` menggunakan middleware `auth`.
-- **Credential System**: Penambahan halaman login (`/login`), `AuthController.php`, dan `AdminSeeder.php` untuk manajemen akun administrator.
-- **Konsistensi Sidebar UI**: Menyamakan struktur `<nav>` di seluruh view admin (Dashboard, Submissions, Articles, Events, Members) lengkap dengan kontrol tombol Logout.
+### 📱 Tampilan Mobile
 
-#### 💾 Backend, Arsitektur Data & CMS
-- **Full Structural Persistence**: Migrasi seluruh data pengurus periode 2024/2025, 2025/2026 (34 anggota asli), dan 2026/2027 ke database via `StructureSeeder.php`.
-- **Dual-Path Asset Logic**: Integrasi foto statis (`public/images/pengurus/`) dan foto dinamis (`storage/members/`) tanpa memutus fitur hover pose.
-- **Admin Filter Periode**: Penambahan dropdown filter periode di `/admin/members` untuk efisiensi tabel pengurus.
-- **Unifikasi Artikel (Hybrid Blog System)**: Penggabungan data artikel database dengan legacy `blog.json`, perbaikan kalkulasi `read_time`, dan otomatisasi URL slug unik.
-- **File-Based Event Management**: Implementasi sistem CRUD penuh untuk `events.json` via `/admin/events`, termasuk update foto cover dan link Google Drive dokumentasi.
+- **Tab Akademis Bisa Digeser**: Di HP, tab tidak lagi mengecil dan menumpuk. Tab berjajar satu baris dan bisa digeser ke kiri dan kanan.
+- **Desktop Tetap**: Tampilan grid 5 kolom di desktop tidak berubah.
+
+### 🔗 Beranda
+
+- **Quick Access**: Kartu "Event" diganti "Tulis Artikel", karena kartu Event sudah mengulang section Event & Kegiatan Terbaru di bawahnya.
+
+### 🐛 Bug Fixes
+- **Urutan Kelas**: Kelas diurutkan abjad (RA sampai RI, RG, lalu SA dan SB), dan kode kelas R5G diganti menjadi RG sesuai kelas asli.
+- **Foto Event Tidak Tampil**: Symlink `public/storage` dibuat ulang agar file upload admin bisa diakses lewat browser.
+
+### 📝 Catatan
+- **Jadwal Placeholder**: Data kelas selain RG hanya untuk pengujian dan belum boleh dipublikasikan.
+- **Galeri Detail Event**: Foto dokumentasi di halaman detail event belum tampil karena route `/events/{slug}` masih mengirim galeri kosong.
+- **Validasi Upload**: Belum ada batas tipe dan ukuran file cover event di admin.
 
 ---
 
-## [2.3.0] - 2026-09-15
+## [2.5.0] - 2026-11-13
 
-### 🚀 Pembaruan Utama & Penyempurnaan Visual Struktural
+### 🚀 Revisi Beranda & Hero Baru
 
-#### 🏛️ Halaman Struktural Organisasi (`/struktur`)
-- **Standar Aspek Rasio Foto Latar Belakang (16:9)**:
-  - Melakukan migrasi dan penyesuaian total pada seluruh aset foto grup divisi/angkatan menggunakan aspek rasio 16:9 Landscape.
-  - Menghapus logika *ambient blur* di sisi kiri-kanan serta membuang mode `object-contain` yang sebelumnya sempat membuat tampilan tidak proporsional.
-  - Mengonfigurasi ulang elemen latar belakang menggunakan pendekatan *full viewport display* (`object-cover object-center`) yang memastikan foto grup tampil secara penuh, tajam, dan proporsional di berbagai ukuran layar desktop tanpa terpotong.
-- **Penyempurnaan Efek Glassmorphism**:
-  - Mengubah tingkat transparansi dan efek buram pada kartu pengurus, kotak Tupoksi, serta tombol navigasi periode/divisi menjadi gaya transparan bening modern (`bg-slate-900/40 backdrop-blur-2xl` dengan border tipis `border-white/30`).
-  - Penambahan teknik *drop shadow* pada teks dan elemen di dalam kartu untuk memastikan legibilitas tetap tajam dan kontras di atas latar belakang foto yang dinamis.
-- **Pemulihan Detail Tugas (Tupoksi Individu)**:
-  - Mengembalikan blok perulangan data Tupoksi individu untuk jajaran Badan Pengurus Harian (BPH) dan Koordinator yang sebelumnya sempat terlewat saat restrukturisasi komponen kartu.
+#### 🖼️ Hero & Sambutan
+- **Hero Slideshow**: Foto hero bergantian otomatis dengan efek clip-path, progress bar, label per foto, dan kontrol titik navigasi.
+- **Sambutan Baru**: Teks "Selamat datang di Unitas SI" di atas judul hero, dengan hierarki sambutan, judul, tagline, lalu tombol.
+- **Judul & Tagline**: Judul diganti menjadi "Wadah Kreasi dan Kolaborasi Mahasiswa Sistem Informasi", tagline diganti menjadi info jadwal, kurikulum, dan kegiatan.
+- **Efek Hover**: Kotak hero naik sedikit dan mendapat bayangan saat di-hover, foto ikut zoom pelan, dan tombol CTA berubah biru `#334EAC` dengan panah yang bergeser.
+- **Slide Tetap Berjalan**: Slideshow tidak lagi berhenti saat kursor berada di atas hero.
 
-#### 🎨 Desain Global & Komponen Pendukung
-- **Redesain Footer Komponen (`footer.blade.php`)**:
-  - Melakukan *refactoring* pada file komponen footer untuk varian *light mode*, mengubah basis inline CSS lama menjadi kelas utilitas Tailwind penuh.
-  - Menyerasikan gaya visual footer agar selaras dengan Navbar atas melalui penerapan *glassmorphism* bening (`bg-white/80 backdrop-blur-xl`).
-  - Menambahkan properti posisi `relative z-20` secara eksplisit pada footer untuk mengatasi konflik *z-index* dengan lapisan latar belakang halaman utama.
+#### 🧭 Struktur Beranda
+- **Urutan Section Baru**: Hero, Quick Access, Pojok Informasi, Tentang, Event & Kegiatan Terbaru, Blog, Sisformerch, FAQ.
+- **Quick Access**: Lima kartu akses cepat (Kurikulum, Jadwal Kuliah, Info Atribut, Denah Kampus, Event) di bawah hero.
+- **Tentang Dua Kolom**: Ringkasan Program Studi dan Unitas SI dengan tautan selengkapnya.
+- **Sisformerch**: Section baru yang mengambil data dari `unitas.json` dan mengarah ke `/shop`, dengan keterangan katalog sedang disiapkan.
+
+#### 🎉 Event & Pojok Informasi
+- **Event Terbaru**: Event di beranda diurutkan dari tanggal terbaru, satu kartu utama dan dua kartu samping. Sumbernya sama dengan halaman `/events`.
+- **Cover Event**: Gambar cover dari URL penuh sekarang tampil dengan benar.
+- **Pojok Informasi**: Ambil tiga informasi aktif terbaru dari database, tidak lagi acak.
+
+#### 🎨 Desain & Interaksi Kartu
+- **Pola Hover Seragam**: Kartu di beranda (Quick Access, Event, Blog, Tentang, Sisformerch, FAQ) memakai pola hover yang sama dengan kartu Kurikulum di Pusat Informasi Akademis: naik, bayangan, border biru, bar aksen tumbuh dari kiri, judul berubah warna, dan panah bergeser.
+- **Pembersihan Elemen Dekoratif**: Tag, teks italic, divider, border berlebih, dan penomoran section dihapus dari beranda.
+- **Palet Warna**: Beranda memakai warna navy `#072B63`, aksen `#334EAC`, dan slate sebagai warna dasar.
+
+### 🐛 Bug Fixes
+- **Error Slide Hero**: Memperbaiki `Undefined array key "src"` karena key slide di `unitas.json` tidak sesuai dengan komponen.
+- **Teks Hero Tidak Terbaca**: Teks hero dibuat putih dengan overlay gelap di sisi kiri agar kontras di atas foto terang.
+- **Foto Divisi di Galeri**: Foto struktural tidak lagi tampil di galeri beranda.
+
+### 🗑️ Dihapus dari Beranda
+- **Section Departemen**: Dihapus dari beranda, data di `unitas.json` ikut dibuang.
+- **Section Features**: Kartu Sisformerch, Voting, dan Event lama dihapus dari beranda.
+- **Section Akademis Lama**: Digantikan oleh Quick Access.
+- **Galeri Highlight**: Dicabut dari beranda sementara sampai foto dokumentasi kegiatan siap. File komponennya tetap disimpan.
+
+### 📝 Catatan
+- **FAQ**: Jawaban belum diverifikasi ke pengurus. Jangan dipublikasikan sebelum dicek.
+- **Foto Hero dan Galeri**: Masih memakai dua foto dokumentasi sementara.
+- **Deskripsi Divisi PSDM, Komwira, dan PPPM**: Sudah dikonfirmasi pemilik, tapi belum tampil di beranda setelah section departemen dihapus.
+
+---
+
+## Release v2.4.1 (ABORTED)
+
+### 🎨 UI/UX & Responsive Refactoring
+- 📱 **Mobile Structural Layout**: Implemented **Hybrid Card Aspect-Ratio (16:9)** header banner for mobile viewports to prevent landscape image cropping.
+- 🏷️ **Mobile Division Overlay**: Relocated full division titles to **Center-Bottom Overlay** inside group banner images with dark gradient masks.
+- ✨ **Glassmorphism Consistency**: Unified mobile & desktop component styling using `bg-slate-900/60` and `backdrop-blur-2xl` to eliminate unwanted white block artifacts on mobile.
+- 🔘 **Filter Tab Buttons**: Fixed inactive tab state on mobile from solid white to transparent glassmorphism (`bg-white/20`) while maintaining `#334EAC` Royal Blue active highlights.
+
+### 🐛 Bug Fixes
+- 🖼️ **Brand Logo Path**: Resolved broken image rendering in `navigation.blade.php` by aligning asset paths with `public/images/`.
+- 🔤 **Contrast & Visibility**: Fixed unreadable dark text (`text-slate-900`) on dark backgrounds in mobile Tupoksi and division titles.
+
+---
+**Core Brand Preservation**: All accent colors remain locked to `#334EAC` Royal Blue with Minimalist White foundational layout structure.
 
 ---
 
@@ -299,139 +321,132 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
   - **Sebelumnya**: Komponen `info-corner` menggunakan struktur kontainer dan grid standar (`grid-cols-2`) yang tidak seragam dengan section lain di sekitarnya, membuat batas kartu terlihat tidak sejajar.
   - **Sesudahnya**: Menyamakan struktur kontainer luar menggunakan wrapper `max-w-[1440px] px-6 lg:px-12` dan menerapkan sistem grid presisi **12-kolom Tailwind (`grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8`)** dengan ukuran kartu `lg:col-span-6`. Hasilnya, layout sejajar presisi (*aligned*) dengan `about-section` dan `academic-section`.
 
+---
 
-  ## Release v2.4.1 (ABORTED)
+## [2.3.0] - 2026-09-15
 
-### 🎨 UI/UX & Responsive Refactoring
-- 📱 **Mobile Structural Layout**: Implemented **Hybrid Card Aspect-Ratio (16:9)** header banner for mobile viewports to prevent landscape image cropping.
-- 🏷️ **Mobile Division Overlay**: Relocated full division titles to **Center-Bottom Overlay** inside group banner images with dark gradient masks.
-- ✨ **Glassmorphism Consistency**: Unified mobile & desktop component styling using `bg-slate-900/60` and `backdrop-blur-2xl` to eliminate unwanted white block artifacts on mobile.
-- 🔘 **Filter Tab Buttons**: Fixed inactive tab state on mobile from solid white to transparent glassmorphism (`bg-white/20`) while maintaining `#334EAC` Royal Blue active highlights.
+### 🚀 Pembaruan Utama & Penyempurnaan Visual Struktural
 
-### 🐛 Bug Fixes
-- 🖼️ **Brand Logo Path**: Resolved broken image rendering in `navigation.blade.php` by aligning asset paths with `public/images/`.
-- 🔤 **Contrast & Visibility**: Fixed unreadable dark text (`text-slate-900`) on dark backgrounds in mobile Tupoksi and division titles.
+#### 🏛️ Halaman Struktural Organisasi (`/struktur`)
+- **Standar Aspek Rasio Foto Latar Belakang (16:9)**:
+  - Melakukan migrasi dan penyesuaian total pada seluruh aset foto grup divisi/angkatan menggunakan aspek rasio 16:9 Landscape.
+  - Menghapus logika *ambient blur* di sisi kiri-kanan serta membuang mode `object-contain` yang sebelumnya sempat membuat tampilan tidak proporsional.
+  - Mengonfigurasi ulang elemen latar belakang menggunakan pendekatan *full viewport display* (`object-cover object-center`) yang memastikan foto grup tampil secara penuh, tajam, dan proporsional di berbagai ukuran layar desktop tanpa terpotong.
+- **Penyempurnaan Efek Glassmorphism**:
+  - Mengubah tingkat transparansi dan efek buram pada kartu pengurus, kotak Tupoksi, serta tombol navigasi periode/divisi menjadi gaya transparan bening modern (`bg-slate-900/40 backdrop-blur-2xl` dengan border tipis `border-white/30`).
+  - Penambahan teknik *drop shadow* pada teks dan elemen di dalam kartu untuk memastikan legibilitas tetap tajam dan kontras di atas latar belakang foto yang dinamis.
+- **Pemulihan Detail Tugas (Tupoksi Individu)**:
+  - Mengembalikan blok perulangan data Tupoksi individu untuk jajaran Badan Pengurus Harian (BPH) dan Koordinator yang sebelumnya sempat terlewat saat restrukturisasi komponen kartu.
+
+#### 🎨 Desain Global & Komponen Pendukung
+- **Redesain Footer Komponen (`footer.blade.php`)**:
+  - Melakukan *refactoring* pada file komponen footer untuk varian *light mode*, mengubah basis inline CSS lama menjadi kelas utilitas Tailwind penuh.
+  - Menyerasikan gaya visual footer agar selaras dengan Navbar atas melalui penerapan *glassmorphism* bening (`bg-white/80 backdrop-blur-xl`).
+  - Menambahkan properti posisi `relative z-20` secara eksplisit pada footer untuk mengatasi konflik *z-index* dengan lapisan latar belakang halaman utama.
 
 ---
-**Core Brand Preservation**: All accent colors remain locked to `#334EAC` Royal Blue with Minimalist White foundational layout structure.
 
+## [2.2.0] - 2026-09-10
 
-## [2.5.0] - 2026-11-13
+### 🛠️ Refactoring Struktural & Desain Visual
 
-### 🚀 Revisi Beranda & Hero Baru
+#### 🏛️ Halaman Struktural Organisasi (`/struktur`)
+- **Refactoring Layout**: Melakukan refactoring total pada struktur layout halaman untuk periode 2025–2026 dan 2026–2027. CSS dan logika Alpine.js disederhanakan untuk menghilangkan kompleksitas dan memperbaiki *rendering* tampilan.
+- **Perubahan Dasar Layout**:
+  - Wrapper utama diubah menjadi `bg-transparent` dan `relative` untuk menghilangkan lapisan latar belakang `bg-slate-950` yang menyebabkan duplikasi visual dan menimpa *background* divisual.
+  - Lapisan gambar latar belakang (Layer 1) dan *scrim* (Layer 2) di-upgrade menjadi elemen dengan `z-0` (lapisan terbawah) dan sepenuhnya menggunakan `fixed inset-0`. Sebelumnya, *scrim* menggunakan `z-10` dan elemen *wrapper* tidak memiliki `z-index`, menyebabkan konflik visual dengan *fixed background*.
+- **Perbaikan Visual & Z-Index**:
+  - Menambahkan logika `x-show` yang didorong ke lapisan paling dalam (Lapisan 1 dan 2) agar *background* dan *scrim* dapat merender dengan benar tanpa terhalang oleh elemen konten (`relative z-10`).
+  - Menambahkan penanganan `onerror` pada elemen `<img>` untuk menampilkan *placeholder* gambar jika file aset tidak ditemukan, mencegah elemen menjadi hilang atau patah.
 
-#### 🖼️ Hero & Sambutan
-- **Hero Slideshow**: Foto hero bergantian otomatis dengan efek clip-path, progress bar, label per foto, dan kontrol titik navigasi.
-- **Sambutan Baru**: Teks "Selamat datang di Unitas SI" di atas judul hero, dengan hierarki sambutan, judul, tagline, lalu tombol.
-- **Judul & Tagline**: Judul diganti menjadi "Wadah Kreasi dan Kolaborasi Mahasiswa Sistem Informasi", tagline diganti menjadi info jadwal, kurikulum, dan kegiatan.
-- **Efek Hover**: Kotak hero naik sedikit dan mendapat bayangan saat di-hover, foto ikut zoom pelan, dan tombol CTA berubah biru `#334EAC` dengan panah yang bergeser.
-- **Slide Tetap Berjalan**: Slideshow tidak lagi berhenti saat kursor berada di atas hero.
+#### 🎨 Gaya & Estetika (`app.css`)
+- **Desain Ulang Hero Section**:
+  - Mengganti warna `hero-glass-container` dari transparan menjadi biru tua (`bg-blue-950/40`) untuk menciptakan kontras yang lebih tajam dan mewah terhadap *background* foto yang cerah.
+  - Menghapus *scrollbar* bawaan sistem (`scrollbar-hide`) secara global di seluruh tubuh halaman untuk estetika visual yang bersih.
+  - **Modern Dual-Layer Drop Shadow**: Penggunaan teknik `.text-clean-readable` untuk menghadirkan tipografi tajam, estetik, dan mudah dibaca di atas background dengan tekstur ramai.
+  - **Master Glass Containment**: Pembungkusan kelompok header, dropdown periode, filter divisi, dan tupoksi ke dalam single glass container (`bg-slate-900/60 backdrop-blur-md rounded-3xl`).
+  - **Micro-interaction & Layout Fixes**: Meringkas format label periode menjadi versi modern (2025/26), serta membersihkan *whitespace/seam* di bawah header.
 
-#### 🧭 Struktur Beranda
-- **Urutan Section Baru**: Hero, Quick Access, Pojok Informasi, Tentang, Event & Kegiatan Terbaru, Blog, Sisformerch, FAQ.
-- **Quick Access**: Lima kartu akses cepat (Kurikulum, Jadwal Kuliah, Info Atribut, Denah Kampus, Event) di bawah hero.
-- **Tentang Dua Kolom**: Ringkasan Program Studi dan Unitas SI dengan tautan selengkapnya.
-- **Sisformerch**: Section baru yang mengambil data dari `unitas.json` dan mengarah ke `/shop`, dengan keterangan katalog sedang disiapkan.
+#### 🛡️ Admin Panel, Auth & Keamanan
+- **Authentication Middleware**: Mengamankan seluruh grup rute `/admin` menggunakan middleware `auth`.
+- **Credential System**: Penambahan halaman login (`/login`), `AuthController.php`, dan `AdminSeeder.php` untuk manajemen akun administrator.
+- **Konsistensi Sidebar UI**: Menyamakan struktur `<nav>` di seluruh view admin (Dashboard, Submissions, Articles, Events, Members) lengkap dengan kontrol tombol Logout.
 
-#### 🎉 Event & Pojok Informasi
-- **Event Terbaru**: Event di beranda diurutkan dari tanggal terbaru, satu kartu utama dan dua kartu samping. Sumbernya sama dengan halaman `/events`.
-- **Cover Event**: Gambar cover dari URL penuh sekarang tampil dengan benar.
-- **Pojok Informasi**: Ambil tiga informasi aktif terbaru dari database, tidak lagi acak.
+#### 💾 Backend, Arsitektur Data & CMS
+- **Full Structural Persistence**: Migrasi seluruh data pengurus periode 2024/2025, 2025/2026 (34 anggota asli), dan 2026/2027 ke database via `StructureSeeder.php`.
+- **Dual-Path Asset Logic**: Integrasi foto statis (`public/images/pengurus/`) dan foto dinamis (`storage/members/`) tanpa memutus fitur hover pose.
+- **Admin Filter Periode**: Penambahan dropdown filter periode di `/admin/members` untuk efisiensi tabel pengurus.
+- **Unifikasi Artikel (Hybrid Blog System)**: Penggabungan data artikel database dengan legacy `blog.json`, perbaikan kalkulasi `read_time`, dan otomatisasi URL slug unik.
+- **File-Based Event Management**: Implementasi sistem CRUD penuh untuk `events.json` via `/admin/events`, termasuk update foto cover dan link Google Drive dokumentasi.
 
-#### 🎨 Desain & Interaksi Kartu
-- **Pola Hover Seragam**: Kartu di beranda (Quick Access, Event, Blog, Tentang, Sisformerch, FAQ) memakai pola hover yang sama dengan kartu Kurikulum di Pusat Informasi Akademis: naik, bayangan, border biru, bar aksen tumbuh dari kiri, judul berubah warna, dan panah bergeser.
-- **Pembersihan Elemen Dekoratif**: Tag, teks italic, divider, border berlebih, dan penomoran section dihapus dari beranda.
-- **Palet Warna**: Beranda memakai warna navy `#072B63`, aksen `#334EAC`, dan slate sebagai warna dasar.
+---
 
-### 🐛 Bug Fixes
-- **Error Slide Hero**: Memperbaiki `Undefined array key "src"` karena key slide di `unitas.json` tidak sesuai dengan komponen.
-- **Teks Hero Tidak Terbaca**: Teks hero dibuat putih dengan overlay gelap di sisi kiri agar kontras di atas foto terang.
-- **Foto Divisi di Galeri**: Foto struktural tidak lagi tampil di galeri beranda.
+## [2.0.0] - 2026-08-30
 
-### 🗑️ Dihapus dari Beranda
-- **Section Departemen**: Dihapus dari beranda, data di `unitas.json` ikut dibuang.
-- **Section Features**: Kartu Sisformerch, Voting, dan Event lama dihapus dari beranda.
-- **Section Akademis Lama**: Digantikan oleh Quick Access.
-- **Galeri Highlight**: Dicabut dari beranda sementara sampai foto dokumentasi kegiatan siap. File komponennya tetap disimpan.
+### 🚀 Major Visual, Structural & Feature Overhaul
 
-### 📝 Catatan
-- **FAQ**: Jawaban belum diverifikasi ke pengurus. Jangan dipublikasikan sebelum dicek.
-- **Foto Hero dan Galeri**: Masih memakai dua foto dokumentasi sementara.
-- **Deskripsi Divisi PSDM, Komwira, dan PPPM**: Sudah dikonfirmasi pemilik, tapi belum tampil di beranda setelah section departemen dihapus.
+#### 🏛️ Modul Organisasi & Pengurus
+- **Pemisahan Periode Layout**: Memisahkan logika layout struktur pengurus antara periode 2024–2025 (grid center) dan periode 2025–2026 hingga 2026–2027 (hierarki struktural lengkap Kepala Divisi di atas dan anggota di bawah).
+- **Pembaruan Data Pengurus**: Menambahkan data lengkap struktur kepengurusan baru untuk periode 2026/2027 (Koordinator M. Daffa Athaya, BPH, PSDM, KOMWIRA, dan PPPM) serta merapikan data periode 2024/2025.
+- **Asset Foto & Efek Hover**: Memperbaiki path foto sekunder/pose serta menyempurnakan animasi *hover* berganti foto pada pengurus periode aktif tanpa ada elemen yang patah.
 
+#### 🌐 Navigasi & Tampilan Utama (`Navbar & Hero`)
+- **Perubahan CTA Hero**: Mengubah tombol aksi utama (*Call to Action*) di bagian *hero* halaman utama dari "Lihat Struktural Organisasi" menjadi "About Us".
+- **Rebranding Menu Hubungi Kami**: Mengganti nama menu "Hubungi Kami" menjadi **"Partisipasi"** sebagai pusat interaksi mahasiswa.
+- **Modul Partisipasi & Interaksi**: Memindahkan dan mewadahi fitur-fitur interaktif baru seperti *voting pilkoor* dan *open recruitment* (oprec) ke dalam kanal Partisipasi.
 
-## [2.5.1] - 2026-11-14
+#### 📄 Integrasi Konten & Halaman Statis
+- **Integrasi Laman Informasi**: Memasukkan dan menyelaraskan data penting yang ditarik langsung dari laman informasi ke dalam struktur web.
+- **Perombakan About & Prodi**: Merombak total narasi serta tata letak pada halaman profil organisasi (*About Unitas*) dan profil Program Studi agar tampil lebih tajam dan representatif.
 
-### 🗓️ Jadwal Kuliah
+#### 📰 Modul Blog & Artikel
+- **Efek Hover Kartu Terkait**: Menambahkan animasi *hover* eksklusif (garis aksen biru dari atas, efek naik, dan bayangan *glow*) pada kartu "Artikel Terkait Lainnya" di halaman detail blog (`show.blade.php`).
 
-#### 📅 Tab Jadwal di Pusat Informasi Akademis
-- **Tab Baru**: Tab "Jadwal Kuliah" ditambahkan di `/informasi/akademis`, dan bisa dibuka langsung dari beranda lewat `#jadwal`.
-- **Filter**: Pilihan angkatan, semester, kelas, hari, dan pencarian mata kuliah atau dosen.
-- **Ingat Pilihan**: Pilihan terakhir pengguna disimpan di browser, jadi tidak perlu dipilih ulang.
-- **Jadwal Dikelompokkan per Hari**: Setiap hari menampilkan jumlah kelas, jam mulai dan selesai, mata kuliah, dosen, ruang, dan SKS.
-- **Status Kuliah**: Kelas yang sedang berlangsung atau akan datang ditandai otomatis sesuai waktu WIB.
+#### 🛠️ Desain Sistem Global & Footer Profesional
+- **Desain Sistem (`app.css`)**: Menambahkan kelas utilitas global untuk *glassmorphism* halus, *smooth scroll*, dan *scrollbar* minimalis yang konsisten di seluruh halaman.
+- **Perombakan Total Footer**: 
+  - Menghapus menu navigasi footer yang menumpuk.
+  - Menyematkan ikon media sosial resmi berbasis SVG murni khusus untuk **Instagram, TikTok, dan YouTube**.
+  - Mengaktifkan tautan langsung (*clickable*) ke nomor WhatsApp organisasi (`+6289638943275`) dan email resmi (`unitassi@unindra.ac.id`).
+  - Memperbarui teks *copyright* menjadi `© 2025–2026 Unitas Sistem Informasi. All rights reserved.` serta merapikan struktur tata letaknya menggunakan fleksibilitas murni agar sejajar sempurna.
 
-#### 🗂️ Data Jadwal
-- **`data/jadwal.json`**: Jadwal R5G semester 5 dari screenshot resmi, dengan nama dosen, ruang, dan SKS.
-- **Kelas Placeholder**: Kelas RA sampai RI dan SA sampai SB berisi jadwal acak untuk pengujian, dengan dosen `Placeholder Dosen`.
-- **Angkatan Lain**: Angkatan 2023, 2025, dan 2026 sudah punya pilihan kelas kosong dan menampilkan status "sedang disiapkan".
+---
 
-### 📱 Tampilan Mobile
+## [1.1.0] - 2026-08-29
 
-- **Tab Akademis Bisa Digeser**: Di HP, tab tidak lagi mengecil dan menumpuk. Tab berjajar satu baris dan bisa digeser ke kiri dan kanan.
-- **Desktop Tetap**: Tampilan grid 5 kolom di desktop tidak berubah.
+### 🚀 Core Features Development & Data Updates
 
-### 🔗 Beranda
+#### 🏛️ Pembaruan Struktur Pengurus
+- **Data Pengurus 2025/2026**: Menambahkan data dan foto pengurus periode 2025/2026 pada Koordinator & BPH, PSDM, serta PPPM.
+- **Manajemen Aset Foto**: Memperbarui path dan file gambar formal serta pose untuk anggota divisi yang sudah lengkap (divisi Komwira menyusul menunggu kelengkapan foto).
 
-- **Quick Access**: Kartu "Event" diganti "Tulis Artikel", karena kartu Event sudah mengulang section Event & Kegiatan Terbaru di bawahnya.
+---
 
-### 🐛 Bug Fixes
-- **Urutan Kelas**: Kelas diurutkan abjad (RA sampai RI, RG, lalu SA dan SB), dan kode kelas R5G diganti menjadi RG sesuai kelas asli.
-- **Foto Event Tidak Tampil**: Symlink `public/storage` dibuat ulang agar file upload admin bisa diakses lewat browser.
+## [1.0.0] - 2026-08-29
 
-### 📝 Catatan
-- **Jadwal Placeholder**: Data kelas selain RG hanya untuk pengujian dan belum boleh dipublikasikan.
-- **Galeri Detail Event**: Foto dokumentasi di halaman detail event belum tampil karena route `/events/{slug}` masih mengirim galeri kosong.
-- **Validasi Upload**: Belum ada batas tipe dan ukuran file cover event di admin.
+### 🚀 Initial Release & Core Features Development
 
+#### 🌐 Navigasi & Tampilan Utama
+- **Navbar & Footer**: Pembuatan komponen navigasi utama bergaya kapsul/pill dengan dropdown interaktif berbasis Alpine.js.
+- **Halaman Statis & Informasi**: Integrasi halaman profil Unitas SI, profil Program Studi Sistem Informasi, dan struktur organisasi.
 
-## [2.5.2] - 2026-11-14
+#### 🏛️ Modul Informasi Kampus (`/informasi`)
+- **Akademis & Kurikulum**: Halaman informasi KRS, alur pembayaran biaya kuliah, aturan akademik, serta daftar mata kuliah Prodi SI.
+- **Denah Kampus**: Visualisasi peta lokasi Kampus A, B, dan C Unindra.
+- **Pengambilan Atribut**: Informasi panduan dan jadwal lengkap pengambilan atribut mahasiswa.
 
-### 🗓️ Jadwal Kuliah & Praktikum Lab
+#### 🎉 Modul Event & Dokumentasi (`/events`)
+- **Daftar Kegiatan**: Sistem katalog program kerja Unitas SI lengkap dengan filter kategori, sorting (terbaru/terlama), dan paginasi *client-side*.
+- **Detail Event & Galeri**: Halaman spesifik per event (`/events/{slug}`) memuat deskripsi lengkap dan galeri dokumentasi foto.
 
-#### 📅 Tab Jadwal di Pusat Informasi Akademis
-- **Dua Mode Jadwal**: Switch "Jadwal Kuliah" dan "Jadwal Praktikum Lab" di atas filter.
-- **Filter Semester dan Kelas**: Angkatan dihapus, pilihan sekarang semester dan kelas. Semester 1, 3, 5, dan 7 tersedia.
-- **Pencarian Lintas Kelas**: Kolom cari di tab Jadwal mencari di semua semester dan kelas, lengkap dengan semester dan kelas di tiap hasil.
-- **Praktikum per Kelas**: Setiap kelas hanya menampilkan praktikumnya sendiri, dengan ruang lab sebagai chip navy.
-- **Semua Pertemuan Ditampilkan**: Tanggal sebelum dan sesudah UTS ditampilkan dengan status "Sudah lewat", "Hari ini", atau "Akan datang".
-- **Hierarki Kartu**: Jam dan ruang di kolom kiri, nama mata kuliah dan dosen di tengah, SKS di kanan.
-- **Link Jadwal**: URL menyimpan semester, kelas, mode, hari, dan pencarian. Tombol "Salin link jadwal ini" tersedia.
+#### 📰 Modul Blog & Artikel (`/blog`)
+- **Katalog Artikel**: Halaman daftar artikel dengan *search bar* instan, filter kategori, estimasi waktu baca, serta halaman detail postingan (`/blog/{slug}`).
 
-#### 🗂️ Data Jadwal
-- **`data/jadwal.json`**: Jadwal resmi semester 1, 3, dan 5 dari sheet jadwal lab, termasuk dosen, SKS, dan tanda UPM atau praktikum.
-- **Jadwal Kuliah**: Hanya RG yang sudah berisi data resmi. Kelas lain kosong dan menampilkan status "sedang disiapkan".
-- **Semester 7**: Kelas R7A dan S7A ditambahkan sebagai placeholder kosong.
+#### 💬 Modul Kontak & Ruang Interaksi (`/kontak`)
+- **Hubungi Kami**: Halaman informasi kanal resmi (Email Unitas, WhatsApp Official, dan lokasi Sekretariat).
+- **Suara Mahasiswa (Aspirasi)**: Form interaktif pengiriman kritik, saran, dan keluhan mahasiswa dengan validasi input NPM wajib dan state sukses.
+- **Tulis & Kirim Artikel**: Form submission draf tulisan mahasiswa yang memerlukan kurasi/persetujuan admin sebelum diterbitkan ke Blog.
 
-#### 🔍 Pencarian Akademis
-- **Search Atas**: Kolom pencarian utama sekarang ikut mencari kurikulum dan jadwal. Klik hasil jadwal langsung membuka tab yang tepat.
-
-### 🎨 Halaman Event
-
-- **Deskripsi Event**: Paragraf di kolom deskripsi admin tampil sebagai paragraf terpisah di halaman detail, sesuai baris kosong yang ditulis.
-- **Halaman Detail**: Cover ditampilkan di bagian atas, dengan kategori, tanggal, judul, dan excerpt.
-- **SiBelajar Goes to School**: Status diubah ke selesai, dan deskripsi diisi laporan kegiatan.
-
-### 🌐 Favicon
-
-- **Favicon di Semua Halaman**: Logo favicon ditambahkan lewat komponen navbar, sehingga tidak lagi berganti ke ikon default di halaman selain beranda.
-
-### 🐛 Bug Fixes
-- **Pencarian Jadwal**: Kata kunci seperti "Pemrograman Web" yang ada di jadwal sekarang bisa ditemukan.
-- **Urutan Kelas**: Kelas diurutkan abjad, dengan RG sebagai default.
-- **Keterangan Praktikum**: Keterangan tanda dihapus dari tampilan sesuai permintaan.
-
-### 📝 Catatan
-- **Jadwal Placeholder**: Data kelas selain RG belum resmi dan hanya untuk pengujian.
-- **Galeri Detail Event**: Foto dokumentasi di halaman detail event belum tampil karena `$photos` masih kosong.
-- **Favicon**: Di beberapa halaman, ikon bola dunia masih bisa tampil sebentar sebelum berganti. Perbaikan permanen perlu layout bersama.
+#### ⏳ Modul Coming Soon & Perangkat Sistem
+- **Halaman Coming Soon**: Desain placeholder bersih dan kontras untuk modul **Open Recruitment (`/oprec`)** dan **Sisformerch (`/shop`)**.
+- **Dokumentasi & Konfigurasi**: Pembuatan file `ARCHITECTURE.md` dan `CHANGELOG.md`, serta konfigurasi `.gitignore` untuk proteksi file aset berskala besar.

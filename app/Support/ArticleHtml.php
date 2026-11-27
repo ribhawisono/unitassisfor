@@ -25,6 +25,8 @@ class ArticleHtml
 
     public static function sanitize(string $content): string
     {
+        $content = str_replace(["\u{00A0}", ' '], ' ', $content);
+
         if (strip_tags($content) === $content) {
             // Plain-text submissions use a textarea, so preserve their line breaks.
             return str_replace(["\r\n", "\r", "\n"], '<br>', e($content, false));
@@ -46,7 +48,8 @@ class ArticleHtml
 
         foreach ($parent->childNodes as $node) {
             if ($node instanceof DOMText) {
-                $html .= e($node->nodeValue);
+                $normalized = str_replace("\u{00A0}", ' ', $node->nodeValue ?? '');
+                $html .= e($normalized);
             } elseif ($node instanceof DOMElement && ! in_array($node->tagName, ['script', 'style', 'template'], true)) {
                 $tag = $node->tagName;
                 $children = self::children($node);
@@ -61,6 +64,7 @@ class ArticleHtml
 
         return $html;
     }
+
     private static function link(DOMElement $node, string $children): string
     {
         $href = trim($node->getAttribute('href'));
