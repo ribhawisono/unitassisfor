@@ -2,16 +2,17 @@
 
 namespace App\Support;
 
+use App\Services\ContentMigration;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Str;
 
 class PublicSlug
 {
     public static function unique(string $title, Builder $records, string $legacyFile, string $fallback, Model $record): void
     {
-        $legacy = json_decode(file_get_contents(base_path("data/{$legacyFile}.json")), true, flags: JSON_THROW_ON_ERROR);
+        $legacy = ContentMigration::imported($legacyFile) ? [] : json_decode(file_get_contents(base_path("data/{$legacyFile}.json")), true, flags: JSON_THROW_ON_ERROR);
         $reserved = array_map('strtolower', array_column($legacy, 'slug'));
         $base = rtrim(substr(Str::slug($title), 0, 220), '-') ?: $fallback;
         $suffix = 1;
@@ -27,6 +28,7 @@ class PublicSlug
                 if (! $record->save()) {
                     throw new \RuntimeException('Publikasi dibatalkan.');
                 }
+
                 return;
             } catch (UniqueConstraintViolationException $error) {
                 $detail = $error->errorInfo[2] ?? '';

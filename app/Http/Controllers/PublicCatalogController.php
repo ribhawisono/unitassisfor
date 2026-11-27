@@ -7,6 +7,7 @@ use App\Models\Article;
 use App\Models\Event;
 use App\Models\Information;
 use App\Services\AcademicResolver;
+use App\Services\ContentMigration;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Str;
@@ -19,13 +20,14 @@ class PublicCatalogController extends Controller
         $category = is_string($request->query('category')) ? $request->query('category') : '';
         $perPage = 6;
         $archivePath = base_path('data/blog.json');
-        $legacyPosts = collect(is_file($archivePath)
+        $legacyPosts = collect(! ContentMigration::imported('blog') && is_file($archivePath)
             ? json_decode(file_get_contents($archivePath), true, flags: JSON_THROW_ON_ERROR)
             : []);
-        $categories = $legacyPosts->pluck('category')->push('Mahasiswa')->unique()->values();
+        $existingSlugs = $legacyPosts->isEmpty() ? [] : Article::whereIn('slug', $legacyPosts->pluck('slug'))->pluck('slug')->all();
+        $legacyPosts = $legacyPosts->reject(fn ($post) => in_array($post['slug'], $existingSlugs, true))->values();
+        $categories = $legacyPosts->pluck('category')->merge(Article::distinct()->pluck('category'))->push('Mahasiswa')->unique()->values();
 
-        $legacyPosts = $legacyPosts->filter(fn ($post) =>
-            ($category === '' || ($post['category'] ?? '') === $category)
+        $legacyPosts = $legacyPosts->filter(fn ($post) => ($category === '' || ($post['category'] ?? '') === $category)
             && ($search === ''
                 || Str::contains($post['title'] ?? '', $search, ignoreCase: true)
                 || Str::contains($post['excerpt'] ?? '', $search, ignoreCase: true))
@@ -33,8 +35,8 @@ class PublicCatalogController extends Controller
 
         // Published database articles precede the archive; combined offsets keep page boundaries stable.
         $articleQuery = Article::query()->when(
-            $category !== '' && $category !== 'Mahasiswa',
-            fn ($query) => $query->whereRaw('1 = 0')
+            $category !== '',
+            fn ($query) => $query->where('category', $category)
         );
 
         if ($search !== '') {
@@ -53,14 +55,14 @@ class PublicCatalogController extends Controller
             $posts = $articleQuery->latest()->orderByDesc('id')
                 ->offset($offset)
                 ->limit($perPage)
-                ->get(['title', 'slug', 'excerpt', 'photo_primary', 'created_at', 'reading_minutes'])
+                ->get(['title', 'slug', 'excerpt', 'photo_primary', 'created_at', 'reading_minutes', 'category', 'date_label', 'read_time'])
                 ->map(fn ($article) => [
                     'slug' => $article->slug,
                     'title' => $article->title,
                     'excerpt' => $article->excerpt,
-                    'category' => 'Mahasiswa',
-                    'read_time' => $article->reading_minutes.' min read',
-                    'date_label' => $article->created_at->format('d M Y'),
+                    'category' => $article->category,
+                    'read_time' => $article->read_time ?: $article->reading_minutes.' min read',
+                    'date_label' => $article->date_label ?: $article->created_at->format('d M Y'),
                     'thumbnail' => Str::startsWith($article->photo_primary, ['images/', 'storage/'])
                         ? $article->photo_primary
                         : 'storage/'.$article->photo_primary,
@@ -110,6 +112,16 @@ class PublicCatalogController extends Controller
             ->paginate($perPage)
             ->withQueryString();
         $categories = Event::query()->select('category')->distinct()->orderBy('category')->pluck('category');
+        if (! ContentMigration::imported('events')) {
+            $legacy = collect(ContentMigration::legacy('events'));
+            $known = Event::withTrashed()->pluck('slug')->all();
+            $legacy = $legacy->reject(fn ($row) => in_array($row['slug'], $known, true));
+            $categories = $categories->merge($legacy->pluck('category'))->unique()->sort()->values();
+            $legacy = $legacy->filter(fn ($row) => ($category === '' || $row['category'] === $category) && ($search === '' || Str::contains($row['title'].' '.($row['excerpt'] ?? ''), $search, ignoreCase: true)))->map(fn ($row) => new Event($row));
+            $merged = $query->get()->concat($legacy)->sortBy('date', SORT_REGULAR, $sort === 'newest')->values();
+            $page = max(1, $request->integer('page', 1));
+            $events = (new LengthAwarePaginator($merged->forPage($page, $perPage), $merged->count(), $perPage, $page, ['path' => $request->url()]))->withQueryString();
+        }
         $data = compact('events', 'categories', 'category', 'sort');
         $data['q'] = $search;
 
@@ -139,8 +151,7 @@ class PublicCatalogController extends Controller
         $curriculum = AcademicModule::curriculum();
         $search = is_string($request->query('module_q')) ? trim($request->query('module_q')) : '';
         $semester = is_string($request->query('module_semester')) ? $request->query('module_semester') : '';
-        $filteredModules = collect($curriculum)->filter(fn ($item) =>
-            ($semester === '' || (string) $item['semester'] === $semester)
+        $filteredModules = collect($curriculum)->filter(fn ($item) => ($semester === '' || (string) $item['semester'] === $semester)
             && ($search === '' || Str::contains(
                 collect($item['courses'])->map(fn ($course) => $course['name'].' '.$course['code'])->implode(' '),
                 $search,

@@ -13,7 +13,11 @@
         ['admin.articles', 'admin.articles*', 'Artikel Admin'],
         ['admin.events', 'admin.events*', 'Kelola Event'],
         ['admin.informasi', 'admin.informasi*', 'Kelola Informasi'],
+        ['admin.content.index', 'admin.content.*', 'Kurikulum / Mata Kuliah', 'courses'],
+        ['admin.content.index', 'admin.content.*', 'Denah Kampus', 'campuses'],
+        ['admin.content.index', 'admin.content.*', 'Atribut Mahasiswa', 'attributes'],
         ['admin.modul', 'admin.modul*', 'Modul Perkuliahan'],
+        ['admin.periods', 'admin.periods*', 'Periode Kepengurusan'],
         ['admin.members', 'admin.members*', 'Kelola Pengurus'],
     ];
 @endphp

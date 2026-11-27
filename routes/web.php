@@ -43,26 +43,25 @@ Route::get('/about/unitas', function () {
 })->name('about.unitas');
 
 Route::get('/about/struktural', function () {
-    $periods = Period::all();
+    $periods = Period::where('is_published', true)->get();
     $allPeriodData = [];
+    $selectedPeriod = request('periode') ? $periods->firstWhere('slug', request('periode')) : ($periods->firstWhere('is_active', true) ?? $periods->first());
+    abort_if(request('periode') && !$selectedPeriod, 404);
 
     foreach ($periods as $p) {
         $slug = $p->slug;
         $periodData = ['divisions' => [], 'members' => []];
 
-        if ($slug === '2024-2025' && Storage::exists("structure/2024-2025.json")) {
-            $periodData = json_decode(Storage::get("structure/2024-2025.json"), true);
-        } else {
             $currentPeriod = Period::where('slug', $slug)->first();
             if ($currentPeriod) {
                 $members = Member::with('division')->where('period_id', $currentPeriod->id)->get();
                 $divisionIds = $members->pluck('division_id')->unique();
-                $divisions = Division::whereIn('id', $divisionIds)->get();
+                $divisions = $currentPeriod->divisions()->get();
 
                 $periodData = [
                     'divisions' => $divisions->map(fn($d) => [
                         'id' => $d->slug,
-                        'name' => $d->name
+                        'name' => $d->name, 'banner' => $d->pivot->banner_image ? (Str::startsWith($d->pivot->banner_image, 'images/') ? asset($d->pivot->banner_image) : Storage::disk('public')->url($d->pivot->banner_image)) : asset('images/logo-unitas.png')
                     ])->toArray(),
                     'members' => $members->map(fn($m) => [
                         'id' => $m->id,
@@ -75,7 +74,6 @@ Route::get('/about/struktural', function () {
                     ])->toArray()
                 ];
             }
-        }
 
         $allPeriodData[$slug] = $periodData;
     }
@@ -84,12 +82,12 @@ Route::get('/about/struktural', function () {
         'periods' => $periods->map(fn($p) => [
             'id' => $p->slug,
             'label' => $p->label,
-            'active' => (bool)$p->is_active
+            'active' => (bool)$p->is_active, 'cabinet_name' => $p->cabinet_name, 'status' => $p->status
         ])->toArray(),
         'data' => $allPeriodData
     ];
 
-    return view('pages.struktural', compact('structure'));
+    return view('pages.struktural', compact('structure', 'selectedPeriod'));
 });
 
 // -------------------------------------------------------------
@@ -100,17 +98,14 @@ Route::prefix('informasi')->group(function () {
     // Pusat Informasi Akademis (DB MySQL + JSON Kurikulum Modul)
     Route::get('/akademis', [\App\Http\Controllers\PublicCatalogController::class,'academic'])->name('academic.index');
 
+    Route::redirect('/denah', '/informasi/denah-kampus');
     Route::get('/denah-kampus', function () {
-        $denahPath = base_path('data/denah.json');
-        $denahList = file_exists($denahPath) ? json_decode(file_get_contents($denahPath), true) : [];
-
+        $denahList = \App\Services\ContentMigration::campuses();
         return view('pages.informasi.denah-kampus', compact('denahList'));
     });
 
     Route::get('/atribut', function () {
-        $atributPath = base_path('data/atribut.json');
-        $atributData = file_exists($atributPath) ? json_decode(file_get_contents($atributPath), true) : [];
-
+        $atributData = \App\Services\ContentMigration::attributes();
         return view('pages.informasi.atribut', compact('atributData'));
     });
 
@@ -124,7 +119,12 @@ Route::prefix('events')->group(function () {
     Route::get('/', [\App\Http\Controllers\PublicCatalogController::class,'events'])->name('events.index');
 
     Route::get('/{slug}', function ($slug) {
-        $record = Event::where('slug', $slug)->firstOrFail();
+        $record = Event::where('slug', $slug)->first();
+        if (!$record && !\App\Services\ContentMigration::imported('events') && !Event::withTrashed()->where('slug',$slug)->exists()) {
+            $legacy = collect(\App\Services\ContentMigration::legacy('events'))->firstWhere('slug',$slug);
+            if($legacy) $record = new Event($legacy);
+        }
+        abort_unless($record,404);
         $event = $record->toArray();
         $photos = collect($record->gallery ?? [])
             ->map(fn ($photo) => is_array($photo) ? ($photo['url'] ?? null) : $photo)
@@ -165,10 +165,10 @@ Route::prefix('blog')->group(function () {
         if ($dbPost) {
             $post = [
                 'title'       => $dbPost->title,
-                'category'    => 'Mahasiswa',
+                'category'    => $dbPost->category,
                 'author'      => $dbPost->author_name,
-                'date_label'  => $dbPost->created_at->format('d M Y'),
-                'read_time'   => $dbPost->reading_minutes.' min read',
+                'date_label'  => $dbPost->date_label ?: $dbPost->created_at->format('d M Y'),
+                'read_time'   => $dbPost->read_time ?: $dbPost->reading_minutes.' min read',
                 'thumbnail'   => Str::startsWith($dbPost->photo_primary, 'images/') ? asset($dbPost->photo_primary) : asset('storage/' . $dbPost->photo_primary),
                 'content'     => $dbPost->content,
                 'photos'      => collect([$dbPost->photo_secondary, $dbPost->photo_extra])
@@ -180,6 +180,7 @@ Route::prefix('blog')->group(function () {
             $relatedPosts = \App\Models\Article::where('slug', '!=', $slug)->take(3)->get()->map(function($r) {
                 return [
                     'title'     => $r->title,
+                    'category'  => $r->category,
                     'slug'      => $r->slug,
                     'thumbnail' => Str::startsWith($r->photo_primary, 'images/') ? asset($r->photo_primary) : asset('storage/' . $r->photo_primary),
                     'excerpt'   => $r->excerpt
@@ -189,6 +190,7 @@ Route::prefix('blog')->group(function () {
             return view('pages.blog.show', compact('post', 'relatedPosts'));
         }
 
+        abort_if(\App\Services\ContentMigration::imported('blog'), 404);
         $blogPath = base_path('data/blog.json');
         $posts = file_exists($blogPath) ? json_decode(file_get_contents($blogPath), true) : [];
         $post = collect($posts)->firstWhere('slug', $slug);
@@ -209,6 +211,16 @@ Route::prefix('blog')->group(function () {
 // -------------------------------------------------------------
 Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('admin.dashboard');
+    Route::get('/content/{kind}', [\App\Http\Controllers\ContentAdminController::class,'index'])->name('admin.content.index');
+    Route::post('/content/{kind}', [\App\Http\Controllers\ContentAdminController::class,'save'])->name('admin.content.store');
+    Route::put('/content/{kind}/{id}', [\App\Http\Controllers\ContentAdminController::class,'save'])->whereNumber('id')->name('admin.content.update');
+    Route::delete('/content/{kind}/{id}', [\App\Http\Controllers\ContentAdminController::class,'delete'])->whereNumber('id')->name('admin.content.delete');
+
+    Route::post('/periods/{period}/divisions/{division}/banner', [\App\Http\Controllers\PeriodController::class, 'banner'])->whereNumber('division')->name('admin.periods.banner');
+    Route::get('/periods', [\App\Http\Controllers\PeriodController::class, 'index'])->name('admin.periods');
+    Route::post('/periods', [\App\Http\Controllers\PeriodController::class, 'save'])->name('admin.periods.store');
+    Route::put('/periods/{period}', [\App\Http\Controllers\PeriodController::class, 'save'])->name('admin.periods.update');
+    Route::post('/periods/{period}/activate', [\App\Http\Controllers\PeriodController::class, 'activate'])->name('admin.periods.activate');
     Route::get('/settings', [\App\Http\Controllers\SiteSettingsController::class, 'index'])->name('admin.settings');
     Route::get('/academic/{kind}', [\App\Http\Controllers\AcademicAdminController::class, 'index'])->name('admin.academic.index');
     Route::post('/academic/{kind}', [\App\Http\Controllers\AcademicAdminController::class, 'save'])->name('admin.academic.store');

@@ -65,6 +65,13 @@ Artisan::command('unitas:debug-aspirasi', function () {
 
 Artisan::command('academic:import-legacy', function () {
     $counts = app(\App\Services\LegacyAcademicImporter::class)->import();
+    app(\App\Services\ContentMigration::class)->run('kurikulum');
     foreach ($counts as $key => $count) $this->line($key.': '.$count);
     $this->info('Import selesai; perubahan admin tidak ditimpa pada proses berikutnya.');
 })->purpose('Import jadwal dan FAQ dari berkas JSON lama secara idempoten');
+
+foreach (['academic:import-kurikulum'=>['kurikulum'], 'campus:import-legacy'=>['campus'], 'legacy:import-content'=>['blog','events']] as $command=>$scopes) {
+    Artisan::command($command, function() use($scopes) {
+        foreach($scopes as $scope) foreach(app(\App\Services\ContentMigration::class)->run($scope) as $table=>$count) $this->line($table.': '.$count);
+    });
+}
