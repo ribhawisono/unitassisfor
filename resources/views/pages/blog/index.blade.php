@@ -17,20 +17,7 @@
             </p>
         </section>
 
-        <form x-ref="filters" @submit.prevent="submit(false)" method="GET" action="{{ route('blog.index') }}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-end gap-3 rounded-2xl border border-slate-200 bg-white p-4">
-            <label class="grid w-full min-w-0 gap-1 text-sm font-bold">Kategori
-                <select name="category" @change="submit(false)" class="w-full min-w-0 rounded-xl border border-slate-300 p-2">
-                    <option value="">Semua</option>
-                    @foreach ($categories as $value)
-                        <option @selected($category === $value)>{{ $value }}</option>
-                    @endforeach
-                </select>
-            </label>
-            <label class="grid w-full min-w-0 gap-1 text-sm font-bold">Cari artikel
-                <input type="search" name="q" @input.debounce.300ms="submit(true)" value="{{ $search }}" class="w-full min-w-0 rounded-xl border border-slate-300 p-2">
-            </label>
-            <button class="w-full min-w-0 rounded-xl bg-[#334EAC] px-4 py-2 text-sm font-bold text-white">Cari</button>
-        </form>
+        <x-catalog-filters :action="route('blog.index')" :categories="$categories" :category="$category" :sort="$sort" :search="$search" search-label="Cari artikel" />
 
         <x-reactive-results :total="$posts->total()">
             @include('partials.blog-results')

@@ -18,6 +18,7 @@ class PublicCatalogController extends Controller
     {
         $search = is_string($request->query('q')) ? trim($request->query('q')) : '';
         $category = is_string($request->query('category')) ? $request->query('category') : '';
+        $sort = $request->query('sort') === 'oldest' ? 'oldest' : 'newest';
         $perPage = 6;
         $archivePath = base_path('data/blog.json');
         $legacyPosts = collect(! ContentMigration::imported('blog') && is_file($archivePath)
@@ -51,35 +52,41 @@ class PublicCatalogController extends Controller
         $offset = ($page - 1) * $perPage;
         $posts = collect();
 
-        if ($offset < $databaseCount) {
-            $posts = $articleQuery->latest()->orderByDesc('id')
-                ->offset($offset)
-                ->limit($perPage)
-                ->get(['title', 'slug', 'excerpt', 'photo_primary', 'created_at', 'reading_minutes', 'category', 'date_label', 'read_time'])
-                ->map(fn ($article) => [
-                    'slug' => $article->slug,
-                    'title' => $article->title,
-                    'excerpt' => $article->excerpt,
-                    'category' => $article->category,
-                    'read_time' => $article->read_time ?: $article->reading_minutes.' min read',
-                    'date_label' => $article->date_label ?: $article->created_at->format('d M Y'),
-                    'thumbnail' => \App\Services\SeoMetadata::image($article->photo_primary),
-                ]);
+        $mapArticle = fn ($article) => [
+            'slug' => $article->slug, 'title' => $article->title, 'excerpt' => $article->excerpt,
+            'category' => $article->category,
+            'read_time' => $article->read_time ?: $article->reading_minutes.' min read',
+            'date_label' => $article->date_label ?: $article->created_at->format('d M Y'),
+            'thumbnail' => \App\Services\SeoMetadata::image($article->photo_primary),
+        ];
+        $columns = ['title', 'slug', 'excerpt', 'photo_primary', 'created_at', 'reading_minutes', 'category', 'date_label', 'read_time'];
+        if ($sort === 'oldest') {
+            // Reverse the archive boundary as well as DB ordering; never duplicate rows across pages.
+            $posts = $legacyPosts->reverse()->values()->slice($offset, $perPage)->values();
+            $remaining = $perPage - $posts->count();
+            if ($remaining > 0) {
+                $posts = $posts->concat($articleQuery->oldest()->orderBy('id')
+                    ->offset(max(0, $offset - $legacyPosts->count()))->limit($remaining)->get($columns)->map($mapArticle));
+            }
+        } else {
+            if ($offset < $databaseCount) {
+                $posts = $articleQuery->latest()->orderByDesc('id')->offset($offset)
+                    ->limit($perPage)->get($columns)->map($mapArticle);
+            }
+            $posts = $posts->concat($legacyPosts->slice(max(0, $offset - $databaseCount), $perPage - $posts->count()));
         }
-
-        $posts = $posts->concat($legacyPosts->slice(max(0, $offset - $databaseCount), $perPage - $posts->count()));
         $paginator = new LengthAwarePaginator($posts, $total, $perPage, $page, [
             'path' => $request->url(),
             'pageName' => 'page',
         ]);
         $paginator->appends($request->except('page'));
-        $data = compact('paginator', 'search', 'category', 'categories');
+        $data = compact('paginator', 'search', 'category', 'categories', 'sort');
         $data['posts'] = $paginator;
 
         if ($request->expectsJson()) {
             return response()->json([
                 'html' => view('partials.blog-results', $data)->render(),
-                'query' => ['q' => $search, 'category' => $category, 'page' => $page],
+                'query' => ['q' => $search, 'category' => $category, 'sort' => $sort, 'page' => $page],
                 'pagination' => [
                     'page' => $page,
                     'last_page' => $paginator->lastPage(),

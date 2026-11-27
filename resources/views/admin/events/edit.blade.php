@@ -3,7 +3,7 @@
     <title>Edit Event - Admin Unitas SI</title>
     </x-slot:head>
 
-    <div class="max-w-3xl mx-auto bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+    <div class="max-w-5xl mx-auto bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
         <div class="flex justify-between items-center border-b pb-4">
             <h1 class="text-xl font-black text-slate-900">Edit Data Event</h1>
             <a href="{{ route('admin.events') }}" class="text-xs font-bold text-slate-500 hover:text-slate-800">&larr; Batal</a>
@@ -47,8 +47,7 @@
             </div>
 
             <div class="space-y-1">
-                <label class="text-xs font-bold text-slate-700">Deskripsi Lengkap *</label>
-                <textarea name="description" rows="5" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs font-medium">{{ old('description', $event['description']) }}</textarea>
+                <x-rich-editor name="description" :value="$event['description']" label="Deskripsi kegiatan" />
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">

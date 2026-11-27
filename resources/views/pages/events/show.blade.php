@@ -1,9 +1,4 @@
 @php
-    $paragraf = collect(preg_split('/\R\s*\R/', trim($event['description'] ?? '')))
-        ->map(fn ($p) => trim($p))
-        ->filter()
-        ->values();
-
     $coverUrl = $event['cover_image'];
 @endphp
 <x-site-layout :seo="['title'=>$event['title'], 'description'=>\Illuminate\Support\Str::limit(strip_tags($event['excerpt'] ?? $event['description'] ?? $event['content'] ?? ''), 160), 'image'=>\App\Services\SeoMetadata::image($event['cover_image'] ?? null), 'type'=>'article']" body-class="w-full min-h-screen bg-white text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
@@ -45,10 +40,8 @@
                     </p>
                 @endif
 
-                <div class="space-y-5 text-slate-600 text-sm md:text-base leading-relaxed max-w-4xl">
-                    @foreach($paragraf as $p)
-                        <p>{!! nl2br(e($p)) !!}</p>
-                    @endforeach
+                <div class="rich-content text-slate-600 max-w-4xl">
+                    {!! \App\Support\ArticleHtml::sanitize($event['description'] ?? '') !!}
                 </div>
             </div>
         </article>

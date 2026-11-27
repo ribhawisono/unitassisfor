@@ -6,7 +6,7 @@
             <h1 class="text-3xl font-black text-slate-900">Kelola Information Corner</h1>
 
             <!-- Form Tambah Informasi -->
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+            <div class="w-full max-w-5xl mx-auto bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                 <h2 class="text-base font-extrabold text-slate-800">Tambah Informasi Baru</h2>
                 
                 <form action="{{ route('admin.informasi.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
@@ -33,8 +33,7 @@
                     </div>
 
                     <div class="space-y-1">
-                        <label class="text-xs font-bold text-slate-700">Deskripsi Lengkap (Content) (Opsional)</label>
-                        <textarea name="content" rows="4" placeholder="Penjelasan detail informasi, instruksi lab, atau panduan..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs font-medium">{{ old('content') }}</textarea>
+                        <x-rich-editor name="content" :value="''" label="Isi lengkap" />
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">

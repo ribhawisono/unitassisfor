@@ -3,7 +3,7 @@
     <title>Edit Artikel - Admin Unitas SI</title>
     </x-slot:head>
 
-    <div class="max-w-3xl mx-auto bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+    <div class="max-w-5xl mx-auto bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
         <div class="flex justify-between items-center border-b pb-4">
             <h1 class="text-xl font-black text-slate-900">Edit Artikel Resmi</h1>
             <a href="{{ route('admin.articles') }}" class="text-xs font-bold text-slate-500 hover:text-slate-800">&larr; Batal</a>
@@ -24,8 +24,7 @@
             </div>
 
             <div class="space-y-1">
-                <label class="text-xs font-bold text-slate-700">Isi Konten *</label>
-                <textarea name="content" rows="8" required class="w-full bg-slate-50 border rounded-xl p-4 text-xs font-medium">{{ old('content', $article->content) }}</textarea>
+                <x-rich-editor name="content" :value="$article->content" label="Isi lengkap" />
             </div>
 
             <div class="space-y-1">

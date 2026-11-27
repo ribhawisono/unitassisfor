@@ -37,7 +37,7 @@ export default (config = {}) => ({
     syncForm(url) {
         for (const field of this.$refs.filters.elements) {
             if (!field.name || field.type === 'hidden') continue;
-            field.value = url.searchParams.get(field.name) ?? '';
+            field.value = url.searchParams.get(field.name) ?? (field.name === 'sort' ? 'newest' : '');
         }
     },
 

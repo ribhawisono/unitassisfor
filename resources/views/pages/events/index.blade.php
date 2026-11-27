@@ -11,29 +11,7 @@
             <p class="text-sm text-slate-500 md:text-base">Kumpulan program kerja, dokumentasi, dan kegiatan mahasiswa Sistem Informasi Unindra.</p>
         </header>
 
-        <form x-ref="filters" @submit.prevent="submit(false)" method="GET" action="{{ route('events.index') }}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-end gap-3 rounded-2xl border border-slate-200 bg-white p-4">
-            <label class="grid w-full min-w-0 gap-1 text-sm font-semibold">
-                Cari kegiatan
-                <input name="q" type="search" value="{{ $q }}" @input.debounce.300ms="submit(true)" class="w-full min-w-0 rounded-lg border p-3">
-            </label>
-            <label class="grid w-full min-w-0 gap-1 text-sm font-semibold">
-                Kategori
-                <select name="category" @change="submit(false)" class="w-full min-w-0 rounded-lg border p-3">
-                    <option value="">Semua</option>
-                    @foreach ($categories as $value)
-                        <option value="{{ $value }}" @selected($category === $value)>{{ $value }}</option>
-                    @endforeach
-                </select>
-            </label>
-            <label class="grid w-full min-w-0 gap-1 text-sm font-semibold">
-                Urutan
-                <select name="sort" @change="submit(false)" class="w-full min-w-0 rounded-lg border p-3">
-                    <option value="newest" @selected($sort === 'newest')>Terbaru</option>
-                    <option value="oldest" @selected($sort === 'oldest')>Terlama</option>
-                </select>
-            </label>
-            <button class="w-full min-w-0 rounded-lg bg-[#334EAC] px-5 py-3 font-semibold text-white">Cari</button>
-        </form>
+        <x-catalog-filters :action="route('events.index')" :categories="$categories" :category="$category" :sort="$sort" :search="$q" search-label="Cari kegiatan" />
 
         <x-reactive-results :total="$events->total()">
             @include('partials.events-results')

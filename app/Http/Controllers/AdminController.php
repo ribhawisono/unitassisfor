@@ -319,7 +319,7 @@ class AdminController extends Controller
 
     private function validateEvent(Request $request): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'title' => 'required|string|max:255',
             'category' => 'required|string|max:255',
             'date' => 'required|date_format:Y-m-d',
@@ -333,6 +333,9 @@ class AdminController extends Controller
             }],
             'cover_image' => Event::IMAGE_RULE,
         ]);
+        $data['description'] = ArticleHtml::sanitize($data['description']);
+        validator($data, ['description' => 'required|string|max:15000'])->validate();
+        return $data;
     }
 
     // -------------------------------------------------------------
@@ -354,6 +357,9 @@ class AdminController extends Controller
             'image_path' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
+        $data['content'] = isset($data['content']) ? ArticleHtml::sanitize($data['content']) : null;
+        // Link attributes added by sanitization count toward the database-safe text limit too.
+        validator($data, ['content' => 'nullable|string|max:16000'])->validate();
         $data['is_active'] = $request->boolean('is_active');
         AdminMedia::save(new Information, $data, $request, ['image_path'], 'informasi');
 
@@ -378,6 +384,9 @@ class AdminController extends Controller
             'image_path' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
+        $data['content'] = isset($data['content']) ? ArticleHtml::sanitize($data['content']) : null;
+        // Link attributes added by sanitization count toward the database-safe text limit too.
+        validator($data, ['content' => 'nullable|string|max:16000'])->validate();
         $data['is_active'] = $request->boolean('is_active');
         AdminMedia::save($info, $data, $request, ['image_path'], 'informasi');
 

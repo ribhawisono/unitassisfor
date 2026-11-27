@@ -67,7 +67,7 @@
               activeModal: null,
               copied: false,
               copyError: '',
-              allInfo: {{ Illuminate\Support\Js::from($informasi->values()) }},
+              allInfo: {{ Illuminate\Support\Js::from($informasi->map(function ($item) { $row = $item->toArray(); $row['content'] = \App\Support\ArticleHtml::sanitize($row['content'] ?? ''); return $row; })->values()) }},
               indexStatis: {{ Illuminate\Support\Js::from($indexStatis) }},
               init() {
                   this.readTab();
@@ -222,7 +222,7 @@
                 @if ($krsData->count() > 0)
                     @foreach ($krsData as $info)
                         <div class="relative overflow-hidden p-6 rounded-3xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#334EAC]/10 hover:border-[#334EAC] group flex flex-col justify-between cursor-pointer"
-                             @click="activeModal = {{ Illuminate\Support\Js::from($info) }}">
+                             @click="activeModal = allInfo.find(item => item.id === {{ (int) $info->id }})">
 
                             <div class="absolute top-0 left-0 w-full h-1 bg-[#334EAC] transition-all duration-300 origin-center scale-x-75 group-hover:scale-x-100"></div>
 
@@ -297,7 +297,7 @@
                 @if ($biayaData->count() > 0)
                     @foreach ($biayaData as $info)
                         <div class="relative overflow-hidden p-6 rounded-3xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-amber-500/10 hover:border-amber-500 group flex flex-col justify-between cursor-pointer"
-                             @click="activeModal = {{ Illuminate\Support\Js::from($info) }}">
+                             @click="activeModal = allInfo.find(item => item.id === {{ (int) $info->id }})">
 
                             <div class="absolute top-0 left-0 w-full h-1 bg-amber-500 transition-all duration-300 origin-center scale-x-75 group-hover:scale-x-100"></div>
 
@@ -333,7 +333,7 @@
                 @if ($ensiklopediData->count() > 0)
                     @foreach ($ensiklopediData as $info)
                         <div class="relative overflow-hidden p-6 rounded-3xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#334EAC]/10 hover:border-[#334EAC] group flex flex-col justify-between cursor-pointer"
-                             @click="activeModal = {{ Illuminate\Support\Js::from($info) }}">
+                             @click="activeModal = allInfo.find(item => item.id === {{ (int) $info->id }})">
 
                             <div class="absolute top-0 left-0 w-full h-1 bg-[#334EAC] transition-all duration-300 origin-center scale-x-75 group-hover:scale-x-100"></div>
 
@@ -386,8 +386,8 @@
                      x-text="activeModal?.excerpt"></div>
 
                 <template x-if="activeModal?.content">
-                    <div class="text-xs md:text-sm text-slate-700 leading-relaxed whitespace-pre-line space-y-3 font-normal border-t border-slate-100 pt-4"
-                         x-text="activeModal?.content"></div>
+                    <div class="rich-content text-slate-700 border-t border-slate-100 pt-4"
+                         x-html="activeModal?.content"></div>
                 </template>
 
                 <template x-if="activeModal?.image_path">

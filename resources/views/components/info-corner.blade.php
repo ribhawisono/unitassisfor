@@ -42,7 +42,7 @@
                     'title' => $item->title,
                     'category' => $item->category,
                     'excerpt' => $item->excerpt,
-                    'content' => $item->content,
+                    'content' => \App\Support\ArticleHtml::sanitize($item->content ?? ''),
                     'image' => $item->image_path ? asset('storage/' . $item->image_path) : null,
                     'date' => $item->created_at ? $item->created_at->format('d M Y') : null,
                 ];
@@ -130,8 +130,8 @@
                      x-text="activeInfo?.excerpt">
                 </div>
 
-                <div class="whitespace-pre-line font-normal text-slate-900 space-y-3 pt-2"
-                     x-text="activeInfo?.content ? activeInfo.content : 'Tidak ada penjelasan tambahan untuk informasi ini.'">
+                <div class="rich-content text-slate-900 pt-2"
+                     x-html="activeInfo?.content ? activeInfo.content : 'Tidak ada penjelasan tambahan untuk informasi ini.'">
                 </div>
             </div>
 
