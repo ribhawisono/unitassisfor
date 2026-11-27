@@ -20,6 +20,20 @@
         ['admin.periods', 'admin.periods*', 'Periode Kepengurusan'],
         ['admin.members', 'admin.members*', 'Kelola Pengurus'],
     ];
+    $groups = [
+        'Utama' => [0,1],
+        'Akademik & Perkuliahan' => [2,3,4,5,13,16,6,7],
+        'Publikasi & Kampus' => [10,8,11,12,14,15,9],
+        'Organisasi' => [17,18],
+    ];
+    $isActive = function ($link) {
+        if (!request()->routeIs($link[1])) return false;
+        if (!isset($link[3])) return true;
+        $kind = request()->route('kind');
+        return $kind === $link[3]
+            || ($link[3] === 'campuses' && $kind === 'facilities')
+            || ($link[3] === 'attributes' && in_array($kind, ['steps', 'attribute-faqs']));
+    };
 @endphp
 
 <div x-data="adminNavigation" class="sticky top-0 z-50 lg:static lg:shrink-0">
@@ -30,46 +44,20 @@
             <svg aria-hidden="true" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
     </header>
-    <aside class="hidden min-h-screen w-56 space-y-4 bg-slate-900 p-6 text-white lg:block">
+    <aside class="hidden sticky top-0 h-dvh w-72 flex-col gap-4 overflow-y-auto bg-slate-900 p-4 text-white lg:flex">
         <p class="text-lg font-extrabold">Admin Unitas SI</p>
-    <nav class="space-y-1 text-sm font-semibold" aria-label="Navigasi admin">
-        @foreach ($links as $link)
-        @php([$route, $pattern, $label] = $link)
-        <a href="{{ route($route, isset($link[3]) ? ['kind'=>$link[3]] : []) }}" @if ((request()->routeIs($pattern) && (!isset($link[3]) || request()->route('kind')===$link[3]))) aria-current="page" @endif
-
-           @class(['block rounded-lg px-3 py-2 focus-visible:ring-2 focus-visible:ring-[#334EAC]', 'bg-[#334EAC] text-white' => (request()->routeIs($pattern) && (!isset($link[3]) || request()->route('kind')===$link[3])), 'text-slate-300 hover:bg-slate-800 hover:text-white' => !(request()->routeIs($pattern) && (!isset($link[3]) || request()->route('kind')===$link[3]))])>
-            {{ $label }}
-        </a>
-        @endforeach
-        <a href="{{ url('/') }}"  class="block rounded-lg px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white">Lihat website</a>
-        <form action="{{ route('logout') }}" method="POST" class="mt-3 border-t border-slate-700 pt-3">
-        @csrf
-        <button type="submit" class="rounded-lg px-3 py-2 text-rose-200 hover:bg-slate-800">Keluar</button>
-        </form>
-    </nav>
+    @include('partials.admin-navigation', ['placement' => 'desktop'])
     </aside>
     <dialog id="admin-drawer" x-ref="drawer" @cancel.prevent="close()" @click.self="close()"
             aria-labelledby="admin-drawer-title" class="fixed inset-y-0 left-0 right-auto m-0 h-dvh max-h-none w-72 max-w-[85vw] overflow-y-auto bg-slate-900 p-4 text-white backdrop:bg-slate-950/60">
+        <div class="flex min-h-full min-w-0 flex-col">
         <div class="mb-4 flex items-center justify-between">
             <p id="admin-drawer-title" class="font-extrabold">Admin Unitas SI</p>
             <button type="button" @click="close()" aria-label="Tutup menu admin" class="h-10 w-10 rounded-lg focus-visible:ring-2 focus-visible:ring-[#334EAC]">
                 <svg aria-hidden="true" class="mx-auto h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></svg>
             </button>
         </div>
-    <nav class="space-y-1 text-sm font-semibold" aria-label="Navigasi admin">
-        @foreach ($links as $link)
-        @php([$route, $pattern, $label] = $link)
-        <a href="{{ route($route, isset($link[3]) ? ['kind'=>$link[3]] : []) }}" @if ((request()->routeIs($pattern) && (!isset($link[3]) || request()->route('kind')===$link[3]))) aria-current="page" @endif
-
-           @class(['block rounded-lg px-3 py-2 focus-visible:ring-2 focus-visible:ring-[#334EAC]', 'bg-[#334EAC] text-white' => (request()->routeIs($pattern) && (!isset($link[3]) || request()->route('kind')===$link[3])), 'text-slate-300 hover:bg-slate-800 hover:text-white' => !(request()->routeIs($pattern) && (!isset($link[3]) || request()->route('kind')===$link[3]))])>
-            {{ $label }}
-        </a>
-        @endforeach
-        <a href="{{ url('/') }}"  class="block rounded-lg px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white">Lihat website</a>
-        <form action="{{ route('logout') }}" method="POST" class="mt-3 border-t border-slate-700 pt-3">
-        @csrf
-        <button type="submit" class="rounded-lg px-3 py-2 text-rose-200 hover:bg-slate-800">Keluar</button>
-        </form>
-    </nav>
+    @include('partials.admin-navigation', ['placement' => 'mobile'])
+        </div>
     </dialog>
 </div>

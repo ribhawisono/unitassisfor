@@ -22,7 +22,7 @@
 @endphp
 
 <header class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white"
-        x-data="{ mobileOpen: false }"
+        x-data="{ mobileOpen: false, activeDropdown: null }"
         @keydown.escape="if (mobileOpen && !$event.defaultPrevented) { mobileOpen = false; $refs.mobileToggle.focus() }">
     <nav class="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8" aria-label="Navigasi utama">
         <a href="{{ url('/') }}" class="shrink-0 rounded-lg p-1 {{ $focus }}">
@@ -30,7 +30,7 @@
                  width="44" height="44" class="h-9 w-9 object-contain sm:h-11 sm:w-11">
         </a>
 
-        <ul class="hidden flex-wrap items-center justify-end gap-1 text-xs font-bold lg:flex xl:text-sm">
+        <ul class="hidden items-center justify-end gap-1 text-sm font-medium lg:flex">
             @foreach ($navItems as $item)
                 <x-nav-item :item="$item" :id="'desktop-nav-'.$loop->index" :focus="$focus" />
             @endforeach

@@ -16,7 +16,7 @@ class PhaseFourTest extends TestCase
             ->assertOk()->assertSee('aria-controls="admin-drawer"', false)
             ->assertSee('<dialog id="admin-drawer"', false)
             ->assertSee('aria-labelledby="admin-drawer-title"', false)
-            ->assertSee('lg:block', false)->assertDontSee('x-show="open"', false);
+            ->assertSee('lg:flex', false)->assertDontSee('x-show="open"', false);
     }
 
     public function test_anonymous_form_discards_identity_and_preserves_the_choice(): void
