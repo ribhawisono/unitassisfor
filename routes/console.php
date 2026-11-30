@@ -75,3 +75,5 @@ foreach (['academic:import-kurikulum'=>['kurikulum'], 'campus:import-legacy'=>['
         foreach($scopes as $scope) foreach(app(\App\Services\ContentMigration::class)->run($scope) as $table=>$count) $this->line($table.': '.$count);
     });
 }
+
+\Illuminate\Support\Facades\Schedule::command('media:prune')->daily();

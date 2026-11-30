@@ -167,7 +167,7 @@ class AdminController extends Controller
         $data['content'] = ArticleHtml::validated($data['content']);
         $data['excerpt'] = $data['excerpt'] ?? Str::limit(strip_tags($data['content']), 120);
         $data['author_npm'] = 'ADMIN-UNITAS';
-        AdminMedia::save(new Article, $data, $request, ArticleMedia::FIELDS, 'articles');
+        \App\Support\ContentImage::withOptimized($request, ArticleMedia::FIELDS, fn ($optimizedRequest, $uploads) => AdminMedia::save(new Article, array_replace($data, $uploads), $optimizedRequest, ArticleMedia::FIELDS, 'articles'));
 
         return redirect()->route('admin.articles')->with('success', 'Artikel resmi berhasil diterbitkan!');
     }
@@ -194,7 +194,7 @@ class AdminController extends Controller
 
         $data['content'] = ArticleHtml::validated($data['content']);
         $data['excerpt'] = $data['excerpt'] ?? Str::limit(strip_tags($data['content']), 120);
-        AdminMedia::save($article, $data, $request, ArticleMedia::FIELDS, 'articles');
+        \App\Support\ContentImage::withOptimized($request, ArticleMedia::FIELDS, fn ($optimizedRequest, $uploads) => AdminMedia::save($article, array_replace($data, $uploads), $optimizedRequest, ArticleMedia::FIELDS, 'articles'));
 
         return redirect()->route('admin.articles')->with('success', 'Artikel berhasil diperbarui!');
     }
@@ -292,7 +292,7 @@ class AdminController extends Controller
     {
         $event = new Event;
         $data = $this->validateEvent($request);
-        AdminMedia::save($event, $data, $request, ['cover_image'], 'events');
+        \App\Support\ContentImage::withOptimized($request, ['cover_image'], fn ($optimizedRequest, $uploads) => AdminMedia::save($event, array_replace($data, $uploads), $optimizedRequest, ['cover_image'], 'events'));
 
         return redirect()->back()->with('success', 'Event baru berhasil ditambahkan!');
     }
@@ -307,7 +307,8 @@ class AdminController extends Controller
     public function updateEvent(Request $request, $id)
     {
         $event = Event::findOrFail($id);
-        AdminMedia::save($event, $this->validateEvent($request), $request, ['cover_image'], 'events');
+        $data = $this->validateEvent($request);
+        \App\Support\ContentImage::withOptimized($request, ['cover_image'], fn ($optimizedRequest, $uploads) => AdminMedia::save($event, array_replace($data, $uploads), $optimizedRequest, ['cover_image'], 'events'));
 
         return redirect()->route('admin.events')->with('success', 'Data event berhasil diperbarui!');
     }

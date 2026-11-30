@@ -12,7 +12,7 @@ class MediaUploadController extends Controller
     {
         $request->validate(['image' => 'required|'.ContentImage::RULE], ContentImage::messages(['image']));
         // Public disk keeps the usual Laravel storage link; never persist a client-supplied filename.
-        $path = $request->file('image')->store('content-media', 'public');
+        $path = ContentImage::store($request->file('image'), 'content-media', 'public');
         if (! $path) {
             throw ValidationException::withMessages(['image' => 'Foto gagal disimpan. Coba unggah kembali.']);
         }
