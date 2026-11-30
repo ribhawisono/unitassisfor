@@ -42,7 +42,7 @@
                 </div>
             @endif
 
-            <form id="article-form" action="{{ route('artikel.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+            <form x-data="contentForm" @input="changed($event)" @change="changed($event)" @editor-dirty="dirty = true" @content-upload="uploads = Math.max(0, uploads + $event.detail)" @beforeunload.window="guardLeave($event)" @pageshow.window="submitting = false" @submit="handleSubmit($event)" id="article-form" action="{{ route('artikel.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
                 @csrf
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -71,14 +71,9 @@
                         @error('excerpt')<p role="alert" class="text-sm text-rose-700">{{ $message }}</p>@enderror
                 </div>
 
-                <div class="space-y-1.5">
-                    <label for="content" class="text-xs font-bold text-slate-700">Isi Artikel / Draf Tulisan *</label>
-                    <textarea id="content" name="content" rows="10" required placeholder="Tuliskan artikel lengkapmu di sini..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#334EAC]">
-{{ old('content') }}</textarea>
-                        @error('content')<p role="alert" class="text-sm text-rose-700">{{ $message }}</p>@enderror
-                </div>
+                <x-rich-editor name="content" id="submission-content" label="Isi artikel / draf tulisan" :public="true" />
 
-                <p class="text-sm text-slate-600">JPG, PNG, atau WebP. Maksimal 2 MB per foto</p>
+                <p class="text-sm text-slate-600">JPG, PNG, atau WebP. Maksimal 8 MB per foto</p>
                 <!-- 3 Slot Upload Gambar -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 border-t border-slate-100 pt-6">
                     <div class="space-y-1.5">
@@ -103,7 +98,7 @@
                     </div>
                 </div>
 
-                <button type="submit" class="w-full py-3.5 rounded-full bg-[#334EAC] hover:bg-[#334EAC] text-white font-extrabold text-sm transition-all shadow-md">
+                <button :disabled="submitting || uploads > 0" :aria-busy="submitting || uploads > 0" type="submit" class="w-full py-3.5 rounded-full bg-[#334EAC] hover:bg-[#334EAC] text-white font-extrabold text-sm transition-all shadow-md"><svg x-cloak x-show="submitting || uploads > 0" aria-hidden="true" class="inline-block mr-2 h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
                     Kirim artikel
                 </button>
             </form>

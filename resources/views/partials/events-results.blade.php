@@ -5,7 +5,7 @@
         <a href="{{ url('/events/'.$item->slug) }}" class="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-[#334EAC] hover:shadow-xl">
             <div class="relative h-52 bg-slate-100">
                 @if ($item->cover_image)
-                    <img loading="lazy" src="{{ $item->cover_image }}" alt="{{ $item->title }}" class="h-full w-full object-cover">
+                    <img data-image-fallback loading="lazy" src="{{ $item->cover_image }}" alt="{{ $item->title }}" class="h-full w-full object-cover">
                 @endif
                 <span class="absolute left-4 top-4 rounded-full bg-[#334EAC] px-3 py-1 text-xs font-bold text-white">{{ $item->category }}</span>
             </div>

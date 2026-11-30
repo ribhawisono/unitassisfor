@@ -159,10 +159,10 @@ class AdminController extends Controller
             'content'       => 'required|string|max:50000',
             'excerpt'       => 'nullable|string|max:500',
             'author_name'   => 'required|string|max:255',
-            'photo_primary' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'photo_primary' => 'required|'.\App\Support\ContentImage::RULE,
             'photo_secondary' => Event::IMAGE_RULE,
             'photo_extra' => Event::IMAGE_RULE,
-        ]);
+        ], \App\Support\ContentImage::messages(['photo_primary', 'photo_secondary', 'photo_extra']));
 
         $data['content'] = ArticleHtml::validated($data['content']);
         $data['excerpt'] = $data['excerpt'] ?? Str::limit(strip_tags($data['content']), 120);
@@ -187,12 +187,14 @@ class AdminController extends Controller
             'content'       => 'required|string|max:50000',
             'excerpt'       => 'nullable|string|max:500',
             'author_name'   => 'required|string|max:255',
-            'photo_primary' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-        ]);
+            'photo_primary' => 'nullable|'.\App\Support\ContentImage::RULE,
+            'photo_secondary' => Event::IMAGE_RULE,
+            'photo_extra' => Event::IMAGE_RULE,
+        ], \App\Support\ContentImage::messages(['photo_primary', 'photo_secondary', 'photo_extra']));
 
         $data['content'] = ArticleHtml::validated($data['content']);
         $data['excerpt'] = $data['excerpt'] ?? Str::limit(strip_tags($data['content']), 120);
-        AdminMedia::save($article, $data, $request, ['photo_primary'], 'articles');
+        AdminMedia::save($article, $data, $request, ArticleMedia::FIELDS, 'articles');
 
         return redirect()->route('admin.articles')->with('success', 'Artikel berhasil diperbarui!');
     }
@@ -332,7 +334,7 @@ class AdminController extends Controller
                 }
             }],
             'cover_image' => Event::IMAGE_RULE,
-        ]);
+        ], \App\Support\ContentImage::messages(['cover_image']));
         $data['description'] = ArticleHtml::sanitize($data['description']);
         validator($data, ['description' => 'required|string|max:15000'])->validate();
         return $data;

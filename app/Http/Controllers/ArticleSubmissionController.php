@@ -25,13 +25,13 @@ class ArticleSubmissionController extends Controller
             'title'       => 'required|string|max:255',
             'excerpt'     => 'nullable|string|max:500',
             'content'     => 'required|string|max:50000',
-            'photo_primary'   => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'photo_secondary' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'photo_extra'     => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'photo_primary'   => 'required|'.\App\Support\ContentImage::RULE,
+            'photo_secondary' => 'nullable|'.\App\Support\ContentImage::RULE,
+            'photo_extra'     => 'nullable|'.\App\Support\ContentImage::RULE,
         ], [
             'author_npm.regex' => 'NPM tidak valid! Pastikan kamu mahasiswa Sistem Informasi Unindra angkatan 2023-2026.',
             'photo_primary.required' => 'Foto utama wajib diunggah.',
-        ]);
+        ] + \App\Support\ContentImage::messages(['photo_primary', 'photo_secondary', 'photo_extra']));
 
         $data['content'] = ArticleHtml::validated($data['content']);
         $data['status'] = 'pending';

@@ -11,6 +11,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             StructureSeeder::class,
             AdminSeeder::class,
+            ArticleSnapshotSeeder::class,
         ]);
     }
 }

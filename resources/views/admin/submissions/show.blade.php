@@ -27,8 +27,8 @@
 
         <div class="space-y-2">
             <span class="text-[10px] font-bold text-slate-400 uppercase block">Isi Konten Artikel:</span>
-            <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200 text-xs text-slate-700 leading-relaxed whitespace-pre-line font-medium">
-                {{ $submission->content }}
+            <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200 rich-content text-slate-700">
+                {!! \App\Support\ArticleHtml::sanitize($submission->content) !!}
             </div>
         </div>
 

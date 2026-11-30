@@ -4,6 +4,20 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+## [3.2.0] – 2026-11-30
+
+### Added
+- Unggah foto sisipan admin melalui endpoint terproteksi, Figure Blot Quill dengan caption, serta penanganan gambar paste/drop tanpa menyimpan base64 ke database.
+- Toast bersama, peringatan perubahan belum disimpan, penguncian submit saat unggah/pengiriman, dan fallback gambar Artikel/Event.
+- Perintah `articles:snapshot` dan `ArticleSnapshotSeeder` untuk sinkronisasi artikel berbasis slug melalui snapshot JSON yang dapat dilacak Git.
+
+### Changed
+- Batas foto Artikel, Event, dan kiriman mahasiswa menjadi 8 MB per berkas, dengan validasi JPEG/JPG/PNG/WebP dan pesan bahasa Indonesia.
+- Canvas editor admin menjadi 450px; form kiriman mahasiswa memakai Quill dengan canvas 350px.
+- Sanitasi DOM mendukung figure/caption aman, menghilangkan caption kosong dan URL gambar berbahaya, serta menormalkan spasi non-breaking.
+
+---
+
 ## [3.1.1] – 2026-11-27
 
 ### Fixed

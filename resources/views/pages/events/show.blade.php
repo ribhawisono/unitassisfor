@@ -20,7 +20,7 @@
         <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
             @if($coverUrl)
                 <div class="w-full aspect-video max-h-96 bg-slate-100 overflow-hidden">
-                    <img src="{{ $coverUrl }}" alt="{{ $event['title'] }}" class="w-full h-full object-cover object-center">
+                    <img data-image-fallback src="{{ $coverUrl }}" alt="{{ $event['title'] }}" class="w-full h-full object-cover object-center">
                 </div>
             @endif
 
@@ -61,7 +61,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                 @forelse($photos as $photo)
                     <div class="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-900 border border-slate-200">
-                        <img src="{{ $photo }}" loading="lazy"
+                        <img data-image-fallback src="{{ $photo }}" loading="lazy"
                              alt="Dokumentasi {{ $event['title'] }}"
                              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                     </div>

@@ -121,7 +121,7 @@ class PhaseEightTest extends TestCase
         $info = Information::create(['title' => 'Info', 'category' => 'Akademik', 'excerpt' => 'Ringkasan', 'content' => '<h2>Isi</h2>']);
         foreach (['/admin/articles/create', '/admin/articles/'.Article::first()->id.'/edit', '/admin/events',
             '/admin/events/'.Event::first()->id.'/edit', '/admin/informasi', '/admin/informasi/'.$info->id.'/edit'] as $path) {
-            $this->get($path)->assertOk()->assertSee('richEditor(')->assertSee('max-w-5xl')->assertSee('min-h-[380px]', false)->assertSee('x-ref="field"', false);
+            $this->get($path)->assertOk()->assertSee('richEditor(')->assertSee('max-w-5xl')->assertSee('min-h-[450px]', false)->assertSee('x-ref="field"', false);
         }
     }
 

@@ -4,7 +4,7 @@ Dokumentasi teknis struktur direktori dan arsitektur sistem website resmi **Unit
 
 ---
 
-## Tech Stack & UI System — v3.1.0
+## Tech Stack & UI System — v3.2.0
 - **Framework**: Laravel 12 dengan PHP 8.x.
 - **Database**: MySQL untuk produksi, dengan validasi dan normalisasi nilai yang kompatibel dengan strict mode; SQLite digunakan pada pengujian otomatis.
 - **Frontend**: Tailwind CSS v4, Alpine.js, serta Quill v2 dan Snow CSS yang dibundel lokal melalui Vite tanpa CDN eksternal.
@@ -54,10 +54,10 @@ Pada v3.1.0, konten yang telah diimpor dan diaktifkan dikelola melalui database 
 
 ## Editor, Security & Analytics
 
-- **Editor Mini-WordPress**: `<x-rich-editor>` menggunakan Quill v2 lokal dengan heading H2/H3, bold, italic, underline, strike, daftar, kutipan, tautan, serta penghapusan format. HTML disinkronkan ke textarea saat perubahan dan submit; form Artikel, Event, serta Informasi menggunakan layout `max-w-5xl` dengan canvas minimal 380px.
+- **Editor Mini-WordPress**: `<x-rich-editor>` menggunakan Quill v2 lokal dengan heading H2/H3, bold, italic, underline, strike, daftar, kutipan, tautan, serta penghapusan format. HTML disinkronkan ke textarea saat perubahan dan submit; form Artikel, Event, serta Informasi menggunakan layout `max-w-5xl` dengan canvas minimal 450px. Form kiriman mahasiswa memakai canvas 350px.
 - **Keamanan HTML**: `ArticleHtml` membangun ulang HTML menggunakan DOM allowlist. Format teks yang aman dipertahankan; script, atribut event seperti `onerror`, dan URL `javascript:` dibuang. Tautan aman mendapat `target="_blank"` dan `rel="noopener noreferrer"`. Konten lama juga disanitasi pada jalur tampilan yang merender rich HTML, termasuk modal informasi.
 - **Keamanan permintaan**: form menggunakan CSRF, validasi server, pembatasan pengiriman publik, serta validasi tipe dan ukuran unggahan. Penyimpanan media mengikuti storage dan routing standar Laravel.
-- **Analytics**: `page_views` menyediakan analytics first-party dengan identitas pengunjung yang di-hash harian, filter bot, dan dashboard empat tingkat akses. Dukungan trusted proxy dikonfigurasi melalui `TRUSTED_PROXY_IPS`; header lokasi hanya dipercaya dari proxy tepercaya dengan IP klien publik yang valid. Rentang 365 hari menggunakan jendela bergulir.
+- **Analytics**: `page_views` menyediakan analytics first-party yang mengutamakan privasi, dengan identitas pengunjung yang di-hash harian, filter bot, dan dashboard empat tingkat (4-tier). Dukungan trusted proxy dikonfigurasi melalui `TRUSTED_PROXY_IPS`; header lokasi hanya dipercaya dari proxy tepercaya dengan IP klien publik yang valid. Rentang 365 hari menggunakan jendela bergulir.
 - **SEO**: metadata SEO dan OpenGraph dinamis memakai resolver URL media yang konsisten; `/sitemap.xml` disajikan dengan cache.
 - **Serah terima**: ekspor JSON database penuh menggunakan streaming per tabel, urutan deterministik, dan pembacaan bertahap melalui `lazy(250)` dalam transaksi agar seluruh dataset tidak dimuat sekaligus ke memori.
 - **UX mobile dan pencarian**: `<x-catalog-filters>` menyamakan urutan Kategori, Urutan, Pencarian, dan tombol Cari pada Blog/Event. Filter tersusun satu kolom di mobile dan empat kolom di desktop. Pencarian reaktif mempertahankan fallback GET, pagination, serta navigasi Back/Forward. Tautan drawer mobile dapat diketuk sepanjang baris; `<x-scroll-to-top />` tersedia melalui komponen/layout bersama.
@@ -65,3 +65,14 @@ Pada v3.1.0, konten yang telah diimpor dan diaktifkan dikelola melalui database 
 ## Guardrails
 
 `resources/views/structure.blade.php` dan `resources/views/components/structure.blade.php` dikunci dari modifikasi struktural. Pertahankan dark glassmorphism, kartu foto full-bleed, banner mobile 16:9, dan transisi hover foto 1500ms. Perubahan komponen bersama harus menjaga tampilan halaman struktural tersebut.
+
+
+## Media, Editor & Snapshot — v3.2.0
+
+- **Unggahan 8 MB**: cover dan foto tambahan Artikel, Event, serta kiriman artikel menerima JPEG/JPG, PNG, dan WebP hingga 8192 KB per berkas. Pesan validasi ukuran dan tipe tersedia dalam bahasa Indonesia. Foto kiriman mahasiswa tetap privat sampai disetujui.
+- **Endpoint media**: `POST /admin/media/upload` memakai middleware `auth`, `can:access-admin`, CSRF, dan throttle 30 request/menit. Field multipart `image` disimpan dengan nama acak pada disk `public` di `content-media/`; respons sukses HTTP 201 berupa `{ "url": "/storage/content-media/..." }`. Jalankan `php artisan storage:link` pada deployment standar Laravel. Batas PHP `upload_max_filesize` harus minimal `8M`, `post_max_size` disarankan `32M` untuk tiga foto beserta teks; sesuaikan batas request pada web server.
+- **Figure dan caption**: Figure Blot Quill menyisipkan beberapa foto antarparagraf, dengan caption yang dapat diedit langsung. `ArticleHtml` mempertahankan `figure.article-figure`, `img` dengan URL HTTP(S) atau path publik yang aman, dan `figcaption` berisi teks. Atribut selain allowlist, script, event handler, serta URL `data:`/`blob:`/`javascript:` dibuang. Caption kosong dihilangkan dan spasi non-breaking dinormalisasi. Konten tetap disanitasi saat disimpan serta saat ditampilkan.
+- **Pengerasan form**: gambar paste/drop admin diunggah sebagai berkas sebelum URL dimasukkan ke editor; form publik menolak gambar sisipan dan mengarahkan pengguna ke kolom foto. Form memakai peringatan sebelum meninggalkan perubahan, submit guard, indikator proses, dan tombol nonaktif selama upload atau submit. `<x-toast />` menerima session `success`/`error`/`warning` dan event browser `toast` dengan detail `{ type, message }`. Fallback gambar berlaku pada cover Artikel/Event dan gambar rich content, tanpa mengubah struktur halaman pengurus.
+- **Snapshot Git**: `php artisan articles:snapshot` mengekspor artikel ke `database/seeders/data/articles_snapshot.json` dengan JSON berindentasi, Unicode, dan slash tanpa escape. Tinjau diff lalu commit file snapshot bila ingin menyinkronkan konten. Snapshot awal berupa daftar kosong; perintah ekspor harus dijalankan pada database sumber yang benar. File media tidak disalin oleh snapshot dan harus dipindahkan terpisah.
+- **Pemetaan schema**: `cover_image` di snapshot memetakan `photo_primary`; `published_at` berasal dari `published_on` atau waktu pembuatan. `status` bernilai `published`, karena tabel `articles` hanya memuat artikel terbit; kiriman pending tetap di `article_submissions`. Metadata author (termasuk NPM), kategori, foto tambahan, tanggal, dan timestamp ikut diekspor, sedangkan ID lokal dan foreign key kiriman tidak diekspor.
+- **Restore/sinkronisasi**: `ArticleSnapshotSeeder` dipanggil oleh `DatabaseSeeder`, mengabaikan file yang belum tersedia, memvalidasi seluruh dokumen, menyanitasi konten, lalu menjalankan `Article::updateOrCreate` berdasarkan slug dalam transaksi. Jalankan `php artisan db:seed --class=ArticleSnapshotSeeder` untuk sinkronisasi khusus artikel. Import ulang tidak menggandakan baris, tetapi memperbarui artikel dengan slug yang sama sesuai snapshot; tidak menghapus artikel lain. Snapshot tidak menggantikan backup database/media. File upload sisipan yang tidak jadi diterbitkan tetap berada pada disk dan perlu pengelolaan retensi terpisah.
