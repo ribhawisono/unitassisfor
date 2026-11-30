@@ -37,7 +37,7 @@
 
             <!-- Thumbnail Banner -->
             <div class="rounded-2xl overflow-hidden h-72 md:h-96 w-full bg-slate-100">
-                <img src="{{ str_starts_with($post['thumbnail'], 'http') ? $post['thumbnail'] : asset($post['thumbnail']) }}" 
+                <img data-image-fallback src="{{ str_starts_with($post['thumbnail'], 'http') ? $post['thumbnail'] : asset($post['thumbnail']) }}"
                      alt="{{ $post['title'] }}" 
                      class="w-full h-full object-cover">
             </div>
@@ -49,7 +49,7 @@
             @if (!empty($post['photos']))
                 <div class="grid gap-4 sm:grid-cols-2">
                     @foreach ($post['photos'] as $photo)
-                        <img src="{{ $photo }}" alt="Foto tambahan untuk {{ $post['title'] }}"
+                        <img data-image-fallback src="{{ $photo }}" alt="Foto tambahan untuk {{ $post['title'] }}"
                              loading="lazy" class="w-full rounded-xl">
                     @endforeach
                 </div>

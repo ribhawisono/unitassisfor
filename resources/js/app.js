@@ -1,5 +1,10 @@
 import './bootstrap';
 import Alpine from 'alpinejs';
+import contentForm from './content-form';
+import toastNotifications from './toast';
+import './image-fallback';
+Alpine.data('contentForm', contentForm);
+Alpine.data('toastNotifications', toastNotifications);
 import richEditor from './rich-editor';
 Alpine.data('richEditor', richEditor);
 import reactiveCatalog from './reactive-catalog';

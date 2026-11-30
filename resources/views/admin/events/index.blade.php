@@ -9,8 +9,9 @@
             <div class="w-full max-w-5xl mx-auto bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                 <h2 class="text-base font-extrabold text-slate-800">Tambah Event Baru</h2>
                 
-                <form action="{{ route('admin.events.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+                <form x-data="contentForm" @input="changed($event)" @change="changed($event)" @editor-dirty="dirty = true" @content-upload="uploads = Math.max(0, uploads + $event.detail)" @beforeunload.window="guardLeave($event)" @pageshow.window="submitting = false" @submit="handleSubmit($event)" action="{{ route('admin.events.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
                     @csrf
+            <p class="text-sm text-slate-600">Foto JPEG, JPG, PNG, atau WebP; maksimal 8 MB per berkas.</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Nama Event *</label>
@@ -47,13 +48,13 @@
                     </div>
 
                     <div class="space-y-1">
-                        <x-rich-editor name="description" :value="''" label="Deskripsi kegiatan" />
+                        <x-rich-editor :media="true" name="description" :value="''" label="Deskripsi kegiatan" />
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Gambar Cover (Opsional)</label>
-                            <input type="file" name="cover_image" accept="image/*" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
+                            <input type="file" name="cover_image" accept=".jpeg,.jpg,.png,.webp" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
                         </div>
 
                         <div class="space-y-1">
@@ -62,7 +63,7 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="px-6 py-2.5 bg-[#334EAC] hover:bg-[#334EAC] text-white font-bold rounded-xl text-xs transition-all">
+                    <button :disabled="submitting || uploads > 0" :aria-busy="submitting || uploads > 0" type="submit" class="px-6 py-2.5 bg-[#334EAC] hover:bg-[#334EAC] text-white font-bold rounded-xl text-xs transition-all"><svg x-cloak x-show="submitting || uploads > 0" aria-hidden="true" class="inline-block mr-2 h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
                         + Simpan Event
                     </button>
                 </form>

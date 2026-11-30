@@ -9,8 +9,9 @@
             <a href="{{ route('admin.articles') }}" class="text-xs font-bold text-slate-500 hover:text-slate-800">&larr; Batal</a>
         </div>
 
-        <form action="{{ route('admin.articles.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+        <form x-data="contentForm" @input="changed($event)" @change="changed($event)" @editor-dirty="dirty = true" @content-upload="uploads = Math.max(0, uploads + $event.detail)" @beforeunload.window="guardLeave($event)" @pageshow.window="submitting = false" @submit="handleSubmit($event)" action="{{ route('admin.articles.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
             @csrf
+            <p class="text-sm text-slate-600">Foto JPEG, JPG, PNG, atau WebP; maksimal 8 MB per berkas.</p>
 
             <div class="space-y-1">
                 <label class="text-xs font-bold text-slate-700">Judul Artikel *</label>
@@ -23,15 +24,15 @@
             </div>
 
             <div class="space-y-1">
-                <x-rich-editor name="content" :value="''" label="Isi lengkap" />
+                <x-rich-editor :media="true" name="content" :value="''" label="Isi lengkap" />
             </div>
 
             <div class="space-y-1">
                 <label class="text-xs font-bold text-slate-700">Foto Utama (Header) *</label>
-                <input type="file" name="photo_primary" required accept="image/*" class="w-full bg-slate-50 border rounded-xl p-2 text-xs">
+                <input type="file" name="photo_primary" required accept=".jpeg,.jpg,.png,.webp" class="w-full bg-slate-50 border rounded-xl p-2 text-xs">
             </div>
 
-            <button type="submit" class="w-full py-3 bg-[#334EAC] hover:bg-[#334EAC] text-white font-bold rounded-xl text-xs">
+            <button :disabled="submitting || uploads > 0" :aria-busy="submitting || uploads > 0" type="submit" class="w-full py-3 bg-[#334EAC] hover:bg-[#334EAC] text-white font-bold rounded-xl text-xs"><svg x-cloak x-show="submitting || uploads > 0" aria-hidden="true" class="inline-block mr-2 h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
                 Terbitkan Artikel Resmi &rarr;
             </button>
         </form>

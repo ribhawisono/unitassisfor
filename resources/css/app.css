@@ -104,7 +104,7 @@
 /* Local editor and public article typography share the same readable content scale. */
 .rich-editor .ql-toolbar.ql-snow { border-color: #cbd5e1; border-radius: .75rem .75rem 0 0; background: #f8fafc; }
 .rich-editor .ql-container.ql-snow { border-color: #cbd5e1; border-radius: 0 0 .75rem .75rem; font: inherit; }
-.rich-editor .ql-editor { min-height: 380px; padding: 1.25rem; font-size: 16px; line-height: 1.75; overflow-wrap: anywhere; }
+.rich-editor .ql-editor { min-height: 450px; padding: 1.25rem; font-size: 16px; line-height: 1.75; overflow-wrap: anywhere; }
 .rich-editor:focus-within .ql-container { border-color: #334EAC; }
 .rich-editor .ql-snow .ql-stroke { stroke: #334EAC; }
 .rich-editor .ql-snow .ql-fill { fill: #334EAC; }
@@ -119,3 +119,12 @@
 .rich-content blockquote { border-left: 3px solid #334EAC; padding: .5rem 1rem; background: #f8fafc; color: #475569; }
 .rich-content a { color: #334EAC; text-decoration: underline; text-underline-offset: 3px; }
 .rich-content a:focus-visible { outline: 2px solid #334EAC; outline-offset: 3px; }
+
+.rich-editor-public .ql-editor { min-height: 350px; }
+.article-figure { margin: 1.5rem 0; max-width: 100%; }
+.article-figure img { display: block; max-width: 100%; height: auto; margin-inline: auto; border-radius: .75rem; }
+.article-figure figcaption { margin-top: .5rem; color: #475569; font-size: .875rem; line-height: 1.6; text-align: center; overflow-wrap: anywhere; }
+.rich-content figcaption:empty { display: none; }
+.rich-editor figcaption { min-height: 2rem; padding: .4rem; border: 1px dashed #cbd5e1; border-radius: .5rem; cursor: text; }
+.rich-editor figcaption:empty::before { content: attr(data-placeholder); color: #64748b; pointer-events: none; }
+form button:disabled { opacity: .6; cursor: wait; }

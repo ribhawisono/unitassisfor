@@ -211,6 +211,7 @@ Route::prefix('blog')->group(function () {
 // ROUTE GROUP: PANEL ADMIN UNITAS SI (Protected Auth)
 // -------------------------------------------------------------
 Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function () {
+    Route::post('/media/upload', [\App\Http\Controllers\MediaUploadController::class, 'store'])->middleware('throttle:30,1')->name('admin.media.upload');
     Route::get('/', [AdminController::class, 'index'])->name('admin.dashboard');
     Route::get('/dashboard', [AdminController::class, 'index'])->name('admin.dashboard.analytics');
     Route::get('/settings/export', [\App\Http\Controllers\HandoverController::class, 'export'])->name('admin.settings.export');

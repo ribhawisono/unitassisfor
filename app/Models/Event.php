@@ -16,7 +16,7 @@ class Event extends Model
 
     protected $casts = ['gallery' => 'array'];
 
-    public const IMAGE_RULE = 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048';
+    public const IMAGE_RULE = 'nullable|'.\App\Support\ContentImage::RULE;
 
     public function getCoverImageAttribute(?string $path): ?string
     {
