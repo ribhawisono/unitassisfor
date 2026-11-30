@@ -16,13 +16,7 @@ class ImageOptimizer
             if (! extension_loaded('gd')) return $file;
             $size = @getimagesize($file->getPathname());
             if (! $size || ! in_array($size[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP], true)) return $file;
-            // Avoid uncatchable GD memory exhaustion from small files with enormous decoded dimensions.
-            $pixels = (float) $size[0] * $size[1];
-            $limit = ini_get('memory_limit');
-            $memoryLimit = (int) $limit;
-            $suffix = strtolower(substr($limit, -1));
-            $memoryLimit *= match ($suffix) { 'g' => 1073741824, 'm' => 1048576, 'k' => 1024, default => 1 };
-            if ($pixels > 40000000 || ($memoryLimit > 0 && memory_get_usage(true) + $pixels * 12 + 16777216 > $memoryLimit)) return $file;
+            if (! $this->hasMemoryFor($size[0], $size[1])) return $file;
             $type = $size[2];
             $decoder = match ($type) { IMAGETYPE_JPEG => 'imagecreatefromjpeg', IMAGETYPE_PNG => 'imagecreatefrompng', default => 'imagecreatefromwebp' };
             if (! function_exists($decoder)) return $file;
@@ -74,4 +68,21 @@ class ImageOptimizer
             if ($temporary && is_file($temporary)) @unlink($temporary);
         }
     }
+
+    protected function hasMemoryFor(int $width, int $height): bool
+    {
+        // GD allocates per-row pointers as well as pixels. Bound each axis, even for thin images.
+        if ($width < 1 || $height < 1 || max($width, $height) > 32768) return false;
+        $pixels = (float) $width * $height;
+        if ($pixels > 40000000) return false;
+        $limit = trim((string) ini_get('memory_limit'));
+        $bytes = (float) $limit * match (strtolower(substr($limit, -1))) {
+            'g' => 1073741824, 'm' => 1048576, 'k' => 1024, default => 1,
+        };
+        // Reserve decoder/rotation/canvas/encoder buffers; cap extra allocation even when PHP is unlimited.
+        $required = $pixels * 16 + max($width, $height) * 8 + 33554432;
+        $available = $bytes > 0 ? max(0, $bytes - memory_get_usage(true)) : INF;
+        return $required <= min($available, 268435456);
+    }
+
 }

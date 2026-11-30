@@ -191,6 +191,49 @@ class Release330Test extends TestCase
         foreach ($keep as $name) $disk->assertExists('content-media/'.$name);
     }
 
+    public function test_escaped_inline_html_references_survive_pruning_in_every_content_model(): void
+    {
+        $disk = Storage::fake('public');
+        $html = '&lt;figure&gt;&lt;img src=&quot;https://unitas.test/storage/content-media/inline%20photo.png?x=1&amp;y=2&quot;&gt;&lt;/figure&gt;';
+        $records = [
+            [Article::create(['title' => 'Inline', 'slug' => 'inline-hardening', 'author_name' => 'Admin', 'author_npm' => 'ADMIN', 'photo_primary' => 'other.png', 'content' => 'Isi']), 'content'],
+            [Event::create(['title' => 'Inline', 'slug' => 'inline-hardening', 'category' => 'Seminar', 'date' => '2026-12-01', 'date_label' => '1 Desember', 'excerpt' => 'Isi', 'description' => 'Isi']), 'description'],
+            [Information::create(['title' => 'Inline', 'category' => 'Akademik', 'excerpt' => 'Isi', 'content' => 'Isi']), 'content'],
+            [ArticleSubmission::create(['title' => 'Inline', 'author_name' => 'Mahasiswa', 'author_npm' => '202433500123', 'photo_primary' => 'other.png', 'content' => 'Isi', 'status' => 'pending']), 'content'],
+        ];
+        foreach ($records as [$record, $field]) {
+            $record->update([$field => $html]);
+            $disk->put('content-media/inline photo.png', 'photo');
+            $disk->put('content-media/orphan.png', 'orphan');
+            foreach (['inline photo.png', 'orphan.png'] as $name) touch($disk->path('content-media/'.$name), now()->subHours(48)->timestamp);
+            $this->artisan('media:prune', ['--dry-run' => true])->assertSuccessful();
+            $disk->assertExists('content-media/inline photo.png');
+            $this->artisan('media:prune')->assertSuccessful();
+            $disk->assertExists('content-media/inline photo.png');
+            $disk->assertMissing('content-media/orphan.png');
+            $record->update([$field => 'Isi']);
+        }
+    }
+
+    public function test_optimizer_rejects_extreme_dimensions_before_decoding_and_skips_gif_svg(): void
+    {
+        $optimizer = new class extends ImageOptimizer {
+            public function budget(int $width, int $height): bool { return $this->hasMemoryFor($width, $height); }
+        };
+        $this->assertFalse($optimizer->budget(1, 40000000));
+        $this->assertFalse($optimizer->budget(40000000, 1));
+        $this->assertFalse($optimizer->budget(8000, 5000));
+        $this->assertFalse($optimizer->budget(0, 100));
+        foreach ([
+            'unsupported.gif' => base64_decode('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'),
+            'unsupported.svg' => '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"/>',
+        ] as $name => $bytes) {
+            $file = UploadedFile::fake()->createWithContent($name, $bytes);
+            $this->assertSame($file, $optimizer->optimize($file));
+            $this->assertSame($bytes, file_get_contents($file->getPathname()));
+        }
+    }
+
     public function test_prune_validates_age_and_honors_configured_default(): void
     {
         $disk = Storage::fake('public');

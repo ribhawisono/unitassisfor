@@ -80,9 +80,11 @@ class PruneOrphanMedia extends Command
             return;
         }
         $this->remember($value, $references);
-        if (str_contains($value, '<')) {
+        // Legacy editors may store escaped HTML. Decode before DOM parsing so encoded spaces stay inside src.
+        foreach (array_unique([$value, html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8')]) as $html) {
+            if (! str_contains($html, '<')) continue;
             $dom = new \DOMDocument;
-            @$dom->loadHTML('<?xml encoding="UTF-8">'.$value, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING);
+            @$dom->loadHTML('<?xml encoding="UTF-8">'.$html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING);
             foreach ((new \DOMXPath($dom))->query('//@src | //@href | //@poster | //@srcset') as $attribute) {
                 $this->remember($attribute->nodeValue, $references);
                 if ($attribute->nodeName === 'srcset') {
