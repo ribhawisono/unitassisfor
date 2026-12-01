@@ -58,9 +58,13 @@ class AcademicScheduleImport
             throw ValidationException::withMessages(['json' => 'Format JSON tidak valid. Periksa tanda kutip, koma, dan kurung, lalu coba lagi.']);
         }
 
-        $groups = $document instanceof stdClass ? ($document->classes ?? null) : null;
+        $singleClass = $document instanceof stdClass
+            && ! property_exists($document, 'classes')
+            && property_exists($document, 'kelas')
+            && property_exists($document, 'jadwal');
+        $groups = $singleClass ? [$document] : ($document->classes ?? null);
         if (! is_array($groups) || $groups === []) {
-            throw ValidationException::withMessages(['json' => 'JSON harus berisi daftar classes dengan minimal satu kelas.']);
+            throw ValidationException::withMessages(['json' => 'JSON harus berisi daftar classes atau satu objek dengan kelas dan jadwal.']);
         }
 
         $rowCount = 0;
@@ -71,6 +75,64 @@ class AcademicScheduleImport
             throw ValidationException::withMessages(['json' => 'Maksimal '.self::MAX_ROWS.' entri per impor.']);
         }
 
+        return AcademicSchedules::forTerm($termId, function () use ($termId, $groups, $singleClass) {
+            if ($singleClass && ! property_exists($groups[0], 'semester')) {
+                $groups[0] = clone $groups[0];
+                $groups[0]->semester = $this->resolveSemester($termId, $groups[0]->kelas);
+            }
+
+            $report = ['saved' => 0, 'conflicts' => [], 'invalid' => []];
+            foreach ($this->validateGroups($groups) as $entry) {
+                if (isset($entry['errors'])) {
+                    $report['invalid'][] = ['label' => $entry['label'], 'reasons' => $entry['errors']];
+
+                    continue;
+                }
+
+                $semester = $entry['class']['semester'];
+                $code = $entry['class']['kelas'];
+                $class = DB::table('academic_classes')->where(['term_id' => $termId, 'semester' => $semester, 'code' => $code])->lockForUpdate()->first();
+                $conflicts = AcademicSchedules::conflicts($termId, $class->id ?? null, $entry['data']);
+                $reasons = [];
+                if ($conflicts['class']) {
+                    $reasons[] = 'Waktu bertumpang tindih dengan jadwal kelas.';
+                }
+                if ($conflicts['lecturer']) {
+                    $reasons[] = 'Dosen sudah mengajar pada waktu tersebut dalam periode yang sama.';
+                }
+                if ($reasons !== []) {
+                    $report['conflicts'][] = ['label' => $entry['label'], 'reasons' => $reasons];
+
+                    continue;
+                }
+
+                $class ??= AcademicSchedules::openClass($termId, $semester, $code);
+                AcademicSchedules::save($class->id, $entry['data'], $entry['dates']);
+                $report['saved']++;
+            }
+
+            return $report;
+        });
+    }
+
+    private function resolveSemester(int $termId, mixed $code): ?int
+    {
+        if (! is_string($code) || mb_strlen($code) > 30 || trim($code) === '') {
+            return null;
+        }
+
+        $code = trim($code);
+        $semesters = DB::table('academic_classes')->where(['term_id' => $termId, 'code' => $code])
+            ->limit(2)->lockForUpdate()->pluck('semester');
+        if ($semesters->isNotEmpty()) {
+            return $semesters->count() === 1 ? (int) $semesters->first() : null;
+        }
+
+        return preg_match('/^R(1[0-4]|[1-9])[A-Z]+$/iD', $code, $match) ? (int) $match[1] : null;
+    }
+
+    private function validateGroups(array $groups): array
+    {
         $entries = [];
         foreach ($groups as $index => $group) {
             $path = 'Kelas '.($index + 1);
@@ -109,39 +171,7 @@ class AcademicScheduleImport
             }
         }
 
-        return AcademicSchedules::forTerm($termId, function () use ($termId, $entries) {
-            $report = ['saved' => 0, 'conflicts' => [], 'invalid' => []];
-            foreach ($entries as $entry) {
-                if (isset($entry['errors'])) {
-                    $report['invalid'][] = ['label' => $entry['label'], 'reasons' => $entry['errors']];
-
-                    continue;
-                }
-
-                $semester = $entry['class']['semester'];
-                $code = $entry['class']['kelas'];
-                $class = DB::table('academic_classes')->where(['term_id' => $termId, 'semester' => $semester, 'code' => $code])->lockForUpdate()->first();
-                $conflicts = AcademicSchedules::conflicts($termId, $class->id ?? null, $entry['data']);
-                $reasons = [];
-                if ($conflicts['class']) {
-                    $reasons[] = 'Waktu bertumpang tindih dengan jadwal kelas.';
-                }
-                if ($conflicts['lecturer']) {
-                    $reasons[] = 'Dosen sudah mengajar pada waktu tersebut dalam periode yang sama.';
-                }
-                if ($reasons !== []) {
-                    $report['conflicts'][] = ['label' => $entry['label'], 'reasons' => $reasons];
-
-                    continue;
-                }
-
-                $class ??= AcademicSchedules::openClass($termId, $semester, $code);
-                AcademicSchedules::save($class->id, $entry['data'], $entry['dates']);
-                $report['saved']++;
-            }
-
-            return $report;
-        });
+        return $entries;
     }
 
     private function validateRow(mixed $row): array
@@ -150,17 +180,36 @@ class AcademicScheduleImport
             throw ValidationException::withMessages(['row' => 'Baris jadwal harus berupa objek JSON.']);
         }
 
-        $unknown = array_diff_key((array) $row, self::FIELDS);
+        $fields = (array) $row;
+        $rangeFields = array_intersect_key($fields, ['jam' => true, 'waktu' => true]);
+        $combinedStart = is_string($fields['jam_mulai'] ?? null)
+            && preg_match('/[-–—]/u', $fields['jam_mulai']);
+        if ($rangeFields !== [] || $combinedStart) {
+            if (count($rangeFields) > 1 || ($rangeFields !== [] && isset($fields['jam_mulai'])) || isset($fields['jam_selesai'])) {
+                throw ValidationException::withMessages(['jam' => 'Gunakan satu rentang jam atau isi jam mulai dan jam selesai secara terpisah.']);
+            }
+
+            $range = $rangeFields === [] ? $fields['jam_mulai'] : reset($rangeFields);
+            if (! is_string($range) || ! preg_match('/^\s*(\d{2}:\d{2})\s*[-–—]\s*(\d{2}:\d{2})\s*$/uD', $range, $match)) {
+                throw ValidationException::withMessages(['jam' => 'Rentang jam harus menggunakan format HH:MM - HH:MM.']);
+            }
+
+            $fields['jam_mulai'] = $match[1];
+            $fields['jam_selesai'] = $match[2];
+            unset($fields['jam'], $fields['waktu']);
+        }
+
+        $unknown = array_diff_key($fields, self::FIELDS);
         if ($unknown !== []) {
             throw ValidationException::withMessages(['row' => 'Kolom tidak dikenali: '.implode(', ', array_keys($unknown)).'.']);
         }
 
         $input = ['type' => 'kuliah'];
         foreach (self::FIELDS as $source => $field) {
-            if (! property_exists($row, $source)) {
+            if (! array_key_exists($source, $fields)) {
                 continue;
             }
-            $value = $row->{$source};
+            $value = $fields[$source];
             if (in_array($field, ['dates_before', 'dates_after'], true) && is_array($value)) {
                 if (count(array_filter($value, 'is_string')) !== count($value)) {
                     throw ValidationException::withMessages([$field => 'Daftar tanggal harus berisi teks dengan format YYYY-MM-DD.']);

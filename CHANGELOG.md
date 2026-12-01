@@ -7,7 +7,7 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 ## [3.5.0]
 
 - Cari kelas menurut kode dan buka ruang kerja sesuai periode dan semester. Tambah beberapa jadwal sekaligus, lalu edit atau hapus jadwal dari ruang kerja yang sama.
-- Impor JSON per periode akademik lewat teks atau berkas. Laporan menampilkan jumlah jadwal tersimpan serta alasan setiap bentrok atau entri yang tidak valid.
+- Impor JSON per periode dari teks atau berkas mendukung daftar kelas, objek kelas tunggal, dan rentang jam seperti `08:00 - 10:30`. Laporan merinci jadwal tersimpan, bentrok, dan entri tidak valid.
 - Pencarian publik dan tab Jadwal menggunakan sumber jadwal akademik yang sama.
 
 ## [3.4.0]
