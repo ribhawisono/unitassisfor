@@ -1,16 +1,23 @@
 @php
-    $template = \App\Services\AcademicScheduleImport::TEMPLATE;
+    $template = json_decode(\App\Services\AcademicScheduleImport::TEMPLATE, true, flags: JSON_THROW_ON_ERROR);
+    $sampleSemester = $parity === 'ganjil' ? 5 : 6;
+    $template['classes'][0]['semester'] = $sampleSemester;
+    $template['classes'][0]['kelas'] = 'R'.$sampleSemester.'G';
+    $template = json_encode($template, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR);
     $report = session('scheduleImportReport');
-    $importTerm = old('import_term_id', request('import_term', $terms->first()->id ?? ''));
+    $reminder = $report ? \App\Services\AcademicSchedules::sksReminder($report['missing_sks']) : null;
 @endphp
 <section aria-labelledby="schedule-import-title" class="mb-5 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
     <h2 id="schedule-import-title" class="text-lg font-black text-slate-900">Import JSON</h2>
-    <p class="mt-1 text-sm text-slate-600">Impor hingga {{ \App\Services\AcademicScheduleImport::MAX_ROWS }} jadwal ke satu periode akademik. Jadwal yang bentrok dilewati dan data yang sudah tersimpan tetap tersedia.</p>
+    <p class="mt-1 text-sm text-slate-600">Impor hingga {{ \App\Services\AcademicScheduleImport::MAX_ROWS }} jadwal ke periode aktif.</p>
 
     @if ($report !== null)
         <div role="status" class="mt-4 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
             <h3 class="font-bold text-slate-900">Laporan Impor</h3>
-            <p class="text-sm text-slate-700">{{ $report['saved'] }} jadwal tersimpan · {{ count($report['conflicts']) }} bentrok dilewati · {{ count($report['invalid']) }} entri tidak valid</p>
+            <p class="text-sm text-slate-700">{{ $report['saved'] }} jadwal disimpan · {{ $report['updated'] }} diperbarui · {{ $report['skipped'] }} dilewati · {{ count($report['invalid']) }} entri tidak valid</p>
+            @if ($reminder)
+                <p class="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{{ $reminder }}</p>
+            @endif
             @foreach (['conflicts' => 'Jadwal Bentrok', 'invalid' => 'Entri Tidak Valid'] as $group => $label)
                 @if ($report[$group] !== [])
                     <details open class="rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-800">
@@ -55,17 +62,23 @@
 
     <form method="POST" enctype="multipart/form-data" action="{{ route('admin.academic.workspace.import') }}" class="mt-4 grid gap-4">
         @csrf
-        <label class="grid max-w-md gap-1 text-sm font-semibold text-slate-700">
-            Periode Akademik
-            <select name="import_term_id" class="{{ $control }}" required>
-                <option value="">Pilih periode</option>
-                @foreach ($termLabels as $id => $label)
-                    <option value="{{ $id }}" @selected(is_scalar($importTerm) && (string) $importTerm === (string) $id)>{{ $label }}</option>
-                @endforeach
-            </select>
-            @error('import_term_id', 'import')<span class="text-xs text-red-700">{{ $message }}</span>@enderror
-            @error('term_id', 'import')<span class="text-xs text-red-700">{{ $message }}</span>@enderror
-        </label>
+        <input type="hidden" name="import_term_id" value="{{ $term->id ?? '' }}">
+        @foreach (['import_term_id', 'term_id'] as $field)
+            @error($field, 'import')<p role="alert" class="text-sm text-red-700">{{ $message }}</p>@enderror
+        @endforeach
+        <fieldset class="grid gap-2 text-sm text-slate-700">
+            <legend class="mb-2 font-bold text-slate-900">Jika jadwal sudah ada</legend>
+            <label class="flex items-center gap-2">
+                <input type="radio" name="conflict_mode" value="skip" @checked(old('conflict_mode', 'skip') !== 'overwrite')>
+                Lewati jadwal yang sudah ada
+            </label>
+            <label class="flex items-center gap-2">
+                <input type="radio" name="conflict_mode" value="overwrite" @checked(old('conflict_mode') === 'overwrite')>
+                Timpa / perbarui jadwal yang sudah ada
+            </label>
+            <p class="text-xs text-slate-600">Mode timpa mencari kode atau nama mata kuliah pada kelas dan hari yang sama, lalu mencari jadwal yang waktunya bertumpang tindih jika mata kuliah belum ditemukan. Baris dengan lebih dari satu kecocokan atau bentrok lain dilewati.</p>
+            @error('conflict_mode', 'import')<p role="alert" class="text-xs text-red-700">{{ $message }}</p>@enderror
+        </fieldset>
         <label class="grid gap-1 text-sm font-semibold text-slate-700">
             Tempel JSON
             <textarea name="json" rows="10" spellcheck="false" class="{{ $control }} font-mono" maxlength="262144">{{ is_string(old('json')) ? old('json') : '' }}</textarea>
@@ -76,6 +89,6 @@
             <input type="file" name="json_file" accept=".json,application/json" class="{{ $control }}">
             @error('json_file', 'import')<span class="text-xs text-red-700">{{ $message }}</span>@enderror
         </label>
-        <div><button class="{{ $button }}" @disabled($terms->isEmpty())>Impor Jadwal</button></div>
+        <div><button class="{{ $button }}">Impor Jadwal</button></div>
     </form>
 </section>

@@ -17,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 \Illuminate\Http\Request::HEADER_X_FORWARDED_FOR |
                 \Illuminate\Http\Request::HEADER_X_FORWARDED_PROTO);
         }
+        $middleware->trimStrings(except: ['rollover_confirmation_phrase']);
         $middleware->web(append: [\App\Http\Middleware\TrackPublicPageView::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -22,7 +22,7 @@ class AcademicSchedules
             ['name' => 'course_code', 'label' => 'Kode Mata Kuliah', 'type' => 'text'],
             ['name' => 'lecturer', 'label' => 'Dosen', 'type' => 'text'],
             ['name' => 'room', 'label' => 'Ruang', 'type' => 'text'],
-            ['name' => 'sks', 'label' => 'SKS', 'type' => 'number', 'required' => true],
+            ['name' => 'sks', 'label' => 'SKS', 'type' => 'number'],
             ['name' => 'weekday', 'label' => 'Hari', 'type' => 'select', 'options' => array_combine(self::DAYS, self::DAYS), 'required' => true],
             ['name' => 'starts_at', 'label' => 'Jam Mulai', 'type' => 'time', 'required' => true],
             ['name' => 'ends_at', 'label' => 'Jam Selesai', 'type' => 'time', 'required' => true],
@@ -42,7 +42,7 @@ class AcademicSchedules
             'course_code' => 'nullable|string|max:40',
             'lecturer' => 'nullable|string|max:255',
             'room' => 'nullable|string|max:100',
-            'sks' => 'required|integer|between:0,20',
+            'sks' => 'nullable|integer|between:0,20',
             'weekday' => 'required|in:'.implode(',', self::DAYS),
             'starts_at' => 'bail|required|date_format:H:i',
             'ends_at' => 'bail|required|date_format:H:i',
@@ -72,11 +72,17 @@ class AcademicSchedules
 
         $data = $validator->validate();
         unset($data['dates_before'], $data['dates_after']);
+        $data['sks'] = filled($data['sks'] ?? null) ? $data['sks'] : null;
         $data['lecturer'] ??= '';
         $data['room'] ??= '';
         $data['sort_order'] ??= 0;
 
         return [$data, $dates];
+    }
+
+    public static function sksReminder(int $missing): ?string
+    {
+        return $missing > 0 ? "Jadwal tersimpan. Pengingat: {$missing} mata kuliah belum memiliki jumlah SKS." : null;
     }
 
     public static function messages(): array
@@ -103,6 +109,10 @@ class AcademicSchedules
             $term = DB::table('academic_terms')->lockForUpdate()->find($termId);
             if (! $term) {
                 throw ValidationException::withMessages(['term_id' => 'Periode akademik tidak ditemukan.']);
+            }
+
+            if ($term->schedule_archived_at !== null) {
+                throw ValidationException::withMessages(['term_id' => 'Jadwal pada periode arsip hanya dapat dilihat.']);
             }
 
             return $operation();
@@ -141,7 +151,7 @@ class AcademicSchedules
         ];
     }
 
-    public static function save(int $classId, array $data, array $dates, ?int $id = null): void
+    public static function save(int $classId, array $data, array $dates, ?int $id = null): int
     {
         $data['class_id'] = $classId;
         $data['updated_at'] = now();
@@ -150,7 +160,7 @@ class AcademicSchedules
             $id = DB::table('academic_schedules')->insertGetId($data + ['created_at' => now()]);
         } else {
             DB::table('academic_schedules')->where('id', $id)->update($data);
-            DB::table('academic_schedule_dates')->where('schedule_id', $id)->delete();
+            DB::table('academic_schedule_dates')->where('schedule_id', $id)->whereIn('phase', array_keys($dates))->delete();
         }
 
         foreach ($dates as $phase => $meetingDates) {
@@ -162,6 +172,8 @@ class AcademicSchedules
                 ]);
             }
         }
+
+        return $id;
     }
 
     public static function editValues(object $schedule): object

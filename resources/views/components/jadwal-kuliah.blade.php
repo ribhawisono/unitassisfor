@@ -1,7 +1,7 @@
-@props(['jadwalData'])
+@props(['jadwalData', 'scheduleClasses'])
 
 <section x-show="search === '' && activeTab === 'jadwal'" x-transition x-cloak id="jadwal" role="tabpanel" aria-labelledby="tab-jadwal" class="space-y-6"
-         x-data="jadwalKuliah(@js($jadwalData))"
+         x-data="jadwalKuliah(@js($jadwalData), @js($scheduleClasses))"
          @jadwal-cari.window="terima($event.detail)"
          @tab-berubah.window="tabBerubah($event.detail)">
 
@@ -32,9 +32,9 @@
             <span class="text-xs font-bold text-slate-600">Semester</span>
             <select x-model="semester" @change="normalize(); simpan()"
                     class="w-full bg-white border border-slate-200 rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#334EAC]">
-                <template x-for="s in semesterOptions" :key="s">
-                    <option :value="s" x-text="'Semester ' + s"></option>
-                </template>
+                @foreach (array_keys($scheduleClasses) as $semester)
+                    <option value="{{ $semester }}">Semester {{ $semester }}</option>
+                @endforeach
             </select>
         </label>
 
@@ -43,7 +43,7 @@
             <select x-model="kelas" @change="simpan()"
                     class="w-full bg-white border border-slate-200 rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#334EAC]">
                 <template x-for="k in kelasOptions" :key="k">
-                    <option :value="k" x-text="'Kelas ' + k"></option>
+                    <option :value="k" x-text="k"></option>
                 </template>
             </select>
         </label>
@@ -156,7 +156,7 @@
                         </div>
 
                         <div class="relative z-10 flex items-center gap-3 sm:flex-col sm:items-end">
-                            <span x-show="item.sks"
+                            <span x-show="item.sks != null"
                                   class="text-xs font-bold px-2.5 py-1 rounded-md border border-slate-300 text-slate-700"
                                   x-text="item.sks + ' SKS'"></span>
                             <span x-show="statusOf(item)"
@@ -213,7 +213,7 @@
                                 <p class="text-sm text-slate-600 mt-1" x-show="item.dosen" x-text="item.dosen"></p>
                             </div>
 
-                            <span x-show="item.sks"
+                            <span x-show="item.sks != null"
                                   class="self-start text-xs font-bold px-2.5 py-1 rounded-md border border-slate-300 text-slate-700"
                                   x-text="item.sks + ' SKS'"></span>
                         </div>
@@ -240,7 +240,7 @@
 @once
 <script>
     document.addEventListener('alpine:init', () => {
-        Alpine.data('jadwalKuliah', (data) => ({
+        Alpine.data('jadwalKuliah', (data, classes) => ({
             kelasList: data.kelas || [],
             hariList: ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'],
             kontakWa: 'https://wa.me/6289638943275',
@@ -270,14 +270,11 @@
             },
 
             get semesterOptions() {
-                return [...new Set(this.kelasList.map(k => String(k.semester)))].sort((a, b) => a - b);
+                return Object.keys(classes);
             },
 
             get kelasOptions() {
-                return this.kelasList
-                    .filter(k => String(k.semester) === this.semester)
-                    .map(k => k.kelas)
-                    .sort((a, b) => a.localeCompare(b, 'id'));
+                return classes[this.semester] || [];
             },
 
             get aktif() {
@@ -353,7 +350,7 @@
                     this.semester = this.semesterOptions[0] || '';
                 }
                 if (!this.kelasOptions.includes(this.kelas)) {
-                    this.kelas = this.kelasOptions.includes('RG') ? 'RG' : (this.kelasOptions[0] || '');
+                    this.kelas = this.kelasOptions[0] || '';
                 }
             },
 

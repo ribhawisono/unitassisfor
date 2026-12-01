@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\AcademicPeriods;
 use App\Services\AcademicSchedules;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
@@ -24,64 +25,25 @@ class AcademicAdminController extends Controller
     {
         abort_unless(isset($this->tables[$kind]), 404);
 
+        if ($kind === 'schedules') {
+            $term = AcademicPeriods::current();
+            $parity = $term->term ?? 'ganjil';
+            $classMap = AcademicPeriods::classMap($parity, $term->cohort_classes ?? null);
+
+            $nextYear = $parity === 'genap' ? AcademicPeriods::nextAcademicYear($term->academic_year) : null;
+            $archive = $request->query('panel') === 'archive' ? $this->scheduleArchive($request) : [];
+
+            return view('admin.academic.schedule-tools', compact('term', 'parity', 'classMap', 'nextYear') + $archive);
+        }
+
         [$table, $title] = $this->tables[$kind];
         $fields = $this->fieldsFor($kind);
-        $query = DB::table($table);
-
-        if ($kind === 'schedules') {
-            if ($request->integer('term') > 0) {
-                $classIds = DB::table('academic_classes')
-                    ->where('term_id', $request->integer('term'))
-                    ->select('id');
-                $query->whereIn('class_id', $classIds);
-            }
-
-            if ($request->integer('class') > 0) {
-                $query->where('class_id', $request->integer('class'));
-            }
-
-            if (in_array($request->query('type'), ['kuliah', 'praktikum'], true)) {
-                $query->where('type', $request->query('type'));
-            }
-
-            $query->leftJoin('academic_classes as classes', 'classes.id', '=', 'academic_schedules.class_id')
-                ->leftJoin('academic_terms as terms', 'terms.id', '=', 'classes.term_id')
-                ->select([
-                    'academic_schedules.*',
-                    'classes.code as class_code',
-                    'classes.semester as class_semester',
-                    'terms.academic_year',
-                    'terms.term as academic_term',
-                ]);
-        }
-
-        $rows = $query->orderByDesc($table.'.id')->paginate(20)->withQueryString();
-
-        if ($kind === 'schedules') {
-            $dates = DB::table('academic_schedule_dates')
-                ->whereIn('schedule_id', $rows->getCollection()->pluck('id'))
-                ->orderBy('meeting_date')
-                ->get()
-                ->groupBy(['schedule_id', 'phase']);
-
-            $rows->getCollection()->transform(function ($row) use ($dates) {
-                $row->dates_before = $dates->get($row->id, collect())->get('sebelum_uts', collect())->pluck('meeting_date')->implode("\n");
-                $row->dates_after = $dates->get($row->id, collect())->get('sesudah_uts', collect())->pluck('meeting_date')->implode("\n");
-                $row->starts_at = substr((string) $row->starts_at, 0, 5);
-                $row->ends_at = substr((string) $row->ends_at, 0, 5);
-
-                return $row;
-            });
-        }
+        $rows = DB::table($table)->orderByDesc('id')->paginate(20)->withQueryString();
 
         $edit = null;
         if ($request->integer('edit') > 0) {
             $edit = DB::table($table)->find($request->integer('edit'));
             abort_if($edit === null, 404);
-
-            if ($kind === 'schedules') {
-                AcademicSchedules::editValues($edit);
-            }
 
             if ($kind === 'terms' && $edit->published_at) {
                 $edit->published_at = str_replace(' ', 'T', substr($edit->published_at, 0, 16));
@@ -116,6 +78,39 @@ class AcademicAdminController extends Controller
         ));
     }
 
+    private function scheduleArchive(Request $request): array
+    {
+        $periods = DB::table('academic_terms')->whereNotNull('schedule_archived_at')
+            ->orderByDesc('schedule_archived_at')->orderByDesc('id')->get();
+        $periodId = $request->integer('period');
+        $archivedPeriod = $periodId ? $periods->firstWhere('id', $periodId) : $periods->first();
+        abort_if($periodId && ! $archivedPeriod, 404);
+        if (! $archivedPeriod) {
+            return compact('periods', 'archivedPeriod');
+        }
+
+        $classes = DB::table('academic_classes')->where('term_id', $archivedPeriod->id)
+            ->orderBy('semester')->orderBy('code')->get(['id', 'semester', 'code']);
+        $semesters = $classes->pluck('semester')->unique();
+        $semester = $request->integer('archive_semester');
+        $classId = $request->integer('archive_class');
+        $archivedRows = DB::table('academic_schedules')
+            ->join('academic_classes as classes', 'classes.id', '=', 'academic_schedules.class_id')
+            ->where('classes.term_id', $archivedPeriod->id)
+            ->when($semester, fn ($query) => $query->where('classes.semester', $semester))
+            ->when($classId, fn ($query) => $query->where('classes.id', $classId))
+            ->orderBy('classes.semester')->orderBy('classes.code')
+            ->orderByRaw('case academic_schedules.weekday '
+                .implode(' ', array_map(fn ($day) => 'when ? then '.$day, array_keys(AcademicSchedules::DAYS)))
+                .' else 7 end', AcademicSchedules::DAYS)
+            ->orderBy('academic_schedules.starts_at')->orderBy('academic_schedules.id')
+            ->paginate(25, ['academic_schedules.*', 'classes.semester', 'classes.code as class_code'])
+            ->withQueryString()
+            ->appends('period', $archivedPeriod->id);
+
+        return compact('periods', 'archivedPeriod', 'semesters', 'semester', 'classes', 'classId', 'archivedRows');
+    }
+
     private function fieldsFor(string $kind): array
     {
         return match ($kind) {
@@ -129,10 +124,6 @@ class AcademicAdminController extends Controller
                 ['name' => 'semester', 'label' => 'Semester', 'type' => 'number', 'required' => true],
                 ['name' => 'code', 'label' => 'Kode Kelas', 'type' => 'text', 'required' => true],
                 ['name' => 'cohort_year', 'label' => 'Angkatan', 'type' => 'number'],
-            ],
-            'schedules' => [
-                ['name' => 'class_id', 'label' => 'Kelas', 'type' => 'classes', 'required' => true],
-                ...AcademicSchedules::fields(),
             ],
             'timelines' => [
                 ['name' => 'term_id', 'label' => 'Periode Akademik', 'type' => 'terms', 'required' => true],

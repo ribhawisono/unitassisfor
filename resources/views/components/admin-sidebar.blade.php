@@ -2,11 +2,8 @@
     $links = [
         ['admin.dashboard', 'admin.dashboard*', 'Dashboard'],
         ['admin.settings', 'admin.settings*', 'Pengaturan Website'],
-        ['admin.academic.index', 'admin.academic.*', 'Periode Akademik', 'terms'],
-        ['admin.academic.index', 'admin.academic.*', 'Kelas', 'classes'],
         ['admin.academic.index', 'admin.academic.*', 'Jadwal Akademik', 'schedules'],
         ['admin.academic.index', 'admin.academic.*', 'Kalender Akademik', 'timelines'],
-        ['admin.academic.index', 'admin.academic.*', 'Grup Mahasiswa', 'groups'],
         ['admin.academic.index', 'admin.academic.*', 'FAQ Akademik', 'faqs'],
         ['admin.submissions', 'admin.submissions*', 'Kurasi Artikel'],
         ['admin.aspirasi', 'admin.aspirasi*', 'Aspirasi Mahasiswa'],
@@ -22,16 +19,17 @@
         ['admin.panduan', 'admin.panduan', 'Panduan Admin'],
     ];
     $groups = [
-        'Utama' => [0,1,19],
-        'Akademik & Perkuliahan' => [2,3,4,5,13,16,6,7],
-        'Publikasi & Kampus' => [10,8,11,12,14,15,9],
-        'Organisasi' => [17,18],
+        'Utama' => [0,1,16],
+        'Akademik & Perkuliahan' => [2,10,13,3,4],
+        'Publikasi & Kampus' => [7,5,8,9,11,12,6],
+        'Organisasi' => [14,15],
     ];
     $isActive = function ($link) {
         if (!request()->routeIs($link[1])) return false;
         if (!isset($link[3])) return true;
         $kind = request()->route('kind');
         return $kind === $link[3]
+            || ($link[3] === 'schedules' && request()->routeIs('admin.academic.workspace.*'))
             || ($link[3] === 'campuses' && $kind === 'facilities')
             || ($link[3] === 'attributes' && in_array($kind, ['steps', 'attribute-faqs']));
     };

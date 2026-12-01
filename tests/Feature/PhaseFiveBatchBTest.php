@@ -58,9 +58,9 @@ class PhaseFiveBatchBTest extends TestCase
         $schedule['course_name'] = 'Bentrok Kedua';
         $schedule['starts_at'] = '09:00';
         $this->post('/admin/academic/schedules', $schedule)->assertSessionHas('warning');
-        $this->get('/admin/academic/schedules')->assertOk()
+        $this->get('/admin/academic/schedules/workspace/'.$class->id)->assertOk()
             ->assertSee('overflow-x-auto', false)
-            ->assertSee('min-w-[760px]', false);
+            ->assertSee('Mata Kuliah');
 
         $schedule['ends_at'] = '07:00';
         $this->post('/admin/academic/schedules', $schedule)->assertSessionHasErrors('ends_at');
@@ -95,26 +95,23 @@ class PhaseFiveBatchBTest extends TestCase
             ->assertDontSee('Grup Mahasiswa', false);
     }
 
-    public function test_academic_admin_uses_sidebar_navigation_and_table_first_modal_layout(): void
+    public function test_academic_admin_only_shows_active_period_and_workspace_tabs(): void
     {
         $this->artisan('academic:import-legacy');
         $this->actingAs($this->admin());
 
-        $response = $this->get('/admin/academic/schedules')->assertOk();
-        $response->assertDontSee('aria-label="Kelola data akademik"', false)
-            ->assertSee('Periode Akademik', false)
-            ->assertSee('Kelas', false)
-            ->assertSee('<select name="term"', false)
-            ->assertSee('<select name="class"', false)
-            ->assertSee('<select name="type"', false)
-            ->assertSee('overflow-x-auto', false);
-
-        $markup = $response->getContent();
-        $this->assertLessThan(
-            strpos($markup, ':action="formAction"'),
-            strpos($markup, 'aria-label="Tabel Jadwal Akademik"'),
-            'The data table should appear before the create/edit modal form.'
-        );
+        $this->get('/admin/academic/schedules')->assertOk()
+            ->assertSee('Jadwal Akademik')
+            ->assertSee('Kurikulum / Mata Kuliah')
+            ->assertSee('Semester Aktif · Ganjil')
+            ->assertSee('Ruang Kerja Kelas')
+            ->assertSee('Import JSON')
+            ->assertDontSee('/admin/academic/terms', false)
+            ->assertDontSee('/admin/academic/classes', false)
+            ->assertDontSee('/admin/academic/groups', false)
+            ->assertDontSee('Tambah')
+            ->assertDontSee('Tabel Jadwal Akademik')
+            ->assertDontSee('name="type"', false);
     }
 
     public function test_admin_edit_button_and_edit_query_open_a_populated_modal(): void
