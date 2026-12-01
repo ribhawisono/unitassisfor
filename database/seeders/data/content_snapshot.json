@@ -1,19 +1,19 @@
 {
     "meta": {
         "version": "3.7.0",
-        "exported_at": "2026-12-01T17:58:18+07:00",
+        "exported_at": "2026-12-01T18:06:47+07:00",
         "counts": {
             "articles": 6,
             "events": 9,
             "information": 0,
             "academic_terms": 1,
             "academic_classes": 36,
-            "academic_schedules": 53,
-            "academic_schedule_dates": 180,
+            "academic_schedules": 94,
+            "academic_schedule_dates": 160,
             "academic_timelines": 0,
             "academic_courses": 58,
             "faqs": 4,
-            "site_settings": 0,
+            "site_settings": 2,
             "periods": 3,
             "divisions": 8,
             "division_period": 12,
@@ -24,10 +24,23 @@
             "attribute_steps": 4,
             "attribute_faqs": 3
         },
-        "media": [],
+        "media": [
+            "articles/MQl35wogvlNjFFXTIPZlaGfFNLBgKIdqiWJTLj4U.jpg",
+            "articles/blsAC7siN6YUqGEpNIj8r1uB64YecXwpH03yOSI7.jpg",
+            "events/GT90WZGeaFSGnWzAxK5vcRSQIJGQ4J2MhA2L8E3t.heic",
+            "events/QbbQAKgRun2titIhNZXJY4CWzmuWpb8ShHtUFhg2.jpg",
+            "events/SfCXf6FHPzw8UjI6LpDk46jlX5QwSkJXENQanrHi.jpg",
+            "events/ausMmZa6usY3HZO35Q267ZRP8nhZctuhjTgpMlq7.jpg",
+            "events/evzsqWFQu59FuXkbkAaLhOVY7mgkpTEj7HvhRJX5.jpg",
+            "events/j64Y0CT7dMS9VlCtZGnmsrpxquHyicx7PenHpC6e.jpg",
+            "events/k8TX6qU3jDLkki8GZhaaplyPBqafvuYAjzReG0uf.jpg",
+            "events/uZ4QQ28Oyqfed4v3CfT8s0xBJvTkqZHepQv7hDkQ.jpg"
+        ],
         "import_scopes": {
             "content_imports": [
+                "blog",
                 "campus",
+                "events",
                 "kurikulum"
             ],
             "academic_import_scopes": [
@@ -41,53 +54,17 @@
             "title": "Panduan Lengkap Belajar Laravel untuk Mahasiswa SI",
             "slug": "belajar-laravel",
             "excerpt": "Laravel adalah framework PHP terpopuler saat ini. Artikel ini membahas langkah-langkah awal membangun aplikasi web menggunakan Laravel dari instalasi hingga deployment.",
-            "content": "<p>Laravel adalah salah satu framework PHP yang paling banyak digunakan di dunia pengembangan web modern. Dengan arsitektur MVC (Model-View-Controller) yang rapi, Laravel memudahkan pengembang untuk membangun aplikasi web yang terstruktur dan scalable.</p><h3>Mengapa Mahasiswa Sistem Informasi Harus Belajar Laravel?</h3><p>Di dunia industri dan perkuliahan, Laravel sering menjadi standar untuk pembuatan tugas akhir, portofolio, hingga sistem informasi skala perusahaan. Ekosistemnya yang luas seperti Blade Templating, Eloquent ORM, dan Artisan CLI membuat proses development menjadi jauh lebih cepat.</p><h3>Langkah Awal Memulai</h3><ol><li><strong>Instalasi Composer &amp; PHP:</strong> Pastikan sistem lu sudah terinstall Composer dan PHP versi terbaru.</li><li><strong>Membuat Proyek Baru:</strong> Jalankan perintah composer create-project laravel/laravel nama-proyek.</li><li><strong>Memahami Structure Folder:</strong> Pelajari peran folder routes/web.php, app/Models, dan resources/views.</li></ol>",
+            "content": "<p>Laravel adalah salah satu framework PHP yang paling banyak digunakan di dunia pengembangan web modern. Dengan arsitektur MVC (Model-View-Controller) yang rapi, Laravel memudahkan pengembang untuk membangun aplikasi web yang terstruktur dan scalable.</p><h3>Mengapa Mahasiswa Sistem Informasi Harus Belajar Laravel?</h3><p>Di dunia industri dan perkuliahan, Laravel sering menjadi standar untuk pembuatan tugas akhir, portofolio, hingga sistem informasi skala perusahaan. Ekosistemnya yang luas seperti Blade Templating, Eloquent ORM, dan Artisan CLI membuat proses development menjadi jauh lebih cepat.</p><h3>Langkah Awal Memulai</h3><ol><li><strong>Instalasi Composer & PHP:</strong> Pastikan sistem lu sudah terinstall Composer dan PHP versi terbaru.</li><li><strong>Membuat Proyek Baru:</strong> Jalankan perintah <code>composer create-project laravel/laravel nama-proyek</code>.</li><li><strong>Memahami Structure Folder:</strong> Pelajari peran folder <code>routes/web.php</code>, <code>app/Models</code>, dan <code>resources/views</code>.</li></ol>",
             "author_name": "Lorenzo Calvin",
             "photo_primary": "images/IMG_5225.JPG",
             "photo_secondary": null,
             "photo_extra": null,
-            "created_at": "2026-12-01 17:57:45",
-            "updated_at": "2026-12-01 17:57:45",
+            "created_at": "2026-07-28 00:00:00",
+            "updated_at": "2026-11-27 01:07:01",
             "category": "Tutorial",
             "published_on": "2026-07-28",
             "date_label": "28 Juli 2026",
             "read_time": "5 min read",
-            "status": "published",
-            "published_at": null
-        },
-        {
-            "title": "Dari Tugas Kuliah ke Portofolio Nyata: Strategi Mahasiswa Sistem Informasi Siap Kerja Praktek",
-            "slug": "dari-tugas-kuliah-ke-portofolio-nyata-strategi-mahasiswa-sistem-informasi-siap-kerja-praktek",
-            "excerpt": "Banyak mahasiswa Sistem Informasi menganggap persiapan karier baru dimulai saat memasuki Semester 7 menjelang Kerja Prak...",
-            "content": "<p>Banyak mahasiswa Sistem Informasi menganggap persiapan karier baru dimulai saat memasuki <strong>Semester 7</strong> menjelang <em>Kerja Praktek (KP)</em>. Padahal, hampir setiap mata kuliah praktikum—mulai dari Rekayasa Perangkat Lunak, Pemrograman Web, hingga Sistem Informasi Geografis—sudah menghasilkan studi kasus nyata yang bisa diolah menjadi portofolio.</p><p></p><h2><strong>Mengapa Proyek Kampus Sering Gagal Menjadi Portofolio?</strong></h2><p></p><p>Masalah utamanya bukan pada kurangnya kemampuan teknis, melainkan cara dokumentasi yang berhenti sebatas laporan PDF. Kebanyakan proyek hanya berjalan di localhost tanpa riwayat kode yang rapi, <s>sekadar menggugurkan kewajiban absensi</s>, dan langsung dilupakan setelah nilai keluar.</p><p></p><blockquote>Rekruter dan pembimbing lapangan tidak hanya melihat seberapa rumit kode yang ditulis, tetapi bagaimana kamu merancang alur bisnis, merapikan struktur database, dan menyelesaikan masalah pengguna nyata.</blockquote><p></p><h2><strong>Tiga Langkah Mengemas Proyek Kuliah Jadi Nilai Jual</strong></h2><h3></h3><h3>1.Rapikan Repositori dan Dokumentasi Sistem</h3><p>Pastikan setiap proyek memiliki struktur yang mudah dipahami orang lain sebelum dipamerkan:</p><ul><li>Simpan kode sumber di <strong>GitHub</strong> dengan pesan <em>commit</em> yang jelas dan terstruktur.</li><li>Sertakan file README.md berisi arsitektur sistem, <em>tech stack</em> yang dipakai (misalnya Laravel, MySQL, atau Leaflet.js), serta tangkapan layar antarmuka.</li><li>Gunakan data simulasi yang realistis, bukan sekadar teks acak seperti <em>testing 123</em>.</li></ul><p></p><h3>2. Fokus pada Alur Bisnis dan Validasi Data</h3><p>Sebagai mahasiswa Sistem Informasi, keunggulan utama kamu terletak pada jembatan antara <u>kebutuhan operasional dan solusi teknologi</u>. Terapkan urutan kerja berikut saat membangun sistem:</p><ol><li>Petakan proses bisnis yang berjalan dan identifikasi titik lambatnya.</li><li>Rancang relasi tabel database yang bersih agar tidak terjadi duplikasi data.</li><li>Uji coba aplikasi di layar desktop maupun <em>smartphone</em> sebelum dipresentasikan.</li></ol><h3></h3><h3>3. Publikasikan dan Bagikan Studi Kasus</h3><p>Jangan ragu memublikasikan hasil riset atau pengembangan sistem melalui kanal resmi kampus maupun repositori terbuka. Mahasiswa SI Unindra bisa mengecek panduan kurikulum dan jadwal praktikum terbaru langsung melalui halaman <a href=\"/informasi/akademis\" target=\"_blank\" rel=\"noopener noreferrer\">Pusat Informasi Akademis</a> untuk menyelaraskan target proyek tiap semester.</p>",
-            "author_name": "Admin Unitas SI",
-            "photo_primary": "articles/MQl35wogvlNjFFXTIPZlaGfFNLBgKIdqiWJTLj4U.jpg",
-            "photo_secondary": null,
-            "photo_extra": null,
-            "created_at": "2026-12-01 17:57:45",
-            "updated_at": "2026-12-01 17:57:45",
-            "category": "Mahasiswa",
-            "published_on": null,
-            "date_label": null,
-            "read_time": null,
-            "status": "published",
-            "published_at": null
-        },
-        {
-            "title": "Mematahkan Mitos \"Aktif Organisasi Bikin IPK Anjlok\": Strategi Manajemen Waktu Mahasiswa Sistem Informasi",
-            "slug": "mematahkan-mitos-aktif-organisasi-bikin-ipk-anjlok-strategi-manajemen-waktu-mahasiswa-sistem-informasi",
-            "excerpt": "Kekhawatiran bahwa bergabung dengan organisasi kemahasiswaan akan mengorbankan Indeks Prestasi Kumulatif (IPK) masih ser...",
-            "content": "Kekhawatiran bahwa bergabung dengan organisasi kemahasiswaan akan mengorbankan Indeks Prestasi Kumulatif (IPK) masih sering menghantui mahasiswa baru. Anggapan ini muncul dari pola pikir bahwa waktu kuliah dan kegiatan organisasi adalah dua kutub yang saling memakan porsi satu sama lain. Faktanya, penurunan nilai akademik jarang disebabkan oleh padatnya agenda organisasi, melainkan oleh buruknya manajemen prioritas dan kebiasaan menunda pekerjaan.<br><br>Bagi mahasiswa Program Studi Sistem Informasi, perkuliahan tidak hanya menuntut penguasaan teori di kelas, tetapi juga kemampuan analisis, koordinasi tim, dan penyelesaian masalah nyata. Keterampilan tersebut justru terasah secara langsung melalui dinamika berorganisasi—mulai dari menyusun proposal kegiatan, mengelola alur komunikasi lintas divisi, hingga mengeksekusi program kerja di bawah tenggat waktu yang ketat.<br><br>Agar performa akademik dan kontribusi organisasi berjalan beriringan tanpa mengorbankan kesehatan maupun nilai mata kuliah, ada beberapa prinsip manajemen waktu yang bisa diterapkan secara disiplin:<br><br>1. Gunakan Matriks Prioritas Berbasis Tenggat Waktu<br>Kesalahan paling umum aktivis kampus adalah memperlakukan semua agenda dengan tingkat urgensi yang sama. Pisahkan tugas ke dalam empat kuadran sederhana: kerjakan segera tugas kuliah atau administrasi proker yang tenggat waktunya di bawah 48 jam, jadwalkan waktu khusus untuk tugas mingguan, delegasikan pekerjaan teknis kepanitiaan yang bukan menjadi tanggung jawab utama, dan pangkas aktivitas non-produktif seperti scrolling media sosial tanpa tujuan di sela jam kosong kuliah.<br><br>2. Terapkan Sistem Time-Blocking Mingguan<br>Mengandalkan ingatan untuk mengingat jadwal kuis, rapat pleno, dan tenggat pengumpulan tugas kelompok adalah resep menuju kekacauan. Manfaatkan kalender digital (seperti Google Calendar atau iCalendar) untuk memblokir jadwal tetap perkuliahan terlebih dahulu. Setelah itu, isi slot waktu kosong di luar jam kuliah dengan jadwal rapat organisasi dan alokasi minimal 1–2 jam setiap hari khusus untuk mengulang materi kuliah atau mengerjakan tugas mandiri.<br><br>3. Maksimalkan Efisiensi di Waktu Jeda (Dead Time)<br>Mahasiswa sering kehilangan 2 hingga 3 jam setiap hari hanya karena menunggu pergantian jam mata kuliah atau terjebak kemacetan perjalanan pulang. Gunakan waktu jeda di kampus untuk langsung mencicil draf laporan, merapikan notulensi rapat, atau menyelesaikan tugas-tugas ringan. Semakin banyak pekerjaan selesai sebelum sampai di rumah, semakin utuh waktu istirahat di malam hari.<br><br>4. Komunikasikan Batasan Sejak Awal<br>Organisasi yang sehat dibangun di atas sistem kerja tim, bukan kerja satu orang. Saat memasuki pekan Ujian Tengah Semester (UTS) atau Ujian Akhir Semester (UAS), komunikasikan pembagian beban kerja secara transparan di internal divisi. Delegasi tugas yang jelas memastikan roda organisasi tetap berputar sementara setiap pengurus tetap memiliki ruang fokus untuk menghadapi ujian akademik.<br><br>Pada akhirnya, dunia industri dan korporat tidak hanya melihat deretan angka di transkrip nilai, tetapi juga rekam jejak kepemimpinan, ketahanan mental, serta kemampuan bekerja dalam tim. IPK yang tinggi dan pengalaman organisasi yang matang bukanlah dua pilihan yang harus dipertentangkan, melainkan dua aset utama yang saling melengkapi kesiapan karier mahasiswa Sistem Informasi.",
-            "author_name": "Admin Unitas SI",
-            "photo_primary": "articles/blsAC7siN6YUqGEpNIj8r1uB64YecXwpH03yOSI7.jpg",
-            "photo_secondary": null,
-            "photo_extra": null,
-            "created_at": "2026-12-01 17:57:45",
-            "updated_at": "2026-12-01 17:57:45",
-            "category": "Mahasiswa",
-            "published_on": null,
-            "date_label": null,
-            "read_time": null,
             "status": "published",
             "published_at": null
         },
@@ -100,30 +77,12 @@
             "photo_primary": "images/IMG_5225.JPG",
             "photo_secondary": null,
             "photo_extra": null,
-            "created_at": "2026-12-01 17:57:45",
-            "updated_at": "2026-12-01 17:57:45",
+            "created_at": "2026-08-20 00:00:00",
+            "updated_at": "2026-11-27 01:07:01",
             "category": "Kegiatan",
             "published_on": "2026-08-20",
             "date_label": "20 Agustus 2026",
             "read_time": "3 min read",
-            "status": "published",
-            "published_at": null
-        },
-        {
-            "title": "Tips Lolos Seleksi Magang di Perusahaan Teknologi",
-            "slug": "tips-lolos-magang",
-            "excerpt": "Musim magang tiba! Berikut adalah tips dan strategi yang telah terbukti membantu mahasiswa Sistem Informasi berhasil lolos seleksi di perusahaan teknologi impian.",
-            "content": "<p>Menghadapi persaingan dunia kerja dan magang membutuhkan persiapan matang, mulai dari portofolio hingga kemampuan wawancara teknis.</p><h3>3 Poin Penting Sebelum Melamar</h3><ul><li><strong>Portofolio Nyata:</strong> Tampilkan proyek nyata yang pernah dibuat di GitHub/Figma, bukan sekadar tugas kuliah.</li><li><strong>CV ATS-Friendly:</strong> Gunakan format ringkas dan to the point.</li><li><strong>Pemahaman Fundamental:</strong> Kuasai konsep logika, basis data, dan struktur data secara mendasar.</li></ul>",
-            "author_name": "Divisi PSDM",
-            "photo_primary": "images/IMG_5225.JPG",
-            "photo_secondary": null,
-            "photo_extra": null,
-            "created_at": "2026-12-01 17:57:45",
-            "updated_at": "2026-12-01 17:57:45",
-            "category": "Karir",
-            "published_on": "2026-08-01",
-            "date_label": "1 Agustus 2026",
-            "read_time": "6 min read",
             "status": "published",
             "published_at": null
         },
@@ -136,12 +95,66 @@
             "photo_primary": "images/IMG_5225.JPG",
             "photo_secondary": null,
             "photo_extra": null,
-            "created_at": "2026-12-01 17:57:45",
-            "updated_at": "2026-12-01 17:57:45",
+            "created_at": "2026-08-10 00:00:00",
+            "updated_at": "2026-11-27 01:07:01",
             "category": "Design",
             "published_on": "2026-08-10",
             "date_label": "10 Agustus 2026",
             "read_time": "4 min read",
+            "status": "published",
+            "published_at": null
+        },
+        {
+            "title": "Tips Lolos Seleksi Magang di Perusahaan Teknologi",
+            "slug": "tips-lolos-magang",
+            "excerpt": "Musim magang tiba! Berikut adalah tips dan strategi yang telah terbukti membantu mahasiswa Sistem Informasi berhasil lolos seleksi di perusahaan teknologi impian.",
+            "content": "<p>Menghadapi persaingan dunia kerja dan magang membutuhkan persiapan matang, mulai dari portofolio hingga kemampuan wawancara teknis.</p><h3>3 Poin Penting Sebelum Melamar</h3><ul><li><strong>Portofolio Nyata:</strong> Tampilkan proyek nyata yang pernah dibuat di GitHub/Figma, bukan sekadar tugas kuliah.</li><li><strong>CV ATS-Friendly:</strong> Gunakan format ringkas dan to the point.</li><li><strong>Pemahaman Fundamental:</strong> Kuasai konsep logika, basis data, dan struktur data secara mendasar.</li></ul>",
+            "author_name": "Divisi PSDM",
+            "photo_primary": "images/IMG_5225.JPG",
+            "photo_secondary": null,
+            "photo_extra": null,
+            "created_at": "2026-08-01 00:00:00",
+            "updated_at": "2026-11-27 01:07:01",
+            "category": "Karir",
+            "published_on": "2026-08-01",
+            "date_label": "1 Agustus 2026",
+            "read_time": "6 min read",
+            "status": "published",
+            "published_at": null
+        },
+        {
+            "title": "Mematahkan Mitos \"Aktif Organisasi Bikin IPK Anjlok\": Strategi Manajemen Waktu Mahasiswa Sistem Informasi",
+            "slug": "mematahkan-mitos-aktif-organisasi-bikin-ipk-anjlok-strategi-manajemen-waktu-mahasiswa-sistem-informasi",
+            "excerpt": "Kekhawatiran bahwa bergabung dengan organisasi kemahasiswaan akan mengorbankan Indeks Prestasi Kumulatif (IPK) masih ser...",
+            "content": "Kekhawatiran bahwa bergabung dengan organisasi kemahasiswaan akan mengorbankan Indeks Prestasi Kumulatif (IPK) masih sering menghantui mahasiswa baru. Anggapan ini muncul dari pola pikir bahwa waktu kuliah dan kegiatan organisasi adalah dua kutub yang saling memakan porsi satu sama lain. Faktanya, penurunan nilai akademik jarang disebabkan oleh padatnya agenda organisasi, melainkan oleh buruknya manajemen prioritas dan kebiasaan menunda pekerjaan.<br><br>Bagi mahasiswa Program Studi Sistem Informasi, perkuliahan tidak hanya menuntut penguasaan teori di kelas, tetapi juga kemampuan analisis, koordinasi tim, dan penyelesaian masalah nyata. Keterampilan tersebut justru terasah secara langsung melalui dinamika berorganisasi—mulai dari menyusun proposal kegiatan, mengelola alur komunikasi lintas divisi, hingga mengeksekusi program kerja di bawah tenggat waktu yang ketat.<br><br>Agar performa akademik dan kontribusi organisasi berjalan beriringan tanpa mengorbankan kesehatan maupun nilai mata kuliah, ada beberapa prinsip manajemen waktu yang bisa diterapkan secara disiplin:<br><br>1. Gunakan Matriks Prioritas Berbasis Tenggat Waktu<br>Kesalahan paling umum aktivis kampus adalah memperlakukan semua agenda dengan tingkat urgensi yang sama. Pisahkan tugas ke dalam empat kuadran sederhana: kerjakan segera tugas kuliah atau administrasi proker yang tenggat waktunya di bawah 48 jam, jadwalkan waktu khusus untuk tugas mingguan, delegasikan pekerjaan teknis kepanitiaan yang bukan menjadi tanggung jawab utama, dan pangkas aktivitas non-produktif seperti scrolling media sosial tanpa tujuan di sela jam kosong kuliah.<br><br>2. Terapkan Sistem Time-Blocking Mingguan<br>Mengandalkan ingatan untuk mengingat jadwal kuis, rapat pleno, dan tenggat pengumpulan tugas kelompok adalah resep menuju kekacauan. Manfaatkan kalender digital (seperti Google Calendar atau iCalendar) untuk memblokir jadwal tetap perkuliahan terlebih dahulu. Setelah itu, isi slot waktu kosong di luar jam kuliah dengan jadwal rapat organisasi dan alokasi minimal 1–2 jam setiap hari khusus untuk mengulang materi kuliah atau mengerjakan tugas mandiri.<br><br>3. Maksimalkan Efisiensi di Waktu Jeda (Dead Time)<br>Mahasiswa sering kehilangan 2 hingga 3 jam setiap hari hanya karena menunggu pergantian jam mata kuliah atau terjebak kemacetan perjalanan pulang. Gunakan waktu jeda di kampus untuk langsung mencicil draf laporan, merapikan notulensi rapat, atau menyelesaikan tugas-tugas ringan. Semakin banyak pekerjaan selesai sebelum sampai di rumah, semakin utuh waktu istirahat di malam hari.<br><br>4. Komunikasikan Batasan Sejak Awal<br>Organisasi yang sehat dibangun di atas sistem kerja tim, bukan kerja satu orang. Saat memasuki pekan Ujian Tengah Semester (UTS) atau Ujian Akhir Semester (UAS), komunikasikan pembagian beban kerja secara transparan di internal divisi. Delegasi tugas yang jelas memastikan roda organisasi tetap berputar sementara setiap pengurus tetap memiliki ruang fokus untuk menghadapi ujian akademik.<br><br>Pada akhirnya, dunia industri dan korporat tidak hanya melihat deretan angka di transkrip nilai, tetapi juga rekam jejak kepemimpinan, ketahanan mental, serta kemampuan bekerja dalam tim. IPK yang tinggi dan pengalaman organisasi yang matang bukanlah dua pilihan yang harus dipertentangkan, melainkan dua aset utama yang saling melengkapi kesiapan karier mahasiswa Sistem Informasi.",
+            "author_name": "Admin Unitas SI",
+            "photo_primary": "articles/blsAC7siN6YUqGEpNIj8r1uB64YecXwpH03yOSI7.jpg",
+            "photo_secondary": null,
+            "photo_extra": null,
+            "created_at": "2026-11-27 09:46:17",
+            "updated_at": "2026-11-27 09:46:17",
+            "category": "Mahasiswa",
+            "published_on": null,
+            "date_label": null,
+            "read_time": null,
+            "status": "published",
+            "published_at": null
+        },
+        {
+            "title": "Dari Tugas Kuliah ke Portofolio Nyata: Strategi Mahasiswa Sistem Informasi Siap Kerja Praktek",
+            "slug": "dari-tugas-kuliah-ke-portofolio-nyata-strategi-mahasiswa-sistem-informasi-siap-kerja-praktek",
+            "excerpt": "Banyak mahasiswa Sistem Informasi menganggap persiapan karier baru dimulai saat memasuki Semester 7 menjelang Kerja Prak...",
+            "content": "<p>Banyak mahasiswa Sistem Informasi menganggap persiapan karier baru dimulai saat memasuki <strong>Semester 7</strong> menjelang <em>Kerja Praktek (KP)</em>. Padahal, hampir setiap mata kuliah praktikum—mulai dari Rekayasa Perangkat Lunak, Pemrograman Web, hingga Sistem Informasi Geografis—sudah menghasilkan studi kasus nyata yang bisa diolah menjadi portofolio.</p><p></p><h2><strong>Mengapa Proyek Kampus Sering Gagal Menjadi Portofolio?</strong></h2><p></p><p>Masalah utamanya bukan pada kurangnya kemampuan teknis, melainkan cara dokumentasi yang berhenti sebatas laporan PDF. Kebanyakan proyek hanya berjalan di localhost tanpa riwayat kode yang rapi, <s>sekadar menggugurkan kewajiban absensi</s>, dan langsung dilupakan setelah nilai keluar.</p><p></p><blockquote>Rekruter dan pembimbing lapangan tidak hanya melihat seberapa rumit kode yang ditulis, tetapi bagaimana kamu merancang alur bisnis, merapikan struktur database, dan menyelesaikan masalah pengguna nyata.</blockquote><p></p><h2><strong>Tiga Langkah Mengemas Proyek Kuliah Jadi Nilai Jual</strong></h2><h3></h3><h3>1.Rapikan Repositori dan Dokumentasi Sistem</h3><p>Pastikan setiap proyek memiliki struktur yang mudah dipahami orang lain sebelum dipamerkan:</p><ul><li>Simpan kode sumber di <strong>GitHub</strong> dengan pesan <em>commit</em> yang jelas dan terstruktur.</li><li>Sertakan file README.md berisi arsitektur sistem, <em>tech stack</em> yang dipakai (misalnya Laravel, MySQL, atau Leaflet.js), serta tangkapan layar antarmuka.</li><li>Gunakan data simulasi yang realistis, bukan sekadar teks acak seperti <em>testing 123</em>.</li></ul><p></p><h3>2. Fokus pada Alur Bisnis dan Validasi Data</h3><p>Sebagai mahasiswa Sistem Informasi, keunggulan utama kamu terletak pada jembatan antara <u>kebutuhan operasional dan solusi teknologi</u>. Terapkan urutan kerja berikut saat membangun sistem:</p><ol><li>Petakan proses bisnis yang berjalan dan identifikasi titik lambatnya.</li><li>Rancang relasi tabel database yang bersih agar tidak terjadi duplikasi data.</li><li>Uji coba aplikasi di layar desktop maupun <em>smartphone</em> sebelum dipresentasikan.</li></ol><h3></h3><h3>3. Publikasikan dan Bagikan Studi Kasus</h3><p>Jangan ragu memublikasikan hasil riset atau pengembangan sistem melalui kanal resmi kampus maupun repositori terbuka. Mahasiswa SI Unindra bisa mengecek panduan kurikulum dan jadwal praktikum terbaru langsung melalui halaman <a href=\"/informasi/akademis\" target=\"_blank\" rel=\"noopener noreferrer\">Pusat Informasi Akademis</a> untuk menyelaraskan target proyek tiap semester.</p>",
+            "author_name": "Admin Unitas SI",
+            "photo_primary": "articles/MQl35wogvlNjFFXTIPZlaGfFNLBgKIdqiWJTLj4U.jpg",
+            "photo_secondary": null,
+            "photo_extra": null,
+            "created_at": "2026-11-27 12:53:53",
+            "updated_at": "2026-11-27 13:05:57",
+            "category": "Mahasiswa",
+            "published_on": null,
+            "date_label": null,
+            "read_time": null,
             "status": "published",
             "published_at": null
         }
@@ -158,8 +171,8 @@
             "description": "AIMPACT 2025 merupakan kegiatan seminar nasional yang diselenggarakan Unitas SI untuk membedah perkembangan AI, Machine Learning, serta peluang karir mahasiswa Sistem Informasi di era kecerdasan buatan.",
             "drive_folder_id": "",
             "gallery": [],
-            "created_at": "2026-12-01 17:57:45",
-            "updated_at": "2026-12-01 17:57:45",
+            "created_at": "2026-11-25 14:14:38",
+            "updated_at": "2026-11-25 14:14:38",
             "status": "published",
             "published_at": null
         },
@@ -174,8 +187,8 @@
             "description": "Musun SI 2025 merupakan forum tertinggi organisasi untuk mengevaluasi laporan pertanggungjawaban pengurus serta menetapkan keputusan strategis Unitas SI.",
             "drive_folder_id": "",
             "gallery": [],
-            "created_at": "2026-12-01 17:57:45",
-            "updated_at": "2026-12-01 17:57:45",
+            "created_at": "2026-11-25 14:14:38",
+            "updated_at": "2026-11-25 14:14:38",
             "status": "published",
             "published_at": null
         },
@@ -190,8 +203,8 @@
             "description": "Meet-up SICONNECT 2025 menjadi wadah diskusi interaktif, sharing session pengalaman karir, dan mempererat relasi antar lintas angkatan mahasiswa Sistem Informasi.",
             "drive_folder_id": "",
             "gallery": [],
-            "created_at": "2026-12-01 17:57:45",
-            "updated_at": "2026-12-01 17:57:45",
+            "created_at": "2026-11-25 14:14:38",
+            "updated_at": "2026-11-25 14:14:38",
             "status": "published",
             "published_at": null
         },
@@ -203,11 +216,11 @@
             "date_label": "22 - 23 November 2025",
             "cover_image": "storage/events/QbbQAKgRun2titIhNZXJY4CWzmuWpb8ShHtUFhg2.jpg",
             "excerpt": "Eratkan Solidaritas Mahasiswa Baru, Unitas Sistem Informasi Unindra Sukses Gelar Makrab GALAKSI Vol. 1",
-            "description": "BOGOR – Unit Aktivitas Mahasiswa Sistem Informasi (Unitas SI) Fakultas Teknik dan Ilmu Komputer (FTIK) Universitas Indraprasta PGRI (Unindra) sukses menyelenggarakan kegiatan Malam Keakraban (Makrab) bertajuk Gapai Langkah Keakraban Sistem Informasi (GALAKSI) Vol. 1 pada Sabtu–Minggu, 22–23 November 2025. Bertempat di Villa Sopo Tumbur, Cisarua, Kabupaten Bogor, kegiatan perdana ini diikuti oleh 28 mahasiswa baru Program Studi Sistem Informasi angkatan 2025 beserta jajaran panitia dan pengurus organisasi.<br><br>Mengusung tema &quot;Wadah Kebersamaan Mahasiswa/i Sistem Informasi untuk Saling Mengenal, Menguatkan Solidaritas, dan Mempererat Kekeluargaan&quot;, GALAKSI Vol. 1 dirancang sebagai fondasi awal bagi mahasiswa baru agar tidak merasa asing di lingkungan perkuliahan sekaligus menumbuhkan rasa kepemilikan (sense of belonging) terhadap program studi dan organisasi kemahasiswaan.<br><br>Ketua Pelaksana GALAKSI Vol. 1, Muhamad Adriansyah, bersama Koordinator Unitas Sistem Informasi, Bintang Afif Hikam, memimpin langsung jalannya rangkaian kegiatan selama dua hari penuh. Acara ini turut mendapat dukungan dan kehadiran dari jajaran pimpinan fakultas serta program studi, di antaranya Wakil Dekan FTIK Atie Ernawati, M.T., Sekretaris Program Studi Sistem Informasi Dwi Marlina, dosen Sistem Informasi Irfan Hidayat, M.Kom., serta perwakilan Badan Eksekutif Mahasiswa (BEM) dan Dewan Perwakilan Mahasiswa (DPM).<br><br>Pada hari pertama, peserta dibekali sesi pengembangan diri bertajuk &quot;Mentality and Mindset&quot; (The Winning Mindset) yang disampaikan oleh Muhammad Aziz Muttaqqin, S.Pd., M.Pd. Sesi ini bertujuan membentuk ketangguhan mental dan pola pikir proaktif mahasiswa dalam menghadapi dinamika dunia perkuliahan. Selain materi pembekalan, suasana keakraban semakin terbangun melalui sesi pengenalan pengurus Unitas SI, malam api unggun, serta penampilan pentas seni dari masing-masing kelompok peserta.<br><br>Memasuki hari kedua, kegiatan dilanjutkan dengan senam pagi bersama, berbagai permainan kelompok (team building games) untuk melatih kekompakan dan komunikasi lintas kelas, hingga sesi pembagian hadiah sebelum seluruh peserta bertolak kembali ke Jakarta pada Minggu siang.<br><br>Melalui terselenggaranya GALAKSI Vol. 1, Unitas Sistem Informasi Unindra berharap hubungan kekeluargaan antarangkatan dapat terus terjaga secara solid dan berkelanjutan, sehingga melahirkan generasi mahasiswa Sistem Informasi yang aktif, adaptif, dan siap berkontribusi di lingkungan kampus.",
+            "description": "BOGOR – Unit Aktivitas Mahasiswa Sistem Informasi (Unitas SI) Fakultas Teknik dan Ilmu Komputer (FTIK) Universitas Indraprasta PGRI (Unindra) sukses menyelenggarakan kegiatan Malam Keakraban (Makrab) bertajuk Gapai Langkah Keakraban Sistem Informasi (GALAKSI) Vol. 1 pada Sabtu–Minggu, 22–23 November 2025. Bertempat di Villa Sopo Tumbur, Cisarua, Kabupaten Bogor, kegiatan perdana ini diikuti oleh 28 mahasiswa baru Program Studi Sistem Informasi angkatan 2025 beserta jajaran panitia dan pengurus organisasi.\r\n\r\nMengusung tema \"Wadah Kebersamaan Mahasiswa/i Sistem Informasi untuk Saling Mengenal, Menguatkan Solidaritas, dan Mempererat Kekeluargaan\", GALAKSI Vol. 1 dirancang sebagai fondasi awal bagi mahasiswa baru agar tidak merasa asing di lingkungan perkuliahan sekaligus menumbuhkan rasa kepemilikan (sense of belonging) terhadap program studi dan organisasi kemahasiswaan.\r\n\r\nKetua Pelaksana GALAKSI Vol. 1, Muhamad Adriansyah, bersama Koordinator Unitas Sistem Informasi, Bintang Afif Hikam, memimpin langsung jalannya rangkaian kegiatan selama dua hari penuh. Acara ini turut mendapat dukungan dan kehadiran dari jajaran pimpinan fakultas serta program studi, di antaranya Wakil Dekan FTIK Atie Ernawati, M.T., Sekretaris Program Studi Sistem Informasi Dwi Marlina, dosen Sistem Informasi Irfan Hidayat, M.Kom., serta perwakilan Badan Eksekutif Mahasiswa (BEM) dan Dewan Perwakilan Mahasiswa (DPM).\r\n\r\nPada hari pertama, peserta dibekali sesi pengembangan diri bertajuk \"Mentality and Mindset\" (The Winning Mindset) yang disampaikan oleh Muhammad Aziz Muttaqqin, S.Pd., M.Pd. Sesi ini bertujuan membentuk ketangguhan mental dan pola pikir proaktif mahasiswa dalam menghadapi dinamika dunia perkuliahan. Selain materi pembekalan, suasana keakraban semakin terbangun melalui sesi pengenalan pengurus Unitas SI, malam api unggun, serta penampilan pentas seni dari masing-masing kelompok peserta.\r\n\r\nMemasuki hari kedua, kegiatan dilanjutkan dengan senam pagi bersama, berbagai permainan kelompok (team building games) untuk melatih kekompakan dan komunikasi lintas kelas, hingga sesi pembagian hadiah sebelum seluruh peserta bertolak kembali ke Jakarta pada Minggu siang.\r\n\r\nMelalui terselenggaranya GALAKSI Vol. 1, Unitas Sistem Informasi Unindra berharap hubungan kekeluargaan antarangkatan dapat terus terjaga secara solid dan berkelanjutan, sehingga melahirkan generasi mahasiswa Sistem Informasi yang aktif, adaptif, dan siap berkontribusi di lingkungan kampus.",
             "drive_folder_id": "https://drive.google.com/drive/folders/1rATkeUng68x7Qp47pJhaH7mhxlqIsfRz?usp=sharing",
             "gallery": [],
-            "created_at": "2026-12-01 17:57:45",
-            "updated_at": "2026-12-01 17:57:45",
+            "created_at": "2026-11-25 14:14:38",
+            "updated_at": "2026-11-27 09:39:23",
             "status": "published",
             "published_at": null
         },
@@ -219,11 +232,11 @@
             "date_label": "11-12 April 2026",
             "cover_image": "storage/events/j64Y0CT7dMS9VlCtZGnmsrpxquHyicx7PenHpC6e.jpg",
             "excerpt": "Bangun Solidaritas dan Kepemimpinan Muda, Unitas Sistem Informasi Unindra Sukses Gelar LDO 2026",
-            "description": "DEPOK – Unit Aktivitas Mahasiswa (Unitas) Sistem Informasi Universitas Indraprasta PGRI (Unindra) resmi menggelar Latihan Dasar Organisasi (LDO) 2026 pada Sabtu hingga Minggu, 11–12 April 2026, bertempat di Villa Graha Madani, Depok. Mengusung tema &quot;Dengan solidaritas, menguatkan pondasi dan mengasah potensi&quot;, kegiatan kaderisasi tingkat dasar ini diikuti oleh 31 mahasiswa aktif Program Studi Sistem Informasi angkatan 2025–2026.<br><br>Sebagai gerbang awal pembentukan karakter kader, LDO 2026 dirancang untuk menjembatani pemahaman teoretis dengan praktik nyata dinamika berorganisasi. Sepanjang dua hari pelaksanaan, para peserta dibekali serangkaian materi strategis mulai dari pengenalan Keluarga Besar Mahasiswa Unindra (KBMU) dan Buku Pedoman Organisasi, literasi digital dan pengelolaan informasi, dasar-dasar kepemimpinan, kerangka berpikir kritis berbasis fakta, hingga tata kelola kesekretariatan serta administrasi dasar.<br><br>Tidak sekadar pemaparan di dalam ruangan, setiap materi langsung diuji melalui sesi implementasi lapangan. Peserta dilatih menyusun alur administrasi persuratan secara berjenjang, memetakan minat dan bakat melalui diskusi per divisi, hingga mengasah kekompakan tim dalam simulasi post-to-post yang menuntut ketepatan strategi, komunikasi efektif, dan pengambilan keputusan di bawah tekanan waktu.<br><br>Ketua Pelaksana LDO 2026, Syahrul Firmansyah, menegaskan bahwa esensi utama dari kegiatan ini adalah menumbuhkan rasa saling percaya dan tanggung jawab kolektif di antara para calon penerus estafet organisasi.<br><br>&quot;Organisasi yang kuat lahir dari pondasi solidaritas yang kokoh. Melalui LDO ini, kami ingin rekan-rekan angkatan 2025–2026 tidak hanya paham secara konsep, tetapi juga teruji secara mental, kritis dalam bersikap, dan siap berkontribusi nyata bagi Unitas Sistem Informasi,&quot; ungkap Syahrul.<br><br>Di sela-sela rangkaian sesi kepemimpinan, forum juga menetapkan pemimpin angkatan berdasarkan merit, kapasitas kepemimpinan, serta keberanian dalam mengambil tanggung jawab. Melalui penilaian tersebut, Muhammad Daffa Athaya resmi terpilih sebagai Ketua Angkatan Sistem Informasi 2026 untuk mengoordinasikan solidaritas dan pergerakan rekan-rekan seangkatannya ke depan.<br><br>Rangkaian kegiatan ditutup dengan refleksi bersama di sekeliling api unggun yang mempererat ikatan emosional antara panitia, pengurus, dan seluruh peserta. Dalam momen penutup tersebut, Daffa Athaya menegaskan komitmen angkatannya untuk menjaga soliditas dan siap menjawab tantangan organisasi ke depan.<br><br>&quot;Api unggun malam ini bukan akhir dari proses belajar kita, melainkan titik awal pembuktian. Amanah ini bukan soal posisi, melainkan tanggung jawab untuk memastikan angkatan kita bergerak solid, disiplin, dan siap berkontribusi nyata bagi Unitas Sistem Informasi,&quot; tegas Daffa.<br><br>Dengan tuntasnya LDO 2026, Unitas Sistem Informasi Unindra optimistis melahirkan generasi kader yang solid, adaptif, dan berintegritas tinggi.",
+            "description": "DEPOK – Unit Aktivitas Mahasiswa (Unitas) Sistem Informasi Universitas Indraprasta PGRI (Unindra) resmi menggelar Latihan Dasar Organisasi (LDO) 2026 pada Sabtu hingga Minggu, 11–12 April 2026, bertempat di Villa Graha Madani, Depok. Mengusung tema \"Dengan solidaritas, menguatkan pondasi dan mengasah potensi\", kegiatan kaderisasi tingkat dasar ini diikuti oleh 31 mahasiswa aktif Program Studi Sistem Informasi angkatan 2025–2026.\r\n\r\nSebagai gerbang awal pembentukan karakter kader, LDO 2026 dirancang untuk menjembatani pemahaman teoretis dengan praktik nyata dinamika berorganisasi. Sepanjang dua hari pelaksanaan, para peserta dibekali serangkaian materi strategis mulai dari pengenalan Keluarga Besar Mahasiswa Unindra (KBMU) dan Buku Pedoman Organisasi, literasi digital dan pengelolaan informasi, dasar-dasar kepemimpinan, kerangka berpikir kritis berbasis fakta, hingga tata kelola kesekretariatan serta administrasi dasar.\r\n\r\nTidak sekadar pemaparan di dalam ruangan, setiap materi langsung diuji melalui sesi implementasi lapangan. Peserta dilatih menyusun alur administrasi persuratan secara berjenjang, memetakan minat dan bakat melalui diskusi per divisi, hingga mengasah kekompakan tim dalam simulasi post-to-post yang menuntut ketepatan strategi, komunikasi efektif, dan pengambilan keputusan di bawah tekanan waktu.\r\n\r\nKetua Pelaksana LDO 2026, Syahrul Firmansyah, menegaskan bahwa esensi utama dari kegiatan ini adalah menumbuhkan rasa saling percaya dan tanggung jawab kolektif di antara para calon penerus estafet organisasi.\r\n\r\n\"Organisasi yang kuat lahir dari pondasi solidaritas yang kokoh. Melalui LDO ini, kami ingin rekan-rekan angkatan 2025–2026 tidak hanya paham secara konsep, tetapi juga teruji secara mental, kritis dalam bersikap, dan siap berkontribusi nyata bagi Unitas Sistem Informasi,\" ungkap Syahrul.\r\n\r\nDi sela-sela rangkaian sesi kepemimpinan, forum juga menetapkan pemimpin angkatan berdasarkan merit, kapasitas kepemimpinan, serta keberanian dalam mengambil tanggung jawab. Melalui penilaian tersebut, Muhammad Daffa Athaya resmi terpilih sebagai Ketua Angkatan Sistem Informasi 2026 untuk mengoordinasikan solidaritas dan pergerakan rekan-rekan seangkatannya ke depan.\r\n\r\nRangkaian kegiatan ditutup dengan refleksi bersama di sekeliling api unggun yang mempererat ikatan emosional antara panitia, pengurus, dan seluruh peserta. Dalam momen penutup tersebut, Daffa Athaya menegaskan komitmen angkatannya untuk menjaga soliditas dan siap menjawab tantangan organisasi ke depan.\r\n\r\n\"Api unggun malam ini bukan akhir dari proses belajar kita, melainkan titik awal pembuktian. Amanah ini bukan soal posisi, melainkan tanggung jawab untuk memastikan angkatan kita bergerak solid, disiplin, dan siap berkontribusi nyata bagi Unitas Sistem Informasi,\" tegas Daffa.\r\n\r\nDengan tuntasnya LDO 2026, Unitas Sistem Informasi Unindra optimistis melahirkan generasi kader yang solid, adaptif, dan berintegritas tinggi.",
             "drive_folder_id": null,
             "gallery": [],
-            "created_at": "2026-12-01 17:57:45",
-            "updated_at": "2026-12-01 17:57:45",
+            "created_at": "2026-11-25 14:14:38",
+            "updated_at": "2026-11-27 09:31:42",
             "status": "published",
             "published_at": null
         },
@@ -235,11 +248,11 @@
             "date_label": "11 - 26 Mei 2026",
             "cover_image": "storage/events/evzsqWFQu59FuXkbkAaLhOVY7mgkpTEj7HvhRJX5.jpg",
             "excerpt": "Perkuat Literasi Digital Generasi Muda, Unitas Sistem Informasi Unindra Gelar SIBELAJAR Goes To School di SMAS Kharismawita",
-            "description": "JAKARTA – Unit Aktivitas Mahasiswa (Unitas) Sistem Informasi, Badan Eksekutif Mahasiswa Fakultas Teknik dan Ilmu Komputer (BEM FTIK) Universitas Indraprasta PGRI (Unindra), resmi menuntaskan program pengabdian masyarakat bertajuk SIBELAJAR Goes To School (SGTS) di SMAS Kharismawita Jakarta, Jagakarsa, Jakarta Selatan. Mengusung tema &quot;Pengenalan Sistem Informasi dan Dasar-Dasar Pemrograman&quot;, kegiatan edukatif ini menyasar 32 siswa dan siswi kelas X.1 serta X.2 melalui enam kali pertemuan intensif sepanjang 11 hingga 26 Mei 2026.<br><br>Program ini dirancang sebagai jembatan antara lingkungan akademik perguruan tinggi dan sekolah menengah untuk memperkenalkan logika berpikir komputasional secara aplikatif. Mengingat konsep pemrograman sering kali dianggap abstrak, panitia mengemas rangkaian materi secara bertahap dan interaktif, mulai dari teori dasar hingga praktik langsung di laboratorium komputer sekolah.<br><br>Pada rangkaian pertemuan perdana (11 dan 13 Mei 2026), peserta dibekali pemahaman mengenai konsep dasar Sistem Informasi, komponen Input-Proses-Output, serta peran teknologi informasi dalam kehidupan sehari-hari. Memasuki pertemuan kedua (18 dan 22 Mei 2026), fokus pembelajaran bergeser ke laboratorium komputer untuk membedah logika algoritma dasar dan pengenalan struktur HTML yang dipadukan dengan permainan interaktif. Puncaknya, pada pertemuan ketiga (25 dan 26 Mei 2026), para siswa ditantang mengimplementasikan kode HTML dan CSS dasar secara mandiri untuk membangun tampilan halaman web sederhana.<br><br>Ketua Pelaksana SIBELAJAR Goes To School, Rizky Dwi Alvanto, menuturkan bahwa tingginya antusiasme siswa selama sesi praktik menjadi bukti bahwa pendekatan belajar langsung sangat efektif memantik minat pelajar terhadap dunia teknologi. <br><br>&quot;Kami ingin mematahkan anggapan bahwa coding dan sistem informasi itu rumit atau menakutkan. Melihat teman-teman kelas X antusias mencoba menulis baris kode HTML dan CSS pertama mereka di laboratorium komputer adalah pencapaian utama dari program ini,&quot; ujar Rizky. <br><br>Rangkaian acara resmi ditutup pada Selasa, 26 Mei 2026, melalui prosesi seremonial yang dihadiri oleh jajaran tamu undangan lintas elemen, di antaranya perwakilan Kemahasiswaan Unindra Dr. Rasya Rani Noviyanti, M.Pd., perwakilan BEM Universitas Nisrina Salsabila, perwakilan DPM Universitas Jamilah Rizkinah, serta Wakil Kepala Sekolah SMAS Kharismawita Rahmatin Dhuha, S.Ag.<br><br>Penyerahan plakat kenang-kenangan kepada pihak sekolah, pembagian sertifikat, serta pemberian apresiasi hadiah bagi siswa paling aktif menandai berakhirnya seluruh rangkaian kegiatan. Melalui program ini, Unitas Sistem Informasi Unindra berharap dapat terus berkontribusi mencetak generasi muda yang melek teknologi dan siap menghadapi tantangan era digital.",
+            "description": "JAKARTA – Unit Aktivitas Mahasiswa (Unitas) Sistem Informasi, Badan Eksekutif Mahasiswa Fakultas Teknik dan Ilmu Komputer (BEM FTIK) Universitas Indraprasta PGRI (Unindra), resmi menuntaskan program pengabdian masyarakat bertajuk SIBELAJAR Goes To School (SGTS) di SMAS Kharismawita Jakarta, Jagakarsa, Jakarta Selatan. Mengusung tema \"Pengenalan Sistem Informasi dan Dasar-Dasar Pemrograman\", kegiatan edukatif ini menyasar 32 siswa dan siswi kelas X.1 serta X.2 melalui enam kali pertemuan intensif sepanjang 11 hingga 26 Mei 2026.\r\n\r\nProgram ini dirancang sebagai jembatan antara lingkungan akademik perguruan tinggi dan sekolah menengah untuk memperkenalkan logika berpikir komputasional secara aplikatif. Mengingat konsep pemrograman sering kali dianggap abstrak, panitia mengemas rangkaian materi secara bertahap dan interaktif, mulai dari teori dasar hingga praktik langsung di laboratorium komputer sekolah.\r\n\r\nPada rangkaian pertemuan perdana (11 dan 13 Mei 2026), peserta dibekali pemahaman mengenai konsep dasar Sistem Informasi, komponen Input-Proses-Output, serta peran teknologi informasi dalam kehidupan sehari-hari. Memasuki pertemuan kedua (18 dan 22 Mei 2026), fokus pembelajaran bergeser ke laboratorium komputer untuk membedah logika algoritma dasar dan pengenalan struktur HTML yang dipadukan dengan permainan interaktif. Puncaknya, pada pertemuan ketiga (25 dan 26 Mei 2026), para siswa ditantang mengimplementasikan kode HTML dan CSS dasar secara mandiri untuk membangun tampilan halaman web sederhana.\r\n\r\nKetua Pelaksana SIBELAJAR Goes To School, Rizky Dwi Alvanto, menuturkan bahwa tingginya antusiasme siswa selama sesi praktik menjadi bukti bahwa pendekatan belajar langsung sangat efektif memantik minat pelajar terhadap dunia teknologi. \r\n\r\n\"Kami ingin mematahkan anggapan bahwa coding dan sistem informasi itu rumit atau menakutkan. Melihat teman-teman kelas X antusias mencoba menulis baris kode HTML dan CSS pertama mereka di laboratorium komputer adalah pencapaian utama dari program ini,\" ujar Rizky. \r\n\r\nRangkaian acara resmi ditutup pada Selasa, 26 Mei 2026, melalui prosesi seremonial yang dihadiri oleh jajaran tamu undangan lintas elemen, di antaranya perwakilan Kemahasiswaan Unindra Dr. Rasya Rani Noviyanti, M.Pd., perwakilan BEM Universitas Nisrina Salsabila, perwakilan DPM Universitas Jamilah Rizkinah, serta Wakil Kepala Sekolah SMAS Kharismawita Rahmatin Dhuha, S.Ag.\r\n\r\nPenyerahan plakat kenang-kenangan kepada pihak sekolah, pembagian sertifikat, serta pemberian apresiasi hadiah bagi siswa paling aktif menandai berakhirnya seluruh rangkaian kegiatan. Melalui program ini, Unitas Sistem Informasi Unindra berharap dapat terus berkontribusi mencetak generasi muda yang melek teknologi dan siap menghadapi tantangan era digital.",
             "drive_folder_id": "https://drive.google.com/drive/folders/1WOpDdu1O2SP8OI9v42IWYRkUEqH_8Mce?usp=sharing",
             "gallery": [],
-            "created_at": "2026-12-01 17:57:45",
-            "updated_at": "2026-12-01 17:57:45",
+            "created_at": "2026-11-25 14:14:38",
+            "updated_at": "2026-11-27 09:24:51",
             "status": "published",
             "published_at": null
         },
@@ -251,11 +264,11 @@
             "date_label": "22-23 Agustus 2026",
             "cover_image": "storage/events/k8TX6qU3jDLkki8GZhaaplyPBqafvuYAjzReG0uf.jpg",
             "excerpt": "Musyawarah Unitas Sistem Informasi periode 2025/2026 dan regenerasi kepengurusan.",
-            "description": "Estafet Kepemimpinan Berlanjut: Unitas Sistem Informasi Sukses Gelar Musyawarah Unitas (MUSUN) 2026<br><br>JAKARTA – Unit Aktivitas Mahasiswa (Unitas) Sistem Informasi Universitas Indraprasta PGRI (Unindra) resmi menyelenggarakan Musyawarah Unitas (MUSUN) Sistem Informasi 2026 pada Sabtu hingga Minggu, 22–23 Agustus 2026, bertempat di Aula Kampus A Universitas Indraprasta PGRI. Mengusung tema &quot;Pelaksanaan proses musyawarah sebagai dasar evaluasi dan penetapan kepengurusan Unitas Sistem Informasi&quot;, forum tertinggi organisasi ini menjadi momentum krusial untuk mengevaluasi kinerja pengurus sekaligus memastikan regenerasi kepemimpinan berjalan secara bertanggung jawab.  <br><br>Rangkaian persidangan berlangsung khidmat selama dua hari penuh dengan dihadiri oleh mahasiswa aktif Program Studi Sistem Informasi serta jajaran tamu undangan. Sesuai dengan ketetapan organisasi, jalannya forum difokuskan pada Sidang Pendahuluan dan Sidang Paripurna yang membedah Laporan Pertanggungjawaban (LPJ) kepengurusan periode 2025/2026 serta pembahasan dan pengesahan pedoman internal organisasi (Adhistana).<br><br>Ketua Pelaksana MUSUN Sistem Informasi 2026, Lorenzo Calvin, menyampaikan apresiasinya kepada seluruh panitia dan peserta sidang yang telah menjaga kondusivitas forum hingga akhir rangkaian acara. Menurutnya, dinamika diskusi selama dua hari persidangan merupakan bentuk kepedulian mahasiswa terhadap kemajuan organisasi ke depan.&quot;MUSUN bukan sekadar agenda formalitas tahunan, melainkan ruang evaluasi objektif agar fondasi organisasi kita semakin solid. Terima kasih kepada seluruh panitia dan peserta yang telah mengawal jalannya sidang dari awal hingga penetapan keputusan akhir,&quot; ujar Lorenzo<br><br>Puncak kegiatan ditandai dengan prosesi pendemisioneran kepengurusan Unitas Sistem Informasi periode 2025/2026 yang dipimpin oleh Koordinator demisioner, Bintang Afif Hikam, diikuti dengan penetapan Muhammad Daffa Athaya sebagai Koordinator terpilih Unitas Sistem Informasi untuk periode selanjutnya.Dalam kesempatan yang sama, Bintang Afif selaku Koordinator periode 2025/2026 menyampaikan rasa terima kasih atas dedikasi seluruh jajaran pengurus selama satu periode terakhir dan berharap kepengurusan baru dapat membawa inovasi yang lebih progresif.Menyambut amanah barunya, Daffa Athaya menegaskan komitmennya untuk melanjutkan program-program positif yang telah dirintis sebelumnya serta memperkuat kolaborasi antaranggota maupun dengan pihak eksternal kampus.<br><br>Dengan disahkannya seluruh ketetapan sidang dan resminya pergantian koordinator, Musyawarah Unitas Sistem Informasi 2026 resmi ditutup, menandai dimulainya babak baru kepengurusan Unitas Sistem Informasi Universitas Indraprasta PGRI.",
+            "description": "Estafet Kepemimpinan Berlanjut: Unitas Sistem Informasi Sukses Gelar Musyawarah Unitas (MUSUN) 2026\r\n\r\nJAKARTA – Unit Aktivitas Mahasiswa (Unitas) Sistem Informasi Universitas Indraprasta PGRI (Unindra) resmi menyelenggarakan Musyawarah Unitas (MUSUN) Sistem Informasi 2026 pada Sabtu hingga Minggu, 22–23 Agustus 2026, bertempat di Aula Kampus A Universitas Indraprasta PGRI. Mengusung tema \"Pelaksanaan proses musyawarah sebagai dasar evaluasi dan penetapan kepengurusan Unitas Sistem Informasi\", forum tertinggi organisasi ini menjadi momentum krusial untuk mengevaluasi kinerja pengurus sekaligus memastikan regenerasi kepemimpinan berjalan secara bertanggung jawab.  \r\n\r\nRangkaian persidangan berlangsung khidmat selama dua hari penuh dengan dihadiri oleh mahasiswa aktif Program Studi Sistem Informasi serta jajaran tamu undangan. Sesuai dengan ketetapan organisasi, jalannya forum difokuskan pada Sidang Pendahuluan dan Sidang Paripurna yang membedah Laporan Pertanggungjawaban (LPJ) kepengurusan periode 2025/2026 serta pembahasan dan pengesahan pedoman internal organisasi (Adhistana).\r\n\r\nKetua Pelaksana MUSUN Sistem Informasi 2026, Lorenzo Calvin, menyampaikan apresiasinya kepada seluruh panitia dan peserta sidang yang telah menjaga kondusivitas forum hingga akhir rangkaian acara. Menurutnya, dinamika diskusi selama dua hari persidangan merupakan bentuk kepedulian mahasiswa terhadap kemajuan organisasi ke depan.\"MUSUN bukan sekadar agenda formalitas tahunan, melainkan ruang evaluasi objektif agar fondasi organisasi kita semakin solid. Terima kasih kepada seluruh panitia dan peserta yang telah mengawal jalannya sidang dari awal hingga penetapan keputusan akhir,\" ujar Lorenzo\r\n\r\nPuncak kegiatan ditandai dengan prosesi pendemisioneran kepengurusan Unitas Sistem Informasi periode 2025/2026 yang dipimpin oleh Koordinator demisioner, Bintang Afif Hikam, diikuti dengan penetapan Muhammad Daffa Athaya sebagai Koordinator terpilih Unitas Sistem Informasi untuk periode selanjutnya.Dalam kesempatan yang sama, Bintang Afif selaku Koordinator periode 2025/2026 menyampaikan rasa terima kasih atas dedikasi seluruh jajaran pengurus selama satu periode terakhir dan berharap kepengurusan baru dapat membawa inovasi yang lebih progresif.Menyambut amanah barunya, Daffa Athaya menegaskan komitmennya untuk melanjutkan program-program positif yang telah dirintis sebelumnya serta memperkuat kolaborasi antaranggota maupun dengan pihak eksternal kampus.\r\n\r\nDengan disahkannya seluruh ketetapan sidang dan resminya pergantian koordinator, Musyawarah Unitas Sistem Informasi 2026 resmi ditutup, menandai dimulainya babak baru kepengurusan Unitas Sistem Informasi Universitas Indraprasta PGRI.",
             "drive_folder_id": "1E-MOE7boT9KvWdmPRkcSVMG5Lwz72T6C",
             "gallery": [],
-            "created_at": "2026-12-01 17:57:45",
-            "updated_at": "2026-12-01 17:57:45",
+            "created_at": "2026-11-25 14:14:38",
+            "updated_at": "2026-11-27 09:19:06",
             "status": "published",
             "published_at": null
         },
@@ -270,8 +283,8 @@
             "description": "Meet-up N.E.X.O.R.A menjadi ruang temu kreatif untuk membahas rencana proyek, inovasi organisasi, serta mempererat bonding internal pengurus Unitas Sistem Informasi.",
             "drive_folder_id": "",
             "gallery": [],
-            "created_at": "2026-12-01 17:57:45",
-            "updated_at": "2026-12-01 17:57:45",
+            "created_at": "2026-11-25 14:14:38",
+            "updated_at": "2026-11-25 14:14:38",
             "status": "published",
             "published_at": null
         },
@@ -286,8 +299,8 @@
             "description": "loren ipsum dolor sit amet",
             "drive_folder_id": "",
             "gallery": [],
-            "created_at": "2026-12-01 17:57:45",
-            "updated_at": "2026-12-01 17:57:45",
+            "created_at": "2026-11-25 14:14:38",
+            "updated_at": "2026-11-25 14:14:38",
             "status": "published",
             "published_at": null
         }
@@ -298,9 +311,9 @@
             "id": 1,
             "academic_year": "2026/2027",
             "term": "ganjil",
-            "published_at": "2026-12-01 17:57:46",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46",
+            "published_at": "2026-11-26 14:09:02",
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02",
             "cohort_classes": null,
             "schedule_archived_at": null
         }
@@ -312,8 +325,8 @@
             "semester": 1,
             "code": "R1A",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 2,
@@ -321,8 +334,8 @@
             "semester": 1,
             "code": "R1B",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 3,
@@ -330,8 +343,8 @@
             "semester": 1,
             "code": "R1C",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 4,
@@ -339,8 +352,8 @@
             "semester": 1,
             "code": "R1D",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 5,
@@ -348,8 +361,8 @@
             "semester": 1,
             "code": "R1E",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 6,
@@ -357,8 +370,8 @@
             "semester": 1,
             "code": "R1F",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 7,
@@ -366,8 +379,8 @@
             "semester": 1,
             "code": "R1G",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 8,
@@ -375,8 +388,8 @@
             "semester": 1,
             "code": "R1H",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 9,
@@ -384,8 +397,8 @@
             "semester": 1,
             "code": "S1A",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 10,
@@ -393,8 +406,8 @@
             "semester": 1,
             "code": "S1B",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 11,
@@ -402,8 +415,8 @@
             "semester": 1,
             "code": "S1C",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 12,
@@ -411,8 +424,8 @@
             "semester": 3,
             "code": "R3A",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 13,
@@ -420,8 +433,8 @@
             "semester": 3,
             "code": "R3B",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 14,
@@ -429,8 +442,8 @@
             "semester": 3,
             "code": "R3C",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 15,
@@ -438,8 +451,8 @@
             "semester": 3,
             "code": "R3D",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 16,
@@ -447,8 +460,8 @@
             "semester": 3,
             "code": "R3E",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 17,
@@ -456,8 +469,8 @@
             "semester": 3,
             "code": "R3F",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 18,
@@ -465,8 +478,8 @@
             "semester": 3,
             "code": "R3G",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 19,
@@ -474,8 +487,8 @@
             "semester": 3,
             "code": "R3H",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 20,
@@ -483,8 +496,8 @@
             "semester": 3,
             "code": "R3I",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 21,
@@ -492,8 +505,8 @@
             "semester": 3,
             "code": "S3A",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 22,
@@ -501,8 +514,8 @@
             "semester": 3,
             "code": "S3B",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 23,
@@ -510,8 +523,8 @@
             "semester": 5,
             "code": "R5A",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 24,
@@ -519,8 +532,8 @@
             "semester": 5,
             "code": "R5B",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 25,
@@ -528,8 +541,8 @@
             "semester": 5,
             "code": "R5C",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 26,
@@ -537,8 +550,8 @@
             "semester": 5,
             "code": "R5D",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 27,
@@ -546,8 +559,8 @@
             "semester": 5,
             "code": "R5E",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 28,
@@ -555,8 +568,8 @@
             "semester": 5,
             "code": "R5F",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 29,
@@ -564,8 +577,8 @@
             "semester": 5,
             "code": "R5G",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 30,
@@ -573,8 +586,8 @@
             "semester": 5,
             "code": "R5H",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 31,
@@ -582,8 +595,8 @@
             "semester": 5,
             "code": "R5I",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 32,
@@ -591,8 +604,8 @@
             "semester": 5,
             "code": "S5A",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 33,
@@ -600,8 +613,8 @@
             "semester": 5,
             "code": "S5B",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 34,
@@ -609,8 +622,8 @@
             "semester": 5,
             "code": "S5C",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 35,
@@ -618,8 +631,8 @@
             "semester": 7,
             "code": "R7A",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 36,
@@ -627,8 +640,8 @@
             "semester": 7,
             "code": "S7A",
             "cohort_year": null,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         }
     ],
     "academic_schedules": [
@@ -642,12 +655,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Jumat",
-            "starts_at": "07:30",
-            "ends_at": "09:10",
+            "starts_at": "07:30:00",
+            "ends_at": "09:10:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 2,
@@ -659,12 +672,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Kamis",
-            "starts_at": "07:30",
-            "ends_at": "09:10",
+            "starts_at": "07:30:00",
+            "ends_at": "09:10:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 3,
@@ -676,12 +689,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Rabu",
-            "starts_at": "12:30",
-            "ends_at": "14:10",
+            "starts_at": "12:30:00",
+            "ends_at": "14:10:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 4,
@@ -693,12 +706,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Rabu",
-            "starts_at": "09:10",
-            "ends_at": "10:50",
+            "starts_at": "09:10:00",
+            "ends_at": "10:50:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 5,
@@ -710,12 +723,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Jumat",
-            "starts_at": "09:10",
-            "ends_at": "10:50",
+            "starts_at": "09:10:00",
+            "ends_at": "10:50:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 6,
@@ -727,12 +740,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Jumat",
-            "starts_at": "15:30",
-            "ends_at": "17:10",
+            "starts_at": "15:30:00",
+            "ends_at": "17:10:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 7,
@@ -744,12 +757,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Selasa",
-            "starts_at": "07:30",
-            "ends_at": "09:10",
+            "starts_at": "07:30:00",
+            "ends_at": "09:10:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 8,
@@ -761,12 +774,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Selasa",
-            "starts_at": "12:30",
-            "ends_at": "14:10",
+            "starts_at": "12:30:00",
+            "ends_at": "14:10:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 9,
@@ -778,12 +791,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Senin",
-            "starts_at": "20:10",
-            "ends_at": "21:50",
+            "starts_at": "20:10:00",
+            "ends_at": "21:50:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 10,
@@ -795,12 +808,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Senin",
-            "starts_at": "20:10",
-            "ends_at": "21:50",
+            "starts_at": "20:10:00",
+            "ends_at": "21:50:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 11,
@@ -812,12 +825,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Selasa",
-            "starts_at": "20:10",
-            "ends_at": "21:50",
+            "starts_at": "20:10:00",
+            "ends_at": "21:50:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 12,
@@ -829,12 +842,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Senin",
-            "starts_at": "15:50",
-            "ends_at": "17:30",
+            "starts_at": "15:50:00",
+            "ends_at": "17:30:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 13,
@@ -846,12 +859,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Selasa",
-            "starts_at": "14:10",
-            "ends_at": "15:50",
+            "starts_at": "14:10:00",
+            "ends_at": "15:50:00",
             "note": "#)",
             "sort_order": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 14,
@@ -863,12 +876,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Selasa",
-            "starts_at": "15:50",
-            "ends_at": "17:30",
+            "starts_at": "15:50:00",
+            "ends_at": "17:30:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 15,
@@ -880,12 +893,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Jumat",
-            "starts_at": "17:10",
-            "ends_at": "18:50",
+            "starts_at": "17:10:00",
+            "ends_at": "18:50:00",
             "note": "#)",
             "sort_order": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 16,
@@ -897,12 +910,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Selasa",
-            "starts_at": "15:50",
-            "ends_at": "17:30",
+            "starts_at": "15:50:00",
+            "ends_at": "17:30:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 17,
@@ -914,12 +927,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Rabu",
-            "starts_at": "14:10",
-            "ends_at": "15:50",
+            "starts_at": "14:10:00",
+            "ends_at": "15:50:00",
             "note": "#)",
             "sort_order": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 18,
@@ -931,12 +944,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Rabu",
-            "starts_at": "15:50",
-            "ends_at": "17:30",
+            "starts_at": "15:50:00",
+            "ends_at": "17:30:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 19,
@@ -948,12 +961,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Kamis",
-            "starts_at": "09:10",
-            "ends_at": "10:50",
+            "starts_at": "09:10:00",
+            "ends_at": "10:50:00",
             "note": "#)",
             "sort_order": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 20,
@@ -965,12 +978,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Senin",
-            "starts_at": "15:50",
-            "ends_at": "17:30",
+            "starts_at": "15:50:00",
+            "ends_at": "17:30:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 21,
@@ -982,12 +995,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Jumat",
-            "starts_at": "07:30",
-            "ends_at": "09:10",
+            "starts_at": "07:30:00",
+            "ends_at": "09:10:00",
             "note": "#)",
             "sort_order": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 22,
@@ -999,12 +1012,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Rabu",
-            "starts_at": "15:50",
-            "ends_at": "17:30",
+            "starts_at": "15:50:00",
+            "ends_at": "17:30:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 23,
@@ -1016,12 +1029,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Jumat",
-            "starts_at": "09:10",
-            "ends_at": "10:50",
+            "starts_at": "09:10:00",
+            "ends_at": "10:50:00",
             "note": "#)",
             "sort_order": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 24,
@@ -1033,12 +1046,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Selasa",
-            "starts_at": "09:10",
-            "ends_at": "10:50",
+            "starts_at": "09:10:00",
+            "ends_at": "10:50:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 25,
@@ -1050,12 +1063,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Kamis",
-            "starts_at": "10:50",
-            "ends_at": "12:30",
+            "starts_at": "10:50:00",
+            "ends_at": "12:30:00",
             "note": "#)",
             "sort_order": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 26,
@@ -1067,12 +1080,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Selasa",
-            "starts_at": "12:30",
-            "ends_at": "14:10",
+            "starts_at": "12:30:00",
+            "ends_at": "14:10:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 27,
@@ -1084,12 +1097,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Kamis",
-            "starts_at": "12:30",
-            "ends_at": "14:10",
+            "starts_at": "12:30:00",
+            "ends_at": "14:10:00",
             "note": "#)",
             "sort_order": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 28,
@@ -1101,12 +1114,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Rabu",
-            "starts_at": "07:30",
-            "ends_at": "09:10",
+            "starts_at": "07:30:00",
+            "ends_at": "09:10:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 29,
@@ -1118,12 +1131,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Jumat",
-            "starts_at": "13:00",
-            "ends_at": "14:40",
+            "starts_at": "13:00:00",
+            "ends_at": "14:40:00",
             "note": "#)",
             "sort_order": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 30,
@@ -1135,12 +1148,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Rabu",
-            "starts_at": "18:30",
-            "ends_at": "20:10",
+            "starts_at": "18:30:00",
+            "ends_at": "20:10:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 31,
@@ -1152,12 +1165,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Kamis",
-            "starts_at": "18:30",
-            "ends_at": "20:10",
+            "starts_at": "18:30:00",
+            "ends_at": "20:10:00",
             "note": "#)",
             "sort_order": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 32,
@@ -1169,12 +1182,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Rabu",
-            "starts_at": "20:10",
-            "ends_at": "21:50",
+            "starts_at": "20:10:00",
+            "ends_at": "21:50:00",
             "note": "#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 33,
@@ -1186,12 +1199,12 @@
             "room": "",
             "sks": 2,
             "weekday": "Kamis",
-            "starts_at": "20:10",
-            "ends_at": "21:50",
+            "starts_at": "20:10:00",
+            "ends_at": "21:50:00",
             "note": "#)",
             "sort_order": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 34,
@@ -1203,29 +1216,12 @@
             "room": "",
             "sks": 3,
             "weekday": "Kamis",
-            "starts_at": "07:00",
-            "ends_at": "09:30",
+            "starts_at": "07:00:00",
+            "ends_at": "09:30:00",
             "note": "*)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
-        },
-        {
-            "id": 35,
-            "class_id": 24,
-            "type": "praktikum",
-            "course_name": "Rekayasa E-Bisnis",
-            "course_code": null,
-            "lecturer": "Faik, M.Kom",
-            "room": "",
-            "sks": 3,
-            "weekday": "Kamis",
-            "starts_at": "09:30",
-            "ends_at": "12:00",
-            "note": "*)",
-            "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 36,
@@ -1237,12 +1233,12 @@
             "room": "",
             "sks": 3,
             "weekday": "Jumat",
-            "starts_at": "13:00",
-            "ends_at": "15:30",
+            "starts_at": "13:00:00",
+            "ends_at": "15:30:00",
             "note": "*)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 37,
@@ -1254,46 +1250,12 @@
             "room": "",
             "sks": 3,
             "weekday": "Jumat",
-            "starts_at": "15:30",
-            "ends_at": "18:00",
+            "starts_at": "15:30:00",
+            "ends_at": "18:00:00",
             "note": "*)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
-        },
-        {
-            "id": 38,
-            "class_id": 27,
-            "type": "praktikum",
-            "course_name": "Rekayasa E-Bisnis",
-            "course_code": null,
-            "lecturer": "Dieni Mulyasari, S.Kom., M.M.",
-            "room": "",
-            "sks": 3,
-            "weekday": "Kamis",
-            "starts_at": "07:00",
-            "ends_at": "09:30",
-            "note": "*)",
-            "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
-        },
-        {
-            "id": 39,
-            "class_id": 28,
-            "type": "praktikum",
-            "course_name": "Rekayasa E-Bisnis",
-            "course_code": null,
-            "lecturer": "Dieni Mulyasari, S.Kom., M.M.",
-            "room": "",
-            "sks": 3,
-            "weekday": "Kamis",
-            "starts_at": "09:30",
-            "ends_at": "12:00",
-            "note": "*)",
-            "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 40,
@@ -1305,12 +1267,12 @@
             "room": "R.4.4-7",
             "sks": 3,
             "weekday": "Senin",
-            "starts_at": "07:00",
-            "ends_at": "09:30",
+            "starts_at": "07:00:00",
+            "ends_at": "09:30:00",
             "note": null,
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 41,
@@ -1322,12 +1284,12 @@
             "room": "R.4.4-7",
             "sks": 3,
             "weekday": "Senin",
-            "starts_at": "09:30",
-            "ends_at": "12:00",
+            "starts_at": "09:30:00",
+            "ends_at": "12:00:00",
             "note": null,
             "sort_order": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 42,
@@ -1339,12 +1301,12 @@
             "room": "R.4.5-1",
             "sks": 2,
             "weekday": "Rabu",
-            "starts_at": "07:30",
-            "ends_at": "09:10",
+            "starts_at": "07:30:00",
+            "ends_at": "09:10:00",
             "note": null,
             "sort_order": 2,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 43,
@@ -1356,12 +1318,12 @@
             "room": "R.4.5-1",
             "sks": 2,
             "weekday": "Rabu",
-            "starts_at": "09:10",
-            "ends_at": "10:50",
+            "starts_at": "09:10:00",
+            "ends_at": "10:50:00",
             "note": null,
             "sort_order": 3,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 44,
@@ -1373,12 +1335,12 @@
             "room": "R.4.5-3",
             "sks": 2,
             "weekday": "Kamis",
-            "starts_at": "10:50",
-            "ends_at": "12:30",
+            "starts_at": "10:50:00",
+            "ends_at": "12:30:00",
             "note": null,
             "sort_order": 4,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 45,
@@ -1390,12 +1352,12 @@
             "room": "R.4.5-3",
             "sks": 2,
             "weekday": "Kamis",
-            "starts_at": "12:30",
-            "ends_at": "14:10",
+            "starts_at": "12:30:00",
+            "ends_at": "14:10:00",
             "note": null,
             "sort_order": 5,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 46,
@@ -1407,12 +1369,12 @@
             "room": "R.4.5-1",
             "sks": 3,
             "weekday": "Jumat",
-            "starts_at": "13:00",
-            "ends_at": "15:30",
+            "starts_at": "13:00:00",
+            "ends_at": "15:30:00",
             "note": null,
             "sort_order": 6,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 47,
@@ -1424,12 +1386,12 @@
             "room": "R.4.5-1",
             "sks": 3,
             "weekday": "Jumat",
-            "starts_at": "15:30",
-            "ends_at": "18:00",
+            "starts_at": "15:30:00",
+            "ends_at": "18:00:00",
             "note": null,
             "sort_order": 7,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 48,
@@ -1441,46 +1403,12 @@
             "room": "",
             "sks": 3,
             "weekday": "Senin",
-            "starts_at": "07:00",
-            "ends_at": "09:30",
+            "starts_at": "07:00:00",
+            "ends_at": "09:30:00",
             "note": "*)#)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
-        },
-        {
-            "id": 49,
-            "class_id": 30,
-            "type": "praktikum",
-            "course_name": "Rekayasa E-Bisnis",
-            "course_code": null,
-            "lecturer": "Dieni Mulyasari, S.Kom., M.M.",
-            "room": "",
-            "sks": 3,
-            "weekday": "Senin",
-            "starts_at": "09:30",
-            "ends_at": "12:00",
-            "note": "*)#)",
-            "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
-        },
-        {
-            "id": 50,
-            "class_id": 31,
-            "type": "praktikum",
-            "course_name": "Rekayasa E-Bisnis",
-            "course_code": null,
-            "lecturer": "Faik, M.Kom",
-            "room": "",
-            "sks": 3,
-            "weekday": "Selasa",
-            "starts_at": "07:00",
-            "ends_at": "09:30",
-            "note": "*)",
-            "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 51,
@@ -1492,12 +1420,12 @@
             "room": "",
             "sks": 3,
             "weekday": "Selasa",
-            "starts_at": "20:10",
-            "ends_at": "21:50",
+            "starts_at": "20:10:00",
+            "ends_at": "21:50:00",
             "note": "*)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 52,
@@ -1509,12 +1437,12 @@
             "room": "",
             "sks": 3,
             "weekday": "Selasa",
-            "starts_at": "18:30",
-            "ends_at": "20:10",
+            "starts_at": "18:30:00",
+            "ends_at": "20:10:00",
             "note": "*)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 53,
@@ -1526,12 +1454,794 @@
             "room": "",
             "sks": 3,
             "weekday": "Selasa",
-            "starts_at": "20:10",
-            "ends_at": "21:50",
+            "starts_at": "20:10:00",
+            "ends_at": "21:50:00",
             "note": "*)",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
+        },
+        {
+            "id": 55,
+            "class_id": 31,
+            "type": "kuliah",
+            "course_name": "Rekayasa Perangkat Lunak",
+            "course_code": null,
+            "lecturer": "Syukriyansyah S.Pd., M.Kom",
+            "room": "R.4.5-3",
+            "sks": 3,
+            "weekday": "Senin",
+            "starts_at": "07:00:00",
+            "ends_at": "09:30:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 15:30:44",
+            "updated_at": "2026-12-01 15:30:44"
+        },
+        {
+            "id": 56,
+            "class_id": 31,
+            "type": "kuliah",
+            "course_name": "Sistem Pendukung Keputusan",
+            "course_code": null,
+            "lecturer": "Esa Nur Aziiz M.Kom",
+            "room": "R.4.5-3",
+            "sks": 3,
+            "weekday": "Senin",
+            "starts_at": "09:30:00",
+            "ends_at": "12:00:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 15:31:51",
+            "updated_at": "2026-12-01 15:31:51"
+        },
+        {
+            "id": 57,
+            "class_id": 31,
+            "type": "kuliah",
+            "course_name": "Rekayasa E-Bisnis",
+            "course_code": null,
+            "lecturer": "Faik, M.Kom",
+            "room": "R.4.5-5",
+            "sks": 3,
+            "weekday": "Selasa",
+            "starts_at": "07:00:00",
+            "ends_at": "09:30:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 15:32:36",
+            "updated_at": "2026-12-01 15:33:47"
+        },
+        {
+            "id": 58,
+            "class_id": 31,
+            "type": "kuliah",
+            "course_name": "Analisa Proses Bisnis * )",
+            "course_code": null,
+            "lecturer": "Octsa Khairus Praharsyarendra S.Kom., M.M.",
+            "room": "R.4.5-5",
+            "sks": 3,
+            "weekday": "Selasa",
+            "starts_at": "09:30:00",
+            "ends_at": "12:00:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 15:33:35",
+            "updated_at": "2026-12-01 15:56:20"
+        },
+        {
+            "id": 59,
+            "class_id": 31,
+            "type": "kuliah",
+            "course_name": "CRM (Manajemen Hubungan Pelanggan)",
+            "course_code": null,
+            "lecturer": "Syam Gunawan M.Kom.",
+            "room": "R.4.5-4",
+            "sks": 2,
+            "weekday": "Kamis",
+            "starts_at": "07:30:00",
+            "ends_at": "09:10:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 15:34:52",
+            "updated_at": "2026-12-01 15:34:52"
+        },
+        {
+            "id": 60,
+            "class_id": 31,
+            "type": "kuliah",
+            "course_name": "ERP (Perencanaan Sumber Daya Perusahaan)",
+            "course_code": null,
+            "lecturer": "Dery Satya Pramdhana M.Kom",
+            "room": "R.4.5-4",
+            "sks": 2,
+            "weekday": "Kamis",
+            "starts_at": "09:10:00",
+            "ends_at": "10:50:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 15:35:58",
+            "updated_at": "2026-12-01 15:35:58"
+        },
+        {
+            "id": 61,
+            "class_id": 31,
+            "type": "kuliah",
+            "course_name": "Manajemen Layanan Teknologi Informasi",
+            "course_code": null,
+            "lecturer": "Aprilianti Putri S.Kom., M.Kom.",
+            "room": "R.4.5-6",
+            "sks": 2,
+            "weekday": "Jumat",
+            "starts_at": "13:50:00",
+            "ends_at": "15:30:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 15:37:02",
+            "updated_at": "2026-12-01 15:37:02"
+        },
+        {
+            "id": 62,
+            "class_id": 31,
+            "type": "kuliah",
+            "course_name": "Kewirausahaan",
+            "course_code": null,
+            "lecturer": "Utari Sekar Putri S.T., M.Kom",
+            "room": "R.4.5-6",
+            "sks": 2,
+            "weekday": "Jumat",
+            "starts_at": "15:30:00",
+            "ends_at": "17:10:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 15:37:54",
+            "updated_at": "2026-12-01 15:37:54"
+        },
+        {
+            "id": 63,
+            "class_id": 23,
+            "type": "kuliah",
+            "course_name": "Rekayasa Perangkat Lunak",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.4-4",
+            "sks": 3,
+            "weekday": "Selasa",
+            "starts_at": "12:30:00",
+            "ends_at": "15:00:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:13:44",
+            "updated_at": "2026-12-01 16:13:44"
+        },
+        {
+            "id": 64,
+            "class_id": 23,
+            "type": "kuliah",
+            "course_name": "Sistem Pendukung Keputusan",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.4-4",
+            "sks": 3,
+            "weekday": "Selasa",
+            "starts_at": "15:00:00",
+            "ends_at": "17:30:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:13:44",
+            "updated_at": "2026-12-01 16:13:44"
+        },
+        {
+            "id": 65,
+            "class_id": 23,
+            "type": "kuliah",
+            "course_name": "CRM (Manajemen Hubungan Pelanggan)",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.4-5",
+            "sks": 2,
+            "weekday": "Rabu",
+            "starts_at": "10:50:00",
+            "ends_at": "12:30:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:13:44",
+            "updated_at": "2026-12-01 16:13:44"
+        },
+        {
+            "id": 66,
+            "class_id": 23,
+            "type": "kuliah",
+            "course_name": "Kewirausahaan",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.4-5",
+            "sks": 3,
+            "weekday": "Rabu",
+            "starts_at": "12:30:00",
+            "ends_at": "14:10:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:13:44",
+            "updated_at": "2026-12-01 16:13:44"
+        },
+        {
+            "id": 67,
+            "class_id": 23,
+            "type": "kuliah",
+            "course_name": "Analisa Proses Bisnis",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.4-7",
+            "sks": 3,
+            "weekday": "Kamis",
+            "starts_at": "09:30:00",
+            "ends_at": "12:00:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:13:44",
+            "updated_at": "2026-12-01 16:13:44"
+        },
+        {
+            "id": 68,
+            "class_id": 23,
+            "type": "kuliah",
+            "course_name": "ERP (Perencanaan Sumber Daya Perusahaan)",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.4-6",
+            "sks": 2,
+            "weekday": "Jumat",
+            "starts_at": "07:30:00",
+            "ends_at": "09:10:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:13:44",
+            "updated_at": "2026-12-01 16:13:44"
+        },
+        {
+            "id": 69,
+            "class_id": 23,
+            "type": "kuliah",
+            "course_name": "Manajemen Layanan Teknologi Informasi",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.4-6",
+            "sks": 2,
+            "weekday": "Jumat",
+            "starts_at": "09:10:00",
+            "ends_at": "10:50:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:13:44",
+            "updated_at": "2026-12-01 16:13:44"
+        },
+        {
+            "id": 70,
+            "class_id": 26,
+            "type": "kuliah",
+            "course_name": "Kewirausahaan",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.5-2",
+            "sks": 2,
+            "weekday": "Selasa",
+            "starts_at": "14:10:00",
+            "ends_at": "15:50:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:16:18",
+            "updated_at": "2026-12-01 16:16:18"
+        },
+        {
+            "id": 71,
+            "class_id": 26,
+            "type": "kuliah",
+            "course_name": "CRM (Manajemen Hubungan Pelanggan)",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.5-2",
+            "sks": 2,
+            "weekday": "Selasa",
+            "starts_at": "15:50:00",
+            "ends_at": "17:30:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:16:18",
+            "updated_at": "2026-12-01 16:16:18"
+        },
+        {
+            "id": 72,
+            "class_id": 26,
+            "type": "kuliah",
+            "course_name": "Sistem Pendukung Keputusan",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.4-7",
+            "sks": 3,
+            "weekday": "Rabu",
+            "starts_at": "12:00:00",
+            "ends_at": "14:30:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:16:18",
+            "updated_at": "2026-12-01 16:16:18"
+        },
+        {
+            "id": 73,
+            "class_id": 26,
+            "type": "kuliah",
+            "course_name": "Rekayasa Perangkat Lunak",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.4-7",
+            "sks": 3,
+            "weekday": "Rabu",
+            "starts_at": "14:30:00",
+            "ends_at": "17:00:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:16:18",
+            "updated_at": "2026-12-01 16:16:18"
+        },
+        {
+            "id": 74,
+            "class_id": 26,
+            "type": "kuliah",
+            "course_name": "Manajemen Layanan Teknologi Informasi",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.4-5",
+            "sks": 2,
+            "weekday": "Kamis",
+            "starts_at": "14:10:00",
+            "ends_at": "15:50:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:16:18",
+            "updated_at": "2026-12-01 16:16:18"
+        },
+        {
+            "id": 75,
+            "class_id": 26,
+            "type": "kuliah",
+            "course_name": "ERP (Perencanaan Sumber Daya Perusahaan)",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.4-5",
+            "sks": 2,
+            "weekday": "Kamis",
+            "starts_at": "15:50:00",
+            "ends_at": "17:30:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:16:18",
+            "updated_at": "2026-12-01 16:16:18"
+        },
+        {
+            "id": 76,
+            "class_id": 26,
+            "type": "kuliah",
+            "course_name": "Analisa Proses Bisnis",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.4-7",
+            "sks": 3,
+            "weekday": "Jumat",
+            "starts_at": "13:00:00",
+            "ends_at": "15:30:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:16:18",
+            "updated_at": "2026-12-01 16:16:18"
+        },
+        {
+            "id": 77,
+            "class_id": 24,
+            "type": "kuliah",
+            "course_name": "Sistem Pendukung Keputusan",
+            "course_code": null,
+            "lecturer": "Niken Harsanti, M.Kom.",
+            "room": "R. 4.4-5",
+            "sks": 3,
+            "weekday": "Selasa",
+            "starts_at": "12:30:00",
+            "ends_at": "15:00:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:19:12",
+            "updated_at": "2026-12-01 16:19:12"
+        },
+        {
+            "id": 78,
+            "class_id": 24,
+            "type": "kuliah",
+            "course_name": "Rekayasa Perangkat Lunak",
+            "course_code": null,
+            "lecturer": "Sophan Sofian, S.Pd., M.Kom.",
+            "room": "R. 4.4-5",
+            "sks": 3,
+            "weekday": "Selasa",
+            "starts_at": "15:00:00",
+            "ends_at": "17:30:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:19:12",
+            "updated_at": "2026-12-01 16:19:12"
+        },
+        {
+            "id": 79,
+            "class_id": 24,
+            "type": "kuliah",
+            "course_name": "Kewirausahaan",
+            "course_code": null,
+            "lecturer": "Deni, S.Pd., M.M.",
+            "room": "R. 4.4-4",
+            "sks": 2,
+            "weekday": "Rabu",
+            "starts_at": "10:50:00",
+            "ends_at": "12:30:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:19:12",
+            "updated_at": "2026-12-01 16:19:12"
+        },
+        {
+            "id": 80,
+            "class_id": 24,
+            "type": "kuliah",
+            "course_name": "CRM (Manajemen Hubungan Pelanggan)",
+            "course_code": null,
+            "lecturer": "Syam Gunawan, M.Kom.",
+            "room": "R. 4.4-4",
+            "sks": 2,
+            "weekday": "Rabu",
+            "starts_at": "12:30:00",
+            "ends_at": "14:10:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:19:12",
+            "updated_at": "2026-12-01 16:19:12"
+        },
+        {
+            "id": 81,
+            "class_id": 24,
+            "type": "kuliah",
+            "course_name": "Analisa Proses Bisnis",
+            "course_code": null,
+            "lecturer": "Octsa Khairus Praharsyarendra, S.Kom., M.M.",
+            "room": "R. 4.4-6",
+            "sks": 3,
+            "weekday": "Kamis",
+            "starts_at": "07:00:00",
+            "ends_at": "09:30:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:19:12",
+            "updated_at": "2026-12-01 16:19:12"
+        },
+        {
+            "id": 82,
+            "class_id": 24,
+            "type": "kuliah",
+            "course_name": "Rekayasa E-Bisnis",
+            "course_code": null,
+            "lecturer": "Faik, M.Kom.",
+            "room": "R. 4.4-6",
+            "sks": 3,
+            "weekday": "Kamis",
+            "starts_at": "09:30:00",
+            "ends_at": "12:00:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:19:12",
+            "updated_at": "2026-12-01 16:19:12"
+        },
+        {
+            "id": 83,
+            "class_id": 24,
+            "type": "kuliah",
+            "course_name": "Manajemen Layanan Teknologi Informasi",
+            "course_code": null,
+            "lecturer": "Aprilianti Putri, S.Kom., M.Kom.",
+            "room": "R. 4.4-7",
+            "sks": 2,
+            "weekday": "Jumat",
+            "starts_at": "07:30:00",
+            "ends_at": "09:10:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:19:12",
+            "updated_at": "2026-12-01 16:19:12"
+        },
+        {
+            "id": 84,
+            "class_id": 24,
+            "type": "kuliah",
+            "course_name": "ERP (Perencanaan Sumber Daya Perusahaan)",
+            "course_code": null,
+            "lecturer": "Elnandi Nur S.Kom., M.M.S.I",
+            "room": "R. 4.4-7",
+            "sks": 2,
+            "weekday": "Jumat",
+            "starts_at": "09:10:00",
+            "ends_at": "10:50:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:19:12",
+            "updated_at": "2026-12-01 16:19:12"
+        },
+        {
+            "id": 85,
+            "class_id": 30,
+            "type": "kuliah",
+            "course_name": "Analisa Proses Bisnis",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.4.6",
+            "sks": 3,
+            "weekday": "Senin",
+            "starts_at": "07:00:00",
+            "ends_at": "09:30:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:19:54",
+            "updated_at": "2026-12-01 16:19:54"
+        },
+        {
+            "id": 86,
+            "class_id": 30,
+            "type": "kuliah",
+            "course_name": "Rekayasa E-bisnis",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.4.6",
+            "sks": 3,
+            "weekday": "Senin",
+            "starts_at": "09:30:00",
+            "ends_at": "12:00:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:19:54",
+            "updated_at": "2026-12-01 16:19:54"
+        },
+        {
+            "id": 87,
+            "class_id": 30,
+            "type": "kuliah",
+            "course_name": "Kewirausahaan",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.5.2",
+            "sks": 2,
+            "weekday": "Rabu",
+            "starts_at": "07:30:00",
+            "ends_at": "09:10:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:19:54",
+            "updated_at": "2026-12-01 16:19:54"
+        },
+        {
+            "id": 88,
+            "class_id": 30,
+            "type": "kuliah",
+            "course_name": "Manajemen Layanan Teknologi Informasi",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.5.2",
+            "sks": 2,
+            "weekday": "Rabu",
+            "starts_at": "09:10:00",
+            "ends_at": "10:50:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:19:54",
+            "updated_at": "2026-12-01 16:19:54"
+        },
+        {
+            "id": 89,
+            "class_id": 30,
+            "type": "kuliah",
+            "course_name": "ERP",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.5.4",
+            "sks": 2,
+            "weekday": "Kamis",
+            "starts_at": "10:50:00",
+            "ends_at": "12:30:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:19:54",
+            "updated_at": "2026-12-01 16:19:54"
+        },
+        {
+            "id": 90,
+            "class_id": 30,
+            "type": "kuliah",
+            "course_name": "CRM",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.5.4",
+            "sks": 2,
+            "weekday": "Kamis",
+            "starts_at": "12:30:00",
+            "ends_at": "14:10:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:19:54",
+            "updated_at": "2026-12-01 16:19:54"
+        },
+        {
+            "id": 91,
+            "class_id": 30,
+            "type": "kuliah",
+            "course_name": "Sistem Pendukung Keputusan",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.5.2",
+            "sks": 3,
+            "weekday": "Jumat",
+            "starts_at": "13:00:00",
+            "ends_at": "15:30:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:19:54",
+            "updated_at": "2026-12-01 16:19:54"
+        },
+        {
+            "id": 92,
+            "class_id": 30,
+            "type": "kuliah",
+            "course_name": "Rekayasa Perangkat Lunak",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.5.2",
+            "sks": 3,
+            "weekday": "Jumat",
+            "starts_at": "15:30:00",
+            "ends_at": "18:00:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:19:54",
+            "updated_at": "2026-12-01 16:19:54"
+        },
+        {
+            "id": 101,
+            "class_id": 27,
+            "type": "kuliah",
+            "course_name": "CRM (Manajemen Hubungan Pelanggan)",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.5-1",
+            "sks": 2,
+            "weekday": "Senin",
+            "starts_at": "07:30:00",
+            "ends_at": "09:10:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:59:16",
+            "updated_at": "2026-12-01 16:59:16"
+        },
+        {
+            "id": 102,
+            "class_id": 27,
+            "type": "kuliah",
+            "course_name": "Kewirausahaan",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.5-1",
+            "sks": 2,
+            "weekday": "Senin",
+            "starts_at": "09:10:00",
+            "ends_at": "10:50:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:59:17",
+            "updated_at": "2026-12-01 16:59:17"
+        },
+        {
+            "id": 103,
+            "class_id": 27,
+            "type": "kuliah",
+            "course_name": "ERP (Perencanaan Sumber Daya Perusahaan)",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.5-1",
+            "sks": 2,
+            "weekday": "Selasa",
+            "starts_at": "07:30:00",
+            "ends_at": "09:10:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:59:17",
+            "updated_at": "2026-12-01 16:59:17"
+        },
+        {
+            "id": 104,
+            "class_id": 27,
+            "type": "kuliah",
+            "course_name": "Manajemen Layanan Teknologi Informasi",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.5-1",
+            "sks": 2,
+            "weekday": "Selasa",
+            "starts_at": "09:10:00",
+            "ends_at": "10:50:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:59:17",
+            "updated_at": "2026-12-01 16:59:17"
+        },
+        {
+            "id": 105,
+            "class_id": 27,
+            "type": "kuliah",
+            "course_name": "Rekayasa Perangkat Lunak",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.4-6",
+            "sks": 3,
+            "weekday": "Rabu",
+            "starts_at": "07:00:00",
+            "ends_at": "09:30:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:59:17",
+            "updated_at": "2026-12-01 16:59:17"
+        },
+        {
+            "id": 106,
+            "class_id": 27,
+            "type": "kuliah",
+            "course_name": "Sistem Pendukung Keputusan",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.4-6",
+            "sks": 3,
+            "weekday": "Rabu",
+            "starts_at": "09:30:00",
+            "ends_at": "12:00:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:59:17",
+            "updated_at": "2026-12-01 16:59:17"
+        },
+        {
+            "id": 107,
+            "class_id": 27,
+            "type": "kuliah",
+            "course_name": "Rekayasa E-Bisnis",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.5-1",
+            "sks": 3,
+            "weekday": "Kamis",
+            "starts_at": "07:00:00",
+            "ends_at": "09:30:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:59:17",
+            "updated_at": "2026-12-01 16:59:17"
+        },
+        {
+            "id": 108,
+            "class_id": 27,
+            "type": "kuliah",
+            "course_name": "Analisa Proses Bisnis",
+            "course_code": null,
+            "lecturer": "",
+            "room": "R. 4.5-1",
+            "sks": 3,
+            "weekday": "Kamis",
+            "starts_at": "09:30:00",
+            "ends_at": "12:00:00",
+            "note": null,
+            "sort_order": 0,
+            "created_at": "2026-12-01 16:59:17",
+            "updated_at": "2026-12-01 16:59:17"
         }
     ],
     "academic_schedule_dates": [
@@ -2352,30 +3062,6 @@
             "phase": "sesudah_uts"
         },
         {
-            "id": 137,
-            "schedule_id": 35,
-            "meeting_date": "2026-09-17",
-            "phase": "sebelum_uts"
-        },
-        {
-            "id": 138,
-            "schedule_id": 35,
-            "meeting_date": "2026-10-08",
-            "phase": "sebelum_uts"
-        },
-        {
-            "id": 139,
-            "schedule_id": 35,
-            "meeting_date": "2026-12-03",
-            "phase": "sesudah_uts"
-        },
-        {
-            "id": 140,
-            "schedule_id": 35,
-            "meeting_date": "2026-12-10",
-            "phase": "sesudah_uts"
-        },
-        {
             "id": 141,
             "schedule_id": 36,
             "meeting_date": "2026-09-18",
@@ -2424,54 +3110,6 @@
             "phase": "sesudah_uts"
         },
         {
-            "id": 149,
-            "schedule_id": 38,
-            "meeting_date": "2026-09-24",
-            "phase": "sebelum_uts"
-        },
-        {
-            "id": 150,
-            "schedule_id": 38,
-            "meeting_date": "2026-10-15",
-            "phase": "sebelum_uts"
-        },
-        {
-            "id": 151,
-            "schedule_id": 38,
-            "meeting_date": "2026-11-19",
-            "phase": "sesudah_uts"
-        },
-        {
-            "id": 152,
-            "schedule_id": 38,
-            "meeting_date": "2026-12-17",
-            "phase": "sesudah_uts"
-        },
-        {
-            "id": 153,
-            "schedule_id": 39,
-            "meeting_date": "2026-09-24",
-            "phase": "sebelum_uts"
-        },
-        {
-            "id": 154,
-            "schedule_id": 39,
-            "meeting_date": "2026-10-15",
-            "phase": "sebelum_uts"
-        },
-        {
-            "id": 155,
-            "schedule_id": 39,
-            "meeting_date": "2026-11-19",
-            "phase": "sesudah_uts"
-        },
-        {
-            "id": 156,
-            "schedule_id": 39,
-            "meeting_date": "2026-12-17",
-            "phase": "sesudah_uts"
-        },
-        {
             "id": 157,
             "schedule_id": 48,
             "meeting_date": "2026-09-14",
@@ -2493,54 +3131,6 @@
             "id": 160,
             "schedule_id": 48,
             "meeting_date": "2026-11-30",
-            "phase": "sesudah_uts"
-        },
-        {
-            "id": 161,
-            "schedule_id": 49,
-            "meeting_date": "2026-09-14",
-            "phase": "sebelum_uts"
-        },
-        {
-            "id": 162,
-            "schedule_id": 49,
-            "meeting_date": "2026-10-05",
-            "phase": "sebelum_uts"
-        },
-        {
-            "id": 163,
-            "schedule_id": 49,
-            "meeting_date": "2026-11-16",
-            "phase": "sesudah_uts"
-        },
-        {
-            "id": 164,
-            "schedule_id": 49,
-            "meeting_date": "2026-11-30",
-            "phase": "sesudah_uts"
-        },
-        {
-            "id": 165,
-            "schedule_id": 50,
-            "meeting_date": "2026-09-29",
-            "phase": "sebelum_uts"
-        },
-        {
-            "id": 166,
-            "schedule_id": 50,
-            "meeting_date": "2026-10-20",
-            "phase": "sebelum_uts"
-        },
-        {
-            "id": 167,
-            "schedule_id": 50,
-            "meeting_date": "2026-11-24",
-            "phase": "sesudah_uts"
-        },
-        {
-            "id": 168,
-            "schedule_id": 50,
-            "meeting_date": "2026-12-15",
             "phase": "sesudah_uts"
         },
         {
@@ -2629,8 +3219,8 @@
             "total_sks": 3,
             "sort_order": 0,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 2,
@@ -2643,8 +3233,8 @@
             "total_sks": 2,
             "sort_order": 1,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 3,
@@ -2657,8 +3247,8 @@
             "total_sks": 2,
             "sort_order": 2,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 4,
@@ -2671,8 +3261,8 @@
             "total_sks": 2,
             "sort_order": 3,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 5,
@@ -2685,8 +3275,8 @@
             "total_sks": 2,
             "sort_order": 4,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 6,
@@ -2699,8 +3289,8 @@
             "total_sks": 2,
             "sort_order": 5,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 7,
@@ -2713,8 +3303,8 @@
             "total_sks": 2,
             "sort_order": 6,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 8,
@@ -2727,8 +3317,8 @@
             "total_sks": 2,
             "sort_order": 7,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 9,
@@ -2741,8 +3331,8 @@
             "total_sks": 2,
             "sort_order": 0,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 10,
@@ -2755,8 +3345,8 @@
             "total_sks": 2,
             "sort_order": 1,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 11,
@@ -2769,8 +3359,8 @@
             "total_sks": 2,
             "sort_order": 2,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 12,
@@ -2783,8 +3373,8 @@
             "total_sks": 2,
             "sort_order": 3,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 13,
@@ -2797,8 +3387,8 @@
             "total_sks": 3,
             "sort_order": 4,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 14,
@@ -2811,8 +3401,8 @@
             "total_sks": 3,
             "sort_order": 5,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 15,
@@ -2825,8 +3415,8 @@
             "total_sks": 3,
             "sort_order": 6,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 16,
@@ -2839,8 +3429,8 @@
             "total_sks": 2,
             "sort_order": 7,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 17,
@@ -2853,8 +3443,8 @@
             "total_sks": 3,
             "sort_order": 0,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 18,
@@ -2867,8 +3457,8 @@
             "total_sks": 2,
             "sort_order": 1,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 19,
@@ -2881,8 +3471,8 @@
             "total_sks": 2,
             "sort_order": 2,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 20,
@@ -2895,8 +3485,8 @@
             "total_sks": 3,
             "sort_order": 3,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 21,
@@ -2909,8 +3499,8 @@
             "total_sks": 3,
             "sort_order": 4,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 22,
@@ -2923,8 +3513,8 @@
             "total_sks": 3,
             "sort_order": 5,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 23,
@@ -2937,8 +3527,8 @@
             "total_sks": 2,
             "sort_order": 6,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 24,
@@ -2951,8 +3541,8 @@
             "total_sks": 2,
             "sort_order": 7,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 25,
@@ -2965,8 +3555,8 @@
             "total_sks": 2,
             "sort_order": 0,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 26,
@@ -2979,8 +3569,8 @@
             "total_sks": 2,
             "sort_order": 1,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 27,
@@ -2993,8 +3583,8 @@
             "total_sks": 3,
             "sort_order": 2,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 28,
@@ -3007,8 +3597,8 @@
             "total_sks": 3,
             "sort_order": 3,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 29,
@@ -3021,8 +3611,8 @@
             "total_sks": 2,
             "sort_order": 4,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 30,
@@ -3035,8 +3625,8 @@
             "total_sks": 3,
             "sort_order": 5,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 31,
@@ -3049,8 +3639,8 @@
             "total_sks": 3,
             "sort_order": 6,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 32,
@@ -3063,8 +3653,8 @@
             "total_sks": 2,
             "sort_order": 7,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 33,
@@ -3077,8 +3667,8 @@
             "total_sks": 3,
             "sort_order": 0,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 34,
@@ -3091,8 +3681,8 @@
             "total_sks": 3,
             "sort_order": 1,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 35,
@@ -3105,8 +3695,8 @@
             "total_sks": 2,
             "sort_order": 2,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 36,
@@ -3119,8 +3709,8 @@
             "total_sks": 3,
             "sort_order": 3,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 37,
@@ -3133,8 +3723,8 @@
             "total_sks": 3,
             "sort_order": 4,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 38,
@@ -3147,8 +3737,8 @@
             "total_sks": 2,
             "sort_order": 5,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 39,
@@ -3161,8 +3751,8 @@
             "total_sks": 2,
             "sort_order": 6,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 40,
@@ -3175,8 +3765,8 @@
             "total_sks": 2,
             "sort_order": 7,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 41,
@@ -3189,8 +3779,8 @@
             "total_sks": 3,
             "sort_order": 0,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 42,
@@ -3203,8 +3793,8 @@
             "total_sks": 3,
             "sort_order": 1,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 43,
@@ -3217,8 +3807,8 @@
             "total_sks": 3,
             "sort_order": 2,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 44,
@@ -3231,8 +3821,8 @@
             "total_sks": 3,
             "sort_order": 3,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 45,
@@ -3245,8 +3835,8 @@
             "total_sks": 2,
             "sort_order": 4,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 46,
@@ -3259,8 +3849,8 @@
             "total_sks": 2,
             "sort_order": 5,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 47,
@@ -3273,8 +3863,8 @@
             "total_sks": 2,
             "sort_order": 6,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 48,
@@ -3287,8 +3877,8 @@
             "total_sks": 3,
             "sort_order": 7,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 49,
@@ -3301,8 +3891,8 @@
             "total_sks": 3,
             "sort_order": 0,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 50,
@@ -3315,8 +3905,8 @@
             "total_sks": 3,
             "sort_order": 1,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 51,
@@ -3329,8 +3919,8 @@
             "total_sks": 2,
             "sort_order": 2,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 52,
@@ -3343,8 +3933,8 @@
             "total_sks": 2,
             "sort_order": 3,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 53,
@@ -3357,8 +3947,8 @@
             "total_sks": 2,
             "sort_order": 4,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 54,
@@ -3371,8 +3961,8 @@
             "total_sks": 2,
             "sort_order": 5,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 55,
@@ -3385,8 +3975,8 @@
             "total_sks": 4,
             "sort_order": 6,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 56,
@@ -3399,8 +3989,8 @@
             "total_sks": 3,
             "sort_order": 0,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 57,
@@ -3413,8 +4003,8 @@
             "total_sks": 2,
             "sort_order": 1,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         },
         {
             "id": 58,
@@ -3427,8 +4017,8 @@
             "total_sks": 6,
             "sort_order": 2,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:00",
+            "updated_at": "2026-11-27 01:07:00"
         }
     ],
     "faqs": [
@@ -3440,8 +4030,8 @@
             "sort_order": 0,
             "is_published": 1,
             "legacy_key": "home:0",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 2,
@@ -3451,8 +4041,8 @@
             "sort_order": 1,
             "is_published": 1,
             "legacy_key": "home:1",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 3,
@@ -3462,8 +4052,8 @@
             "sort_order": 2,
             "is_published": 1,
             "legacy_key": "home:2",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         },
         {
             "id": 4,
@@ -3473,19 +4063,34 @@
             "sort_order": 3,
             "is_published": 1,
             "legacy_key": "home:3",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-26 14:09:02",
+            "updated_at": "2026-11-26 14:09:02"
         }
     ],
-    "site_settings": [],
+    "site_settings": [
+        {
+            "key": "feature_voting",
+            "value": "{\"cta\":\"Buka layanan resmi\",\"title\":\"E-Voting Pilkoor\",\"status\":\"Pemungutan suara belum dibuka\",\"coming_soon\":true,\"description\":\"Jadwal, voting pemilihan Koordinator Unitas SI dan ketentuan pemilih akan diumumkan di halaman ini.\",\"destination\":\"\"}",
+            "version": 1,
+            "created_at": "2026-11-26 14:12:40",
+            "updated_at": "2026-11-26 14:12:40"
+        },
+        {
+            "key": "hero",
+            "value": "{\"badge\":\"Selamat datang di Portal Resmi Unitas SI\",\"title\":\"Wadah Kreasi dan Kolaborasi Mahasiswa Sistem Informasi\",\"slides\":[{\"alt\":\"Dokumentasi Pengurus Unitas Sistem Informasi\",\"src\":\"images/IMG-20260823-WA0068.jpg\",\"focus\":\"center 35%\",\"label\":\"Kebersamaan Pengurus Unitas SI\",\"duration\":\"6000\"},{\"alt\":\"Kegiatan Mahasiswa Unitas Sistem Informasi\",\"src\":\"images/IMG_2505.jpg\",\"focus\":\"center 40%\",\"label\":\"Kegiatan Seminar & Kolaborasi Mahasiswa\",\"duration\":\"6000\"},{\"alt\":\"Pengabdian Masyarakat Unitas Sistem Informasi\",\"src\":\"images/hero-sgts.jpg\",\"focus\":\"center 70%\",\"label\":\"Pendidikan, Pengajaran & Pengabdian Masyarakat\",\"duration\":\"6000\"}],\"tagline\":\"Jadwal kuliah, kurikulum, dan kegiatan Sistem Informasi Unindra, semuanya dalam satu tempat.\",\"cta_primary\":{\"url\":\"/about/unitas\",\"text\":\"About Us\"},\"cta_secondary\":{\"url\":\"/events\",\"text\":\"Lihat Kegiatan\"}}",
+            "version": 2,
+            "created_at": "2026-12-01 17:55:17",
+            "updated_at": "2026-12-01 17:56:17"
+        }
+    ],
     "periods": [
         {
             "id": 1,
             "slug": "2024-2025",
             "label": "2024/2025",
             "is_active": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46",
+            "created_at": "2026-09-30 15:26:59",
+            "updated_at": "2026-11-27 07:15:36",
             "name": "2024/2025",
             "cabinet_name": null,
             "status": "demisioner",
@@ -3497,8 +4102,8 @@
             "slug": "2025-2026",
             "label": "2025/2026",
             "is_active": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46",
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-11-27 07:15:36",
             "name": "2025/2026",
             "cabinet_name": null,
             "status": "active",
@@ -3510,8 +4115,8 @@
             "slug": "2026-2027",
             "label": "2026/2027",
             "is_active": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46",
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-11-27 07:15:36",
             "name": "2026/2027",
             "cabinet_name": null,
             "status": "demisioner",
@@ -3524,57 +4129,57 @@
             "id": 1,
             "slug": "koordinator-24",
             "name": "Koordinator & BPH",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 2,
             "slug": "psdm-24",
             "name": "PSDM",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 3,
             "slug": "komwira-24",
             "name": "Kewirausahaan",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 4,
             "slug": "kominfo-24",
             "name": "Kominfo",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 5,
             "slug": "koordinator",
             "name": "Koordinator & BPH",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 6,
             "slug": "psdm",
             "name": "PSDM",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 7,
             "slug": "komwira",
             "name": "KOMWIRA",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 8,
             "slug": "pppm",
             "name": "PPPM",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         }
     ],
     "division_period": [
@@ -3601,22 +4206,22 @@
         {
             "division_id": 5,
             "period_id": 2,
-            "banner_image": null
+            "banner_image": "images/divisi/2025/koordinator-group.jpg"
         },
         {
             "division_id": 6,
             "period_id": 2,
-            "banner_image": null
+            "banner_image": "images/divisi/2025/psdm-group.JPG"
         },
         {
             "division_id": 7,
             "period_id": 2,
-            "banner_image": null
+            "banner_image": "images/divisi/2025/komwira-group.JPG"
         },
         {
             "division_id": 8,
             "period_id": 2,
-            "banner_image": null
+            "banner_image": "images/divisi/2025/pppm-group.jpg"
         },
         {
             "division_id": 5,
@@ -3649,8 +4254,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[\"Memimpin jalannya organisasi periode 2024/2025.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 2,
@@ -3661,8 +4266,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[\"Mengelola administrasi dan kesekretariatan.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 3,
@@ -3673,8 +4278,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[\"Mengelola keuangan organisasi.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 4,
@@ -3685,8 +4290,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[\"Memimpin divisi PSDM.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 5,
@@ -3697,8 +4302,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[\"Mengembangkan sumber daya manusia.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 6,
@@ -3709,8 +4314,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[\"Mengelola dana usaha organisasi.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 7,
@@ -3721,8 +4326,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[\"Mengelola media dan informasi.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 8,
@@ -3733,8 +4338,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[\"Mendukung publikasi media organisasi.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 9,
@@ -3745,8 +4350,8 @@
             "photo_primary": "images/pengurus/2025/afif-1.jpg",
             "photo_secondary": "images/pengurus/2025/afif-2.jpg",
             "tupoksi": "[\"Memimpin dan mengoordinasikan jalannya organisasi.\",\"Menetapkan arah, kebijakan, dan strategi organisasi unitas.\",\"Mengawasi kinerja seluruh divisi.\",\"Menjadi penanggung jawab utama kegiatan organisasi unitas.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 10,
@@ -3757,8 +4362,8 @@
             "photo_primary": "images/pengurus/2025/nabila-1.jpg",
             "photo_secondary": "images/pengurus/2025/nabila-2.jpg",
             "tupoksi": "[\"Mengelola administrasi organisasi.\",\"Mengatur surat-surat masuk dan keluar.\",\"Membuat dan mendistribusikan surat-menyurat.\",\"Menyusun jadwal kegiatan dan rapat.\",\"Mengarsipkan dokumen organisasi.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 11,
@@ -3769,8 +4374,8 @@
             "photo_primary": "images/pengurus/2025/galih-1.jpg",
             "photo_secondary": "images/pengurus/2025/galih-2.jpg",
             "tupoksi": "[\"Mengoordinasikan pelaksanaan program kerja seluruh divisi.\",\"Menjadi penghubung antara Koordinator dengan setiap kepala divisi.\",\"Memastikan setiap divisi memiliki arah kerja, target, dan timeline yang jelas.\",\"Memfasilitasi kebutuhan divisi, termasuk koordinasi penggunaan waktu, tempat, dan sarana kegiatan.\",\"Membantu menyelesaikan kendala yang dihadapi divisi selama menjalankan program kerja.\",\"Mendorong kolaborasi dan sinergi antar divisi.\",\"Menggantikan tugas Koordinator apabila berhalangan hadir.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 12,
@@ -3781,8 +4386,8 @@
             "photo_primary": "images/pengurus/2025/ridho-1.jpg",
             "photo_secondary": "images/pengurus/2025/ridho-2.jpg",
             "tupoksi": "[\"Mewakili organisasi dalam forum koordinasi, rapat, atau kegiatan lintas organisasi.\",\"Memastikan seluruh kegiatan organisasi sesuai dengan AD/ART, SOP, dan peraturan kampus.\",\"Melakukan pengawasan terhadap pelaksanaan kebijakan organisasi.\",\"Memberikan masukan terkait tata kelola organisasi agar tetap berjalan sesuai ketentuan.\",\"Berkoordinasi dengan pembina, program studi, atau pihak kemahasiswaan terkait administrasi dan perizinan kegiatan.\",\"Mengawasi kepatuhan pengurus terhadap aturan organisasi dan etika kepengurusan.\",\"Mendampingi Koordinator dalam pengambilan keputusan yang berkaitan dengan hubungan eksternal dan kebijakan organisasi.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 13,
@@ -3793,8 +4398,8 @@
             "photo_primary": "images/pengurus/2025/evi-1.jpg",
             "photo_secondary": "images/pengurus/2025/evi-2.jpg",
             "tupoksi": "[\"Mengelola keuangan organisasi secara transparan dan akuntabel.\",\"Menyusun anggaran pemasukan dan pengeluaran.\",\"Mencatat serta membuat pembukuan keuangan.\",\"Menyampaikan laporan keuangan secara berkala.\",\"Mengawasi penggunaan dana pada setiap kegiatan.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 14,
@@ -3805,8 +4410,8 @@
             "photo_primary": "images/pengurus/2025/syahrul-1.jpg",
             "photo_secondary": "images/pengurus/2025/syahrul-2.jpg",
             "tupoksi": "[\"Mengelola proses perekrutan dan pembinaan anggota baru.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 15,
@@ -3817,8 +4422,8 @@
             "photo_primary": "images/pengurus/2025/ade-1.jpg",
             "photo_secondary": "images/pengurus/2025/ade-2.jpg",
             "tupoksi": "[\"Mengelola proses perekrutan dan pembinaan anggota baru.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 16,
@@ -3829,8 +4434,8 @@
             "photo_primary": "images/pengurus/2025/ahmad-1.jpg",
             "photo_secondary": "images/pengurus/2025/ahmad-2.jpg",
             "tupoksi": "[\"Mengelola proses perekrutan dan pembinaan anggota baru.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 17,
@@ -3841,8 +4446,8 @@
             "photo_primary": "images/pengurus/2025/lorenzo-1.jpg",
             "photo_secondary": "images/pengurus/2025/lorenzo-2.jpg",
             "tupoksi": "[\"Mengelola proses perekrutan dan pembinaan anggota baru.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 18,
@@ -3853,8 +4458,8 @@
             "photo_primary": "images/pengurus/2025/adriansyah-1.jpg",
             "photo_secondary": "images/pengurus/2025/adriansyah-2.jpg",
             "tupoksi": "[\"Mengelola proses perekrutan dan pembinaan anggota baru.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 19,
@@ -3865,8 +4470,8 @@
             "photo_primary": "images/pengurus/2025/nevityas-1.jpg",
             "photo_secondary": "images/pengurus/2025/nevityas-2.jpg",
             "tupoksi": "[\"Mengelola proses perekrutan dan pembinaan anggota baru.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 20,
@@ -3877,8 +4482,8 @@
             "photo_primary": "images/pengurus/2025/azizah-1.jpg",
             "photo_secondary": "images/pengurus/2025/azizah-2.jpg",
             "tupoksi": "[\"Mengelola proses perekrutan dan pembinaan anggota baru.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 21,
@@ -3889,8 +4494,8 @@
             "photo_primary": "images/pengurus/2025/maulidia-1.jpg",
             "photo_secondary": "images/pengurus/2025/maulidia-2.jpg",
             "tupoksi": "[\"Menyampaikan informasi organisasi kepada anggota maupun pihak luar.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 22,
@@ -3901,8 +4506,8 @@
             "photo_primary": "images/pengurus/2025/diaz-1.jpg",
             "photo_secondary": "images/pengurus/2025/diaz-2.jpg",
             "tupoksi": "[\"Menyampaikan informasi organisasi kepada anggota maupun pihak luar.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 23,
@@ -3913,8 +4518,8 @@
             "photo_primary": "images/pengurus/2025/helmy-1.jpg",
             "photo_secondary": "images/pengurus/2025/helmy-2.jpg",
             "tupoksi": "[\"Menyampaikan informasi organisasi kepada anggota maupun pihak luar.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 24,
@@ -3925,8 +4530,8 @@
             "photo_primary": "images/pengurus/2025/herlina-1.jpg",
             "photo_secondary": "images/pengurus/2025/herlina-2.jpg",
             "tupoksi": "[\"Menyampaikan informasi organisasi kepada anggota maupun pihak luar.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 25,
@@ -3937,8 +4542,8 @@
             "photo_primary": "images/pengurus/2025/laila-1.jpg",
             "photo_secondary": "images/pengurus/2025/laila-2.jpg",
             "tupoksi": "[\"Menyampaikan informasi organisasi kepada anggota maupun pihak luar.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 26,
@@ -3949,8 +4554,8 @@
             "photo_primary": "images/pengurus/2025/rifqi-1.jpg",
             "photo_secondary": "images/pengurus/2025/rifqi-2.jpg",
             "tupoksi": "[\"Menyampaikan informasi organisasi kepada anggota maupun pihak luar.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 27,
@@ -3961,8 +4566,8 @@
             "photo_primary": "images/pengurus/2025/naufal-1.jpg",
             "photo_secondary": "images/pengurus/2025/naufal-2.jpg",
             "tupoksi": "[\"Menyampaikan informasi organisasi kepada anggota maupun pihak luar.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 28,
@@ -3973,8 +4578,8 @@
             "photo_primary": "images/pengurus/2025/nazwa-1.jpg",
             "photo_secondary": "images/pengurus/2025/nazwa-2.jpg",
             "tupoksi": "[\"Menyampaikan informasi organisasi kepada anggota maupun pihak luar.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 29,
@@ -3985,8 +4590,8 @@
             "photo_primary": "images/pengurus/2025/rama-1.jpg",
             "photo_secondary": "images/pengurus/2025/rama-2.jpg",
             "tupoksi": "[\"Menyampaikan informasi organisasi kepada anggota maupun pihak luar.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 30,
@@ -3997,8 +4602,8 @@
             "photo_primary": "images/pengurus/2025/rifdho-1.jpg",
             "photo_secondary": "images/pengurus/2025/rifdho-2.jpg",
             "tupoksi": "[\"Menyampaikan informasi organisasi kepada anggota maupun pihak luar.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 31,
@@ -4009,8 +4614,8 @@
             "photo_primary": "images/pengurus/2025/shofi-1.jpg",
             "photo_secondary": "images/pengurus/2025/shofi-2.jpg",
             "tupoksi": "[\"Menyampaikan informasi organisasi kepada anggota maupun pihak luar.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 32,
@@ -4021,8 +4626,8 @@
             "photo_primary": "images/pengurus/2025/yatrib-1.jpg",
             "photo_secondary": "images/pengurus/2025/yatrib-2.jpg",
             "tupoksi": "[\"Menyampaikan informasi organisasi kepada anggota maupun pihak luar.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 33,
@@ -4033,8 +4638,8 @@
             "photo_primary": "images/pengurus/2025/reihan-1.jpg",
             "photo_secondary": "images/pengurus/2025/reihan-2.jpg",
             "tupoksi": "[\"Mengembangkan inovasi berbasis teknologi dan Sistem Informasi.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 34,
@@ -4045,8 +4650,8 @@
             "photo_primary": "images/pengurus/2025/davina-1.jpg",
             "photo_secondary": "images/pengurus/2025/davina-2.jpg",
             "tupoksi": "[\"Mengembangkan inovasi berbasis teknologi dan Sistem Informasi.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 35,
@@ -4057,8 +4662,8 @@
             "photo_primary": "images/pengurus/2025/fakhri-1.jpg",
             "photo_secondary": "images/pengurus/2025/fakhri-2.jpg",
             "tupoksi": "[\"Mengembangkan inovasi berbasis teknologi dan Sistem Informasi.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 36,
@@ -4069,8 +4674,8 @@
             "photo_primary": "images/pengurus/2025/fauzan-1.jpg",
             "photo_secondary": "images/pengurus/2025/fauzan-2.jpg",
             "tupoksi": "[\"Mengembangkan inovasi berbasis teknologi dan Sistem Informasi.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 37,
@@ -4081,8 +4686,8 @@
             "photo_primary": "images/pengurus/2025/fikri-1.jpg",
             "photo_secondary": "images/pengurus/2025/fikri-2.jpg",
             "tupoksi": "[\"Mengembangkan inovasi berbasis teknologi dan Sistem Informasi.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 38,
@@ -4093,8 +4698,8 @@
             "photo_primary": "images/pengurus/2025/mawla-1.jpg",
             "photo_secondary": "images/pengurus/2025/mawla-2.jpg",
             "tupoksi": "[\"Mengembangkan inovasi berbasis teknologi dan Sistem Informasi.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 39,
@@ -4105,8 +4710,8 @@
             "photo_primary": "images/pengurus/2025/alvanto-1.jpg",
             "photo_secondary": "images/pengurus/2025/alvanto-2.jpg",
             "tupoksi": "[\"Mengembangkan inovasi berbasis teknologi dan Sistem Informasi.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 40,
@@ -4117,8 +4722,8 @@
             "photo_primary": "images/pengurus/2025/zya-1.jpg",
             "photo_secondary": "images/pengurus/2025/zya-2.jpg",
             "tupoksi": "[\"Mengembangkan inovasi berbasis teknologi dan Sistem Informasi.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 41,
@@ -4129,8 +4734,8 @@
             "photo_primary": "images/pengurus/2025/rifha-1.jpg",
             "photo_secondary": "images/pengurus/2025/rifha-2.jpg",
             "tupoksi": "[\"Mengembangkan inovasi berbasis teknologi dan Sistem Informasi.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 42,
@@ -4141,8 +4746,8 @@
             "photo_primary": "images/pengurus/2025/tiara-1.jpg",
             "photo_secondary": "images/pengurus/2025/tiara-2.jpg",
             "tupoksi": "[\"Mengembangkan inovasi berbasis teknologi dan Sistem Informasi.\"]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 43,
@@ -4153,8 +4758,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 44,
@@ -4165,8 +4770,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 45,
@@ -4177,8 +4782,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 46,
@@ -4189,8 +4794,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 47,
@@ -4201,8 +4806,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 48,
@@ -4213,8 +4818,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 49,
@@ -4225,8 +4830,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 50,
@@ -4237,8 +4842,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 51,
@@ -4249,8 +4854,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 52,
@@ -4261,8 +4866,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 53,
@@ -4273,8 +4878,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 54,
@@ -4285,8 +4890,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 55,
@@ -4297,8 +4902,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 56,
@@ -4309,8 +4914,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 57,
@@ -4321,8 +4926,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 58,
@@ -4333,8 +4938,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 59,
@@ -4345,8 +4950,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         },
         {
             "id": 60,
@@ -4357,8 +4962,8 @@
             "photo_primary": "images/default-avatar.png",
             "photo_secondary": null,
             "tupoksi": "[]",
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-09-30 15:27:00",
+            "updated_at": "2026-09-30 15:27:00"
         }
     ],
     "campuses": [
@@ -4372,8 +4977,8 @@
             "maps_iframe": "https://maps.google.com/maps?q=Universitas+Indraprasta+PGRI+Kampus+A&t=&z=15&ie=UTF8&iwloc=&output=embed",
             "sort_order": 0,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         },
         {
             "id": 2,
@@ -4385,8 +4990,8 @@
             "maps_iframe": "https://maps.google.com/maps?q=Universitas+Indraprasta+PGRI+Kampus+B&t=&z=15&ie=UTF8&iwloc=&output=embed",
             "sort_order": 1,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         },
         {
             "id": 3,
@@ -4398,8 +5003,8 @@
             "maps_iframe": "https://maps.google.com/maps?q=Universitas+Indraprasta+PGRI+Kampus+C&t=&z=15&ie=UTF8&iwloc=&output=embed",
             "sort_order": 2,
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         }
     ],
     "campus_facilities": [
@@ -4408,112 +5013,112 @@
             "campus_id": 1,
             "name": "Sekretariat Unitas SI",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         },
         {
             "id": 2,
             "campus_id": 1,
             "name": "Rektorat",
             "sort_order": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         },
         {
             "id": 3,
             "campus_id": 1,
             "name": "Perpustakaan Pusat",
             "sort_order": 2,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         },
         {
             "id": 4,
             "campus_id": 1,
             "name": "Laboratorium Komputer",
             "sort_order": 3,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         },
         {
             "id": 5,
             "campus_id": 1,
             "name": "Aula Utama",
             "sort_order": 4,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         },
         {
             "id": 6,
             "campus_id": 2,
             "name": "Gedung Perkuliahan SI",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         },
         {
             "id": 7,
             "campus_id": 2,
             "name": "Laboratorium Hardware & Bahasa",
             "sort_order": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         },
         {
             "id": 8,
             "campus_id": 2,
             "name": "Kantin Central",
             "sort_order": 2,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         },
         {
             "id": 9,
             "campus_id": 2,
             "name": "Lapangan Olahraga",
             "sort_order": 3,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         },
         {
             "id": 10,
             "campus_id": 2,
             "name": "Masjid",
             "sort_order": 4,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         },
         {
             "id": 11,
             "campus_id": 3,
             "name": "Gedung Perkuliahan Baru",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         },
         {
             "id": 12,
             "campus_id": 3,
             "name": "Auditorium",
             "sort_order": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         },
         {
             "id": 13,
             "campus_id": 3,
             "name": "Area Parkir Terpadu",
             "sort_order": 2,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         },
         {
             "id": 14,
             "campus_id": 3,
             "name": "Ruang Kemahasiswaan",
             "sort_order": 3,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         }
     ],
     "attribute_guides": [
@@ -4525,8 +5130,8 @@
             "lokasi": "Gedung Kemahasiswaan Kampus A (Rancho) & Kampus B (Gedong)",
             "jam_operasional": "Senin - Jumat (09.00 - 15.00 WIB)",
             "is_published": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         }
     ],
     "attribute_steps": [
@@ -4536,8 +5141,8 @@
             "title": "Cetak Bukti Pembayaran",
             "description": "Pastikan telah melunasi BPP/SPP awal dan mencetak kwitansi pembayaran resmi dari bank/portal SIA.",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         },
         {
             "id": 2,
@@ -4545,8 +5150,8 @@
             "title": "Pengisian Ukuran Almet & Kaos",
             "description": "Verifikasi ukuran jaket almamater dan kaos Unitas melalui portal atau formulir ukuran di loket.",
             "sort_order": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         },
         {
             "id": 3,
@@ -4554,8 +5159,8 @@
             "title": "Penukaran Kupon Atribut",
             "description": "Tunjukkan bukti pembayaran dan KTM/KTP asli ke petugas loket Biro Kemahasiswaan.",
             "sort_order": 2,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         },
         {
             "id": 4,
@@ -4563,8 +5168,8 @@
             "title": "Pengecekan & Pengambilan Paket",
             "description": "Terima paket atribut (Almamater, Kaos, Dasi, Pin, & ID Card), lalu periksa kelengkapannya di tempat.",
             "sort_order": 3,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         }
     ],
     "attribute_faqs": [
@@ -4574,8 +5179,8 @@
             "question": "Bagaimana jika ukuran jaket almamater tidak sesuai?",
             "answer": "Mahasiswa dapat melakukan penukaran ukuran maksimal 3 hari kerja setelah pengambilan, dengan catatan tag belum dilepas dan kondisi barang masih baru.",
             "sort_order": 0,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         },
         {
             "id": 2,
@@ -4583,8 +5188,8 @@
             "question": "Apakah pengambilan atribut bisa diwakilkan?",
             "answer": "Bisa, dengan membawa Surat Kuasa bermaterai Rp10.000, fotokopi KTP penerima kuasa, dan kwitansi asli pembayaran.",
             "sort_order": 1,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         },
         {
             "id": 3,
@@ -4592,8 +5197,8 @@
             "question": "Apa saja yang didapatkan dalam paket atribut?",
             "answer": "Jas Almamater Unindra, Dasi Resmi, Pin/Bros Logo Unindra, Kaos Angkatan, dan Kartu Tanda Mahasiswa (KTM).",
             "sort_order": 2,
-            "created_at": "2026-12-01 17:57:46",
-            "updated_at": "2026-12-01 17:57:46"
+            "created_at": "2026-11-27 01:07:01",
+            "updated_at": "2026-11-27 01:07:01"
         }
     ]
 }
