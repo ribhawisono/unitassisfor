@@ -348,4 +348,149 @@ class Release330Test extends TestCase
             $this->assertSame(0, Information::count());
         }
     }
+
+    public function test_editorial_visibility_across_public_surfaces(): void
+    {
+        $this->travelTo(now()->setDate(2026, 12, 1)->startOfDay());
+        $scheduledAt = now()->addHour();
+
+        foreach (['published', 'draft', 'scheduled'] as $status) {
+            $publication = ['status' => $status, 'published_at' => $scheduledAt];
+            Article::create($publication + [
+                'slug' => "editorial-article-$status",
+                'title' => "Editorial Article $status",
+                'content' => 'Isi artikel editorial.',
+                'author_name' => 'Admin',
+                'author_npm' => 'ADMIN',
+                'photo_primary' => 'editorial.jpg',
+            ]);
+            Event::create($publication + [
+                'slug' => "editorial-event-$status",
+                'title' => "Editorial Event $status",
+                'category' => 'Seminar',
+                'date' => '2090-12-01',
+                'date_label' => '1 Desember 2090',
+                'excerpt' => 'Ringkasan kegiatan editorial.',
+                'description' => 'Deskripsi kegiatan editorial.',
+            ]);
+        }
+
+        $assertVisibility = function (bool $scheduleIsDue): void {
+            $home = $this->get('/')->assertOk();
+            $sitemap = $this->get('/sitemap.xml')->assertOk();
+            $related = $this->get('/blog/editorial-article-published')->assertOk();
+
+            foreach (['blog' => 'Article', 'events' => 'Event'] as $route => $type) {
+                $kind = strtolower($type);
+                $listing = $this->get("/$route")->assertOk();
+                $search = $this->get("/$route?q=Editorial")->assertOk();
+                $json = $this->getJson("/$route?q=Editorial")->assertOk()
+                    ->assertJsonPath('pagination.total', $scheduleIsDue ? 2 : 1);
+
+                foreach (['published', 'scheduled', 'draft'] as $status) {
+                    $path = "/$route/editorial-$kind-$status";
+                    $title = "Editorial $type $status";
+                    $visible = $status === 'published' || ($status === 'scheduled' && $scheduleIsDue);
+                    $assert = $visible ? 'assertSee' : 'assertDontSee';
+
+                    $home->$assert($title);
+                    $listing->$assert($title);
+                    $search->$assert($title);
+                    $json->$assert($title);
+                    $sitemap->$assert($path);
+                    if ($route === 'blog' && $status !== 'published') {
+                        $related->$assert($title);
+                    }
+                    $this->get($path)->assertStatus($visible ? 200 : 404);
+                }
+            }
+        };
+
+        $assertVisibility(false);
+        $this->travelTo($scheduledAt);
+        $assertVisibility(true);
+    }
+
+    public function test_admin_validates_and_saves_publication_transitions(): void
+    {
+        $this->freezeSecond();
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        $article = Article::create([
+            'slug' => 'editorial-validation',
+            'title' => 'Artikel Editorial',
+            'content' => 'Isi artikel.',
+            'author_name' => 'Admin',
+            'author_npm' => 'ADMIN',
+            'photo_primary' => 'editorial.jpg',
+        ]);
+        $event = Event::create([
+            'slug' => 'editorial-validation',
+            'title' => 'Event Editorial',
+            'category' => 'Seminar',
+            'date' => '2026-12-01',
+            'date_label' => '1 Desember',
+            'excerpt' => 'Ringkasan',
+            'description' => 'Deskripsi',
+        ]);
+
+        foreach (['articles' => $article, 'events' => $event] as $section => $record) {
+            $path = "/admin/$section/{$record->id}";
+            $data = $record->only(['title', 'content', 'author_name', 'category', 'date', 'date_label', 'excerpt', 'description']);
+            $this->putJson($path, $data + ['status' => 'scheduled'])->assertUnprocessable()->assertJsonValidationErrors('published_at');
+            $this->putJson($path, $data + ['status' => 'scheduled', 'published_at' => 'invalid'])->assertUnprocessable()->assertJsonValidationErrors('published_at');
+            $this->put($path, $data + ['status' => 'scheduled', 'published_at' => '2026-12-02T08:30'])->assertSessionHasNoErrors();
+            $this->assertSame('2026-12-02 08:30:00', $record->fresh()->published_at->toDateTimeString());
+            $this->get("/admin/$section")->assertOk()->assertSee('Scheduled')->assertSee('02 Dec 2026 08:30');
+            $this->get("$path/edit")->assertOk()->assertSee('2026-12-02T08:30');
+            $this->put($path, $data + ['status' => 'draft'])->assertSessionHasNoErrors();
+            $this->assertSame('draft', $record->fresh()->status);
+            $this->assertNull($record->fresh()->published_at);
+            $this->put($path, $data + ['status' => 'published'])->assertSessionHasNoErrors();
+            $this->assertSame('published', $record->fresh()->status);
+            $this->assertTrue(now()->equalTo($record->fresh()->published_at));
+        }
+    }
+
+    public function test_content_snapshot_round_trips_publication_and_defaults_missing_status(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'content-snapshot-');
+        $this->temporary[] = $path;
+        $attributes = [
+            'slug' => 'editorial-snapshot',
+            'title' => 'Artikel Snapshot',
+            'content' => 'Isi artikel.',
+            'author_name' => 'Admin',
+            'author_npm' => 'ADMIN',
+            'photo_primary' => 'snapshot.jpg',
+        ];
+        $article = Article::create($attributes + ['status' => 'draft']);
+        $event = Event::create([
+            'slug' => 'editorial-snapshot',
+            'title' => 'Event Snapshot',
+            'category' => 'Seminar',
+            'date' => '2026-12-02',
+            'date_label' => '2 Desember',
+            'excerpt' => 'Ringkasan',
+            'description' => 'Deskripsi',
+            'status' => 'scheduled',
+            'published_at' => '2026-12-01 08:30:00',
+        ]);
+        $this->artisan('content:snapshot', ['--path' => $path])->assertSuccessful();
+        $article->update(['status' => 'published']);
+        $event->update(['status' => 'draft', 'published_at' => null]);
+
+        $seeder = new \Database\Seeders\ContentSnapshotSeeder;
+        config(['content.snapshot_path' => $path]);
+        $seeder->run();
+        $this->assertSame('draft', $article->fresh()->status);
+        $this->assertSame('scheduled', $event->fresh()->status);
+        $this->assertSame('2026-12-01 08:30:00', $event->fresh()->published_at->toDateTimeString());
+
+        $snapshot = json_decode(file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
+        unset($snapshot['articles'][0]['status'], $snapshot['articles'][0]['published_at']);
+        file_put_contents($path, json_encode($snapshot, JSON_THROW_ON_ERROR));
+        $seeder->run();
+        $this->assertSame('published', $article->fresh()->status);
+        $this->assertNull($article->fresh()->published_at);
+    }
 }

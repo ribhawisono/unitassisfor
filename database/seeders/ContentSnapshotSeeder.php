@@ -51,6 +51,8 @@ class ContentSnapshotSeeder extends Seeder
             'meta.exported_at' => 'required|date_format:Y-m-d\TH:i:sP',
             'articles.*.slug' => 'required|string|max:255|distinct',
             'articles.*.title' => 'required|string|max:255',
+            'articles.*.status' => 'sometimes|required|in:published,draft,scheduled',
+            'articles.*.published_at' => 'nullable|required_if:articles.*.status,scheduled|date',
             'articles.*.author_name' => 'required|string|max:255',
             'articles.*.author_npm' => 'nullable|string|max:255',
             'articles.*.content' => 'required|string',
@@ -64,6 +66,8 @@ class ContentSnapshotSeeder extends Seeder
             'articles.*.read_time' => 'nullable|string|max:255',
             'events.*.slug' => 'required|string|max:255|distinct',
             'events.*.title' => 'required|string|max:255',
+            'events.*.status' => 'sometimes|required|in:published,draft,scheduled',
+            'events.*.published_at' => 'nullable|required_if:events.*.status,scheduled|date',
             'events.*.category' => 'required|string|max:255',
             'events.*.date' => 'required|date_format:Y-m-d',
             'events.*.date_label' => 'required|string|max:255',
@@ -90,7 +94,9 @@ class ContentSnapshotSeeder extends Seeder
                 $data = Arr::only($item, [
                     'title', 'category', 'excerpt', 'author_name', 'author_npm', 'photo_primary',
                     'photo_secondary', 'photo_extra', 'published_on', 'date_label', 'read_time',
+                    'status', 'published_at',
                 ]);
+                $data += ['status' => Article::STATUS_PUBLISHED, 'published_at' => null];
                 $data = array_intersect_key($data, $articleColumns);
                 $data['author_npm'] = $item['author_npm'] ?? '';
                 $data['content'] = ArticleHtml::validated($item['content']);
@@ -99,7 +105,8 @@ class ContentSnapshotSeeder extends Seeder
 
             foreach ($snapshot['events'] as $item) {
                 $event = Event::withTrashed()->firstOrNew(['slug' => $item['slug']]);
-                $data = Arr::only($item, $event->getFillable());
+                $data = Arr::only($item, $event->getFillable())
+                    + ['status' => Event::STATUS_PUBLISHED, 'published_at' => null];
                 if (isset($data['description'])) {
                     $data['description'] = ArticleHtml::sanitize($data['description']);
                 }

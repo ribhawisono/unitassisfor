@@ -4,6 +4,17 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+## [3.3.0] – 2026-12-01
+
+### Added
+
+- Optimasi foto unggahan melalui PHP GD dengan koreksi orientasi EXIF, pembatasan dimensi, dan penyimpanan gambar asli saat optimasi tidak dapat dijalankan.
+- Pratinjau dan pembersihan media yatim berdasarkan referensi konten dan batas usia berkas.
+- Status terbit, draft, dan jadwal tayang untuk artikel dan event. Beranda, katalog, pencarian, halaman detail, dan sitemap mengikuti jadwal publikasi.
+- Ekspor dan pemulihan artikel, event, serta informasi lewat snapshot JSON. Snapshot artikel dan event mencakup status dan waktu tayang.
+
+---
+
 ## [3.2.0] – 2026-11-30
 
 ### Added

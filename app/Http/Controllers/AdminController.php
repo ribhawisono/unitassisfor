@@ -164,12 +164,13 @@ class AdminController extends Controller
             'photo_extra' => Event::IMAGE_RULE,
         ], \App\Support\ContentImage::messages(['photo_primary', 'photo_secondary', 'photo_extra']));
 
+        $data += $this->publicationData($request);
         $data['content'] = ArticleHtml::validated($data['content']);
         $data['excerpt'] = $data['excerpt'] ?? Str::limit(strip_tags($data['content']), 120);
         $data['author_npm'] = 'ADMIN-UNITAS';
         \App\Support\ContentImage::withOptimized($request, ArticleMedia::FIELDS, fn ($optimizedRequest, $uploads) => AdminMedia::save(new Article, array_replace($data, $uploads), $optimizedRequest, ArticleMedia::FIELDS, 'articles'));
 
-        return redirect()->route('admin.articles')->with('success', 'Artikel resmi berhasil diterbitkan!');
+        return redirect()->route('admin.articles')->with('success', 'Artikel berhasil disimpan.');
     }
 
     public function editArticle($id)
@@ -192,6 +193,7 @@ class AdminController extends Controller
             'photo_extra' => Event::IMAGE_RULE,
         ], \App\Support\ContentImage::messages(['photo_primary', 'photo_secondary', 'photo_extra']));
 
+        $data += $this->publicationData($request, $article);
         $data['content'] = ArticleHtml::validated($data['content']);
         $data['excerpt'] = $data['excerpt'] ?? Str::limit(strip_tags($data['content']), 120);
         \App\Support\ContentImage::withOptimized($request, ArticleMedia::FIELDS, fn ($optimizedRequest, $uploads) => AdminMedia::save($article, array_replace($data, $uploads), $optimizedRequest, ArticleMedia::FIELDS, 'articles'));
@@ -283,7 +285,7 @@ class AdminController extends Controller
     // -------------------------------------------------------------
     public function events()
     {
-        $events = Event::query()->orderByDesc('id')->get()->toArray();
+        $events = Event::query()->orderByDesc('id')->get();
 
         return view('admin.events.index', compact('events'));
     }
@@ -291,7 +293,7 @@ class AdminController extends Controller
     public function storeEvent(Request $request)
     {
         $event = new Event;
-        $data = $this->validateEvent($request);
+        $data = $this->validateEvent($request, $event);
         \App\Support\ContentImage::withOptimized($request, ['cover_image'], fn ($optimizedRequest, $uploads) => AdminMedia::save($event, array_replace($data, $uploads), $optimizedRequest, ['cover_image'], 'events'));
 
         return redirect()->back()->with('success', 'Event baru berhasil ditambahkan!');
@@ -299,7 +301,7 @@ class AdminController extends Controller
 
     public function editEvent($id)
     {
-        $event = Event::findOrFail($id)->toArray();
+        $event = Event::findOrFail($id);
 
         return view('admin.events.edit', compact('event'));
     }
@@ -307,7 +309,7 @@ class AdminController extends Controller
     public function updateEvent(Request $request, $id)
     {
         $event = Event::findOrFail($id);
-        $data = $this->validateEvent($request);
+        $data = $this->validateEvent($request, $event);
         \App\Support\ContentImage::withOptimized($request, ['cover_image'], fn ($optimizedRequest, $uploads) => AdminMedia::save($event, array_replace($data, $uploads), $optimizedRequest, ['cover_image'], 'events'));
 
         return redirect()->route('admin.events')->with('success', 'Data event berhasil diperbarui!');
@@ -320,7 +322,39 @@ class AdminController extends Controller
         return redirect()->back()->with('success', 'Event berhasil dihapus!');
     }
 
-    private function validateEvent(Request $request): array
+    private function publicationData(Request $request, Article|Event|null $record = null): array
+    {
+        $data = $request->validate([
+            'status' => 'sometimes|required|in:published,draft,scheduled',
+        ], [
+            'status.required' => 'Pilih status publikasi.',
+            'status.in' => 'Status publikasi tidak valid.',
+        ]);
+        $status = $data['status'] ?? $record?->status ?? Article::STATUS_PUBLISHED;
+
+        $publishedAt = $request->input('published_at');
+        if (! $request->has('published_at') && $status === $record?->status
+            && ($status === Article::STATUS_PUBLISHED || ! $request->has('status'))) {
+            $publishedAt = $record->published_at;
+        }
+
+        $publication = validator([
+            'status' => $status,
+            'published_at' => $publishedAt,
+        ], [
+            'published_at' => 'exclude_if:status,draft|nullable|required_if:status,scheduled|date',
+        ], [
+            'published_at.required_if' => 'Tanggal dan waktu tayang wajib diisi untuk konten terjadwal.',
+            'published_at.date' => 'Tanggal dan waktu tayang tidak valid.',
+        ])->validate();
+
+        return [
+            'status' => $status,
+            'published_at' => $publication['published_at'] ?? ($status === Article::STATUS_PUBLISHED ? now() : null),
+        ];
+    }
+
+    private function validateEvent(Request $request, Event $event): array
     {
         $data = $request->validate([
             'title' => 'required|string|max:255',
@@ -336,6 +370,7 @@ class AdminController extends Controller
             }],
             'cover_image' => Event::IMAGE_RULE,
         ], \App\Support\ContentImage::messages(['cover_image']));
+        $data += $this->publicationData($request, $event);
         $data['description'] = ArticleHtml::sanitize($data['description']);
         validator($data, ['description' => 'required|string|max:15000'])->validate();
         return $data;

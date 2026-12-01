@@ -1,5 +1,5 @@
 @php
-    $latest = \App\Models\Event::query()->orderByDesc('date')->orderByDesc('id')->limit(3)->get();
+    $latest = \App\Models\Event::published()->orderByDesc('date')->orderByDesc('id')->limit(3)->get();
 
     $featured   = $latest->first();
     $sideEvents = $latest->slice(1)->values();

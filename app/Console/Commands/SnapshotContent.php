@@ -63,7 +63,10 @@ class SnapshotContent extends Command
                 })->all(),
                 'events' => Event::orderBy('slug')->get()->map(fn (Event $event) => array_replace(
                     $event->only($event->getFillable()),
-                    ['cover_image' => $event->getRawOriginal('cover_image')],
+                    [
+                        'cover_image' => $event->getRawOriginal('cover_image'),
+                        'published_at' => $event->getRawOriginal('published_at'),
+                    ],
                 ))->all(),
                 'informations' => Information::orderBy('title')->orderBy('category')->orderBy('id')->get()
                     ->map(fn (Information $information) => $information->only($information->getFillable()))->all(),
