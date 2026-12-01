@@ -9,9 +9,11 @@ use App\Models\Information;
 use App\Models\User;
 use App\Support\ContentImage;
 use App\Support\ImageOptimizer;
+use Database\Seeders\ContentSnapshotSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -244,5 +246,106 @@ class Release330Test extends TestCase
         config(['content.orphan_media_hours' => 1]);
         $this->artisan('media:prune')->assertSuccessful();
         $disk->assertMissing('content-media/orphan.png');
+    }
+
+    public function test_content_snapshot_round_trip_merges_modules_and_restores_event_slug(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'unitas-content-');
+        $this->temporary[] = $path;
+        config(['content.snapshot_path' => $path]);
+
+        Event::withTrashed()->forceDelete();
+        $articleColumns = array_flip(Schema::getColumnListing('articles'));
+        $article = Article::unguarded(fn () => Article::create(array_intersect_key([
+            'slug' => 'artikel-snapshot', 'title' => 'Artikel', 'category' => 'Kampus',
+            'author_name' => 'Penulis', 'author_npm' => '202433500123',
+            'content' => '<p>Isi artikel.</p>', 'photo_primary' => 'articles/foto.jpg',
+            'published_on' => '2026-11-30', 'date_label' => '30 November', 'read_time' => '2 menit',
+        ], $articleColumns)));
+        $event = Event::create([
+            'slug' => 'event-snapshot', 'title' => 'Event', 'category' => 'Seminar',
+            'date' => '2026-12-01', 'date_label' => '1 Desember', 'excerpt' => 'Ringkasan',
+            'description' => '<p><strong>Acara kampus</strong></p>', 'cover_image' => 'storage/events/cover.jpg',
+            'drive_folder_id' => 'folder-123', 'gallery' => [['url' => 'storage/events/foto.jpg']],
+        ]);
+        $archived = $event->replicate()->fill(['slug' => 'event-arsip']);
+        $archived->save();
+        $archived->delete();
+        $information = Information::create([
+            'title' => 'Informasi', 'category' => 'Akademik', 'excerpt' => 'Ringkasan',
+            'content' => '<p>Isi informasi.</p>', 'image_path' => 'informasi/foto.jpg', 'is_active' => false,
+        ]);
+
+        $this->artisan('content:snapshot', ['--path' => $path])->assertSuccessful();
+        $snapshot = json_decode(file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
+        $this->assertSame(['articles' => 1, 'events' => 1, 'informations' => 1], $snapshot['meta']['counts']);
+        $this->assertSame('3.3.0', $snapshot['meta']['version']);
+        $this->assertArrayNotHasKey('id', $snapshot['articles'][0]);
+        $this->assertArrayNotHasKey('article_submission_id', $snapshot['articles'][0]);
+        $this->assertArrayNotHasKey('id', $snapshot['events'][0]);
+        $this->assertArrayNotHasKey('id', $snapshot['informations'][0]);
+        $this->assertSame('storage/events/cover.jpg', $snapshot['events'][0]['cover_image']);
+
+        $information->update(['excerpt' => 'Ringkasan baru']);
+        $article->update(['title' => 'Judul lokal']);
+        $this->travel(1)->minutes();
+        $this->artisan('content:snapshot', ['--path' => $path, '--only' => 'informations'])->assertSuccessful();
+        $merged = json_decode(file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
+        $snapshot['informations'][0]['excerpt'] = 'Ringkasan baru';
+        $this->assertSame($snapshot, $merged);
+
+        $article->delete();
+        $event->update(['cover_image' => 'storage/events/old.jpg']);
+        $event->delete();
+        $information->delete();
+        $this->seed(ContentSnapshotSeeder::class);
+        $restored = Event::findOrFail($event->id);
+        $this->assertSame($snapshot['events'][0], array_replace(
+            $restored->only($restored->getFillable()),
+            ['cover_image' => $restored->getRawOriginal('cover_image')],
+        ));
+        $this->assertTrue($archived->fresh()->trashed());
+        $this->assertDatabaseHas('articles', $snapshot['articles'][0]);
+        $this->assertDatabaseHas('information', $snapshot['informations'][0]);
+
+        $this->seed(ContentSnapshotSeeder::class);
+        $this->assertSame(1, Article::count());
+        $this->assertSame(2, Event::withTrashed()->count());
+        $this->assertSame(1, Information::count());
+    }
+
+    public function test_content_snapshot_seeder_aborts_before_writing_on_invalid_input(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'unitas-content-invalid-');
+        $this->temporary[] = $path;
+        config(['content.snapshot_path' => $path]);
+        $eventCount = Event::withTrashed()->count();
+        $snapshot = [
+            'meta' => ['version' => '3.3.0', 'exported_at' => now()->toIso8601String(),
+                'counts' => ['articles' => 1, 'events' => 1, 'informations' => 0]],
+            'articles' => [[
+                'slug' => 'valid', 'title' => 'Artikel valid', 'author_name' => 'Penulis',
+                'content' => '<p>Isi artikel.</p>',
+            ]],
+            'events' => [['slug' => 'invalid']],
+            'informations' => [],
+        ];
+
+        foreach ([null, '{"articles":', json_encode($snapshot, JSON_THROW_ON_ERROR)] as $input) {
+            if ($input === null) {
+                unlink($path);
+            } else {
+                file_put_contents($path, $input);
+            }
+            try {
+                $this->seed(ContentSnapshotSeeder::class);
+                $this->fail('Seeder harus menolak snapshot yang tidak valid.');
+            } catch (\RuntimeException $error) {
+                $this->assertStringContainsString('snapshot konten', $error->getMessage());
+            }
+            $this->assertSame(0, Article::count());
+            $this->assertSame($eventCount, Event::withTrashed()->count());
+            $this->assertSame(0, Information::count());
+        }
     }
 }
