@@ -32,7 +32,9 @@ class Release360Test extends TestCase
         $genap = $this->rollover($ganjil, 'genap', '2026/2027');
         $this->assertDatabaseCount('academic_schedules', 1);
         $this->get($workspace)->assertOk()->assertSee('Periode arsip')->assertSee('Basis Data')->assertDontSee('Simpan Semua Jadwal Kelas');
-        $this->from(self::ADMIN)->post(self::ADMIN.'/rollover', ['term_id' => $ganjil])->assertSessionHasErrorsIn('rollover', 'term_id');
+        $this->from(self::ADMIN)->post(self::ADMIN.'/rollover', [
+            'term_id' => $ganjil, 'rollover_confirmed' => '1', 'rollover_confirmation_phrase' => 'GANTI PERIODE',
+        ])->assertSessionHasErrorsIn('rollover', 'term_id');
         $this->assertDatabaseCount('academic_terms', 2);
 
         $map = $this->map($genap);
@@ -148,7 +150,9 @@ class Release360Test extends TestCase
 
     private function rollover(int $term, string $next, string $year): int
     {
-        $this->post(self::ADMIN.'/rollover', ['term_id' => $term])->assertRedirect(self::ADMIN)->assertSessionHasNoErrors();
+        $this->post(self::ADMIN.'/rollover', [
+            'term_id' => $term, 'rollover_confirmed' => '1', 'rollover_confirmation_phrase' => 'GANTI PERIODE',
+        ])->assertRedirect(self::ADMIN)->assertSessionHasNoErrors();
         $this->assertNotNull(DB::table('academic_terms')->where('id', $term)->value('schedule_archived_at'));
         $id = DB::table('academic_terms')->where(['term' => $next, 'academic_year' => $year])->value('id');
         $this->assertNotNull($id);

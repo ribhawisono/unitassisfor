@@ -254,8 +254,11 @@ Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function
     Route::delete('/periods/{period}', [\App\Http\Controllers\PeriodController::class, 'destroy'])->name('admin.periods.destroy');
     Route::post('/periods/{period}/activate', [\App\Http\Controllers\PeriodController::class, 'activate'])->name('admin.periods.activate');
     Route::get('/settings', [\App\Http\Controllers\SiteSettingsController::class, 'index'])->name('admin.settings');
+    Route::get('/akademik', [\App\Http\Controllers\AcademicAdminController::class, 'index'])
+        ->defaults('kind', 'schedules')->name('admin.academic.schedules');
     Route::prefix('/academic/schedules')->controller(AcademicScheduleWorkspaceController::class)->name('admin.academic.workspace.')->group(function () {
         Route::post('/rollover', 'rollover')->name('rollover');
+        Route::post('/archive/{periodId}/restore', 'restore')->whereNumber('periodId')->name('restore');
         Route::post('/import', 'import')->name('import');
         Route::post('/workspace', 'open')->name('open');
         Route::get('/workspace/{classId}', 'show')->whereNumber('classId')->name('show');

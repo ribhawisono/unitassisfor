@@ -4,6 +4,11 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+## [3.6.1]
+
+- Tampilkan dampak pergantian semester, perubahan tahun akademik, dan penyimpanan jadwal lama. Pergantian periode memerlukan kotak konfirmasi dan frasa `GANTI PERIODE`.
+- Tab Arsip Periode menampilkan jadwal lama berdasarkan semester dan kelas. Pemulihan mengaktifkan kembali periode yang dipilih dan menyimpan jadwal periode sebelumnya di arsip.
+
 ## [3.6.0]
 
 - Ringkas halaman Jadwal Akademik menjadi Ruang Kerja Kelas dan Import JSON. Admin dan mahasiswa memilih semester aktif, lalu kelas dari daftar yang sama.

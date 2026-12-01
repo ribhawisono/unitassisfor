@@ -13,6 +13,8 @@ class AcademicScheduleWorkspaceController extends Controller
 {
     public const MAX_BATCH = 20;
 
+    public const ROLLOVER_CONFIRMATION = 'GANTI PERIODE';
+
     public function open(Request $request)
     {
         $data = $request->validateWithBag('workspace', [
@@ -41,7 +43,12 @@ class AcademicScheduleWorkspaceController extends Controller
     {
         $data = $request->validateWithBag('rollover', [
             'term_id' => 'nullable|integer|exists:academic_terms,id',
-        ], AcademicSchedules::messages(), ['term_id' => 'periode akademik']);
+            'rollover_confirmed' => 'accepted',
+            'rollover_confirmation_phrase' => ['required', 'string', 'in:'.self::ROLLOVER_CONFIRMATION],
+        ], [
+            'rollover_confirmed.accepted' => 'Centang kotak konfirmasi untuk mengganti periode.',
+            'rollover_confirmation_phrase.*' => 'Ketik GANTI PERIODE persis seperti yang ditampilkan.',
+        ] + AcademicSchedules::messages(), ['term_id' => 'periode akademik']);
 
         try {
             $parity = AcademicPeriods::forCurrent($data['term_id'] ?? null, AcademicPeriods::rollOver(...));
@@ -51,6 +58,25 @@ class AcademicScheduleWorkspaceController extends Controller
 
         return redirect()->route('admin.academic.index', 'schedules')
             ->with('success', 'Periode '.ucfirst($parity).' aktif. Jadwal periode sebelumnya telah diarsipkan.');
+    }
+
+    public function restore(Request $request, int $periodId)
+    {
+        $data = $request->validateWithBag('restore', [
+            'term_id' => 'nullable|integer|exists:academic_terms,id',
+            'restore_confirmed' => 'accepted',
+        ], ['restore_confirmed.accepted' => 'Konfirmasi pemulihan periode sebelum melanjutkan.']
+            + AcademicSchedules::messages(), ['term_id' => 'periode akademik']);
+
+        try {
+            $period = AcademicPeriods::restore($data['term_id'] ?? null, $periodId);
+        } catch (ValidationException $exception) {
+            throw $exception->errorBag('restore')
+                ->redirectTo(route('admin.academic.schedules', ['panel' => 'archive']));
+        }
+
+        return redirect()->route('admin.academic.schedules')
+            ->with('success', 'Periode '.ucfirst($period->term).' '.$period->academic_year.' kembali aktif. Jadwal periode sebelumnya tersimpan di Arsip Periode.');
     }
 
     public function show(Request $request, int $classId)

@@ -95,29 +95,26 @@ class AcademicPeriods
             }
         }
 
-        $year = $term->academic_year;
-        if ($nextParity === 'ganjil') {
-            if (! preg_match('~^(\d{4})\s*[/\-–]\s*(\d{4})$~uD', $year, $years)) {
-                throw ValidationException::withMessages(['term_id' => 'Gunakan format tahun akademik seperti 2026/2027 sebelum mengganti periode.']);
-            }
-            $year = ($years[1] + 1).'/'.($years[2] + 1);
+        $year = $nextParity === 'ganjil' ? self::nextAcademicYear($term->academic_year) : $term->academic_year;
+        if ($year === null) {
+            throw ValidationException::withMessages(['term_id' => 'Gunakan format tahun akademik seperti 2026/2027 sebelum mengganti periode.']);
         }
 
         $periods = DB::table('academic_terms');
         $next = (clone $periods)->where(['academic_year' => $year, 'term' => $nextParity])->lockForUpdate()->first();
-        if ($next && ($next->schedule_archived_at !== null || DB::table('academic_schedules')
+        if ($next && $next->schedule_archived_at !== null) {
+            throw ValidationException::withMessages(['term_id' => 'Periode tujuan sudah ada di Arsip Periode. Pilih Pulihkan Periode Ini untuk mengaktifkannya.']);
+        }
+
+        if ($next && DB::table('academic_schedules')
             ->join('academic_classes', 'academic_classes.id', '=', 'academic_schedules.class_id')
             ->where('academic_classes.term_id', $next->id)
             ->lockForUpdate()
-            ->first(['academic_schedules.id']))) {
-            throw ValidationException::withMessages(['term_id' => 'Periode tujuan sudah memiliki arsip atau jadwal. Data periode tujuan harus tetap tersimpan.']);
+            ->first(['academic_schedules.id'])) {
+            throw ValidationException::withMessages(['term_id' => 'Periode tujuan sudah memiliki jadwal. Data periode tujuan harus tetap tersimpan.']);
         }
 
-        (clone $periods)->where('id', $term->id)->update([
-            'cohort_classes' => json_encode($oldMap, JSON_THROW_ON_ERROR),
-            'schedule_archived_at' => now(),
-            'updated_at' => now(),
-        ]);
+        self::archive($term);
         $attributes = [
             'cohort_classes' => json_encode($nextMap, JSON_THROW_ON_ERROR),
             'published_at' => now(),
@@ -130,5 +127,59 @@ class AcademicPeriods
         }
 
         return $nextParity;
+    }
+
+    public static function nextAcademicYear(string $year): ?string
+    {
+        if (! preg_match('~^(\d{4})\s*[/\-–]\s*(\d{4})$~uD', $year, $years)) {
+            return null;
+        }
+
+        return ($years[1] + 1).'/'.($years[2] + 1);
+    }
+
+    public static function restore(?int $currentId, int $periodId): object
+    {
+        $restore = function (?object $current) use ($periodId) {
+            $period = DB::table('academic_terms')->lockForUpdate()->find($periodId);
+            if (! $period || $period->schedule_archived_at === null) {
+                throw ValidationException::withMessages(['period' => 'Periode tersebut sudah tidak ada di Arsip Periode.']);
+            }
+
+            if ($current) {
+                self::archive($current);
+            }
+            DB::table('academic_terms')->where('id', $period->id)->update([
+                'cohort_classes' => $period->cohort_classes ?? json_encode(self::classMap($period->term), JSON_THROW_ON_ERROR),
+                'schedule_archived_at' => null,
+                'published_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            return $period;
+        };
+
+        if ($currentId !== null) {
+            return self::forCurrent($currentId, $restore);
+        }
+
+        return DB::transaction(function () use ($restore) {
+            // Serialize recovery when there is no active period to lock.
+            DB::table('academic_terms')->orderBy('id')->lockForUpdate()->first();
+            if (self::current() !== null) {
+                throw ValidationException::withMessages(['term_id' => 'Periode aktif telah berubah. Muat ulang halaman dan coba lagi.']);
+            }
+
+            return $restore(null);
+        }, 3);
+    }
+
+    private static function archive(object $period): void
+    {
+        DB::table('academic_terms')->where('id', $period->id)->update([
+            'cohort_classes' => $period->cohort_classes ?? json_encode(self::classMap($period->term), JSON_THROW_ON_ERROR),
+            'schedule_archived_at' => now(),
+            'updated_at' => now(),
+        ]);
     }
 }

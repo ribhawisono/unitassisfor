@@ -30,7 +30,10 @@ class AcademicAdminController extends Controller
             $parity = $term->term ?? 'ganjil';
             $classMap = AcademicPeriods::classMap($parity, $term->cohort_classes ?? null);
 
-            return view('admin.academic.schedule-tools', compact('term', 'parity', 'classMap'));
+            $nextYear = $parity === 'genap' ? AcademicPeriods::nextAcademicYear($term->academic_year) : null;
+            $archive = $request->query('panel') === 'archive' ? $this->scheduleArchive($request) : [];
+
+            return view('admin.academic.schedule-tools', compact('term', 'parity', 'classMap', 'nextYear') + $archive);
         }
 
         [$table, $title] = $this->tables[$kind];
@@ -73,6 +76,39 @@ class AcademicAdminController extends Controller
             'storeUrl',
             'updateUrl'
         ));
+    }
+
+    private function scheduleArchive(Request $request): array
+    {
+        $periods = DB::table('academic_terms')->whereNotNull('schedule_archived_at')
+            ->orderByDesc('schedule_archived_at')->orderByDesc('id')->get();
+        $periodId = $request->integer('period');
+        $archivedPeriod = $periodId ? $periods->firstWhere('id', $periodId) : $periods->first();
+        abort_if($periodId && ! $archivedPeriod, 404);
+        if (! $archivedPeriod) {
+            return compact('periods', 'archivedPeriod');
+        }
+
+        $classes = DB::table('academic_classes')->where('term_id', $archivedPeriod->id)
+            ->orderBy('semester')->orderBy('code')->get(['id', 'semester', 'code']);
+        $semesters = $classes->pluck('semester')->unique();
+        $semester = $request->integer('archive_semester');
+        $classId = $request->integer('archive_class');
+        $archivedRows = DB::table('academic_schedules')
+            ->join('academic_classes as classes', 'classes.id', '=', 'academic_schedules.class_id')
+            ->where('classes.term_id', $archivedPeriod->id)
+            ->when($semester, fn ($query) => $query->where('classes.semester', $semester))
+            ->when($classId, fn ($query) => $query->where('classes.id', $classId))
+            ->orderBy('classes.semester')->orderBy('classes.code')
+            ->orderByRaw('case academic_schedules.weekday '
+                .implode(' ', array_map(fn ($day) => 'when ? then '.$day, array_keys(AcademicSchedules::DAYS)))
+                .' else 7 end', AcademicSchedules::DAYS)
+            ->orderBy('academic_schedules.starts_at')->orderBy('academic_schedules.id')
+            ->paginate(25, ['academic_schedules.*', 'classes.semester', 'classes.code as class_code'])
+            ->withQueryString()
+            ->appends('period', $archivedPeriod->id);
+
+        return compact('periods', 'archivedPeriod', 'semesters', 'semester', 'classes', 'classId', 'archivedRows');
     }
 
     private function fieldsFor(string $kind): array
