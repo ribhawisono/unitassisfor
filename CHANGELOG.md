@@ -4,6 +4,12 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+## [3.5.0]
+
+- Cari kelas menurut kode dan buka ruang kerja sesuai periode dan semester. Tambah beberapa jadwal sekaligus, lalu edit atau hapus jadwal dari ruang kerja yang sama.
+- Impor JSON per periode akademik lewat teks atau berkas. Laporan menampilkan jumlah jadwal tersimpan serta alasan setiap bentrok atau entri yang tidak valid.
+- Pencarian publik dan tab Jadwal menggunakan sumber jadwal akademik yang sama.
+
 ## [3.4.0]
 
 - **10A · Ketahanan produksi.** Admin dapat memulihkan draft lokal bertanda waktu WIB pada formulir Artikel, Event, dan Informasi. Draft bertahan jika validasi atau sesi gagal dan dihapus setelah penyimpanan berhasil. Validasi ukuran dan format unggahan, termasuk foto sisipan, berjalan sebelum berkas dikirim. Formulir memblokir pengiriman ganda. Halaman 404, 419, dan 500 kini memakai tampilan Unitas SI.

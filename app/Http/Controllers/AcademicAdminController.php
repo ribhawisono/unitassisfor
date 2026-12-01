@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Services\AcademicSchedules;
 use Illuminate\Database\UniqueConstraintViolationException;
-use Illuminate\Validation\Rule;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class AcademicAdminController extends Controller
@@ -79,20 +80,7 @@ class AcademicAdminController extends Controller
             abort_if($edit === null, 404);
 
             if ($kind === 'schedules') {
-                $edit->dates_before = DB::table('academic_schedule_dates')
-                    ->where('schedule_id', $edit->id)
-                    ->where('phase', 'sebelum_uts')
-                    ->orderBy('meeting_date')
-                    ->pluck('meeting_date')
-                    ->implode("\n");
-                $edit->dates_after = DB::table('academic_schedule_dates')
-                    ->where('schedule_id', $edit->id)
-                    ->where('phase', 'sesudah_uts')
-                    ->orderBy('meeting_date')
-                    ->pluck('meeting_date')
-                    ->implode("\n");
-                $edit->starts_at = substr((string) $edit->starts_at, 0, 5);
-                $edit->ends_at = substr((string) $edit->ends_at, 0, 5);
+                AcademicSchedules::editValues($edit);
             }
 
             if ($kind === 'terms' && $edit->published_at) {
@@ -144,19 +132,7 @@ class AcademicAdminController extends Controller
             ],
             'schedules' => [
                 ['name' => 'class_id', 'label' => 'Kelas', 'type' => 'classes', 'required' => true],
-                ['name' => 'type', 'label' => 'Jenis Jadwal', 'type' => 'select', 'options' => ['kuliah' => 'Kuliah', 'praktikum' => 'Praktikum'], 'required' => true],
-                ['name' => 'course_name', 'label' => 'Nama Mata Kuliah', 'type' => 'text', 'required' => true],
-                ['name' => 'course_code', 'label' => 'Kode Mata Kuliah', 'type' => 'text'],
-                ['name' => 'lecturer', 'label' => 'Dosen', 'type' => 'text'],
-                ['name' => 'room', 'label' => 'Ruang', 'type' => 'text'],
-                ['name' => 'sks', 'label' => 'SKS', 'type' => 'number', 'required' => true],
-                ['name' => 'weekday', 'label' => 'Hari', 'type' => 'select', 'options' => array_combine(['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'], ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu']), 'required' => true],
-                ['name' => 'starts_at', 'label' => 'Mulai', 'type' => 'time', 'required' => true],
-                ['name' => 'ends_at', 'label' => 'Selesai', 'type' => 'time', 'required' => true],
-                ['name' => 'note', 'label' => 'Catatan', 'type' => 'textarea'],
-                ['name' => 'sort_order', 'label' => 'Urutan', 'type' => 'number'],
-                ['name' => 'dates_before', 'label' => 'Tanggal Sebelum UTS', 'type' => 'dates'],
-                ['name' => 'dates_after', 'label' => 'Tanggal Sesudah UTS', 'type' => 'dates'],
+                ...AcademicSchedules::fields(),
             ],
             'timelines' => [
                 ['name' => 'term_id', 'label' => 'Periode Akademik', 'type' => 'terms', 'required' => true],
@@ -195,6 +171,10 @@ class AcademicAdminController extends Controller
             abort_unless(DB::table($table)->where('id', $id)->exists(), 404);
         }
 
+        if ($kind === 'schedules') {
+            return $this->saveSchedule($request, $id);
+        }
+
         $rules = match ($kind) {
             'terms' => [
                 'academic_year' => 'required|string|max:20',
@@ -206,22 +186,6 @@ class AcademicAdminController extends Controller
                 'semester' => 'required|integer|between:1,14',
                 'code' => 'required|string|max:30',
                 'cohort_year' => 'nullable|integer|between:2000,2100',
-            ],
-            'schedules' => [
-                'class_id' => 'required|exists:academic_classes,id',
-                'type' => 'required|in:kuliah,praktikum',
-                'course_name' => 'required|string|max:255',
-                'course_code' => 'nullable|string|max:40',
-                'lecturer' => 'nullable|string|max:255',
-                'room' => 'nullable|string|max:100',
-                'sks' => 'required|integer|between:0,20',
-                'weekday' => 'required|in:Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu',
-                'starts_at' => 'required|date_format:H:i',
-                'ends_at' => 'required|date_format:H:i|after:starts_at',
-                'note' => 'nullable|string|max:1000',
-                'sort_order' => 'nullable|integer|between:0,999999',
-                'dates_before' => 'nullable|string',
-                'dates_after' => 'nullable|string',
             ],
             'timelines' => [
                 'term_id' => 'required|exists:academic_terms,id',
@@ -262,12 +226,7 @@ class AcademicAdminController extends Controller
         }
 
         $data = $request->validate($rules);
-        // Explicit nulls bypass database defaults; normalize optional form fields before writing.
-        if ($kind === 'schedules') {
-            $data['lecturer'] = $data['lecturer'] ?? '';
-            $data['room'] = $data['room'] ?? '';
-        }
-        if (in_array($kind, ['schedules', 'timelines', 'faqs'], true)) {
+        if (in_array($kind, ['timelines', 'faqs'], true)) {
             $data['sort_order'] = $data['sort_order'] ?? 0;
         }
         if (in_array($kind, ['timelines', 'groups', 'faqs'], true)) {
@@ -275,60 +234,17 @@ class AcademicAdminController extends Controller
             $data['is_published'] = $request->boolean('is_published');
         }
 
-        $warning = false;
-        $dates = [];
-
         if ($kind === 'terms' && filled($data['published_at'] ?? null)) {
             $data['published_at'] = date('Y-m-d H:i:s', strtotime($data['published_at']));
         }
 
-        if ($kind === 'schedules') {
-            foreach (['dates_before' => 'sebelum_uts', 'dates_after' => 'sesudah_uts'] as $field => $phase) {
-                $dates[$phase] = preg_split('/[\s,]+/', trim($data[$field] ?? ''), -1, PREG_SPLIT_NO_EMPTY);
-                validator(
-                    [$phase => $dates[$phase]],
-                    [$phase => 'array|max:150', $phase.'.*' => 'date_format:Y-m-d']
-                )->validate();
-                unset($data[$field]);
-            }
-
-            $class = DB::table('academic_classes')->find($data['class_id']);
-            $overlap = fn ($query) => $query
-                ->where('weekday', $data['weekday'])
-                ->where('starts_at', '<', $data['ends_at'])
-                ->where('ends_at', '>', $data['starts_at'])
-                ->when($id, fn ($builder) => $builder->where('academic_schedules.id', '!=', $id));
-
-            $classConflict = $overlap(DB::table('academic_schedules')->where('class_id', $class->id))->exists();
-            $lecturerConflict = filled($data['lecturer'] ?? null)
-                && $overlap(DB::table('academic_schedules')
-                    ->join('academic_classes', 'academic_classes.id', '=', 'academic_schedules.class_id')
-                    ->where('academic_classes.term_id', $class->term_id)
-                    ->where('academic_schedules.lecturer', $data['lecturer']))
-                    ->exists();
-            $warning = $classConflict || $lecturerConflict;
-        }
-
         try {
-            DB::transaction(function () use ($table, $kind, $data, $dates, &$id) {
+            DB::transaction(function () use ($table, $data, $id) {
                 $data['updated_at'] = now();
                 if ($id === null) {
-                    $id = DB::table($table)->insertGetId($data + ['created_at' => now()]);
+                    DB::table($table)->insert($data + ['created_at' => now()]);
                 } else {
                     DB::table($table)->where('id', $id)->update($data);
-                }
-
-                if ($kind === 'schedules') {
-                    DB::table('academic_schedule_dates')->where('schedule_id', $id)->delete();
-                    foreach ($dates as $phase => $meetingDates) {
-                        foreach (array_unique($meetingDates) as $meetingDate) {
-                            DB::table('academic_schedule_dates')->insert([
-                                'schedule_id' => $id,
-                                'phase' => $phase,
-                                'meeting_date' => $meetingDate,
-                            ]);
-                        }
-                    }
                 }
             });
         } catch (UniqueConstraintViolationException $exception) {
@@ -347,8 +263,31 @@ class AcademicAdminController extends Controller
         }
 
         return redirect()->route('admin.academic.index', ['kind' => $kind])
+            ->with('success', 'Data akademik tersimpan.');
+    }
+
+    private function saveSchedule(Request $request, ?int $id)
+    {
+        $input = $request->validate(['class_id' => 'required|integer|exists:academic_classes,id'], AcademicSchedules::messages(), ['class_id' => 'kelas']);
+        [$data, $dates] = AcademicSchedules::validate($request->all());
+        $class = DB::table('academic_classes')->find($input['class_id']);
+        abort_if($class === null, 404);
+
+        $conflicts = AcademicSchedules::forTerm($class->term_id, function () use ($class, $data, $dates, $id) {
+            $current = DB::table('academic_classes')->where('term_id', $class->term_id)->lockForUpdate()->find($class->id);
+            abort_if($current === null, 404);
+            if ($id !== null) {
+                abort_unless(DB::table('academic_schedules')->where('id', $id)->lockForUpdate()->first(), 404);
+            }
+            $conflicts = AcademicSchedules::conflicts($current->term_id, $current->id, $data, $id);
+            AcademicSchedules::save($current->id, $data, $dates, $id);
+
+            return $conflicts;
+        });
+
+        return redirect()->route('admin.academic.index', ['kind' => 'schedules'])
             ->with('success', 'Data akademik tersimpan.')
-            ->with('warning', $warning
+            ->with('warning', in_array(true, $conflicts, true)
                 ? 'Jadwal tumpang tindih dengan kelas atau waktu dosen lain. Periksa kembali sebelum menerbitkan.'
                 : null);
     }

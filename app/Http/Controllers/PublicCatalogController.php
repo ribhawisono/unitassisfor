@@ -211,12 +211,15 @@ class PublicCatalogController extends Controller
         }
 
         $informasi = Information::published()->latest()->get();
-        $academicFaqs = app(AcademicResolver::class)->faqs('akademis');
-        $academicTimelines = collect(app(AcademicResolver::class)->timelines());
-        $academicGroups = collect(app(AcademicResolver::class)->groups());
+        $academic = app(AcademicResolver::class);
+        $jadwalAll = $academic->schedules();
+        $academicFaqs = $academic->faqs('akademis');
+        $academicTimelines = collect($academic->timelines());
+        $academicGroups = collect($academic->groups());
 
         return view('pages.informasi.akademis', $data + compact(
             'informasi',
+            'jadwalAll',
             'academicFaqs',
             'academicTimelines',
             'academicGroups'

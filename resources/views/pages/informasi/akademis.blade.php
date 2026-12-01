@@ -1,8 +1,4 @@
 @php
-    $jadwalAll = file_exists(base_path('data/jadwal.json'))
-        ? json_decode(file_get_contents(base_path('data/jadwal.json')), true)
-        : ['kelas' => []];
-
     $indexStatis = [];
     $n = 0;
     foreach ($curriculum as $sem) {
@@ -213,7 +209,7 @@
             <x-reactive-results :total="$modules->total()" layout="modules">@include('partials.modules-results')</x-reactive-results>
           </div>
         </section>
-        <x-jadwal-kuliah />
+        <x-jadwal-kuliah :jadwal-data="$jadwalAll" />
         @php
             $krsData = $informasi->where('category', 'Panduan KRS & Praktikum');
         @endphp
