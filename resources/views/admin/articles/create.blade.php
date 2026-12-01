@@ -32,8 +32,24 @@
                 <input type="file" name="photo_primary" required accept=".jpeg,.jpg,.png,.webp" class="w-full bg-slate-50 border rounded-xl p-2 text-xs">
             </div>
 
+            @php($publicationStatus = old('status', 'published'))
+            <div x-data="{ publicationStatus: @js($publicationStatus) }" class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div class="space-y-1">
+                    <label for="status" class="text-xs font-bold text-slate-700">Status publikasi</label>
+                    <select id="status" name="status" x-model="publicationStatus" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
+                        <option value="published" @selected($publicationStatus === 'published')>Terbitkan Langsung</option>
+                        <option value="draft" @selected($publicationStatus === 'draft')>Simpan sebagai Draft</option>
+                        <option value="scheduled" @selected($publicationStatus === 'scheduled')>Jadwalkan Tayang</option>
+                    </select>
+                </div>
+                <div x-show="publicationStatus === 'scheduled'" x-cloak class="space-y-1">
+                    <label for="published_at" class="text-xs font-bold text-slate-700">Tanggal dan waktu tayang ({{ config('app.timezone') }})</label>
+                    <input id="published_at" type="datetime-local" name="published_at" value="{{ old('published_at', null) }}" :required="publicationStatus === 'scheduled'" :disabled="publicationStatus !== 'scheduled'" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
+                </div>
+            </div>
+
             <button :disabled="submitting || uploads > 0" :aria-busy="submitting || uploads > 0" type="submit" class="w-full py-3 bg-[#334EAC] hover:bg-[#334EAC] text-white font-bold rounded-xl text-xs"><svg x-cloak x-show="submitting || uploads > 0" aria-hidden="true" class="inline-block mr-2 h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
-                Terbitkan Artikel Resmi &rarr;
+                Simpan Artikel &rarr;
             </button>
         </form>
     </div>

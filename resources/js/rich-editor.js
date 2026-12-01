@@ -3,6 +3,52 @@ import { FigureBlot, safeImageUrl } from './figure-blot';
 import { notify } from './content-form';
 const Delta = Quill.import('delta');
 
+const toolbarTips = {
+    '.ql-picker-label': 'Format Teks — Pilih ukuran judul atau paragraf normal',
+    '.ql-bold': 'Tebal (Bold) — Menebalkan teks penting',
+    '.ql-italic': 'Miring (Italic) — Memiringkan teks atau istilah asing',
+    '.ql-underline': 'Garis Bawah (Underline) — Memberi garis bawah pada teks',
+    '.ql-strike': 'Coret (Strikethrough) — Mencoret teks yang direvisi',
+    '.ql-list[value="ordered"]': 'Daftar Bernomor — Membuat poin berurutan 1, 2, 3',
+    '.ql-list[value="bullet"]': 'Daftar Poin — Membuat daftar dengan titik bullet',
+    '.ql-blockquote': 'Kutipan — Menandai kutipan tokoh atau catatan penting',
+    '.ql-link': 'Sisipkan Tautan — Menambahkan link URL ke teks yang dipilih',
+    '.ql-image': 'Sisipkan Gambar — Mengunggah foto ke dalam isi tulisan',
+    '.ql-clean': 'Hapus Format — Mengembalikan teks ke format polos standar',
+};
+
+function addToolbarTips(toolbar, listen, cleanup) {
+    const tip = document.createElement('div');
+    tip.className = 'pointer-events-none fixed z-50 w-max max-w-64 rounded-lg bg-slate-900 px-3 py-2 text-xs text-white shadow-lg';
+    tip.setAttribute('aria-hidden', 'true');
+    tip.hidden = true;
+    document.body.append(tip);
+    cleanup.push(() => tip.remove());
+
+    const hide = () => { tip.hidden = true; };
+    for (const [selector, text] of Object.entries(toolbarTips)) {
+        const control = toolbar.querySelector(selector);
+        if (!control) continue;
+
+        control.title = text;
+        control.setAttribute('aria-label', text);
+        const show = () => {
+            const bounds = control.getBoundingClientRect();
+            tip.textContent = text;
+            tip.hidden = false;
+            tip.style.left = `${Math.max(8, Math.min(bounds.left, document.documentElement.clientWidth - tip.offsetWidth - 8))}px`;
+            tip.style.top = `${bounds.top > tip.offsetHeight + 8 ? bounds.top - tip.offsetHeight - 6 : bounds.bottom + 6}px`;
+        };
+        listen(control, 'mouseenter', show);
+        listen(control, 'mouseleave', hide);
+        listen(control, 'focus', show);
+        listen(control, 'blur', hide);
+        listen(control, 'click', hide);
+    }
+    listen(toolbar, 'keydown', event => { if (event.key === 'Escape') hide(); });
+    listen(window, 'scroll', hide, true);
+}
+
 export default (initialValue = '', options = {}) => {
     let editor, form, sync, onChange;
     let disposed = false;
@@ -28,6 +74,7 @@ export default (initialValue = '', options = {}) => {
                         handlers: { image: () => this.$refs.upload.click() },
                     } },
                 });
+                addToolbarTips(editor.getModule('toolbar').container, listen, cleanup);
                 // Clipboard matchers also remove base64 images embedded in pasted HTML (not just image files).
                 editor.clipboard.addMatcher('IMG', (node) => safeImageUrl(node.getAttribute('src')) && uploadEnabled
                     ? new Delta().insert({ figure: { src: node.getAttribute('src'), alt: node.alt || '', caption: '' } }) : new Delta());

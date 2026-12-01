@@ -44,7 +44,7 @@ class ArticleSubmissionController extends Controller
                     continue;
                 }
 
-                $path = $request->file($field)->store('pending', 'local');
+                $path = \App\Support\ContentImage::store($request->file($field), 'pending', 'local');
                 if (! $path) {
                     throw ValidationException::withMessages([$field => 'Foto gagal disimpan. Coba lagi.']);
                 }

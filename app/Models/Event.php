@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -9,12 +10,34 @@ class Event extends Model
 {
     use SoftDeletes;
 
+    public const STATUS_PUBLISHED = 'published';
+    public const STATUS_DRAFT = 'draft';
+    public const STATUS_SCHEDULED = 'scheduled';
+
+    public function isEffectivelyPublished(): bool
+    {
+        return $this->status === self::STATUS_PUBLISHED
+            || ($this->status === self::STATUS_SCHEDULED && $this->published_at !== null && $this->published_at->lte(now()));
+    }
+
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->where(function (Builder $query) {
+            $query->where('status', self::STATUS_PUBLISHED)
+                ->orWhere(function (Builder $query) {
+                    $query->where('status', self::STATUS_SCHEDULED)
+                        ->where('published_at', '<=', now());
+                });
+        });
+    }
+
     protected $fillable = [
+        'status', 'published_at',
         'slug', 'title', 'category', 'date', 'date_label', 'cover_image',
         'excerpt', 'description', 'drive_folder_id', 'gallery',
     ];
 
-    protected $casts = ['gallery' => 'array'];
+    protected $casts = ['gallery' => 'array', 'published_at' => 'datetime'];
 
     public const IMAGE_RULE = 'nullable|'.\App\Support\ContentImage::RULE;
 

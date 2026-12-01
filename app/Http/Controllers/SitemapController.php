@@ -11,7 +11,7 @@ class SitemapController extends Controller
     {
         $urls = collect(['/', '/about/unitas', '/about/prodi', '/about/struktural', '/informasi/akademis', '/informasi/denah-kampus', '/informasi/atribut', '/blog', '/events', '/kontak', '/kontak/aspirasi', '/kontak/tulis-artikel', '/voting', '/oprec', '/shop'])->map(fn ($path) => ['loc' => url($path), 'lastmod' => null]);
         foreach ([Article::class => 'blog', Event::class => 'events'] as $model => $prefix) {
-            foreach ($model::query()->select(['slug', 'updated_at'])->orderBy('id')->cursor() as $record) {
+            foreach ($model::published()->select(['slug', 'updated_at'])->orderBy('id')->cursor() as $record) {
                 $urls->push(['loc' => url($prefix.'/'.rawurlencode($record->slug)), 'lastmod' => $record->updated_at?->toAtomString()]);
             }
         }

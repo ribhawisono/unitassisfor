@@ -7,7 +7,7 @@
     if (!$posts) {
         $dbArticles = collect();
         if (class_exists(\App\Models\Article::class)) {
-            $dbArticles = \App\Models\Article::latest()->orderByDesc('id')->limit(3)->get(['id', 'slug', 'title', 'created_at', 'photo_primary', 'excerpt', 'category'])->map(function ($item) {
+            $dbArticles = \App\Models\Article::published()->latest()->orderByDesc('id')->limit(3)->get(['id', 'slug', 'title', 'created_at', 'photo_primary', 'excerpt', 'category'])->map(function ($item) {
                 return [
                     'id'          => 'db-' . $item->id,
                     'slug'        => $item->slug,
@@ -22,7 +22,9 @@
 
         $blogPath = base_path('data/blog.json');
         $jsonArticles = !\App\Services\ContentMigration::imported('blog') && file_exists($blogPath) ? json_decode(file_get_contents($blogPath), true) : [];
-        $mappedJson = collect($jsonArticles)->map(function ($item) {
+        $legacyArticles = collect($jsonArticles);
+        $known = $legacyArticles->isEmpty() ? [] : \App\Models\Article::whereIn('slug', $legacyArticles->pluck('slug'))->pluck('slug');
+        $mappedJson = $legacyArticles->whereNotIn('slug', $known)->map(function ($item) {
             return [
                 'id'        => $item['id'] ?? null,
                 'slug'      => $item['slug'] ?? '',

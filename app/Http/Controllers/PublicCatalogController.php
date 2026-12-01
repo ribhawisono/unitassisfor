@@ -26,7 +26,7 @@ class PublicCatalogController extends Controller
             : []);
         $existingSlugs = $legacyPosts->isEmpty() ? [] : Article::whereIn('slug', $legacyPosts->pluck('slug'))->pluck('slug')->all();
         $legacyPosts = $legacyPosts->reject(fn ($post) => in_array($post['slug'], $existingSlugs, true))->values();
-        $categories = $legacyPosts->pluck('category')->merge(Article::distinct()->pluck('category'))->push('Mahasiswa')->unique()->values();
+        $categories = $legacyPosts->pluck('category')->merge(Article::published()->distinct()->pluck('category'))->push('Mahasiswa')->unique()->values();
 
         $legacyPosts = $legacyPosts->filter(fn ($post) => ($category === '' || ($post['category'] ?? '') === $category)
             && ($search === ''
@@ -35,7 +35,7 @@ class PublicCatalogController extends Controller
         )->values();
 
         // Published database articles precede the archive; combined offsets keep page boundaries stable.
-        $articleQuery = Article::query()->when(
+        $articleQuery = Article::published()->when(
             $category !== '',
             fn ($query) => $query->where('category', $category)
         );
@@ -104,7 +104,7 @@ class PublicCatalogController extends Controller
         $search = is_string($request->query('q')) ? trim($request->query('q')) : '';
         $category = is_string($request->query('category')) ? $request->query('category') : '';
         $sort = $request->query('sort') === 'oldest' ? 'oldest' : 'newest';
-        $query = Event::query()->when($category !== '', fn ($builder) => $builder->where('category', $category));
+        $query = Event::published()->when($category !== '', fn ($builder) => $builder->where('category', $category));
 
         if ($search !== '') {
             $like = '%'.strtr($search, ['!' => '!!', '%' => '!%', '_' => '!_']).'%';
@@ -116,7 +116,7 @@ class PublicCatalogController extends Controller
             ->orderBy('id')
             ->paginate($perPage)
             ->withQueryString();
-        $categories = Event::query()->select('category')->distinct()->orderBy('category')->pluck('category');
+        $categories = Event::published()->select('category')->distinct()->orderBy('category')->pluck('category');
         if (! ContentMigration::imported('events')) {
             $legacy = collect(ContentMigration::legacy('events'));
             $known = Event::withTrashed()->pluck('slug')->all();

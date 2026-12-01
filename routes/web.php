@@ -119,7 +119,7 @@ Route::prefix('events')->group(function () {
     Route::get('/', [\App\Http\Controllers\PublicCatalogController::class,'events'])->name('events.index');
 
     Route::get('/{slug}', function ($slug) {
-        $record = Event::where('slug', $slug)->first();
+        $record = Event::published()->where('slug', $slug)->first();
         if (!$record && !\App\Services\ContentMigration::imported('events') && !Event::withTrashed()->where('slug',$slug)->exists()) {
             $legacy = collect(\App\Services\ContentMigration::legacy('events'))->firstWhere('slug',$slug);
             if($legacy) $record = new Event($legacy);
@@ -160,7 +160,7 @@ Route::prefix('blog')->group(function () {
     Route::get('/', [\App\Http\Controllers\PublicCatalogController::class, 'blog'])->name('blog.index');
 
     Route::get('/{slug}', function ($slug) {
-        $dbPost = \App\Models\Article::where('slug', $slug)->first();
+        $dbPost = \App\Models\Article::published()->where('slug', $slug)->first();
 
         if ($dbPost) {
             $post = [
@@ -178,7 +178,7 @@ Route::prefix('blog')->group(function () {
                     ->values()->all(),
             ];
 
-            $relatedPosts = \App\Models\Article::where('slug', '!=', $slug)->take(3)->get()->map(function($r) {
+            $relatedPosts = \App\Models\Article::published()->where('slug', '!=', $slug)->take(3)->get()->map(function($r) {
                 return [
                     'title'     => $r->title,
                     'category'  => $r->category,
@@ -191,16 +191,20 @@ Route::prefix('blog')->group(function () {
             return view('pages.blog.show', compact('post', 'relatedPosts'));
         }
 
-        abort_if(\App\Services\ContentMigration::imported('blog'), 404);
+        abort_if(\App\Services\ContentMigration::imported('blog')
+            || \App\Models\Article::where('slug', $slug)->exists(), 404);
         $blogPath = base_path('data/blog.json');
         $posts = file_exists($blogPath) ? json_decode(file_get_contents($blogPath), true) : [];
-        $post = collect($posts)->firstWhere('slug', $slug);
+        $posts = collect($posts);
+        $known = \App\Models\Article::whereIn('slug', $posts->pluck('slug'))->pluck('slug');
+        $posts = $posts->whereNotIn('slug', $known);
+        $post = $posts->firstWhere('slug', $slug);
 
         if (!$post) {
             abort(404);
         }
 
-        $relatedPosts = collect($posts)->where('slug', '!=', $slug)->take(3)->values()->all();
+        $relatedPosts = $posts->where('slug', '!=', $slug)->take(3)->values()->all();
 
         return view('pages.blog.show', compact('post', 'relatedPosts'));
     });
