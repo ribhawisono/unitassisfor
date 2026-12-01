@@ -273,17 +273,18 @@ class Release330Test extends TestCase
         $archived->delete();
         $information = Information::create([
             'title' => 'Informasi', 'category' => 'Akademik', 'excerpt' => 'Ringkasan',
-            'content' => '<p>Isi informasi.</p>', 'image_path' => 'informasi/foto.jpg', 'is_active' => false,
+            'content' => '<p>Isi informasi.</p>', 'image_path' => 'informasi/foto.jpg', 'is_active' => true,
         ]);
 
         $this->artisan('content:snapshot', ['--path' => $path])->assertSuccessful();
         $snapshot = json_decode(file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
-        $this->assertSame(['articles' => 1, 'events' => 1, 'informations' => 1], $snapshot['meta']['counts']);
-        $this->assertSame('3.3.0', $snapshot['meta']['version']);
+        $this->assertSame(['articles' => 1, 'events' => 1, 'information' => 1],
+            array_intersect_key($snapshot['meta']['counts'], array_flip(['articles', 'events', 'information'])));
+        $this->assertSame('3.7.0', $snapshot['meta']['version']);
         $this->assertArrayNotHasKey('id', $snapshot['articles'][0]);
         $this->assertArrayNotHasKey('article_submission_id', $snapshot['articles'][0]);
         $this->assertArrayNotHasKey('id', $snapshot['events'][0]);
-        $this->assertArrayNotHasKey('id', $snapshot['informations'][0]);
+        $this->assertArrayNotHasKey('id', $snapshot['information'][0]);
         $this->assertSame('storage/events/cover.jpg', $snapshot['events'][0]['cover_image']);
 
         $information->update(['excerpt' => 'Ringkasan baru']);
@@ -291,7 +292,9 @@ class Release330Test extends TestCase
         $this->travel(1)->minutes();
         $this->artisan('content:snapshot', ['--path' => $path, '--only' => 'informations'])->assertSuccessful();
         $merged = json_decode(file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
-        $snapshot['informations'][0]['excerpt'] = 'Ringkasan baru';
+        $snapshot['information'][0]['excerpt'] = 'Ringkasan baru';
+        $snapshot['information'][0]['updated_at'] = $information->fresh()->getRawOriginal('updated_at');
+        $snapshot['meta']['exported_at'] = now()->toIso8601String();
         $this->assertSame($snapshot, $merged);
 
         $article->delete();
@@ -300,13 +303,13 @@ class Release330Test extends TestCase
         $information->delete();
         $this->seed(ContentSnapshotSeeder::class);
         $restored = Event::findOrFail($event->id);
-        $this->assertSame($snapshot['events'][0], array_replace(
-            $restored->only($restored->getFillable()),
-            ['cover_image' => $restored->getRawOriginal('cover_image')],
+        $this->assertEquals($snapshot['events'][0], array_replace(
+            \Illuminate\Support\Arr::only($restored->getAttributes(), array_keys($snapshot['events'][0])),
+            ['gallery' => $restored->gallery],
         ));
         $this->assertTrue($archived->fresh()->trashed());
         $this->assertDatabaseHas('articles', $snapshot['articles'][0]);
-        $this->assertDatabaseHas('information', $snapshot['informations'][0]);
+        $this->assertDatabaseHas('information', $snapshot['information'][0]);
 
         $this->seed(ContentSnapshotSeeder::class);
         $this->assertSame(1, Article::count());
@@ -444,16 +447,18 @@ class Release330Test extends TestCase
             $record->refresh();
             $this->assertSame('2026-12-02 01:30:00', $record->published_at->copy()->utc()->toDateTimeString());
             $this->assertFalse($record->isEffectivelyPublished());
+            $scheduleLabel = $section === 'events' ? 'Terjadwal' : 'Scheduled';
             $this->get("/admin/$section")->assertOk()
-                ->assertSee('27 Nov 2026, 08:00 WIB')->assertSee('Scheduled (02 Dec 2026, 08:30 WIB)');
+                ->assertSee('27 Nov 2026, 08:00 WIB')->assertSee("$scheduleLabel (02 Dec 2026, 08:30 WIB)");
             $this->get("$path/edit")->assertOk()->assertSee('2026-12-02T08:30');
 
             $this->travelTo($before->copy()->addSecond());
             $this->assertSame('scheduled', $record->fresh()->status);
             $this->assertTrue($record->fresh()->isEffectivelyPublished());
-            $response = $this->get("/admin/$section")->assertOk()->assertDontSee('Scheduled (02 Dec 2026, 08:30 WIB)');
+            $response = $this->get("/admin/$section")->assertOk()->assertDontSee("$scheduleLabel (02 Dec 2026, 08:30 WIB)");
+            $publishedLabel = $section === 'events' ? 'Terbit' : 'Published';
             $this->assertMatchesRegularExpression(
-                '~>'.preg_quote($record->title, '~').'</td>(?:(?!</tr>).)*>Published<~s',
+                '~>'.preg_quote($record->title, '~').'</td>(?:(?!</tr>).)*>'.$publishedLabel.'<~s',
                 $response->getContent(),
             );
 
@@ -466,7 +471,7 @@ class Release330Test extends TestCase
         }
     }
 
-    public function test_content_snapshot_round_trips_publication_and_defaults_missing_status(): void
+    public function test_legacy_content_snapshot_round_trips_publication_and_defaults_missing_status(): void
     {
         $path = tempnam(sys_get_temp_dir(), 'content-snapshot-');
         $this->temporary[] = $path;
@@ -490,7 +495,14 @@ class Release330Test extends TestCase
             'status' => 'scheduled',
             'published_at' => '2026-12-01 08:30:00',
         ]);
-        $this->artisan('content:snapshot', ['--path' => $path])->assertSuccessful();
+        $document = [
+            'meta' => ['version' => '3.3.0', 'exported_at' => now()->toIso8601String(),
+                'counts' => ['articles' => 1, 'events' => 1, 'informations' => 0]],
+            'articles' => [$attributes + ['status' => 'draft']],
+            'events' => [$event->getAttributes()],
+            'informations' => [],
+        ];
+        file_put_contents($path, json_encode($document, JSON_THROW_ON_ERROR));
         $article->update(['status' => 'published']);
         $event->update(['status' => 'draft', 'published_at' => null]);
 

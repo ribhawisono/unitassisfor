@@ -4,15 +4,12 @@
             @forelse ($posts as $post)
                 <a href="{{ url('/blog/'.$post['slug']) }}" class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:border-[#334EAC] transition-all duration-300 flex flex-col justify-between group h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334EAC]">
                     <div class="space-y-4">
-                        <x-card-thumbnail :src="!empty($post['thumbnail']) ? asset($post['thumbnail']) : null">
-                            <span class="absolute top-4 left-4 bg-[#334EAC] text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-md">{{ $post['category'] ?? '' }}</span>
-                        </x-card-thumbnail>
+                        <x-card-thumbnail :src="!empty($post['thumbnail']) ? asset($post['thumbnail']) : null" />
 
                         <div class="px-6 space-y-2">
-                            <div class="flex items-center justify-between text-[11px] text-slate-400 font-semibold">
-                                <span>{{ $post['date_label'] ?? '' }}</span>
-                                <span>{{ $post['read_time'] ?? '' }}</span>
-                            </div>
+                            <p class="text-xs font-medium text-slate-500">
+                                {{ implode(' · ', array_filter([$post['category'] ?? '', $post['date_label'] ?? '', $post['read_time'] ?? ''])) }}
+                            </p>
                             <h2 class="text-lg font-black text-slate-900 group-hover:text-[#334EAC] transition-colors leading-snug">{{ $post['title'] ?? '' }}</h2>
                             <p class="text-xs text-slate-500 font-medium leading-relaxed line-clamp-2">{{ $post['excerpt'] ?? '' }}</p>
                         </div>

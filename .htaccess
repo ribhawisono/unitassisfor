@@ -1,0 +1,25 @@
+<IfModule mod_negotiation.c>
+    Options -MultiViews -Indexes
+</IfModule>
+
+RewriteEngine On
+RewriteOptions InheritDownBefore
+
+RewriteCond %{HTTP:Authorization} .
+RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteCond %{HTTP:X-XSRF-Token} .
+RewriteRule ^ - [E=HTTP_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+# All media URLs pass through Laravel, even if a public/storage link exists.
+RewriteRule ^storage/.+ public/index.php [NC,END]
+RewriteRule ^storage(?:/|$) - [F,NC,END]
+
+# Match the full request path, even while processing public/.htaccess.
+RewriteCond %{REQUEST_URI} (?:^|/)\. [OR]
+RewriteCond %{REQUEST_URI} ^/+(?:app|bootstrap|config|database|resources|routes|storage|tests|vendor|data|public|node_modules)(?:/|$) [NC,OR]
+RewriteCond %{REQUEST_URI} ^/+(?:artisan|composer\.(?:json|lock)|package(?:-lock)?\.json)(?:/|$) [NC]
+RewriteRule ^ - [F,END]
+
+RewriteCond %{DOCUMENT_ROOT}/public/$1 -f
+RewriteRule ^(.+\.(?:css|js|mjs|png|jpe?g|webp|gif|avif|svg|ico|woff2?|ttf|txt|json|map|webmanifest|pdf|heic|heif))$ public/$1 [NC,END]
+RewriteRule ^ public/index.php [END]

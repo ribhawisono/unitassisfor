@@ -3,19 +3,37 @@
 namespace App\Http\Controllers;
 
 use App\Models\SiteSetting;
+use App\Services\ContentSnapshot;
 use App\Services\SiteSettings;
 use App\Support\ArticleHtml;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Throwable;
 
 class SiteSettingsController extends Controller
 {
-    public function index(SiteSettings $settings)
+    public function index(SiteSettings $settings, ContentSnapshot $snapshot)
     {
         $groups = ['Identitas' => ['brand', 'navigation', 'footer'], 'Homepage' => ['hero', 'about', 'unitas_about', 'quick_access', 'features', 'gallery'], 'Profil' => ['profile_unitas', 'profile_prodi'], 'Kontak' => ['contact'], 'Ketersediaan Fitur' => ['feature_voting', 'feature_oprec', 'feature_shop']];
 
-        return view('admin.settings.index', ['values' => $settings->all(), 'versions' => SiteSetting::pluck('version', 'key'), 'groups' => $groups, 'defaults' => $settings->defaults()]);
+        return view('admin.settings.index', ['values' => $settings->all(), 'versions' => SiteSetting::pluck('version', 'key'), 'groups' => $groups, 'defaults' => $settings->defaults(), 'snapshot' => $snapshot->summary()]);
+    }
+
+    public function restoreSnapshot(ContentSnapshot $snapshot)
+    {
+        try {
+            $synced = $snapshot->restore();
+        } catch (Throwable $error) {
+            report($error);
+
+            return redirect()->route('admin.settings')->withErrors([
+                'snapshot' => 'Pemulihan snapshot konten gagal. Periksa berkas snapshot dan izin tulis media sebelum mencoba lagi.',
+            ], 'snapshot');
+        }
+
+        return redirect()->route('admin.settings')
+            ->with('success', "Snapshot konten dipulihkan. {$synced['records']} data dan {$synced['media']} berkas media tersinkron.");
     }
 
     public function update(Request $request, SiteSettings $settings)

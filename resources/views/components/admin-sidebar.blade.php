@@ -2,7 +2,7 @@
     $links = [
         ['admin.dashboard', 'admin.dashboard*', 'Dashboard'],
         ['admin.settings', 'admin.settings*', 'Pengaturan Website'],
-        ['admin.academic.index', 'admin.academic.*', 'Jadwal Akademik', 'schedules'],
+        ['admin.academic.schedules', 'admin.academic.*', 'Jadwal Akademik', 'schedules'],
         ['admin.academic.index', 'admin.academic.*', 'Kalender Akademik', 'timelines'],
         ['admin.academic.index', 'admin.academic.*', 'FAQ Akademik', 'faqs'],
         ['admin.submissions', 'admin.submissions*', 'Kurasi Artikel'],
@@ -29,7 +29,7 @@
         if (!isset($link[3])) return true;
         $kind = request()->route('kind');
         return $kind === $link[3]
-            || ($link[3] === 'schedules' && request()->routeIs('admin.academic.workspace.*'))
+            || ($link[3] === 'schedules' && request()->routeIs('admin.academic.schedules', 'admin.academic.workspace.*'))
             || ($link[3] === 'campuses' && $kind === 'facilities')
             || ($link[3] === 'attributes' && in_array($kind, ['steps', 'attribute-faqs']));
     };

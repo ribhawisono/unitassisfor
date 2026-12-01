@@ -56,7 +56,7 @@ class AcademicScheduleWorkspaceController extends Controller
             throw $exception->errorBag('rollover');
         }
 
-        return redirect()->route('admin.academic.index', 'schedules')
+        return redirect()->route('admin.academic.schedules')
             ->with('success', 'Periode '.ucfirst($parity).' aktif. Jadwal periode sebelumnya telah diarsipkan.');
     }
 
@@ -214,9 +214,7 @@ class AcademicScheduleWorkspaceController extends Controller
             throw $exception->errorBag('import');
         }
 
-        return redirect()->route('admin.academic.index', [
-            'kind' => 'schedules', 'panel' => 'import',
-        ])->with('scheduleImportReport', $report);
+        return redirect()->route('admin.academic.schedules', ['panel' => 'import'])->with('scheduleImportReport', $report);
     }
 
     private function findClass(int $id, ?int $lockedTermId = null): object

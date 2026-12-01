@@ -15,5 +15,4 @@ class AcademicResolver{
  }
  public function faqs(string $placement):array{if(!$this->scopeImported('faqs') && !DB::table('faqs')->where('placement',$placement)->exists())return $placement==='home'?(SiteSettings::legacy('unitas')['faq']??[]):[];return DB::table('faqs')->where('placement',$placement)->where('is_published',true)->orderBy('sort_order')->orderBy('id')->get(['question','answer'])->map(fn($x)=>(array)$x)->all();}
  public function timelines():array{if(!Schema::hasTable('academic_timelines'))return [];return DB::table('academic_timelines')->join('academic_terms','academic_terms.id','=','academic_timelines.term_id')->whereNotNull('academic_terms.published_at')->where('academic_terms.published_at','<=',now())->where('is_published',true)->orderBy('sort_order')->orderBy('starts_on')->get(['academic_timelines.*'])->all();}
- public function groups():array{if(!Schema::hasTable('academic_group_links'))return [];return DB::table('academic_group_links')->where('is_published',true)->orderBy('title')->get()->all();}
 }

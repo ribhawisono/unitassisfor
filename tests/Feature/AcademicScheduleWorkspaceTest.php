@@ -37,7 +37,7 @@ class AcademicScheduleWorkspaceTest extends TestCase
         $created = $this->post(self::SCHEDULES.'/workspace', ['term_id' => $term, 'semester' => 3, 'code' => 'R3G']);
         $newClass = DB::table('academic_classes')->where('term_id', $term)->where('semester', 3)->first();
         $created->assertRedirect($this->workspace($newClass->id));
-        $this->get(self::SCHEDULES)->assertOk()->assertSee('Buka Ruang Kerja')->assertSee('R3G');
+        $this->get('/admin/akademik')->assertOk()->assertSee('Buka Ruang Kerja')->assertSee('R3G');
         $this->get($this->workspace($class))->assertOk()->assertSee('Kelas R5G')->assertSee('Angkatan 2024');
     }
 
@@ -118,7 +118,7 @@ class AcademicScheduleWorkspaceTest extends TestCase
         ]];
         $template['classes'][] = ['kelas' => 'R5I', 'semester' => 5, 'jadwal' => [$row + ['kolom_salah' => true]]];
         $payload = ['import_term_id' => $term, 'json' => json_encode($template, JSON_THROW_ON_ERROR)];
-        $reportUrl = self::SCHEDULES.'?panel=import';
+        $reportUrl = '/admin/akademik?panel=import';
 
         $this->post(self::SCHEDULES.'/import', $payload)->assertRedirect($reportUrl);
         $this->get($reportUrl)->assertOk()->assertSee('2 jadwal disimpan · 0 diperbarui · 3 dilewati · 2 entri tidak valid')
@@ -136,7 +136,7 @@ class AcademicScheduleWorkspaceTest extends TestCase
     public function test_import_handles_uploaded_json_and_rejects_malformed_documents(): void
     {
         $term = $this->term();
-        $url = self::SCHEDULES.'?panel=import';
+        $url = '/admin/akademik?panel=import';
         $this->from($url)->post(self::SCHEDULES.'/import', ['import_term_id' => $term, 'json' => '{"classes":{}}'])
             ->assertRedirect($url)->assertSessionHasErrorsIn('import', 'json');
         $this->assertDatabaseCount('academic_classes', 0);

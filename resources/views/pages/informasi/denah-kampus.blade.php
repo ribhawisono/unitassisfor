@@ -27,7 +27,7 @@
                     
                     <div class="space-y-5">
                         <div class="px-6 pt-6">
-                            <span class="inline-flex rounded-full bg-[#334EAC] px-3 py-1 text-xs font-bold text-white">
+                            <span class="text-xs font-medium text-slate-500">
                                 {{ $kampus['code'] }}
                             </span>
                         </div>
@@ -51,13 +51,9 @@
                             <!-- Fasilitas List -->
                             <div class="space-y-2 pt-2 border-t border-slate-100">
                                 <span class="text-[11px] font-black uppercase tracking-wider text-slate-400">Fasilitas Utama:</span>
-                                <div class="flex flex-wrap gap-1.5">
-                                    @foreach($kampus['facilities'] as $fac)
-                                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">
-                                            {{ $fac }}
-                                        </span>
-                                    @endforeach
-                                </div>
+                                <p class="text-xs font-medium text-slate-500">
+                                    {{ implode(' · ', $kampus['facilities']) }}
+                                </p>
                             </div>
                             @endif
                         </div>

@@ -220,15 +220,13 @@ class PublicCatalogController extends Controller
         $jadwalAll['kelas'] = array_values(array_filter($jadwalAll['kelas'], fn ($class) => isset($scheduleClasses[$class['semester']])));
         $academicFaqs = $academic->faqs('akademis');
         $academicTimelines = collect($academic->timelines());
-        $academicGroups = collect($academic->groups());
 
         return view('pages.informasi.akademis', $data + compact(
             'informasi',
             'jadwalAll',
             'scheduleClasses',
             'academicFaqs',
-            'academicTimelines',
-            'academicGroups'
+            'academicTimelines'
         ));
     }
 }

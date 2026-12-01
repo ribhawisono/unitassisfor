@@ -78,6 +78,6 @@ class Release350Test extends TestCase
             ->post('/admin/academic/schedules/import', [
                 'import_term_id' => $term,
                 'json' => json_encode($document, JSON_THROW_ON_ERROR),
-            ])->assertRedirect('/admin/academic/schedules?panel=import');
+            ])->assertRedirect('/admin/akademik?panel=import');
     }
 }

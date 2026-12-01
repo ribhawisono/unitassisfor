@@ -10,8 +10,9 @@ class NavigationPolishTest extends TestCase {
   $response=$this->get('/admin')->assertOk();
   foreach(['Utama','Akademik & Perkuliahan','Publikasi & Kampus','Organisasi'] as $heading)$response->assertSee($heading);
   foreach(['dashboard','settings','submissions','aspirasi','articles','events','informasi','modul','periods','members'] as $name)$response->assertSee(route('admin.'.$name));
-  foreach(['schedules','timelines','faqs'] as $kind)$response->assertSee(route('admin.academic.index',$kind));
-  foreach(['terms','classes','groups'] as $kind)$response->assertDontSee(route('admin.academic.index',$kind));
+  $response->assertSee(route('admin.academic.schedules'));
+  foreach(['timelines','faqs'] as $kind)$response->assertSee(route('admin.academic.index',$kind));
+  foreach(['terms','classes','groups'] as $kind)$response->assertDontSee(url('/admin/academic/'.$kind));
   foreach(['courses','campuses','attributes'] as $kind)$response->assertSee(route('admin.content.index',$kind));
   $response->assertSee('action="'.route('logout').'"',false);
   $active=$this->get('/admin/content/facilities')->assertOk()->getContent();

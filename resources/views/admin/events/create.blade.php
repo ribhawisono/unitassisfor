@@ -62,9 +62,9 @@
                         <div class="space-y-1">
                             <label for="status" class="text-xs font-bold text-slate-700">Status publikasi</label>
                             <select id="status" name="status" x-model="publicationStatus" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
-                                <option value="published" @selected($publicationStatus === 'published')>Terbitkan Langsung</option>
-                                <option value="draft" @selected($publicationStatus === 'draft')>Simpan sebagai Draft</option>
-                                <option value="scheduled" @selected($publicationStatus === 'scheduled')>Jadwalkan Tayang</option>
+                                <option value="published" @selected($publicationStatus === 'published')>Terbit</option>
+                                <option value="draft" @selected($publicationStatus === 'draft')>Draf</option>
+                                <option value="scheduled" @selected($publicationStatus === 'scheduled')>Terjadwal</option>
                             </select>
                         </div>
                         <div x-show="publicationStatus === 'scheduled'" x-cloak class="space-y-1">

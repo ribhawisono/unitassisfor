@@ -1,6 +1,6 @@
 @props(['jadwalData', 'scheduleClasses'])
 
-<section x-show="search === '' && activeTab === 'jadwal'" x-transition x-cloak id="jadwal" role="tabpanel" aria-labelledby="tab-jadwal" class="space-y-6"
+<section x-show="search === '' && activeTab === 'jadwal'" x-transition x-cloak id="jadwal" role="tabpanel" aria-labelledby="tab-jadwal" class="scroll-mt-24 space-y-6"
          x-data="jadwalKuliah(@js($jadwalData), @js($scheduleClasses))"
          @jadwal-cari.window="terima($event.detail)"
          @tab-berubah.window="tabBerubah($event.detail)">
@@ -145,9 +145,9 @@
 
                         <div class="relative z-10 sm:w-44 shrink-0 space-y-2">
                             <p class="text-sm font-black text-[#334EAC]" x-text="item.mulai + ' - ' + item.selesai"></p>
-                            <span x-show="item.ruang"
-                                  class="inline-flex px-2.5 py-1 rounded-md bg-[#072B63] text-white text-xs font-bold"
-                                  x-text="item.ruang"></span>
+                            <p x-show="item.ruang || item.sks != null"
+                               class="text-xs font-medium text-slate-500"
+                               x-text="[item.ruang, item.sks != null ? item.sks + ' SKS' : ''].filter(Boolean).join(' · ')"></p>
                         </div>
 
                         <div class="relative z-10 flex-1 min-w-0">
@@ -155,14 +155,9 @@
                             <p class="text-sm text-slate-600 mt-1" x-show="item.dosen" x-text="item.dosen"></p>
                         </div>
 
-                        <div class="relative z-10 flex items-center gap-3 sm:flex-col sm:items-end">
-                            <span x-show="item.sks != null"
-                                  class="text-xs font-bold px-2.5 py-1 rounded-md border border-slate-300 text-slate-700"
-                                  x-text="item.sks + ' SKS'"></span>
-                            <span x-show="statusOf(item)"
-                                  class="text-xs font-semibold text-[#334EAC]"
-                                  x-text="statusOf(item)"></span>
-                        </div>
+                        <span x-show="statusOf(item)"
+                              class="relative z-10 text-xs font-semibold text-[#334EAC]"
+                              x-text="statusOf(item)"></span>
                     </article>
                 </template>
             </div>
@@ -199,23 +194,19 @@
                         <div class="relative z-10 flex flex-col sm:flex-row sm:items-center gap-4">
                             <div class="sm:w-44 shrink-0 space-y-2">
                                 <p class="text-sm font-black text-[#334EAC]" x-text="item.mulai + ' - ' + item.selesai"></p>
-                                <span class="inline-flex px-2.5 py-1 rounded-md bg-[#072B63] text-white text-xs font-bold"
-                                      x-text="item.ruang || 'Lab Komputer'"></span>
+                                <p class="text-xs font-medium text-slate-500"
+                                   x-text="[item.ruang || 'Lab Komputer', item.sks != null ? item.sks + ' SKS' : ''].filter(Boolean).join(' · ')"></p>
                             </div>
 
                             <div class="flex-1 min-w-0">
                                 <div class="flex flex-wrap items-center gap-2">
                                     <h4 class="text-base font-bold text-slate-900 leading-snug transition-colors group-hover:text-[#334EAC]" x-text="item.mata_kuliah"></h4>
-                                    <span x-show="item.tanda"
-                                          class="text-xs font-black px-2 py-0.5 rounded border border-[#334EAC] text-[#334EAC]"
-                                          x-text="item.tanda"></span>
+                                    <span x-show="item.tanda" class="text-xs font-medium text-slate-500"
+                                          x-text="'· ' + item.tanda"></span>
                                 </div>
                                 <p class="text-sm text-slate-600 mt-1" x-show="item.dosen" x-text="item.dosen"></p>
                             </div>
 
-                            <span x-show="item.sks != null"
-                                  class="self-start text-xs font-bold px-2.5 py-1 rounded-md border border-slate-300 text-slate-700"
-                                  x-text="item.sks + ' SKS'"></span>
                         </div>
 
                         <div class="relative z-10 space-y-2">

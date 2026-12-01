@@ -13,7 +13,7 @@
             <div id="{{ $placement }}-group-{{ $loop->index }}" @if($heading !== 'Utama') x-show="expanded" x-cloak @endif class="space-y-1">
                 @foreach($indexes as $index)
                     @php($link = $links[$index])
-                    <a href="{{ route($link[0], isset($link[3]) ? ['kind'=>$link[3]] : []) }}" @if($isActive($link)) aria-current="page" @endif @class(['block rounded-lg px-3 py-2 text-sm leading-5 focus-visible:ring-2 focus-visible:ring-[#334EAC]', 'bg-[#334EAC] text-white'=>$isActive($link), 'text-slate-300 hover:bg-slate-800 hover:text-white'=>!$isActive($link)])>{{ $link[2] }}</a>
+                    <a href="{{ route($link[0], isset($link[3]) && $link[0] !== 'admin.academic.schedules' ? ['kind'=>$link[3]] : []) }}" @if($isActive($link)) aria-current="page" @endif @class(['block rounded-lg px-3 py-2 text-sm leading-5 focus-visible:ring-2 focus-visible:ring-[#334EAC]', 'bg-[#334EAC] text-white'=>$isActive($link), 'text-slate-300 hover:bg-slate-800 hover:text-white'=>!$isActive($link)])>{{ $link[2] }}</a>
                 @endforeach
             </div>
         </section>

@@ -5,7 +5,6 @@
             $field['type'] === 'checkbox' => false,
             $field['type'] === 'select' => array_key_first($field['options']),
             $field['type'] === 'terms' => (string) ($terms->first()->id ?? ''),
-            $field['type'] === 'classes' => (string) ($classes->first()->id ?? ''),
             $field['name'] === 'semester' => 1,
             default => '',
         };
@@ -74,18 +73,9 @@
                         @if ($kind === 'timelines')
                             <th scope="col" class="p-3">Periode & Tanggal</th>
                             <th scope="col" class="p-3">Status</th>
-                        @elseif ($kind === 'groups')
-                            <th scope="col" class="p-3">Angkatan / Kelas</th>
-                            <th scope="col" class="p-3">Status</th>
-                        @elseif ($kind === 'faqs')
+                        @else
                             <th scope="col" class="p-3">Penempatan</th>
                             <th scope="col" class="p-3">Status</th>
-                        @elseif ($kind === 'classes')
-                            <th scope="col" class="p-3">Semester / Angkatan</th>
-                            <th scope="col" class="p-3">Periode ID</th>
-                        @elseif ($kind === 'terms')
-                            <th scope="col" class="p-3">Semester</th>
-                            <th scope="col" class="p-3">Jadwal Terbit</th>
                         @endif
                         <th scope="col" class="p-3">Tindakan</th>
                     </tr>
@@ -97,33 +87,17 @@
                                 @if ($kind === 'timelines')
                                     <p class="font-bold text-slate-900">{{ $row->title }}</p>
                                     <p class="mt-1 text-xs text-slate-500">{{ $row->type }}{{ $row->source_url ? ' · '.$row->source_url : '' }}</p>
-                                @elseif ($kind === 'groups')
-                                    <p class="font-bold text-slate-900">{{ $row->title }}</p>
-                                    <a href="{{ $row->url }}" class="mt-1 block break-all text-xs text-[#334EAC] underline" target="_blank" rel="noopener noreferrer">{{ $row->url }}</a>
-                                @elseif ($kind === 'faqs')
+                                @else
                                     <p class="font-bold text-slate-900">{{ $row->question }}</p>
                                     <p class="mt-1 line-clamp-2 text-xs text-slate-500">{{ $row->answer }}</p>
-                                @elseif ($kind === 'classes')
-                                    <p class="font-bold text-slate-900">{{ $row->code }}</p>
-                                @elseif ($kind === 'terms')
-                                    <p class="font-bold text-slate-900">{{ $row->academic_year }}</p>
                                 @endif
                             </td>
                             @if ($kind === 'timelines')
                                 <td class="p-3">{{ $row->academic_year ?? $row->term_id }}<br>{{ $row->starts_on }}–{{ $row->ends_on }}</td>
                                 <td class="p-3">{{ $row->is_published ? 'Terbit' : 'Draf' }}</td>
-                            @elseif ($kind === 'groups')
-                                <td class="p-3">{{ $row->cohort_year ?: 'Semua angkatan' }}{{ $row->class_id ? ' · Kelas ID '.$row->class_id : '' }}</td>
-                                <td class="p-3">{{ $row->is_published ? 'Terbit' : 'Draf' }}</td>
-                            @elseif ($kind === 'faqs')
+                            @else
                                 <td class="p-3">{{ ucfirst($row->placement) }}</td>
                                 <td class="p-3">{{ $row->is_published ? 'Terbit' : 'Draf' }}</td>
-                            @elseif ($kind === 'classes')
-                                <td class="p-3">Semester {{ $row->semester }} · Angkatan {{ $row->cohort_year ?: '—' }}</td>
-                                <td class="p-3">{{ $row->term_id }}</td>
-                            @elseif ($kind === 'terms')
-                                <td class="p-3">{{ ucfirst($row->term) }}</td>
-                                <td class="p-3">{{ $row->published_at ?: 'Belum terbit' }}</td>
                             @endif
                             <td class="whitespace-nowrap p-3">
                                 <button type="button" @click="openEdit(@js($row))" class="font-semibold text-[#334EAC] underline underline-offset-2">Edit</button>
@@ -135,7 +109,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="5" class="p-8 text-center text-sm text-slate-500">Belum ada data.</td></tr>
+                        <tr><td colspan="4" class="p-8 text-center text-sm text-slate-500">Belum ada data.</td></tr>
                     @endforelse
                 </tbody>
             </table>
@@ -165,20 +139,14 @@
                                 </label>
                             </div>
                         @else
-                            <label class="grid min-w-0 content-start gap-1.5 text-sm font-semibold text-slate-700 {{ in_array($field['type'], ['textarea', 'dates']) ? 'sm:col-span-2' : '' }}">
+                            <label class="grid min-w-0 content-start gap-1.5 text-sm font-semibold text-slate-700 {{ $field['type'] === 'textarea' ? 'sm:col-span-2' : '' }}">
                                 {{ $field['label'] }}
-                                @if ($field['type'] === 'terms' || $field['type'] === 'classes')
+                                @if ($field['type'] === 'terms')
                                     <select name="{{ $name }}" x-model="form.{{ $name }}" @required(!empty($field['required'])) class="min-w-0 rounded-lg border border-slate-300 bg-white p-3">
                                         <option value="">Pilih {{ strtolower($field['label']) }}</option>
-                                        @if ($field['type'] === 'terms')
-                                            @foreach ($terms as $term)
-                                                <option value="{{ $term->id }}">{{ $term->academic_year }} · {{ ucfirst($term->term) }}</option>
-                                            @endforeach
-                                        @else
-                                            @foreach ($classes as $class)
-                                                <option value="{{ $class->id }}">Semester {{ $class->semester }} · {{ $class->code }}</option>
-                                            @endforeach
-                                        @endif
+                                        @foreach ($terms as $term)
+                                            <option value="{{ $term->id }}">{{ $term->academic_year }} · {{ ucfirst($term->term) }}</option>
+                                        @endforeach
                                     </select>
                                 @elseif ($field['type'] === 'select')
                                     <select name="{{ $name }}" x-model="form.{{ $name }}" @required(!empty($field['required'])) class="min-w-0 rounded-lg border border-slate-300 bg-white p-3">
@@ -186,11 +154,9 @@
                                             <option value="{{ $value }}">{{ $label }}</option>
                                         @endforeach
                                     </select>
-                                @elseif (in_array($field['type'], ['textarea', 'dates']))
-                                    <textarea name="{{ $name }}" x-model="form.{{ $name }}" rows="{{ $field['type'] === 'dates' ? 4 : 3 }}" @required(!empty($field['required'])) class="min-w-0 rounded-lg border border-slate-300 p-3"></textarea>
-                                    @if ($field['type'] === 'dates')
-                                        <span class="text-xs font-normal text-slate-500">Pisahkan tanggal dengan baris baru atau koma (YYYY-MM-DD).</span>
-                                    @endif
+                                @elseif ($field['type'] === 'textarea')
+                                    <textarea name="{{ $name }}" x-model="form.{{ $name }}" rows="3" @required(!empty($field['required'])) class="min-w-0 rounded-lg border border-slate-300 p-3"></textarea>
+
                                 @else
                                     <input name="{{ $name }}" type="{{ $field['type'] }}" x-model="form.{{ $name }}" @required(!empty($field['required'])) class="min-w-0 rounded-lg border border-slate-300 p-3">
                                 @endif
