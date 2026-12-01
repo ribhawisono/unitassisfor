@@ -168,7 +168,7 @@ class SnapshotMedia
         }
 
         // Replace each file atomically so requests never read an incomplete copy.
-        File::replace($target, $contents);
+        File::replace($target, $contents, 0644);
         if (! is_file($target) || hash_file('sha256', $target) !== $hash) {
             throw new RuntimeException('Berkas media snapshot konten gagal disalin.');
         }

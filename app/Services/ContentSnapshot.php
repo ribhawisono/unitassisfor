@@ -128,7 +128,7 @@ class ContentSnapshot
             'import_scopes' => $scopes,
         ];
         File::replace($path, json_encode(['meta' => $meta] + $snapshot,
-            JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)."\n");
+            JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)."\n", 0644);
 
         return ['records' => array_sum($meta['counts']), 'media' => count($files)];
     }
