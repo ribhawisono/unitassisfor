@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use JsonException;
@@ -50,7 +51,7 @@ class AcademicScheduleImport
         }
         JSON;
 
-    public function import(int $termId, string $json): array
+    public function import(int $termId, string $json, string $mode = 'skip'): array
     {
         try {
             $document = json_decode($json, false, 32, JSON_THROW_ON_ERROR);
@@ -75,13 +76,14 @@ class AcademicScheduleImport
             throw ValidationException::withMessages(['json' => 'Maksimal '.self::MAX_ROWS.' entri per impor.']);
         }
 
-        return AcademicSchedules::forTerm($termId, function () use ($termId, $groups, $singleClass) {
+        return AcademicSchedules::forTerm($termId, function () use ($termId, $groups, $singleClass, $mode) {
             if ($singleClass && ! property_exists($groups[0], 'semester')) {
                 $groups[0] = clone $groups[0];
                 $groups[0]->semester = $this->resolveSemester($termId, $groups[0]->kelas);
             }
 
-            $report = ['saved' => 0, 'conflicts' => [], 'invalid' => []];
+            $report = ['saved' => 0, 'updated' => 0, 'skipped' => 0, 'missing_sks' => 0, 'conflicts' => [], 'invalid' => []];
+            $written = [];
             foreach ($this->validateGroups($groups) as $entry) {
                 if (isset($entry['errors'])) {
                     $report['invalid'][] = ['label' => $entry['label'], 'reasons' => $entry['errors']];
@@ -92,8 +94,17 @@ class AcademicScheduleImport
                 $semester = $entry['class']['semester'];
                 $code = $entry['class']['kelas'];
                 $class = DB::table('academic_classes')->where(['term_id' => $termId, 'semester' => $semester, 'code' => $code])->lockForUpdate()->first();
-                $conflicts = AcademicSchedules::conflicts($termId, $class->id ?? null, $entry['data']);
+                $data = $entry['data'];
+                $matching = $class ? $this->matchingRows($class->id, $data, $mode) : collect();
+                $match = $matching->count() === 1 ? $matching->first() : null;
+                $updateId = $mode === 'overwrite' && $match && ! isset($written[$match->id]) ? $match->id : null;
+                $conflicts = AcademicSchedules::conflicts($termId, $class->id ?? null, $data, $updateId);
                 $reasons = [];
+                if ($matching->count() > 1) {
+                    $reasons[] = 'Ada lebih dari satu jadwal yang cocok di kelas ini.';
+                } elseif ($match && $updateId === null && ! $conflicts['class']) {
+                    $reasons[] = 'Jadwal mata kuliah sudah ada pada hari yang sama.';
+                }
                 if ($conflicts['class']) {
                     $reasons[] = 'Waktu bertumpang tindih dengan jadwal kelas.';
                 }
@@ -102,17 +113,51 @@ class AcademicScheduleImport
                 }
                 if ($reasons !== []) {
                     $report['conflicts'][] = ['label' => $entry['label'], 'reasons' => $reasons];
+                    $report['skipped']++;
 
                     continue;
                 }
 
+                $dates = $entry['dates'];
+                if ($updateId !== null) {
+                    $data = array_diff_key($data, array_flip($entry['omitted']));
+                    $dates = array_diff_key($dates, array_flip($entry['omitted_phases']));
+                }
+
                 $class ??= AcademicSchedules::openClass($termId, $semester, $code);
-                AcademicSchedules::save($class->id, $entry['data'], $entry['dates']);
-                $report['saved']++;
+                $written[AcademicSchedules::save($class->id, $data, $dates, $updateId)] = true;
+                $report[$updateId === null ? 'saved' : 'updated']++;
+                $report['missing_sks'] += (int) ($data['sks'] === null);
             }
 
             return $report;
         });
+    }
+
+    private function matchingRows(int $classId, array $data, string $mode): Collection
+    {
+        $onDay = DB::table('academic_schedules')->where(['class_id' => $classId, 'weekday' => $data['weekday']]);
+        $codeMatches = filled($data['course_code'] ?? null)
+            ? (clone $onDay)->where('course_code', $data['course_code'])->limit(2)->get()
+            : collect();
+        if ($mode === 'skip' || $codeMatches->isNotEmpty()) {
+            return $codeMatches;
+        }
+
+        $sameCourse = (clone $onDay)->where('course_name', $data['course_name']);
+        $exactStart = (clone $sameCourse)->whereTime('starts_at', $data['starts_at'].':00')->limit(2)->get();
+        if ($exactStart->isNotEmpty()) {
+            return $exactStart;
+        }
+
+        $nameMatches = $sameCourse->limit(2)->get();
+        if ($nameMatches->isNotEmpty()) {
+            return $nameMatches;
+        }
+
+        return $onDay->whereTime('starts_at', '<', $data['ends_at'].':00')
+            ->whereTime('ends_at', '>', $data['starts_at'].':00')
+            ->limit(2)->get();
     }
 
     private function resolveSemester(int $termId, mixed $code): ?int
@@ -128,7 +173,7 @@ class AcademicScheduleImport
             return $semesters->count() === 1 ? (int) $semesters->first() : null;
         }
 
-        return preg_match('/^R(1[0-4]|[1-9])[A-Z]+$/iD', $code, $match) ? (int) $match[1] : null;
+        return preg_match('/^[RS](1[0-4]|[1-9])[A-Z]+$/iD', $code, $match) ? (int) $match[1] : null;
     }
 
     private function validateGroups(array $groups): array
@@ -162,7 +207,7 @@ class AcademicScheduleImport
             foreach ($group->jadwal as $number => $row) {
                 $entry = ['label' => $path.' · '.$class['kelas'].' · Baris '.($number + 1), 'class' => $class];
                 try {
-                    [$entry['data'], $entry['dates']] = $this->validateRow($row);
+                    [$entry['data'], $entry['dates'], $entry['omitted'], $entry['omitted_phases']] = $this->validateRow($row);
                     $entry['label'] .= ' · '.$entry['data']['course_name'];
                 } catch (ValidationException $exception) {
                     $entry['errors'] = array_merge(...array_values($exception->errors()));
@@ -226,6 +271,13 @@ class AcademicScheduleImport
             $input['type'] = strtolower($input['type']);
         }
 
-        return AcademicSchedules::validate($input);
+        [$data, $dates] = AcademicSchedules::validate($input);
+        $omitted = array_diff(['course_code', 'note', 'sort_order'], array_keys($input));
+        $omittedPhases = array_values(array_diff_key([
+            'dates_before' => 'sebelum_uts',
+            'dates_after' => 'sesudah_uts',
+        ], $input));
+
+        return [$data, $dates, $omitted, $omittedPhases];
     }
 }

@@ -1,5 +1,4 @@
 @php
-    $importActive = $kind === 'schedules' && (request('panel') === 'import' || $errors->import->any() || session()->has('scheduleImportReport'));
     $emptyForm = [];
     foreach ($fields as $field) {
         $emptyForm[$field['name']] = match (true) {
@@ -53,19 +52,11 @@
         <header class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div class="min-w-0">
                 <h1 class="text-2xl font-black text-slate-900">{{ $title }}</h1>
-                @if ($kind === 'schedules')
-                    <div class="mt-3 flex flex-wrap gap-2">
-                        <a href="{{ route('admin.academic.index', 'terms') }}" class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-[#334EAC] hover:border-[#334EAC]">Periode Akademik</a>
-                        <a href="{{ route('admin.academic.index', 'classes') }}" class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-[#334EAC] hover:border-[#334EAC]">Kelas</a>
-                    </div>
-                @endif
             </div>
-            @unless ($importActive)
             <button type="button" @click="openCreate()" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#334EAC] px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#293f8b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334EAC] focus-visible:ring-offset-2">
                 <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
                 Tambah
             </button>
-            @endunless
         </header>
 
         @if (session('warning'))
@@ -75,53 +66,12 @@
             <p role="status" class="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">{{ session('success') }}</p>
         @endif
 
-        @if ($kind === 'schedules')
-            @include('admin.academic.schedule-tools')
-        @endif
-
-        @unless ($importActive)
-        @if ($kind === 'schedules')
-            <form method="GET" action="{{ route('admin.academic.index', $kind) }}" class="mb-4 flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-white p-4">
-                <label class="grid gap-1 text-sm font-semibold text-slate-700">
-                    Periode
-                    <select name="term" class="min-w-44 rounded-lg border border-slate-300 bg-white p-2.5">
-                        <option value="">Semua periode</option>
-                        @foreach ($terms as $term)
-                            <option value="{{ $term->id }}" @selected((string) request('term') === (string) $term->id)>{{ $term->academic_year }} · {{ ucfirst($term->term) }}</option>
-                        @endforeach
-                    </select>
-                </label>
-                <label class="grid gap-1 text-sm font-semibold text-slate-700">
-                    Kelas
-                    <select name="class" class="min-w-44 rounded-lg border border-slate-300 bg-white p-2.5">
-                        <option value="">Semua kelas</option>
-                        @foreach ($classes as $class)
-                            <option value="{{ $class->id }}" @selected((string) request('class') === (string) $class->id)>Semester {{ $class->semester }} · {{ $class->code }}</option>
-                        @endforeach
-                    </select>
-                </label>
-                <label class="grid gap-1 text-sm font-semibold text-slate-700">
-                    Jenis Jadwal
-                    <select name="type" class="min-w-40 rounded-lg border border-slate-300 bg-white p-2.5">
-                        <option value="">Semua jenis</option>
-                        <option value="kuliah" @selected(request('type') === 'kuliah')>Kuliah</option>
-                        <option value="praktikum" @selected(request('type') === 'praktikum')>Praktikum</option>
-                    </select>
-                </label>
-                <button class="rounded-lg bg-[#334EAC] px-4 py-2.5 text-sm font-semibold text-white">Terapkan filter</button>
-            </form>
-        @endif
-
         <div class="max-w-full overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm" tabindex="0" role="region" aria-label="Tabel {{ $title }}">
             <table class="w-full min-w-[760px] text-left text-sm">
                 <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-600">
                     <tr>
                         <th scope="col" class="p-3">Data</th>
-                        @if ($kind === 'schedules')
-                            <th scope="col" class="p-3">Kelas</th>
-                            <th scope="col" class="p-3">Hari & Waktu</th>
-                            <th scope="col" class="p-3">Jenis</th>
-                        @elseif ($kind === 'timelines')
+                        @if ($kind === 'timelines')
                             <th scope="col" class="p-3">Periode & Tanggal</th>
                             <th scope="col" class="p-3">Status</th>
                         @elseif ($kind === 'groups')
@@ -144,10 +94,7 @@
                     @forelse ($rows as $row)
                         <tr class="align-top hover:bg-slate-50/70">
                             <td class="max-w-md break-words p-3">
-                                @if ($kind === 'schedules')
-                                    <p class="font-bold text-slate-900">{{ $row->course_name }}</p>
-                                    <p class="mt-1 text-xs text-slate-500">{{ $row->course_code ?: 'Tanpa kode' }} · {{ $row->lecturer ?: 'Dosen belum diisi' }}</p>
-                                @elseif ($kind === 'timelines')
+                                @if ($kind === 'timelines')
                                     <p class="font-bold text-slate-900">{{ $row->title }}</p>
                                     <p class="mt-1 text-xs text-slate-500">{{ $row->type }}{{ $row->source_url ? ' · '.$row->source_url : '' }}</p>
                                 @elseif ($kind === 'groups')
@@ -162,11 +109,7 @@
                                     <p class="font-bold text-slate-900">{{ $row->academic_year }}</p>
                                 @endif
                             </td>
-                            @if ($kind === 'schedules')
-                                <td class="p-3">Semester {{ $row->class_semester }} · {{ $row->class_code }}</td>
-                                <td class="whitespace-nowrap p-3">{{ $row->weekday }}<br>{{ substr($row->starts_at, 0, 5) }}–{{ substr($row->ends_at, 0, 5) }}</td>
-                                <td class="p-3">{{ ucfirst($row->type) }}</td>
-                            @elseif ($kind === 'timelines')
+                            @if ($kind === 'timelines')
                                 <td class="p-3">{{ $row->academic_year ?? $row->term_id }}<br>{{ $row->starts_on }}–{{ $row->ends_on }}</td>
                                 <td class="p-3">{{ $row->is_published ? 'Terbit' : 'Draf' }}</td>
                             @elseif ($kind === 'groups')
@@ -262,6 +205,5 @@
                 </form>
             </section>
         </div>
-        @endunless
     </div>
 </x-admin-layout>

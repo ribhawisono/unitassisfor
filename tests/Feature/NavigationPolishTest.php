@@ -5,12 +5,13 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 class NavigationPolishTest extends TestCase {
  use RefreshDatabase;
- public function test_sidebar_preserves_all_destinations_in_shared_groups():void {
+ public function test_sidebar_keeps_shared_groups_and_simplifies_academic_destinations():void {
   $this->actingAs(User::factory()->create(['is_admin'=>true]));
   $response=$this->get('/admin')->assertOk();
   foreach(['Utama','Akademik & Perkuliahan','Publikasi & Kampus','Organisasi'] as $heading)$response->assertSee($heading);
   foreach(['dashboard','settings','submissions','aspirasi','articles','events','informasi','modul','periods','members'] as $name)$response->assertSee(route('admin.'.$name));
-  foreach(['terms','classes','schedules','timelines','groups','faqs'] as $kind)$response->assertSee(route('admin.academic.index',$kind));
+  foreach(['schedules','timelines','faqs'] as $kind)$response->assertSee(route('admin.academic.index',$kind));
+  foreach(['terms','classes','groups'] as $kind)$response->assertDontSee(route('admin.academic.index',$kind));
   foreach(['courses','campuses','attributes'] as $kind)$response->assertSee(route('admin.content.index',$kind));
   $response->assertSee('action="'.route('logout').'"',false);
   $active=$this->get('/admin/content/facilities')->assertOk()->getContent();

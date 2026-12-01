@@ -209,7 +209,7 @@
             <x-reactive-results :total="$modules->total()" layout="modules">@include('partials.modules-results')</x-reactive-results>
           </div>
         </section>
-        <x-jadwal-kuliah :jadwal-data="$jadwalAll" />
+        <x-jadwal-kuliah :jadwal-data="$jadwalAll" :schedule-classes="$scheduleClasses" />
         @php
             $krsData = $informasi->where('category', 'Panduan KRS & Praktikum');
         @endphp

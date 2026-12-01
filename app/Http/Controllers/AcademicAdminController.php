@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\AcademicPeriods;
 use App\Services\AcademicSchedules;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
@@ -24,64 +25,22 @@ class AcademicAdminController extends Controller
     {
         abort_unless(isset($this->tables[$kind]), 404);
 
+        if ($kind === 'schedules') {
+            $term = AcademicPeriods::current();
+            $parity = $term->term ?? 'ganjil';
+            $classMap = AcademicPeriods::classMap($parity, $term->cohort_classes ?? null);
+
+            return view('admin.academic.schedule-tools', compact('term', 'parity', 'classMap'));
+        }
+
         [$table, $title] = $this->tables[$kind];
         $fields = $this->fieldsFor($kind);
-        $query = DB::table($table);
-
-        if ($kind === 'schedules') {
-            if ($request->integer('term') > 0) {
-                $classIds = DB::table('academic_classes')
-                    ->where('term_id', $request->integer('term'))
-                    ->select('id');
-                $query->whereIn('class_id', $classIds);
-            }
-
-            if ($request->integer('class') > 0) {
-                $query->where('class_id', $request->integer('class'));
-            }
-
-            if (in_array($request->query('type'), ['kuliah', 'praktikum'], true)) {
-                $query->where('type', $request->query('type'));
-            }
-
-            $query->leftJoin('academic_classes as classes', 'classes.id', '=', 'academic_schedules.class_id')
-                ->leftJoin('academic_terms as terms', 'terms.id', '=', 'classes.term_id')
-                ->select([
-                    'academic_schedules.*',
-                    'classes.code as class_code',
-                    'classes.semester as class_semester',
-                    'terms.academic_year',
-                    'terms.term as academic_term',
-                ]);
-        }
-
-        $rows = $query->orderByDesc($table.'.id')->paginate(20)->withQueryString();
-
-        if ($kind === 'schedules') {
-            $dates = DB::table('academic_schedule_dates')
-                ->whereIn('schedule_id', $rows->getCollection()->pluck('id'))
-                ->orderBy('meeting_date')
-                ->get()
-                ->groupBy(['schedule_id', 'phase']);
-
-            $rows->getCollection()->transform(function ($row) use ($dates) {
-                $row->dates_before = $dates->get($row->id, collect())->get('sebelum_uts', collect())->pluck('meeting_date')->implode("\n");
-                $row->dates_after = $dates->get($row->id, collect())->get('sesudah_uts', collect())->pluck('meeting_date')->implode("\n");
-                $row->starts_at = substr((string) $row->starts_at, 0, 5);
-                $row->ends_at = substr((string) $row->ends_at, 0, 5);
-
-                return $row;
-            });
-        }
+        $rows = DB::table($table)->orderByDesc('id')->paginate(20)->withQueryString();
 
         $edit = null;
         if ($request->integer('edit') > 0) {
             $edit = DB::table($table)->find($request->integer('edit'));
             abort_if($edit === null, 404);
-
-            if ($kind === 'schedules') {
-                AcademicSchedules::editValues($edit);
-            }
 
             if ($kind === 'terms' && $edit->published_at) {
                 $edit->published_at = str_replace(' ', 'T', substr($edit->published_at, 0, 16));
@@ -129,10 +88,6 @@ class AcademicAdminController extends Controller
                 ['name' => 'semester', 'label' => 'Semester', 'type' => 'number', 'required' => true],
                 ['name' => 'code', 'label' => 'Kode Kelas', 'type' => 'text', 'required' => true],
                 ['name' => 'cohort_year', 'label' => 'Angkatan', 'type' => 'number'],
-            ],
-            'schedules' => [
-                ['name' => 'class_id', 'label' => 'Kelas', 'type' => 'classes', 'required' => true],
-                ...AcademicSchedules::fields(),
             ],
             'timelines' => [
                 ['name' => 'term_id', 'label' => 'Periode Akademik', 'type' => 'terms', 'required' => true],

@@ -6,6 +6,7 @@ use App\Models\AcademicModule;
 use App\Models\Article;
 use App\Models\Event;
 use App\Models\Information;
+use App\Services\AcademicPeriods;
 use App\Services\AcademicResolver;
 use App\Services\ContentMigration;
 use Illuminate\Http\Request;
@@ -212,7 +213,11 @@ class PublicCatalogController extends Controller
 
         $informasi = Information::published()->latest()->get();
         $academic = app(AcademicResolver::class);
-        $jadwalAll = $academic->schedules();
+        $term = AcademicPeriods::current();
+        $jadwalAll = $term && $term->published_at === null ? ['kelas' => []] : $academic->schedules($term);
+        $scheduleParity = $term->term ?? strtolower($jadwalAll['semester_berjalan'] ?? 'ganjil');
+        $scheduleClasses = AcademicPeriods::classMap($scheduleParity, $term->cohort_classes ?? null);
+        $jadwalAll['kelas'] = array_values(array_filter($jadwalAll['kelas'], fn ($class) => isset($scheduleClasses[$class['semester']])));
         $academicFaqs = $academic->faqs('akademis');
         $academicTimelines = collect($academic->timelines());
         $academicGroups = collect($academic->groups());
@@ -220,6 +225,7 @@ class PublicCatalogController extends Controller
         return view('pages.informasi.akademis', $data + compact(
             'informasi',
             'jadwalAll',
+            'scheduleClasses',
             'academicFaqs',
             'academicTimelines',
             'academicGroups'

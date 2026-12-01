@@ -5,11 +5,11 @@ use Illuminate\Support\Facades\Schema;
 class AcademicResolver{
  public function scopeImported(string $scope):bool{return Schema::hasTable('academic_import_scopes')&&DB::table('academic_import_scopes')->where('scope',$scope)->exists();}
  public function activeTerm(): ?object {
-  return DB::table('academic_terms')->whereNotNull('published_at')->where('published_at', '<=', now())->orderByDesc('published_at')->orderByDesc('id')->first();
+  return AcademicPeriods::published(includeShort: true);
  }
- public function schedules():array{
-  if(!$this->scopeImported('schedules'))return SiteSettings::legacy('jadwal')+['kelas'=>[]];
-  $term=$this->activeTerm();if(!$term)return ['kelas'=>[]];
+ public function schedules(?object $term = null):array{
+  $term ??= AcademicPeriods::published();
+  if(!$term)return $this->scopeImported('schedules') ? ['kelas'=>[]] : SiteSettings::legacy('jadwal')+['kelas'=>[]];
   $classes=DB::table('academic_classes')->where('term_id',$term->id)->orderBy('semester')->orderBy('code')->get();$rows=DB::table('academic_schedules')->whereIn('class_id',$classes->pluck('id'))->orderBy('sort_order')->orderBy('id')->get();$dates=DB::table('academic_schedule_dates')->whereIn('schedule_id',$rows->pluck('id'))->orderBy('meeting_date')->get()->groupBy('schedule_id');$by=$rows->groupBy('class_id');
   return ['tahun_ajaran'=>$term->academic_year,'semester_berjalan'=>ucfirst($term->term),'kelas'=>$classes->map(function($c)use($by,$dates){$out=['semester'=>$c->semester,'kelas'=>$c->code,'kuliah'=>[],'praktikum'=>[]];foreach($by->get($c->id,collect()) as $s){$meet=['sebelum_uts'=>[],'sesudah_uts'=>[]];foreach($dates->get($s->id,collect()) as $d)$meet[$d->phase][]=$d->meeting_date;$out[$s->type][]=['hari'=>$s->weekday,'mulai'=>substr($s->starts_at,0,5),'selesai'=>substr($s->ends_at,0,5),'mata_kuliah'=>$s->course_name,'kode'=>$s->course_code,'dosen'=>$s->lecturer,'ruang'=>$s->room,'sks'=>$s->sks,'tanda'=>$s->note??'','pertemuan'=>$meet];}return $out;})->all()];
  }

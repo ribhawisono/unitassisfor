@@ -255,6 +255,7 @@ Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function
     Route::post('/periods/{period}/activate', [\App\Http\Controllers\PeriodController::class, 'activate'])->name('admin.periods.activate');
     Route::get('/settings', [\App\Http\Controllers\SiteSettingsController::class, 'index'])->name('admin.settings');
     Route::prefix('/academic/schedules')->controller(AcademicScheduleWorkspaceController::class)->name('admin.academic.workspace.')->group(function () {
+        Route::post('/rollover', 'rollover')->name('rollover');
         Route::post('/import', 'import')->name('import');
         Route::post('/workspace', 'open')->name('open');
         Route::get('/workspace/{classId}', 'show')->whereNumber('classId')->name('show');

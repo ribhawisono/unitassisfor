@@ -34,10 +34,10 @@ class AcademicScheduleWorkspaceTest extends TestCase
             ->assertRedirect($this->workspace($class));
         $this->assertDatabaseCount('academic_classes', 2);
 
-        $created = $this->post(self::SCHEDULES.'/workspace', ['term_id' => $term, 'semester' => 3, 'code' => 'R5G']);
+        $created = $this->post(self::SCHEDULES.'/workspace', ['term_id' => $term, 'semester' => 3, 'code' => 'R3G']);
         $newClass = DB::table('academic_classes')->where('term_id', $term)->where('semester', 3)->first();
         $created->assertRedirect($this->workspace($newClass->id));
-        $this->get(self::SCHEDULES)->assertOk()->assertSee('Cari & Pilih Kelas')->assertSee($this->workspace($newClass->id));
+        $this->get(self::SCHEDULES)->assertOk()->assertSee('Buka Ruang Kerja')->assertSee('R3G');
         $this->get($this->workspace($class))->assertOk()->assertSee('Kelas R5G')->assertSee('Angkatan 2024');
     }
 
@@ -118,10 +118,10 @@ class AcademicScheduleWorkspaceTest extends TestCase
         ]];
         $template['classes'][] = ['kelas' => 'R5I', 'semester' => 5, 'jadwal' => [$row + ['kolom_salah' => true]]];
         $payload = ['import_term_id' => $term, 'json' => json_encode($template, JSON_THROW_ON_ERROR)];
-        $reportUrl = self::SCHEDULES.'?panel=import&import_term='.$term;
+        $reportUrl = self::SCHEDULES.'?panel=import';
 
         $this->post(self::SCHEDULES.'/import', $payload)->assertRedirect($reportUrl);
-        $this->get($reportUrl)->assertOk()->assertSee('2 jadwal tersimpan · 3 bentrok dilewati · 2 entri tidak valid')
+        $this->get($reportUrl)->assertOk()->assertSee('2 jadwal disimpan · 0 diperbarui · 3 dilewati · 2 entri tidak valid')
             ->assertSee('Bentrok Dalam Impor')->assertSee('Bentrok Dosen')->assertSee('Dosen sudah mengajar')->assertSee('kolom_salah');
         $this->assertDatabaseCount('academic_schedules', 4);
         $this->assertDatabaseMissing('academic_classes', ['code' => 'R5I']);
@@ -129,7 +129,7 @@ class AcademicScheduleWorkspaceTest extends TestCase
         $this->assertDatabaseCount('academic_schedule_dates', 1);
 
         $this->post(self::SCHEDULES.'/import', $payload)->assertRedirect($reportUrl);
-        $this->get($reportUrl)->assertSee('0 jadwal tersimpan · 5 bentrok dilewati · 2 entri tidak valid');
+        $this->get($reportUrl)->assertSee('0 jadwal disimpan · 0 diperbarui · 5 dilewati · 2 entri tidak valid');
         $this->assertDatabaseCount('academic_schedules', 4);
     }
 
@@ -143,7 +143,7 @@ class AcademicScheduleWorkspaceTest extends TestCase
 
         $file = UploadedFile::fake()->createWithContent('jadwal.json', AcademicScheduleImport::TEMPLATE);
         $this->post(self::SCHEDULES.'/import', ['import_term_id' => $term, 'json_file' => $file])
-            ->assertRedirect($url.'&import_term='.$term)->assertSessionHas('scheduleImportReport.saved', 1);
+            ->assertRedirect($url)->assertSessionHas('scheduleImportReport.saved', 1);
         $this->assertDatabaseHas('academic_classes', ['term_id' => $term, 'code' => 'R5G', 'semester' => 5]);
         $this->assertDatabaseHas('academic_schedules', ['type' => 'kuliah', 'course_name' => 'Rekayasa Perangkat Lunak']);
     }
