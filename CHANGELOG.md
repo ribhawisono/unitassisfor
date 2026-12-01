@@ -4,6 +4,12 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+## [3.4.0]
+
+- **10A · Ketahanan produksi.** Admin dapat memulihkan draft lokal bertanda waktu WIB pada formulir Artikel, Event, dan Informasi. Draft bertahan jika validasi atau sesi gagal dan dihapus setelah penyimpanan berhasil. Validasi ukuran dan format unggahan, termasuk foto sisipan, berjalan sebelum berkas dikirim. Formulir memblokir pengiriman ganda. Halaman 404, 419, dan 500 kini memakai tampilan Unitas SI.
+- **10B · Pratinjau dan alur seluler.** Tautan daftar dan edit membuka pratinjau Draft atau Scheduled khusus admin. Informasi kini memiliki status publikasi, penjadwalan WIB, dan halaman detail publik. Dialog konfirmasi menjelaskan akibat penghapusan atau penolakan. Kartu publik memakai rasio gambar konsisten, aksi utama tetap terjangkau pada lebar 360 px, dan Blog, Event, serta Modul menyediakan reset filter saat hasil kosong.
+- **10C · Serah terima organisasi.** Admin dapat membuka SOP melalui Panduan Admin. Dashboard menampilkan periode aktif, kesiapan media, dan jumlah konten belum tayang. Data pengurus pada periode arsip hanya dapat diubah setelah admin membuka kunci secara eksplisit.
+
 ## [3.3.0] – 2026-12-01
 
 ### Added

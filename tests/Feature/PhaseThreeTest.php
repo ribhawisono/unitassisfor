@@ -114,7 +114,7 @@ class PhaseThreeTest extends TestCase
     {
         Storage::fake('public');
         $this->seed(\Database\Seeders\StructureSeeder::class);
-        $member = \App\Models\Member::firstOrFail();
+        $member = \App\Models\Member::whereHas('period', fn ($query) => $query->where('is_active', true))->firstOrFail();
         $other = \App\Models\Division::whereDoesntHave('periods', fn ($query) => $query->where('periods.id', $member->period_id))->firstOrFail();
         $fields = ['name' => 'Pengurus', 'role' => 'Anggota', 'period_id' => $member->period_id];
         $this->actingAs($this->admin())->putJson("/admin/members/{$member->id}", $fields + [

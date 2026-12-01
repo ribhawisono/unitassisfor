@@ -38,10 +38,20 @@ class AdminController extends Controller
         $aspirasiCount = Aspirasi::query()->useWritePdo()->count();
 
         $traffic = $reports->forRange($request->query('range'));
-        $activePeriod = Period::where('status', 'active')->first();
+        $activePeriod = Period::where('is_active', true)->first();
+        $storageLink = public_path('storage');
+        $storageTarget = config('filesystems.links')[$storageLink] ?? storage_path('app/public');
+        $resolvedStorageLink = realpath($storageLink);
+        $mediaReady = $resolvedStorageLink !== false && is_dir($storageLink)
+            && $resolvedStorageLink === realpath($storageTarget);
+        $gdAvailable = extension_loaded('gd');
+        $unpublished = collect([Article::class, Event::class, Information::class])->sum(
+            fn ($model) => $model::whereIn('status', [Article::STATUS_DRAFT, Article::STATUS_SCHEDULED])
+                ->whereNotIn('id', $model::published()->select('id'))->count()
+        );
         $activeTerm = app(\App\Services\AcademicResolver::class)->activeTerm();
         $activeMembers = $activePeriod ? $activePeriod->members()->count() : 0;
-        return response()->view('admin.dashboard', compact('pendingCount', 'approvedCount', 'membersCount', 'aspirasiCount', 'traffic', 'activePeriod', 'activeTerm', 'activeMembers'))
+        return response()->view('admin.dashboard', compact('pendingCount', 'approvedCount', 'membersCount', 'aspirasiCount', 'traffic', 'activePeriod', 'activeTerm', 'activeMembers', 'mediaReady', 'gdAvailable', 'unpublished'))
             ->header('Cache-Control', 'private, no-store');
     }
 
@@ -218,16 +228,33 @@ class AdminController extends Controller
         $periods = Period::all();
         $divisions = Division::with('periods:id')->get();
 
-        $activePeriod = Period::where('is_active', true)->first();
-        $selectedPeriodId = $request->get('period_id', $activePeriod?->id ?? $periods->first()?->id);
+        $selectedPeriodId = $request->query('period_id', $periods->firstWhere('is_active', true)?->id ?? $periods->first()?->id);
+        $selectedPeriod = $periods->firstWhere('id', $selectedPeriodId);
+        abort_if($request->filled('period_id') && ! $selectedPeriod, 404);
 
-        $members = Member::with(['period', 'division'])
-            ->when($selectedPeriodId, function ($query) use ($selectedPeriodId) {
-                return $query->where('period_id', $selectedPeriodId);
-            })
-            ->get();
+        $archiveUnlocked = $selectedPeriod && ! $selectedPeriod->is_active
+            && $request->query('unlock_archive') === '1';
+        $canManageMembers = $selectedPeriod && ($selectedPeriod->is_active || $archiveUnlocked);
+        $formPeriods = $periods->filter(fn (Period $period) => $period->is_active || ($archiveUnlocked && $selectedPeriod->is($period)));
+        $members = Member::with(['period', 'division'])->where('period_id', $selectedPeriod?->id)->get();
 
-        return view('admin.members.index', compact('members', 'periods', 'divisions', 'selectedPeriodId'));
+        return view('admin.members.index', compact('members', 'periods', 'divisions', 'selectedPeriodId',
+            'selectedPeriod', 'archiveUnlocked', 'canManageMembers', 'formPeriods'));
+    }
+
+    private function authorizeMemberPeriods(Request $request, int ...$periodIds): void
+    {
+        $periodIds = array_unique($periodIds);
+        $periods = Period::query()->whereKey($periodIds)->orderBy('id')->lockForUpdate()->get();
+        abort_unless($periods->count() === count($periodIds), 404);
+        abort_if(! $this->archiveOverride($request)
+            && $periods->contains(fn (Period $period) => ! $period->is_active),
+            403, 'Periode arsip terkunci. Buka kunci arsip sebelum mengubah data pengurus.');
+    }
+
+    private function archiveOverride(Request $request): bool
+    {
+        return in_array($request->input('unlock_archive'), ['1', 1], true);
     }
 
     public function storeMember(Request $request)
@@ -235,7 +262,7 @@ class AdminController extends Controller
         $data = $request->validate([
             'name'            => 'required|string|max:255',
             'role'            => 'required|string|max:255',
-            'period_id'       => 'required|exists:periods,id',
+            'period_id'       => 'required|integer|exists:periods,id',
             'division_id'     => ['required', 'integer', Rule::exists('division_period', 'division_id')->where('period_id', $request->integer('period_id'))],
             'tupoksi'         => 'nullable|string|max:5000',
             'photo_primary'   => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
@@ -243,18 +270,29 @@ class AdminController extends Controller
         ]);
 
         $data['tupoksi'] = array_values(array_filter(array_map('trim', explode(',', $data['tupoksi'] ?? ''))));
-        AdminMedia::save(new Member, $data, $request, ['photo_primary', 'photo_secondary'], 'members');
+        AdminMedia::save(new Member, $data, $request, ['photo_primary', 'photo_secondary'], 'members',
+            fn () => $this->authorizeMemberPeriods($request, $data['period_id']));
 
         return redirect()->back()->with('success', 'Pengurus berhasil ditambahkan!');
     }
 
-    public function editMember($id)
+    public function editMember(Request $request, $id)
     {
-        $member = Member::findOrFail($id);
-        $periods = Period::all();
+        $member = Member::with('period')->findOrFail($id);
+        $archiveUnlocked = ! $member->period->is_active && $request->query('unlock_archive') === '1';
+        $returnUrl = route('admin.members', ['period_id' => $member->period_id]);
+        if (! $member->period->is_active && ! $archiveUnlocked) {
+            return redirect($returnUrl);
+        }
+
+        if ($archiveUnlocked) {
+            $returnUrl = route('admin.members', ['period_id' => $member->period_id, 'unlock_archive' => 1]);
+        }
+        $periods = Period::where('is_active', true)
+            ->when($archiveUnlocked, fn ($query) => $query->orWhere('id', $member->period_id))->get();
         $divisions = Division::with('periods:id')->get();
 
-        return view('admin.members.edit', compact('member', 'periods', 'divisions'));
+        return view('admin.members.edit', compact('member', 'periods', 'divisions', 'archiveUnlocked', 'returnUrl'));
     }
 
     public function updateMember(Request $request, $id)
@@ -264,7 +302,7 @@ class AdminController extends Controller
         $data = $request->validate([
             'name'            => 'required|string|max:255',
             'role'            => 'required|string|max:255',
-            'period_id'       => 'required|exists:periods,id',
+            'period_id'       => 'required|integer|exists:periods,id',
             'division_id'     => ['required', 'integer', Rule::exists('division_period', 'division_id')->where('period_id', $request->integer('period_id'))],
             'tupoksi'         => 'nullable|string|max:5000',
             'photo_primary'   => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
@@ -272,14 +310,21 @@ class AdminController extends Controller
         ]);
 
         $data['tupoksi'] = array_values(array_filter(array_map('trim', explode(',', $data['tupoksi'] ?? ''))));
-        AdminMedia::save($member, $data, $request, ['photo_primary', 'photo_secondary'], 'members');
+        AdminMedia::save($member, $data, $request, ['photo_primary', 'photo_secondary'], 'members',
+            fn (Member $current) => $this->authorizeMemberPeriods($request, $current->period_id, $data['period_id']));
 
-        return redirect()->route('admin.members', ['period_id' => $request->period_id])->with('success', 'Data pengurus berhasil diubah!');
+        $filters = ['period_id' => $data['period_id']];
+        if ($this->archiveOverride($request)) {
+            $filters['unlock_archive'] = 1;
+        }
+
+        return redirect()->route('admin.members', $filters)->with('success', 'Data pengurus berhasil diubah!');
     }
 
-    public function destroyMember($id)
+    public function destroyMember(Request $request, $id)
     {
-        AdminMedia::destroy(Member::findOrFail($id), ['photo_primary', 'photo_secondary']);
+        AdminMedia::destroy(Member::findOrFail($id), ['photo_primary', 'photo_secondary'],
+            fn (Member $current) => $this->authorizeMemberPeriods($request, $current->period_id));
         return redirect()->back()->with('success', 'Pengurus berhasil dihapus.');
     }
 

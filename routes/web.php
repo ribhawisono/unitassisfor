@@ -236,6 +236,7 @@ Route::prefix('blog')->group(function () {
 Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function () {
     Route::post('/media/upload', [\App\Http\Controllers\MediaUploadController::class, 'store'])->middleware('throttle:30,1')->name('admin.media.upload');
     Route::get('/', [AdminController::class, 'index'])->name('admin.dashboard');
+    Route::view('/panduan', 'admin.panduan')->name('admin.panduan');
     Route::get('/dashboard', [AdminController::class, 'index'])->name('admin.dashboard.analytics');
     Route::get('/settings/export', [\App\Http\Controllers\HandoverController::class, 'export'])->name('admin.settings.export');
     Route::get('/content/{kind}', [\App\Http\Controllers\ContentAdminController::class,'index'])->name('admin.content.index');

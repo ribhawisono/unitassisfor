@@ -19,9 +19,10 @@
         ['admin.modul', 'admin.modul*', 'Modul Perkuliahan'],
         ['admin.periods', 'admin.periods*', 'Periode Kepengurusan'],
         ['admin.members', 'admin.members*', 'Kelola Pengurus'],
+        ['admin.panduan', 'admin.panduan', 'Panduan Admin'],
     ];
     $groups = [
-        'Utama' => [0,1],
+        'Utama' => [0,1,19],
         'Akademik & Perkuliahan' => [2,3,4,5,13,16,6,7],
         'Publikasi & Kampus' => [10,8,11,12,14,15,9],
         'Organisasi' => [17,18],

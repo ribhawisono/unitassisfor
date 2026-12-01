@@ -15,7 +15,7 @@ use Throwable;
 
 class AdminMedia
 {
-    public static function save(Model $record, array $data, Request $request, array $fields, string $directory): void
+    public static function save(Model $record, array $data, Request $request, array $fields, string $directory, ?callable $authorize = null): void
     {
         $uploads = [];
         try {
@@ -32,8 +32,11 @@ class AdminMedia
             }
 
             // Lock the current row so simultaneous replacements clean up the correct predecessor.
-            $previous = DB::transaction(function () use ($record, $data, $uploads) {
+            $previous = DB::transaction(function () use ($record, $data, $uploads, $authorize) {
                 $row = $record->exists ? $record->newQuery()->lockForUpdate()->findOrFail($record->getKey()) : $record->newInstance();
+                if ($authorize !== null) {
+                    $authorize($row);
+                }
                 $previous = array_intersect_key($row->getRawOriginal(), $uploads);
                 $row->fill($data);
                 if (! $row->exists && $row instanceof Article) {
@@ -55,16 +58,19 @@ class AdminMedia
         self::clean($previous);
     }
 
-    public static function destroy(Model $record, array $fields): void
+    public static function destroy(Model $record, array $fields, ?callable $authorize = null): void
     {
-        $previous = DB::transaction(function () use ($record, $fields) {
+        $previous = DB::transaction(function () use ($record, $fields, $authorize) {
             $row = $record->newQuery()->lockForUpdate()->findOrFail($record->getKey());
+            if ($authorize !== null) {
+                $authorize($row);
+            }
             $paths = array_intersect_key($row->getRawOriginal(), array_flip($fields));
             if (! $row->delete()) {
                 throw new RuntimeException('Penghapusan dibatalkan.');
             }
             return $paths;
-        });
+        }, 5);
         self::clean($previous);
     }
 
