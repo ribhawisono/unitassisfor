@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use App\Support\ArticleHtml;
 use App\Support\ArticleMedia;
@@ -348,9 +349,14 @@ class AdminController extends Controller
             'published_at.date' => 'Tanggal dan waktu tayang tidak valid.',
         ])->validate();
 
+        $publishedAt = $publication['published_at'] ?? null;
+        if (is_string($publishedAt)) {
+            $publishedAt = Carbon::parse($publishedAt, 'Asia/Jakarta')->setTimezone(config('app.timezone'));
+        }
+
         return [
             'status' => $status,
-            'published_at' => $publication['published_at'] ?? ($status === Article::STATUS_PUBLISHED ? now() : null),
+            'published_at' => $publishedAt ?? ($status === Article::STATUS_PUBLISHED ? now() : null),
         ];
     }
 

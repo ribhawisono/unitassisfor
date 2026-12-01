@@ -13,6 +13,15 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 - Status terbit, draft, dan jadwal tayang untuk artikel dan event. Beranda, katalog, pencarian, halaman detail, dan sitemap mengikuti jadwal publikasi.
 - Ekspor dan pemulihan artikel, event, serta informasi lewat snapshot JSON. Snapshot artikel dan event mencakup status dan waktu tayang.
 
+### Fixed
+
+- Jadwal tayang artikel dan event memakai WIB. Status di tabel admin beralih ke Published tepat pada waktu tayang.
+
+### Changed
+
+- Tabel admin menampilkan tanggal pembuatan hingga menit dalam WIB.
+- Toolbar Quill menampilkan petunjuk nama dan fungsi setiap kontrol dalam bahasa Indonesia.
+
 ---
 
 ## [3.2.0] – 2026-11-30

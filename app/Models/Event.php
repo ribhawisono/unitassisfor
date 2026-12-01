@@ -14,6 +14,12 @@ class Event extends Model
     public const STATUS_DRAFT = 'draft';
     public const STATUS_SCHEDULED = 'scheduled';
 
+    public function isEffectivelyPublished(): bool
+    {
+        return $this->status === self::STATUS_PUBLISHED
+            || ($this->status === self::STATUS_SCHEDULED && $this->published_at !== null && $this->published_at->lte(now()));
+    }
+
     public function scopePublished(Builder $query): Builder
     {
         return $query->where(function (Builder $query) {

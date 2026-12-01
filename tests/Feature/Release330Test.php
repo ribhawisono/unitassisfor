@@ -413,7 +413,7 @@ class Release330Test extends TestCase
 
     public function test_admin_validates_and_saves_publication_transitions(): void
     {
-        $this->freezeSecond();
+        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-11-27 01:00:00', 'UTC'));
         $this->actingAs(User::factory()->create(['is_admin' => true]));
         $article = Article::create([
             'slug' => 'editorial-validation',
@@ -433,15 +433,30 @@ class Release330Test extends TestCase
             'description' => 'Deskripsi',
         ]);
 
+        $before = \Illuminate\Support\Carbon::parse('2026-12-02 01:29:59', 'UTC');
         foreach (['articles' => $article, 'events' => $event] as $section => $record) {
+            $this->travelTo($before);
             $path = "/admin/$section/{$record->id}";
             $data = $record->only(['title', 'content', 'author_name', 'category', 'date', 'date_label', 'excerpt', 'description']);
             $this->putJson($path, $data + ['status' => 'scheduled'])->assertUnprocessable()->assertJsonValidationErrors('published_at');
             $this->putJson($path, $data + ['status' => 'scheduled', 'published_at' => 'invalid'])->assertUnprocessable()->assertJsonValidationErrors('published_at');
             $this->put($path, $data + ['status' => 'scheduled', 'published_at' => '2026-12-02T08:30'])->assertSessionHasNoErrors();
-            $this->assertSame('2026-12-02 08:30:00', $record->fresh()->published_at->toDateTimeString());
-            $this->get("/admin/$section")->assertOk()->assertSee('Scheduled')->assertSee('02 Dec 2026 08:30');
+            $record->refresh();
+            $this->assertSame('2026-12-02 01:30:00', $record->published_at->copy()->utc()->toDateTimeString());
+            $this->assertFalse($record->isEffectivelyPublished());
+            $this->get("/admin/$section")->assertOk()
+                ->assertSee('27 Nov 2026, 08:00 WIB')->assertSee('Scheduled (02 Dec 2026, 08:30 WIB)');
             $this->get("$path/edit")->assertOk()->assertSee('2026-12-02T08:30');
+
+            $this->travelTo($before->copy()->addSecond());
+            $this->assertSame('scheduled', $record->fresh()->status);
+            $this->assertTrue($record->fresh()->isEffectivelyPublished());
+            $response = $this->get("/admin/$section")->assertOk()->assertDontSee('Scheduled (02 Dec 2026, 08:30 WIB)');
+            $this->assertMatchesRegularExpression(
+                '~>'.preg_quote($record->title, '~').'</td>(?:(?!</tr>).)*>Published<~s',
+                $response->getContent(),
+            );
+
             $this->put($path, $data + ['status' => 'draft'])->assertSessionHasNoErrors();
             $this->assertSame('draft', $record->fresh()->status);
             $this->assertNull($record->fresh()->published_at);
