@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use PDOException;
 
@@ -48,6 +49,10 @@ class AspirasiController extends Controller
             'is_scalar',
         );
 
+        if ($request->boolean('anonymous')) {
+            unset($input['name'], $input['npm']);
+        }
+
         if ($validator->fails()) {
             if ($request->expectsJson()) {
                 throw new ValidationException($validator);
@@ -65,7 +70,7 @@ class AspirasiController extends Controller
                 : $exception;
             Log::error('Aspirasi database insert failed.', [
                 'code' => $driverError->getCode(),
-                'error' => $driverError->getMessage(),
+                'correlation_id' => (string) Str::uuid(),
             ]);
 
             return $redirect->withInput($input)->with('aspirasi_error', 'Aspirasi gagal disimpan. Coba kirim kembali.');

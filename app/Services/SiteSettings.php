@@ -3,7 +3,9 @@
 namespace App\Services;
 
 use App\Models\SiteSetting;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
+use PDOException;
 
 class SiteSettings
 {
@@ -49,11 +51,17 @@ class SiteSettings
         }
         $values = $this->defaults();
         // No cross-request cache: a saved edit is visible immediately, including on shared hosting.
-        if (Schema::hasTable('site_settings')) {
-            foreach (SiteSetting::all() as $row) {
-                if (array_key_exists($row->key, $values)) {
-                    $values[$row->key] = $this->overlaySaved($row->value, $values[$row->key]);
-                }
+        try {
+            $saved = Schema::hasTable('site_settings') ? SiteSetting::all() : [];
+        } catch (PDOException $error) {
+            Log::warning('Pengaturan situs tidak dapat dibaca. Menggunakan nilai bawaan.', [
+                'code' => $error->getCode(),
+            ]);
+            $saved = [];
+        }
+        foreach ($saved as $row) {
+            if (array_key_exists($row->key, $values)) {
+                $values[$row->key] = $this->overlaySaved($row->value, $values[$row->key]);
             }
         }
         if (! app()->runningInConsole()) {

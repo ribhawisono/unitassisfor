@@ -35,13 +35,12 @@
                                     @endif
                                 </td>
                                 <td class="p-4 text-right space-x-2">
-                                    <a href="/blog/{{ $a->slug }}" target="_blank" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-lg text-xs">Lihat &rarr;</a>
+                                    <x-admin-web-preview-link route-name="blog.show" :parameter="$a->slug" :published="$a->isEffectivelyPublished()" />
                                     <a href="{{ route('admin.articles.edit', $a->id) }}" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs">Edit</a>
-                                    <form action="{{ route('admin.articles.destroy', $a->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Hapus artikel ini secara permanen?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg text-xs">Hapus</button>
-                                    </form>
+                                    <x-admin-confirm-action :action="route('admin.articles.destroy', $a->id)"
+                                        heading="Hapus Artikel" :item="$a->title"
+                                        consequence="Artikel dan foto yang terkait akan dihapus. Tautan artikel tidak dapat dibuka lagi."
+                                        class="rounded-lg bg-rose-600 text-xs text-white hover:bg-rose-700" />
                                 </td>
                             </tr>
                         @empty

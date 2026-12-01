@@ -3,15 +3,19 @@
     <title>Edit Pengurus - Admin Unitas SI</title>
     </x-slot:head>
 
-    <dialog x-data x-init="$el.showModal()" @cancel.prevent="window.location.href = '{{ route('admin.members') }}'" class="m-auto max-h-[90vh] w-[calc(100%-2rem)] overflow-y-auto backdrop:bg-slate-950/60"><div class="max-w-2xl mx-auto bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+    <dialog x-data x-init="$el.showModal()" @cancel.prevent="window.location.href = @js($returnUrl)" class="m-auto max-h-[90vh] w-[calc(100%-2rem)] overflow-y-auto backdrop:bg-slate-950/60"><div class="max-w-2xl mx-auto bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
         <div class="flex justify-between items-center border-b pb-4">
             <h1 class="text-xl font-black text-slate-900">Edit Data Pengurus</h1>
-            <a href="{{ route('admin.members') }}" class="text-xs font-bold text-slate-500 hover:text-slate-800">&larr; Batal</a>
+            <a href="{{ $returnUrl }}" class="text-xs font-bold text-slate-500 hover:text-slate-800">&larr; Batal</a>
         </div>
 
         <form action="{{ route('admin.members.update', $member->id) }}" method="POST" enctype="multipart/form-data" x-data="{ period: @js((string) old('period_id', $member->period_id)) }" class="space-y-4">
             @csrf
             @method('PUT')
+            @if ($archiveUnlocked)
+                <input type="hidden" name="unlock_archive" value="1">
+                <p class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">Arsip terbuka untuk koreksi. Perubahan akan tersimpan pada data kepengurusan.</p>
+            @endif
 
             <div class="space-y-1">
                 <label class="text-xs font-bold text-slate-700">Nama Lengkap</label>
@@ -46,12 +50,12 @@
 
             <div class="space-y-1">
                 <label class="text-xs font-bold text-slate-700">Ganti Foto Formal (Kosongkan jika tidak diubah)</label>
-                <input type="file" name="photo_primary" accept="image/*" class="w-full bg-slate-50 border rounded-xl p-2 text-xs">
+                <input type="file" name="photo_primary" accept=".jpg,.jpeg,.png,.webp" data-max-upload-bytes="2097152" class="w-full bg-slate-50 border rounded-xl p-2 text-xs">
             </div>
 
             <div class="space-y-1">
                 <label class="text-xs font-bold text-slate-700">Ganti Foto Pose (Kosongkan jika tidak diubah)</label>
-                <input type="file" name="photo_secondary" accept="image/*" class="w-full bg-slate-50 border rounded-xl p-2 text-xs">
+                <input type="file" name="photo_secondary" accept=".jpg,.jpeg,.png,.webp" data-max-upload-bytes="2097152" class="w-full bg-slate-50 border rounded-xl p-2 text-xs">
             </div>
 
             <div class="space-y-1">

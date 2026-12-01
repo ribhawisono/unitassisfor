@@ -9,8 +9,10 @@
             <div class="w-full max-w-5xl mx-auto bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                 <h2 class="text-base font-extrabold text-slate-800">Tambah Informasi Baru</h2>
                 
-                <form action="{{ route('admin.informasi.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+                <form x-data="contentForm" data-content-draft @input="changed($event)" @change="changed($event)" @editor-dirty="dirty = true" @beforeunload.window="guardLeave($event)" @pageshow.window="submitting = false" @submit="handleSubmit($event)" action="{{ route('admin.informasi.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+                    <x-draft-recovery />
                     @csrf
+                    <x-information-publication-fields />
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Judul Informasi *</label>
@@ -39,7 +41,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Lampiran Gambar (Opsional)</label>
-                            <input type="file" name="image_path" accept="image/*" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
+                            <input type="file" name="image_path" accept=".jpg,.jpeg,.png,.webp" data-max-upload-bytes="2097152" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
                         </div>
 
                         <div class="pt-4 flex items-center space-x-3">
@@ -82,15 +84,16 @@
                                     </span>
                                 </td>
                                 <td class="p-4">
-                                    @if($info->is_active)
-                                        <span class="px-2.5 py-1 bg-emerald-100 text-emerald-700 rounded-lg text-[10px] font-extrabold uppercase">
-                                            Aktif
-                                        </span>
-                                    @else
-                                        <span class="px-2.5 py-1 bg-slate-200 text-slate-600 rounded-lg text-[10px] font-extrabold uppercase">
-                                            Nonaktif
-                                        </span>
-                                    @endif
+                                    <span @class(['rounded-lg px-2.5 py-1 text-[10px] font-extrabold uppercase',
+                                        'bg-emerald-100 text-emerald-700' => $info->isEffectivelyPublished(),
+                                        'bg-slate-200 text-slate-700' => !$info->isEffectivelyPublished()])>
+                                        {{ match (true) {
+                                            !$info->is_active => 'Nonaktif',
+                                            $info->isEffectivelyPublished() => 'Terbit',
+                                            $info->status === 'scheduled' => 'Terjadwal',
+                                            default => 'Draft',
+                                        } }}
+                                    </span>
                                 </td>
                                 <td class="p-4">
                                     @if($info->image_path)
@@ -103,16 +106,14 @@
                                     @endif
                                 </td>
                                 <td class="p-4 text-right space-x-2 whitespace-nowrap">
+                                    <x-admin-web-preview-link route-name="information.show" :parameter="$info->id" :published="$info->isEffectivelyPublished()" />
                                     <a href="{{ route('admin.informasi.edit', $info->id) }}" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs">
                                         Edit
                                     </a>
-                                    <form action="{{ route('admin.informasi.destroy', $info->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Hapus informasi ini?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg text-xs cursor-pointer">
-                                            Hapus
-                                        </button>
-                                    </form>
+                                    <x-admin-confirm-action :action="route('admin.informasi.destroy', $info->id)"
+                                        heading="Hapus Informasi" :item="$info->title"
+                                        consequence="Informasi dan lampirannya akan dihapus dan tidak dapat dibuka lagi."
+                                        class="rounded-lg bg-rose-600 text-xs text-white hover:bg-rose-700" />
                                 </td>
                             </tr>
                         @empty

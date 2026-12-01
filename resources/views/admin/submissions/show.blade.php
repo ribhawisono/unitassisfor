@@ -73,12 +73,11 @@
             
             <div class="flex gap-3">
                 @if($submission->status === 'pending')
-                    <form action="{{ route('admin.submissions.reject', $submission->id) }}" method="POST">
-                        @csrf
-                        <button type="submit" class="px-5 py-2.5 bg-rose-600 text-white font-bold rounded-xl text-xs hover:bg-rose-700 transition-all">
-                            Tolak Artikel
-                        </button>
-                    </form>
+                    <x-admin-confirm-action :action="route('admin.submissions.reject', $submission->id)"
+                        method="POST" heading="Tolak Kiriman Artikel" :item="$submission->title"
+                        consequence="Artikel tidak akan diterbitkan. Foto yang diunggah bersama kiriman ini akan dihapus."
+                        trigger="Tolak Artikel" confirm="Tolak Kiriman"
+                        class="rounded-xl bg-rose-600 text-xs text-white hover:bg-rose-700" />
                     <form action="{{ route('admin.submissions.approve', $submission->id) }}" method="POST">
                         @csrf
                         <button type="submit" class="px-5 py-2.5 bg-emerald-600 text-white font-bold rounded-xl text-xs hover:bg-emerald-700 transition-all shadow-md">

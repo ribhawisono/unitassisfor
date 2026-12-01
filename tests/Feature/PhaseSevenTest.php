@@ -209,6 +209,7 @@ class PhaseSevenTest extends TestCase
     {
         $this->actingAs(User::factory()->create(['is_admin' => true]));
         $period = $this->governancePeriod('2026/2027');
+        $period->update(['is_active' => true, 'status' => 'active']);
         $this->from(route('admin.periods'))->put(route('admin.periods.update', $period), [
             '_edit' => $period->id, 'name' => '', 'is_published' => '0', 'clone_from' => '',
         ])->assertSessionHasErrors('name')->assertRedirect(route('admin.periods'));
@@ -230,6 +231,7 @@ class PhaseSevenTest extends TestCase
         $this->actingAs(User::factory()->create(['is_admin' => true]));
         Storage::fake('public');
         $period = $this->governancePeriod('2026/2027');
+        $period->update(['is_active' => true, 'status' => 'active']);
         $division = \App\Models\Division::create(['name' => 'PSDM', 'slug' => 'psdm']);
         $period->divisions()->attach($division, ['banner_image' => 'division-banners/old.jpg']);
         Storage::disk('public')->put('division-banners/old.jpg', 'old');

@@ -7,9 +7,9 @@
                 <h1 class="text-3xl font-black text-slate-900">Kelola Struktural Kepengurusan</h1>
 
                 <!-- Filter Tab Periode -->
-                <form action="{{ route('admin.members') }}" method="GET" class="flex items-center gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-xs">
+                <form action="{{ route('admin.members') }}" method="GET" class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-xs">
                     <span class="text-xs font-extrabold text-slate-600 uppercase px-2">Filter Periode:</span>
-                    <select name="period_id" onchange="this.form.submit()" class="bg-slate-50 border border-slate-200 text-xs font-bold text-[#334EAC] rounded-xl px-3 py-1.5 focus:outline-none cursor-pointer">
+                    <select name="period_id" onchange="this.form.submit()" class="min-w-0 max-w-full bg-slate-50 border border-slate-200 text-xs font-bold text-[#334EAC] rounded-xl px-3 py-1.5 focus:outline-none cursor-pointer">
                         @foreach($periods as $p)
                             <option value="{{ $p->id }}" {{ $selectedPeriodId == $p->id ? 'selected' : '' }}>
                                 {{ $p->label }} {{ $p->is_active ? '(Aktif)' : '(Demisioner)' }}
@@ -19,7 +19,26 @@
                 </form>
             </div>
 
-            <div x-data><button type="button" @click="$refs.createMember.showModal()" class="rounded-lg bg-[#334EAC] px-4 py-3 text-white">+ Tambah Pengurus</button>
+            <div x-data class="space-y-4">
+            @if ($selectedPeriod && ! $selectedPeriod->is_active)
+                <section class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
+                    <div>
+                        <p class="font-semibold">Periode Arsip — Data dikunci secara default untuk menjaga histori kepengurusan.</p>
+                        @if ($archiveUnlocked)
+                            <p class="mt-1">Arsip terbuka untuk koreksi. Kunci kembali setelah selesai.</p>
+                        @endif
+                    </div>
+                    <a href="{{ route('admin.members', $archiveUnlocked
+                        ? ['period_id' => $selectedPeriod->id]
+                        : ['period_id' => $selectedPeriod->id, 'unlock_archive' => 1]) }}"
+                       class="rounded-lg border border-amber-300 bg-white px-3 py-2 font-bold">
+                        {{ $archiveUnlocked ? 'Kunci Kembali Arsip' : 'Buka Kunci untuk Koreksi' }}
+                    </a>
+                </section>
+            @endif
+            @if ($canManageMembers)
+                <button type="button" @click="$refs.createMember.showModal()" class="rounded-lg bg-[#334EAC] px-4 py-3 text-white">+ Tambah Pengurus</button>
+            @endif
             <!-- Tabel Daftar Pengurus -->
             <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-xs" tabindex="0" aria-label="Tabel members">
                 <div class="p-4 bg-slate-50 border-b border-slate-200 font-extrabold text-xs text-slate-600">
@@ -32,7 +51,7 @@
                             <th class="p-4">Nama</th>
                             <th class="p-4">Jabatan / Divisi</th>
                             <th class="p-4">Periode</th>
-                            <th class="p-4 text-right">Aksi</th>
+                            @if ($canManageMembers)<th class="p-4 text-right">Aksi</th>@endif
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
@@ -49,23 +68,27 @@
                                     <span class="text-slate-600">{{ $m->division?->name }}</span>
                                 </td>
                                 <td class="p-4 font-semibold text-slate-600">{{ $m->period?->label }}</td>
+                                @if ($canManageMembers)
                                 <td class="p-4 text-right space-x-2">
-                                    <a href="{{ route('admin.members.edit', $m->id) }}" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs">Edit</a>
+                                    <a href="{{ route('admin.members.edit', $archiveUnlocked ? [$m->id, 'unlock_archive' => 1] : [$m->id]) }}" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs">Edit</a>
                                     <form action="{{ route('admin.members.destroy', $m->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Hapus pengurus ini?')">
                                         @csrf
                                         @method('DELETE')
+                                        @if ($archiveUnlocked)<input type="hidden" name="unlock_archive" value="1">@endif
                                         <button type="submit" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg text-xs">Hapus</button>
                                     </form>
                                 </td>
+                                @endif
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="p-8 text-center text-slate-600 font-medium">Belum ada pengurus di periode ini.</td>
+                                <td colspan="{{ $canManageMembers ? 5 : 4 }}" class="p-8 text-center text-slate-600 font-medium">Belum ada pengurus di periode ini.</td>
                             </tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
+@if ($canManageMembers)
 <dialog x-ref="createMember" class="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-2xl backdrop:bg-slate-950/60" @click.self="$el.close()">
 <button type="button" @click="$refs.createMember.close()" class="m-4 text-[#334EAC]">Batal</button>
             <!-- Form Tambah Pengurus Baru -->
@@ -74,6 +97,7 @@
 
                 <form action="{{ route('admin.members.store') }}" method="POST" enctype="multipart/form-data" x-data="{ period: @js((string) old('period_id', $selectedPeriodId)) }" class="space-y-4">
                     @csrf
+                    @if ($archiveUnlocked)<input type="hidden" name="unlock_archive" value="1">@endif
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Nama Lengkap *</label>
@@ -90,7 +114,7 @@
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Periode *</label>
                             <select name="period_id" x-model="period" @change="$refs.division.value = ''" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
-                                @foreach($periods as $p)
+                                @foreach($formPeriods as $p)
                                     <option value="{{ $p->id }}" {{ $selectedPeriodId == $p->id ? 'selected' : '' }}>{{ $p->label }}</option>
                                 @endforeach
                             </select>
@@ -110,12 +134,12 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Foto Utama (Normal) *</label>
-                            <input type="file" name="photo_primary" required accept="image/*" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
+                            <input type="file" name="photo_primary" required accept=".jpg,.jpeg,.png,.webp" data-max-upload-bytes="2097152" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
                         </div>
 
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Foto Pose (Hover Opsional)</label>
-                            <input type="file" name="photo_secondary" accept="image/*" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
+                            <input type="file" name="photo_secondary" accept=".jpg,.jpeg,.png,.webp" data-max-upload-bytes="2097152" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
                         </div>
                     </div>
 
@@ -130,4 +154,6 @@
                 </form>
             </div>
 
-</dialog></div></x-admin-layout>
+</dialog>
+@endif
+</div></x-admin-layout>

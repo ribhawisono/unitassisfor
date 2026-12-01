@@ -1,6 +1,23 @@
 {
     "articles": [
         {
+            "title": "aaa",
+            "slug": "aaa",
+            "excerpt": "aaaa",
+            "content": "<p>aaaa</p>",
+            "author_name": "Admin Unitas SI",
+            "author_npm": "ADMIN-UNITAS",
+            "photo_primary": "articles/jGd1D6fT6taCynSsbTVgsO8No3z0tMsHksqKAzgT.jpg",
+            "photo_secondary": null,
+            "photo_extra": null,
+            "category": "Mahasiswa",
+            "published_on": null,
+            "date_label": null,
+            "read_time": null,
+            "status": "draft",
+            "published_at": null
+        },
+        {
             "title": "Panduan Lengkap Belajar Laravel untuk Mahasiswa SI",
             "slug": "belajar-laravel",
             "excerpt": "Laravel adalah framework PHP terpopuler saat ini. Artikel ini membahas langkah-langkah awal membangun aplikasi web menggunakan Laravel dari instalasi hingga deployment.",
@@ -238,14 +255,16 @@
             "excerpt": "testing",
             "content": "testing",
             "image_path": null,
-            "is_active": false
+            "is_active": false,
+            "status": "published",
+            "published_at": null
         }
     ],
     "meta": {
         "version": "3.3.0",
-        "exported_at": "2026-12-01T08:35:33+07:00",
+        "exported_at": "2026-12-01T15:44:01+07:00",
         "counts": {
-            "articles": 6,
+            "articles": 7,
             "events": 9,
             "informations": 1
         }

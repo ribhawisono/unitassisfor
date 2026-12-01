@@ -1,6 +1,7 @@
 import Quill from 'quill';
 import { FigureBlot, safeImageUrl } from './figure-blot';
 import { notify } from './content-form';
+import { checkUploads, maxUploadBytes, showUploadError, uploadSizeError } from './upload-guard';
 const Delta = Quill.import('delta');
 
 const toolbarTips = {
@@ -92,6 +93,11 @@ export default (initialValue = '', options = {}) => {
                     this.value = editor.getText().trim() || editor.root.querySelector('figure') ? editor.getSemanticHTML() : '';
                     this.$refs.field.value = this.value;
                 };
+                listen(this.$refs.field, 'editor-restore', () => {
+                    editor.clipboard.dangerouslyPasteHTML(this.$refs.field.value, 'silent');
+                    editor.history.clear();
+                    sync();
+                });
                 const changed = () => this.$el.dispatchEvent(new CustomEvent('editor-dirty', { bubbles: true }));
                 onChange = (_delta, _old, source) => { sync(); if (source === 'user') changed(); };
                 editor.on('text-change', onChange);
@@ -130,8 +136,13 @@ export default (initialValue = '', options = {}) => {
                         for (const image of document.querySelectorAll('img')) {
                             const match = image.getAttribute('src')?.match(/^data:(image\/(?:jpeg|png|webp));base64,([a-z0-9+/=\s]+)$/i);
                             if (!match) continue;
-                            if (match[2].length > 12 * 1024 * 1024) throw new Error('Ukuran foto maksimal 8 MB per berkas.');
-                            const bytes = Uint8Array.from(atob(match[2].replace(/\s/g, '')), c => c.charCodeAt(0));
+                            const encoded = match[2].replace(/\s/g, '');
+                            const size = Math.floor(encoded.replace(/=+$/, '').length * 3 / 4);
+                            if (size > maxUploadBytes) {
+                                this.uploadFeedback(uploadSizeError(size));
+                                return;
+                            }
+                            const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
                             embedded.push(new File([bytes], 'tempel.' + match[1].split('/')[1], { type: match[1] }));
                         }
                         if (embedded.length) this.uploadFiles(embedded);
@@ -149,11 +160,23 @@ export default (initialValue = '', options = {}) => {
                 });
                 this.ready = true;
                 sync();
+                this.$refs.field.setAttribute('data-editor-ready', '');
+                this.$el.dispatchEvent(new CustomEvent('editor-ready', { bubbles: true }));
             });
+        },
+        uploadFeedback(message) {
+            showUploadError(this.$refs.upload, message, editor.getModule('toolbar').container.querySelector('.ql-image'));
         },
         async uploadFiles(files) {
             if (!options.uploadUrl) { notify('Unggah foto sisipan hanya tersedia untuk admin.'); return; }
             if (this.uploading || !files.length) return;
+            const input = this.$refs.upload;
+            const error = checkUploads(input, files);
+            this.uploadFeedback(error);
+            if (error) {
+                input.value = '';
+                return;
+            }
             this.uploading = true;
             let index = editor.getSelection(true)?.index ?? Math.max(0, editor.getLength() - 1);
             const dispatch = delta => this.$el.dispatchEvent(new CustomEvent('content-upload', { bubbles: true, detail: delta }));
@@ -161,8 +184,6 @@ export default (initialValue = '', options = {}) => {
             editor.enable(false);
             try {
                 for (const file of files) {
-                    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw new Error('Gunakan foto JPEG, JPG, PNG, atau WebP.');
-                    if (file.size > 8192 * 1024) throw new Error('Ukuran foto maksimal 8 MB per berkas.');
                     const body = new FormData(); body.append('image', file);
                     const response = await fetch(options.uploadUrl, { method: 'POST', body, credentials: 'same-origin', headers: {
                         Accept: 'application/json', 'X-CSRF-TOKEN': form?.querySelector('[name="_token"]')?.value || document.querySelector('meta[name="csrf-token"]')?.content || '',

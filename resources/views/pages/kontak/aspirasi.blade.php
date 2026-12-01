@@ -1,10 +1,10 @@
-<x-site-layout body-class="w-full min-h-screen bg-white text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
+<x-site-layout inline-scroll-to-top body-class="w-full min-h-screen bg-white text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
     <x-slot:head>
     <title>Suara Mahasiswa - Unitas Sistem Informasi</title>
     </x-slot:head>
 
 
-    <x-navbar />
+    <x-navbar :mobile-sticky="false" />
 
     <main class="flex-1 py-12 px-6 max-w-4xl mx-auto w-full space-y-8">
         

@@ -4,14 +4,20 @@
     </x-slot:head>
 
     <div class="max-w-5xl mx-auto bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
-        <div class="flex justify-between items-center border-b pb-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
             <h1 class="text-xl font-black text-slate-900">Edit Data Informasi</h1>
-            <a href="{{ route('admin.informasi') }}" class="text-xs font-bold text-slate-500 hover:text-slate-800">&larr; Batal</a>
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="{{ route('admin.informasi') }}" class="text-xs font-bold text-slate-500 hover:text-slate-800">&larr; Batal</a>
+                <x-admin-web-preview-link route-name="information.show" :parameter="$info->id" :published="$info->isEffectivelyPublished()" edit />
+            </div>
         </div>
 
-        <form action="{{ route('admin.informasi.update', $info->id) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+        <form x-data="contentForm" data-content-draft @input="changed($event)" @change="changed($event)" @editor-dirty="dirty = true" @beforeunload.window="guardLeave($event)" @pageshow.window="submitting = false" @submit="handleSubmit($event)" action="{{ route('admin.informasi.update', $info->id) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+            <x-draft-recovery />
             @csrf
             @method('PUT')
+
+            <x-information-publication-fields :info="$info" />
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="space-y-1">
@@ -41,7 +47,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
                 <div class="space-y-1">
                     <label class="text-xs font-bold text-slate-700">Ganti Lampiran Gambar (Kosongkan jika tidak diubah)</label>
-                    <input type="file" name="image_path" accept="image/*" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
+                    <input type="file" name="image_path" accept=".jpg,.jpeg,.png,.webp" data-max-upload-bytes="2097152" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
                     @if($info->image_path)
                         <p class="text-[11px] text-slate-500 mt-1">
                             File saat ini: <a href="{{ asset('storage/' . $info->image_path) }}" target="_blank" class="text-[#334EAC] underline font-bold">Lihat Lampiran</a>

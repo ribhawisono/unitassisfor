@@ -39,13 +39,13 @@
                                     @endif
                                 </td>
                                 <td class="p-4 text-right space-x-2">
-                                    <a href="/events/{{ $e['slug'] }}" target="_blank" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-lg text-xs">Lihat &rarr;</a>
+                                    <x-admin-web-preview-link route-name="events.show" :parameter="$e->slug" :published="$e->isEffectivelyPublished()" />
                                     <a href="{{ route('admin.events.edit', $e['id']) }}" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs">Edit</a>
-                                    <form action="{{ route('admin.events.destroy', $e['id']) }}" method="POST" class="inline-block" onsubmit="return confirm('Hapus event ini?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg text-xs">Hapus</button>
-                                    </form>
+                                    <x-admin-confirm-action :action="route('admin.events.destroy', $e['id'])"
+                                        heading="Hapus Kegiatan" :item="$e->title"
+                                        confirm="Hapus Kegiatan"
+                                        consequence="Kegiatan akan hilang dari daftar publik dan tautan detailnya tidak dapat dibuka lagi."
+                                        class="rounded-lg bg-rose-600 text-xs text-white hover:bg-rose-700" />
                                 </td>
                             </tr>
                         @empty

@@ -47,9 +47,9 @@ class PhaseThreeTest extends TestCase
     {
         $disk = Storage::fake('public');
         $path = 'modules/semester-1-modul.zip';
-        $this->get('/informasi/akademis')->assertOk()->assertSee('Modul Belum Tersedia')->assertDontSee('/storage/'.$path);
+        $this->get('/informasi/akademis')->assertOk()->assertSee('Modul Belum Tersedia')->assertDontSee(route('modules.download', 1));
         $disk->put($path, 'Materi');
-        $this->get('/informasi/akademis')->assertSee('/storage/'.$path);
+        $this->get('/informasi/akademis')->assertSee(route('modules.download', 1));
     }
 
     public function test_pending_photos_require_admin_access_and_are_published_only_after_approval(): void
@@ -114,7 +114,7 @@ class PhaseThreeTest extends TestCase
     {
         Storage::fake('public');
         $this->seed(\Database\Seeders\StructureSeeder::class);
-        $member = \App\Models\Member::firstOrFail();
+        $member = \App\Models\Member::whereHas('period', fn ($query) => $query->where('is_active', true))->firstOrFail();
         $other = \App\Models\Division::whereDoesntHave('periods', fn ($query) => $query->where('periods.id', $member->period_id))->firstOrFail();
         $fields = ['name' => 'Pengurus', 'role' => 'Anggota', 'period_id' => $member->period_id];
         $this->actingAs($this->admin())->putJson("/admin/members/{$member->id}", $fields + [

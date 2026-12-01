@@ -1,5 +1,31 @@
 <x-admin-layout>
     <h1 class="text-2xl font-bold mb-6">Dashboard</h1>
+    <section aria-labelledby="handover-status" class="space-y-4 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="handover-status" class="font-bold text-slate-900">Status Sistem dan Serah Terima</h2>
+            <a href="{{ route('admin.panduan') }}" class="rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-[#334EAC] hover:bg-slate-50">Buka Panduan Admin</a>
+        </div>
+        <dl class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2 xl:grid-cols-4">
+            <div>
+                <dt class="text-slate-600">Periode Kepengurusan Aktif</dt>
+                <dd @class(['mt-1 break-words font-semibold', 'text-amber-800' => !$activePeriod])>
+                    {{ $activePeriod ? ($activePeriod->name ?: $activePeriod->label) : 'Belum ada periode aktif.' }}
+                </dd>
+            </div>
+            <div>
+                <dt class="text-slate-600">Penyimpanan Media</dt>
+                <dd class="mt-1 font-semibold {{ $mediaReady ? 'text-emerald-800' : 'text-amber-800' }}">{{ $mediaReady ? 'public/storage terhubung' : 'public/storage belum terhubung' }}</dd>
+            </div>
+            <div>
+                <dt class="text-slate-600">PHP GD</dt>
+                <dd class="mt-1 font-semibold {{ $gdAvailable ? 'text-emerald-800' : 'text-amber-800' }}">{{ $gdAvailable ? 'GD tersedia' : 'GD belum tersedia' }}</dd>
+            </div>
+            <div>
+                <dt class="text-slate-600">Konten Menunggu Tayang</dt>
+                <dd class="mt-1 font-semibold">{{ $unpublished }} konten (Draft dan Scheduled)</dd>
+            </div>
+        </dl>
+    </section>
     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <section class="rounded-xl border border-[#334EAC] bg-white p-5"><h2 class="text-sm text-slate-600">Pengunjung Unik Hari Ini</h2><p class="text-3xl font-bold text-[#334EAC] mt-3">{{ $traffic['today'] }}</p></section>
         <section class="rounded-xl border border-slate-200 bg-white p-5"><h2 class="text-sm text-slate-600">Total Pageviews ({{ $traffic['label'] }})</h2><p class="text-3xl font-bold mt-3">{{ $traffic['total'] }}</p><p class="text-xs text-slate-500 mt-2">{{ $traffic['unique'] }} identitas pengunjung harian</p></section>
@@ -28,7 +54,6 @@
         @endforeach
     </div>
     <section class="mt-6 flex flex-wrap gap-6 rounded-xl bg-slate-50 border border-slate-200 p-5 text-sm text-slate-600">
-        <p>Periode Kepengurusan Aktif <strong class="block text-slate-900">{{ $activePeriod?->name ?? '—' }}</strong></p>
         <p>Periode Akademik Aktif <strong class="block text-slate-900">{{ $activeTerm ? $activeTerm->academic_year.' · '.$activeTerm->term : '—' }}</strong></p>
         <p>Total Pengurus Aktif <strong class="block text-slate-900">{{ $activeMembers }}</strong></p>
     </section>

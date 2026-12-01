@@ -8,7 +8,7 @@
                     <div class="relative overflow-hidden rounded-3xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#334EAC]/10 hover:border-[#334EAC] group flex flex-col">
                         <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out z-20"></div>
 
-                        <div class="px-7 py-5 flex items-center justify-between border-b bg-slate-50 border-slate-100 relative z-10">
+                        <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-5 sm:px-7 border-b bg-slate-50 border-slate-100 relative z-10">
                             <h3 class="text-lg font-black tracking-tight uppercase text-slate-900 group-hover:text-[#334EAC] transition-colors">
                                 Semester {{ $sem['semester'] }}
                             </h3>
@@ -56,11 +56,11 @@
                             </table>
                         </div>
 
-                        <div class="px-6 py-3.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between text-xs relative z-10 mt-auto">
+                        <div class="px-6 py-3.5 bg-slate-50/80 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs relative z-10 mt-auto">
                             <span class="text-slate-500 font-medium">Materi Perkuliahan Semester {{ $sem['semester'] }}</span>
                             @if (!empty($sem['module_path']) && Storage::disk('public')->exists($sem['module_path']))
-                                <a href="{{ asset('storage/' . $sem['module_path']) }}" download
-                                   class="inline-flex items-center gap-1.5 font-bold text-white bg-[#334EAC] hover:bg-[#334EAC] px-3.5 py-1.5 rounded-full transition-all shadow-sm">
+                                <a href="{{ route('modules.download', $sem['semester']) }}" download
+                                   class="inline-flex items-center gap-1.5 font-bold text-white bg-[#334EAC] hover:bg-[#334EAC] px-3.5 py-2.5 rounded-full transition-all shadow-sm">
                                     &darr; Download Modul
                                 </a>
                             @else
@@ -71,7 +71,10 @@
                         </div>
                     </div>
                 @empty
-                  <p class="col-span-full rounded-xl border p-6 text-center">Modul tidak ditemukan.</p>
+                  <x-catalog-empty-state message="Modul tidak ditemukan."
+                      :reset-url="$moduleSearch !== '' || $moduleSemester !== ''
+                          ? url()->query(request()->url(), request()->except(['module_q', 'module_semester', 'module_page'])).'#kurikulum'
+                          : null" />
                 @endforelse
             </div>
 {{ $modules->links() }}

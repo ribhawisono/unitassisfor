@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use App\Models\Event;
+use App\Models\Information;
 
 class SitemapController extends Controller
 {
@@ -14,6 +15,10 @@ class SitemapController extends Controller
             foreach ($model::published()->select(['slug', 'updated_at'])->orderBy('id')->cursor() as $record) {
                 $urls->push(['loc' => url($prefix.'/'.rawurlencode($record->slug)), 'lastmod' => $record->updated_at?->toAtomString()]);
             }
+        }
+
+        foreach (Information::published()->select(['id', 'updated_at'])->lazyById() as $info) {
+            $urls->push(['loc' => route('information.show', $info->id), 'lastmod' => $info->updated_at?->toAtomString()]);
         }
 
         return response()->view('sitemap', compact('urls'))->header('Content-Type', 'application/xml; charset=UTF-8');

@@ -8,6 +8,9 @@
 
 
     <x-navbar />
+    @if ($adminPreview ?? false)
+        <x-admin-preview-notice />
+    @endif
 
     <main class="flex-1 w-full max-w-[1440px] px-6 lg:px-12 py-10 mx-auto space-y-12">
 

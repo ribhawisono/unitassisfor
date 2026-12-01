@@ -1,3 +1,6 @@
+import { clearSavedDraft } from './form-draft';
+import { installUploadGuard } from './upload-guard';
+import installSubmitGuard from './submit-guard';
 import './bootstrap';
 import Alpine from 'alpinejs';
 import contentForm from './content-form';
@@ -36,5 +39,8 @@ Alpine.data('adminNavigation', () => ({
     },
 }));
 
+clearSavedDraft();
+installUploadGuard();
+installSubmitGuard();
 window.Alpine = Alpine;
 Alpine.start();

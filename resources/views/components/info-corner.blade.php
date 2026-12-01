@@ -43,7 +43,7 @@
                     'category' => $item->category,
                     'excerpt' => $item->excerpt,
                     'content' => \App\Support\ArticleHtml::sanitize($item->content ?? ''),
-                    'image' => $item->image_path ? asset('storage/' . $item->image_path) : null,
+                    'image' => $item->image_path ? \App\Services\SeoMetadata::image($item->image_path) : null,
                     'date' => $item->created_at ? $item->created_at->format('d M Y') : null,
                 ];
                 $day = $item->created_at ? $item->created_at->format('d') : '--';
@@ -53,6 +53,7 @@
             <article class="relative rounded-xl p-5 sm:p-6 bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
 
                 <div class="space-y-4">
+                    <x-card-thumbnail :src="$itemPayload['image']" class="rounded-lg" />
                     {{-- Date Block & Category Text --}}
                     <div class="flex items-center justify-between gap-3">
                         <div class="flex items-center gap-3">

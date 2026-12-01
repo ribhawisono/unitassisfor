@@ -1,4 +1,4 @@
-@props(['seo' => [], 'bodyClass' => 'bg-white text-slate-800 antialiased'])
+@props(['seo' => [], 'inlineScrollToTop' => false, 'bodyClass' => 'bg-white text-slate-800 antialiased'])
 
 <!DOCTYPE html>
 <html lang="id">
@@ -19,7 +19,7 @@
 </head>
 <body class="{{ $bodyClass }}">
     {{ $slot }}
-    <x-scroll-to-top />
+    <x-scroll-to-top :inline="$inlineScrollToTop" />
     <x-toast />
 </body>
 </html>
