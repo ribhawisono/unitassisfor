@@ -15,6 +15,9 @@ use App\Http\Controllers\AcademicScheduleWorkspaceController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AspirasiController;
+use App\Http\Controllers\PublicMediaController;
+
+Route::get('/storage/{path}', PublicMediaController::class)->where('path', '.*')->name('public.media');
 
 // -------------------------------------------------------------
 // HOMEPAGE (Dengan Info Corner Random dari Database)
@@ -254,8 +257,8 @@ Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function
     Route::delete('/periods/{period}', [\App\Http\Controllers\PeriodController::class, 'destroy'])->name('admin.periods.destroy');
     Route::post('/periods/{period}/activate', [\App\Http\Controllers\PeriodController::class, 'activate'])->name('admin.periods.activate');
     Route::get('/settings', [\App\Http\Controllers\SiteSettingsController::class, 'index'])->name('admin.settings');
-    Route::get('/akademik', [\App\Http\Controllers\AcademicAdminController::class, 'index'])
-        ->defaults('kind', 'schedules')->name('admin.academic.schedules');
+    Route::get('/akademik', [\App\Http\Controllers\AcademicAdminController::class, 'schedules'])
+        ->name('admin.academic.schedules');
     Route::prefix('/academic/schedules')->controller(AcademicScheduleWorkspaceController::class)->name('admin.academic.workspace.')->group(function () {
         Route::post('/rollover', 'rollover')->name('rollover');
         Route::post('/archive/{periodId}/restore', 'restore')->whereNumber('periodId')->name('restore');
@@ -266,11 +269,15 @@ Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function
         Route::put('/workspace/{classId}/{scheduleId}', 'update')->whereNumber(['classId', 'scheduleId'])->name('update');
         Route::delete('/workspace/{classId}/{scheduleId}', 'delete')->whereNumber(['classId', 'scheduleId'])->name('delete');
     });
-    Route::get('/academic/{kind}', [\App\Http\Controllers\AcademicAdminController::class, 'index'])->name('admin.academic.index');
-    Route::post('/academic/{kind}', [\App\Http\Controllers\AcademicAdminController::class, 'save'])->name('admin.academic.store');
-    Route::put('/academic/{kind}/{id}', [\App\Http\Controllers\AcademicAdminController::class, 'save'])->whereNumber('id')->name('admin.academic.update');
-    Route::delete('/academic/{kind}/{id}', [\App\Http\Controllers\AcademicAdminController::class, 'delete'])->whereNumber('id')->name('admin.academic.delete');
+    Route::get('/academic/{legacy}', [\App\Http\Controllers\AcademicAdminController::class, 'redirectLegacy'])
+        ->whereIn('legacy', ['terms', 'classes', 'groups', 'schedules']);
+    Route::get('/academic/{kind}', [\App\Http\Controllers\AcademicAdminController::class, 'index'])->whereIn('kind', ['timelines', 'faqs'])->name('admin.academic.index');
+    Route::post('/academic/{kind}', [\App\Http\Controllers\AcademicAdminController::class, 'save'])->whereIn('kind', ['timelines', 'faqs'])->name('admin.academic.store');
+    Route::put('/academic/{kind}/{id}', [\App\Http\Controllers\AcademicAdminController::class, 'save'])->whereIn('kind', ['timelines', 'faqs'])->whereNumber('id')->name('admin.academic.update');
+    Route::delete('/academic/{kind}/{id}', [\App\Http\Controllers\AcademicAdminController::class, 'delete'])->whereIn('kind', ['timelines', 'faqs'])->whereNumber('id')->name('admin.academic.delete');
 
+    Route::post('/settings/snapshot/restore', [\App\Http\Controllers\SiteSettingsController::class, 'restoreSnapshot'])
+        ->name('admin.settings.snapshot.restore');
     Route::put('/settings', [\App\Http\Controllers\SiteSettingsController::class, 'update'])->name('admin.settings.update');
     Route::get('/aspirasi', [AspirasiController::class, 'index'])->name('admin.aspirasi');
     Route::patch('/aspirasi/{aspirasi}/review', [AspirasiController::class, 'review'])->name('admin.aspirasi.review');

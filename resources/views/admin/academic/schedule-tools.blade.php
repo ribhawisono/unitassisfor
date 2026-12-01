@@ -1,7 +1,5 @@
 @php
-    $scheduleUrl = request()->routeIs('admin.academic.schedules')
-        ? route('admin.academic.schedules')
-        : route('admin.academic.index', 'schedules');
+    $scheduleUrl = route('admin.academic.schedules');
     $archiveActive = request('panel') === 'archive';
     $importActive = ! $archiveActive && (request('panel') === 'import' || $errors->import->any() || session()->has('scheduleImportReport'));
     $confirmationPhrase = \App\Http\Controllers\AcademicScheduleWorkspaceController::ROLLOVER_CONFIRMATION;

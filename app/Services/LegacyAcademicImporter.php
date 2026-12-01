@@ -5,7 +5,7 @@ class LegacyAcademicImporter{
  public function import():array{return DB::transaction(function(){
   $this->importSchedules();
   if(!DB::table('academic_import_scopes')->where('scope','faqs')->exists()){foreach(SiteSettings::legacy('unitas')['faq']??[] as $i=>$faq)DB::table('faqs')->insert(['placement'=>'home','question'=>$faq['question'],'answer'=>$faq['answer'],'sort_order'=>$i,'is_published'=>true,'legacy_key'=>'home:'.$i,'created_at'=>now(),'updated_at'=>now()]);DB::table('academic_import_scopes')->insert(['scope'=>'faqs','imported_at'=>now()]);}
-  return ['terms'=>DB::table('academic_terms')->count(),'classes'=>DB::table('academic_classes')->count(),'schedules'=>DB::table('academic_schedules')->count(),'meeting_dates'=>DB::table('academic_schedule_dates')->count(),'timelines'=>DB::table('academic_timelines')->count(),'group_links'=>DB::table('academic_group_links')->count(),'faqs'=>DB::table('faqs')->count()];},3);}
+  return ['terms'=>DB::table('academic_terms')->count(),'classes'=>DB::table('academic_classes')->count(),'schedules'=>DB::table('academic_schedules')->count(),'meeting_dates'=>DB::table('academic_schedule_dates')->count(),'timelines'=>DB::table('academic_timelines')->count(),'faqs'=>DB::table('faqs')->count()];},3);}
 
  public function importSchedules(): void
  {

@@ -7,7 +7,7 @@
         
         <div class="flex justify-between items-center border-b border-slate-100 pb-4">
             <div>
-                <span class="text-[10px] font-black uppercase tracking-widest text-[#334EAC] bg-[#334EAC]/10 px-3 py-1 rounded-full border border-[#334EAC]/10">
+                <span class="text-xs font-medium text-slate-500">
                     Detail Review Artikel
                 </span>
                 <h1 class="text-2xl font-black text-slate-900 mt-2">{{ $submission->title }}</h1>

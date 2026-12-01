@@ -11,7 +11,9 @@ class Release360Test extends TestCase
 {
     use RefreshDatabase;
 
-    private const ADMIN = '/admin/academic/schedules';
+    private const ADMIN = '/admin/akademik';
+
+    private const SCHEDULES = '/admin/academic/schedules';
 
     private const PUBLIC = '/informasi/akademis';
 
@@ -32,7 +34,7 @@ class Release360Test extends TestCase
         $genap = $this->rollover($ganjil, 'genap', '2026/2027');
         $this->assertDatabaseCount('academic_schedules', 1);
         $this->get($workspace)->assertOk()->assertSee('Periode arsip')->assertSee('Basis Data')->assertDontSee('Simpan Semua Jadwal Kelas');
-        $this->from(self::ADMIN)->post(self::ADMIN.'/rollover', [
+        $this->from(self::ADMIN)->post(self::SCHEDULES.'/rollover', [
             'term_id' => $ganjil, 'rollover_confirmed' => '1', 'rollover_confirmation_phrase' => 'GANTI PERIODE',
         ])->assertSessionHasErrorsIn('rollover', 'term_id');
         $this->assertDatabaseCount('academic_terms', 2);
@@ -53,7 +55,7 @@ class Release360Test extends TestCase
         $this->assertSame(['S7A', 'S7B', 'S7C'], array_slice($map[7], 9));
         $this->assertDatabaseCount('academic_schedules', 2);
         $this->get($this->open($newGanjil, 7, 'S7C'))->assertSee('Belum ada jadwal untuk kelas ini.');
-        $this->from(self::ADMIN)->post(self::ADMIN.'/workspace', [
+        $this->from(self::ADMIN)->post(self::SCHEDULES.'/workspace', [
             'term_id' => $newGanjil, 'semester' => 8, 'code' => 'R8A',
         ])->assertSessionHasErrorsIn('workspace', 'code');
     }
@@ -91,10 +93,10 @@ class Release360Test extends TestCase
             'json' => json_encode(['kelas' => 'S5C', 'jadwal' => [$row]], JSON_THROW_ON_ERROR),
         ];
 
-        $this->post(self::ADMIN.'/import', $payload)->assertSessionHas('scheduleImportReport.skipped', 1);
+        $this->post(self::SCHEDULES.'/import', $payload)->assertSessionHas('scheduleImportReport.skipped', 1);
         $this->assertDatabaseHas('academic_schedules', ['id' => $id, 'course_name' => 'Basis Data', 'sks' => 3]);
 
-        $this->post(self::ADMIN.'/import', $payload + ['conflict_mode' => 'overwrite'])
+        $this->post(self::SCHEDULES.'/import', $payload + ['conflict_mode' => 'overwrite'])
             ->assertSessionHas('scheduleImportReport.saved', 0)
             ->assertSessionHas('scheduleImportReport.updated', 1)
             ->assertSessionHas('scheduleImportReport.skipped', 0);
@@ -111,7 +113,7 @@ class Release360Test extends TestCase
         $row['mata_kuliah'] = 'Praktikum Basis Data';
         $row['jam_mulai'] = '10:30';
         $payload['json'] = json_encode(['kelas' => 'S5C', 'jadwal' => [$row]], JSON_THROW_ON_ERROR);
-        $this->post(self::ADMIN.'/import', $payload + ['conflict_mode' => 'overwrite'])
+        $this->post(self::SCHEDULES.'/import', $payload + ['conflict_mode' => 'overwrite'])
             ->assertSessionHas('scheduleImportReport.updated', 1)
             ->assertSessionHas('scheduleImportReport.missing_sks', 1);
         $this->assertDatabaseHas('academic_schedules', ['id' => $id, 'course_name' => 'Praktikum Basis Data', 'sks' => null]);
@@ -139,10 +141,10 @@ class Release360Test extends TestCase
 
     private function open(int $term, int $semester, string $code): string
     {
-        $response = $this->post(self::ADMIN.'/workspace', ['term_id' => $term, 'semester' => $semester, 'code' => $code])
+        $response = $this->post(self::SCHEDULES.'/workspace', ['term_id' => $term, 'semester' => $semester, 'code' => $code])
             ->assertSessionHasNoErrors();
         $id = DB::table('academic_classes')->where(['term_id' => $term, 'semester' => $semester, 'code' => $code])->value('id');
-        $url = self::ADMIN.'/workspace/'.$id;
+        $url = self::SCHEDULES.'/workspace/'.$id;
         $response->assertRedirect($url);
 
         return $url;
@@ -150,7 +152,7 @@ class Release360Test extends TestCase
 
     private function rollover(int $term, string $next, string $year): int
     {
-        $this->post(self::ADMIN.'/rollover', [
+        $this->post(self::SCHEDULES.'/rollover', [
             'term_id' => $term, 'rollover_confirmed' => '1', 'rollover_confirmation_phrase' => 'GANTI PERIODE',
         ])->assertRedirect(self::ADMIN)->assertSessionHasNoErrors();
         $this->assertNotNull(DB::table('academic_terms')->where('id', $term)->value('schedule_archived_at'));

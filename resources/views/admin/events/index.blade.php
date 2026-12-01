@@ -3,9 +3,15 @@
     <title>Kelola Event - Admin Unitas SI</title>
     </x-slot:head>
 
+    <div x-data="{ creating: @js(old('title') !== null || $errors->any()) }" class="space-y-6">
+        <header class="flex flex-wrap items-center justify-between gap-3">
             <h1 class="text-3xl font-black text-slate-900">Kelola Event & Kegiatan Unitas SI</h1>
-
-            @include('admin.events.create')
+            <button type="button" @click="creating = !creating; if (creating) $nextTick(() => $refs.createForm.scrollIntoView({ block: 'start' }))"
+                    :aria-expanded="creating" aria-controls="create-record"
+                    class="inline-flex min-h-11 items-center rounded-full bg-[#334EAC] px-5 py-2 text-sm font-bold text-white">
+                + Tambah
+            </button>
+        </header>
 
             <!-- Tabel Daftar Event -->
             <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-xs" tabindex="0" aria-label="Tabel events">
@@ -25,17 +31,17 @@
                             <tr class="hover:bg-slate-50">
                                 <td class="p-4 font-bold text-slate-900">{{ $e['title'] }}</td>
                                 <td class="p-4">
-                                    <span class="px-2.5 py-1 bg-[#334EAC]/10 text-[#334EAC] rounded-lg text-[10px] font-extrabold uppercase">{{ $e['category'] }}</span>
+                                    <span class="text-xs font-medium text-slate-500">{{ $e['category'] }}</span>
                                 </td>
                                 <td class="p-4 font-semibold text-slate-600">{{ $e['date_label'] }}</td>
                                 <td class="p-4 text-slate-600">{{ $e->created_at?->copy()->setTimezone('Asia/Jakarta')->format('d M Y, H:i \W\I\B') ?? '—' }}</td>
                                 <td class="p-4">
                                     @if ($e->isEffectivelyPublished())
-                                        <span class="rounded-lg bg-emerald-100 px-2.5 py-1 font-bold text-emerald-800">Published</span>
+                                        <span class="rounded-lg bg-emerald-100 px-2.5 py-1 font-bold text-emerald-800">Terbit</span>
                                     @elseif ($e->status === 'scheduled' && $e->published_at?->isFuture())
-                                        <span class="whitespace-nowrap rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-800">Scheduled ({{ $e->published_at->copy()->setTimezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB)</span>
+                                        <span class="whitespace-nowrap rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-800">Terjadwal ({{ $e->published_at->copy()->setTimezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB)</span>
                                     @else
-                                        <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-bold text-slate-700">Draft</span>
+                                        <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-bold text-slate-700">Draf</span>
                                     @endif
                                 </td>
                                 <td class="p-4 text-right space-x-2">
@@ -56,4 +62,9 @@
                     </tbody>
                 </table>
             </div>
+
+        <div id="create-record" x-ref="createForm" x-show="creating" x-cloak class="scroll-mt-20">
+            @include('admin.events.create')
+        </div>
+    </div>
 </x-admin-layout>

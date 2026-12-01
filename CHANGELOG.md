@@ -4,6 +4,14 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+## [3.7.0]
+
+- Tutup rute perubahan akademik lama dan arahkan URL lama ke `/admin/akademik` dengan filter arsip yang relevan. Hapus tautan grup mahasiswa dari halaman publik.
+- Utamakan tabel Event dan Informasi, gunakan label publikasi yang seragam, dan ringkas metadata kartu menjadi teks. Tambahkan **Cek Jadwal Kelas** di Beranda.
+- Layani proyek Laravel utuh di `htdocs/` dengan `.htaccess` akar, penolakan akses ke berkas internal, dan rute media publik tanpa symlink.
+- Ekspor konten terbit, struktur organisasi, data akademik, dan media terkait dalam snapshot portabel. Pulihkan snapshot 3.3.0 atau 3.7.0 dari Pengaturan Website atau seeder.
+- Tambahkan panduan deploy InfinityFree dan pengujian regresi untuk arsip akademik, pembatasan media, pemulihan snapshot, dan tautan jadwal.
+
 ## [3.6.1]
 
 - Tampilkan dampak pergantian semester, perubahan tahun akademik, dan penyimpanan jadwal lama. Pergantian periode memerlukan kotak konfirmasi dan frasa `GANTI PERIODE`.

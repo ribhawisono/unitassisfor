@@ -110,19 +110,14 @@ class PhaseSevenTest extends TestCase
         $term = \Illuminate\Support\Facades\DB::table('academic_terms')->insertGetId([
             'academic_year' => '2026/2027', 'term' => 'ganjil',
         ]);
-        $class = \Illuminate\Support\Facades\DB::table('academic_classes')->insertGetId([
-            'term_id' => $term, 'semester' => 1, 'code' => 'A',
-        ]);
-        return [$term, $class];
+        return [$term];
     }
 
     public function test_academic_optional_fields_and_sort_order_are_normalized(): void
     {
         $this->actingAs(User::factory()->create(['is_admin' => true]));
-        [$term, $class] = $this->academicFixtures();
+        [$term] = $this->academicFixtures();
         $cases = [
-            'schedules' => ['class_id' => $class, 'type' => 'kuliah', 'course_name' => 'Basis Data',
-                'lecturer' => '', 'room' => '', 'sks' => 3, 'weekday' => 'Senin', 'starts_at' => '08:00', 'ends_at' => '10:00'],
             'timelines' => ['term_id' => $term, 'type' => 'krs', 'title' => 'KRS', 'starts_on' => '2026-11-01', 'ends_on' => '2026-11-02'],
             'faqs' => ['placement' => 'home', 'question' => 'Bagaimana mengisi KRS?', 'answer' => 'Hubungi bagian akademik.'],
         ];
@@ -132,10 +127,6 @@ class PhaseSevenTest extends TestCase
                 ->assertRedirect()->assertSessionHasNoErrors();
             $row = \Illuminate\Support\Facades\DB::table($table)->first();
             $this->assertSame(0, (int) $row->sort_order);
-            if ($kind === 'schedules') {
-                $this->assertSame('', $row->lecturer);
-                $this->assertSame('', $row->room);
-            }
             $this->put('/admin/academic/'.$kind.'/'.$row->id, $payload + ['sort_order' => null])
                 ->assertRedirect()->assertSessionHasNoErrors();
             foreach ([-1, 1000000] as $invalid) {
@@ -145,44 +136,6 @@ class PhaseSevenTest extends TestCase
             $this->put('/admin/academic/'.$kind.'/'.$row->id, $payload + ['sort_order' => 999999])
                 ->assertRedirect()->assertSessionHasNoErrors();
         }
-    }
-
-    public function test_academic_composite_uniqueness_allows_unchanged_updates(): void
-    {
-        $this->actingAs(User::factory()->create(['is_admin' => true]));
-        [$term, $class] = $this->academicFixtures();
-        $cases = [
-            'terms' => [$term, 'academic_year', ['academic_year' => '2026/2027', 'term' => 'ganjil']],
-            'classes' => [$class, 'code', ['term_id' => $term, 'semester' => 1, 'code' => 'A']],
-        ];
-        foreach ($cases as $kind => [$id, $field, $payload]) {
-            $this->postJson('/admin/academic/'.$kind, $payload)->assertUnprocessable()->assertJsonValidationErrors($field);
-            $this->put('/admin/academic/'.$kind.'/'.$id, $payload)->assertRedirect()->assertSessionHasNoErrors();
-        }
-        $this->post('/admin/academic/terms', ['academic_year' => '2026/2027', 'term' => 'genap'])
-            ->assertRedirect()->assertSessionHasNoErrors();
-        $this->post('/admin/academic/classes', ['term_id' => $term, 'semester' => 2, 'code' => 'A'])
-            ->assertRedirect()->assertSessionHasNoErrors();
-        $this->assertDatabaseCount('academic_terms', 2);
-        $this->assertDatabaseCount('academic_classes', 2);
-    }
-
-    public function test_academic_unique_insert_races_return_validation_errors(): void
-    {
-        $this->actingAs(User::factory()->create(['is_admin' => true]));
-        [$term] = $this->academicFixtures();
-        // Simulate a competing writer winning after validation but before transaction insert.
-        $connection = \Illuminate\Support\Facades\DB::connection();
-        \Illuminate\Support\Facades\DB::shouldReceive('connection')->andReturn($connection);
-        \Illuminate\Support\Facades\DB::shouldReceive('transaction')->twice()->andThrow(
-            new \Illuminate\Database\UniqueConstraintViolationException(
-                $connection->getName(), 'insert into academic data', [], new \PDOException('Duplicate entry')
-            )
-        );
-        $this->postJson('/admin/academic/terms', ['academic_year' => '2027/2028', 'term' => 'ganjil'])
-            ->assertUnprocessable()->assertJsonValidationErrors('academic_year');
-        $this->postJson('/admin/academic/classes', ['term_id' => $term, 'semester' => 1, 'code' => 'B'])
-            ->assertUnprocessable()->assertJsonValidationErrors('code');
     }
 
     private function governancePeriod(string $name): Period

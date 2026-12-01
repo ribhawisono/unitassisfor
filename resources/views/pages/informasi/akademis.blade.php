@@ -67,6 +67,9 @@
               indexStatis: {{ Illuminate\Support\Js::from($indexStatis) }},
               init() {
                   this.readTab();
+                  if (this.activeTab === 'jadwal') {
+                      this.$nextTick(() => document.getElementById('jadwal')?.scrollIntoView());
+                  }
                   this.$watch('activeTab', v => {
                       if (window.location.hash !== '#' + v) history.pushState(null, '', '#' + v);
                       window.dispatchEvent(new CustomEvent('tab-berubah', { detail: v }));
@@ -271,19 +274,6 @@
                 </section>
             @endif
 
-            @if ($academicGroups->isNotEmpty())
-                <section class="space-y-4" aria-labelledby="grup-mahasiswa-heading">
-                    <h2 id="grup-mahasiswa-heading" class="text-xl font-black text-slate-900">Grup Mahasiswa</h2>
-                    <div class="grid gap-4 md:grid-cols-2">
-                        @foreach ($academicGroups as $group)
-                            <a href="{{ $group->url }}" target="_blank" rel="noopener noreferrer" class="flex min-w-0 items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 font-semibold text-[#334EAC] shadow-sm transition hover:border-[#334EAC] hover:shadow-md">
-                                <span class="break-words">{{ $group->title }}</span>
-                                <svg aria-hidden="true" class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6m-11 4L20 4M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>
-                            </a>
-                        @endforeach
-                    </div>
-                </section>
-            @endif
         </section>
 
         @php

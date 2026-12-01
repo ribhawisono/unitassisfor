@@ -13,7 +13,7 @@
                     <p class="font-bold">Panduan Upload Modul:</p>
                     <ul class="list-disc list-inside space-y-0.5 font-medium">
                         <li>Format file yang diterima: <span class="font-black">.zip</span></li>
-                        <li>Ukuran maksimal per file: <span class="font-black">{{ number_format(min($uploadLimitKb, 8192) / 1024, 2, ",", ".") }} MB</span></li>
+                        <li>Ukuran maksimal per file: <span class="font-black">{{ number_format($uploadLimitKb / 1024, 2, ",", ".") }} MB</span></li>
                         <li>Upload ulang akan otomatis menggantikan file semester yang sama</li>
                         <li>Tombol download akan aktif di halaman Informasi Akademis setelah upload</li>
                     </ul>
@@ -23,7 +23,7 @@
                 @foreach($curriculum as $sem)
                     @php
                         $hasModule = !empty($sem['module_path']) && Storage::disk('public')->exists($sem['module_path']);
-                        $downloadUrl = $hasModule ? asset('storage/' . $sem['module_path']) : null;
+                        $downloadUrl = $hasModule ? route('modules.download', $sem['semester']) : null;
                     @endphp
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
                         <div class="px-5 py-4 flex items-center justify-between border-b border-slate-100 bg-slate-50">
@@ -46,7 +46,7 @@
                             <form action="{{ route('admin.modul.upload', $sem['semester']) }}" method="POST" enctype="multipart/form-data" class="space-y-3">
                                 @csrf
                                 <label class="text-xs font-bold text-slate-700">{{ $hasModule ? 'Ganti File Modul' : 'Upload File Modul' }} (.zip)</label>
-                                <input type="file" name="module_file" accept=".zip" data-max-upload-bytes="{{ min($uploadLimitKb, 8192) * 1024 }}" required
+                                <input type="file" name="module_file" accept=".zip" data-max-upload-bytes="{{ $uploadLimitKb * 1024 }}" required
                                        class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium text-slate-700 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#334EAC] file:text-white hover:file:bg-[#334EAC] cursor-pointer">
                                 <button type="submit" class="w-full py-2.5 {{ $hasModule ? 'bg-amber-500 hover:bg-amber-600' : 'bg-[#334EAC] hover:bg-[#334EAC]' }} text-white font-bold rounded-xl text-xs transition-all cursor-pointer">
                                     {{ $hasModule ? '↑ Ganti Modul' : '↑ Upload Modul' }}

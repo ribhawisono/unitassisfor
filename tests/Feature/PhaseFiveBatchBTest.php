@@ -54,18 +54,18 @@ class PhaseFiveBatchBTest extends TestCase
             'dates_after' => '2026-12-01',
         ];
 
-        $this->post('/admin/academic/schedules', $schedule)->assertSessionHasNoErrors();
+        $this->post('/admin/academic/schedules/workspace/'.$class->id, ['rows' => [$schedule]])->assertSessionHasNoErrors();
         $schedule['course_name'] = 'Bentrok Kedua';
         $schedule['starts_at'] = '09:00';
-        $this->post('/admin/academic/schedules', $schedule)->assertSessionHas('warning');
+        $this->post('/admin/academic/schedules/workspace/'.$class->id, ['rows' => [$schedule]])->assertSessionHas('warning');
         $this->get('/admin/academic/schedules/workspace/'.$class->id)->assertOk()
             ->assertSee('overflow-x-auto', false)
             ->assertSee('Mata Kuliah');
 
         $schedule['ends_at'] = '07:00';
-        $this->post('/admin/academic/schedules', $schedule)->assertSessionHasErrors('ends_at');
+        $this->post('/admin/academic/schedules/workspace/'.$class->id, ['rows' => [$schedule]])->assertSessionHasErrorsIn('workspaceBatch', 'rows.0.ends_at');
 
-        foreach (['terms', 'classes', 'timelines', 'groups', 'faqs'] as $kind) {
+        foreach (['timelines', 'faqs'] as $kind) {
             $this->get('/admin/academic/'.$kind)->assertOk();
         }
     }
@@ -100,7 +100,7 @@ class PhaseFiveBatchBTest extends TestCase
         $this->artisan('academic:import-legacy');
         $this->actingAs($this->admin());
 
-        $this->get('/admin/academic/schedules')->assertOk()
+        $this->get('/admin/akademik')->assertOk()
             ->assertSee('Jadwal Akademik')
             ->assertSee('Kurikulum / Mata Kuliah')
             ->assertSee('Semester Aktif · Ganjil')
@@ -117,26 +117,26 @@ class PhaseFiveBatchBTest extends TestCase
     public function test_admin_edit_button_and_edit_query_open_a_populated_modal(): void
     {
         $this->actingAs($this->admin());
-        $id = DB::table('academic_group_links')->insertGetId([
-            'title' => 'Grup Angkatan Uji',
-            'url' => 'https://chat.whatsapp.com/example',
-            'cohort_year' => 2025,
+        $id = DB::table('faqs')->insertGetId([
+            'placement' => 'akademis',
+            'question' => 'Bagaimana cara mendaftar KRS?',
+            'answer' => 'Ikuti jadwal pengisian KRS.',
             'is_published' => true,
             'created_at' => now(),
             'updated_at' => now(),
         ]);
 
-        $response = $this->get('/admin/academic/groups?edit='.$id)->assertOk();
+        $response = $this->get('/admin/academic/faqs?edit='.$id)->assertOk();
         $response->assertSee('open: true', false)
             ->assertSee('editing: true', false)
-            ->assertSee('Grup Angkatan Uji')
-            ->assertSee('Tautan WhatsApp/Telegram')
+            ->assertSee('Bagaimana cara mendaftar KRS?')
+            ->assertSee('Ikuti jadwal pengisian KRS.')
             ->assertSee('Batal')
             ->assertSee('Simpan')
             ->assertSee('openEdit(', false)
             ->assertSee('inline-flex min-h-10 items-center gap-3', false);
 
-        $list = $this->get('/admin/academic/groups')->assertOk();
+        $list = $this->get('/admin/academic/faqs')->assertOk();
         $list->assertSee("this.updateQuery('edit', row.id)", false);
     }
 }

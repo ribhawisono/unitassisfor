@@ -54,14 +54,6 @@
                         </p>
                     @endif
                 </div>
-
-                <div class="pt-4 flex items-center space-x-3">
-                    <input type="hidden" name="is_active" value="0">
-                            <input type="checkbox" id="is_active" name="is_active" value="1" @checked(old('is_active', $info->is_active)) class="w-4 h-4 text-[#334EAC] rounded border-slate-300 focus:ring-[#334EAC]">
-                    <label for="is_active" class="text-xs font-bold text-slate-700 cursor-pointer">
-                        Tampilkan di Homepage (Status Aktif)
-                    </label>
-                </div>
             </div>
 
             <button type="submit" class="w-full py-3 bg-[#334EAC] hover:bg-[#334EAC] text-white font-bold rounded-xl text-xs transition-all cursor-pointer">

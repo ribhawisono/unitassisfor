@@ -29,7 +29,7 @@
             <h1 class="mt-1 break-words text-2xl font-black text-slate-900">Kelas {{ $class->code }}</h1>
             <p class="mt-2 text-sm text-slate-700">Semester {{ $class->semester }} · {{ $term->academic_year }} · {{ ucfirst($term->term) }}@if ($class->cohort_year) · Angkatan {{ $class->cohort_year }}@endif</p>
         </div>
-        <a href="{{ route('admin.academic.index', 'schedules') }}" class="{{ $button }} self-start text-center">← Kembali ke Menu Utama Jadwal Akademik</a>
+        <a href="{{ route('admin.academic.schedules') }}" class="{{ $button }} self-start text-center">← Kembali ke Menu Utama Jadwal Akademik</a>
     </header>
 
     @if (session('reminder'))

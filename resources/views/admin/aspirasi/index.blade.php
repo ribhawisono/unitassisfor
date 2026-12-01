@@ -23,7 +23,7 @@
                     <tr class="align-top" x-data>
                         <td class="px-4 py-4">
                             @if ($aspirasi->anonymous)
-                                <span class="rounded-full bg-slate-100 px-2 py-1 font-medium">Anonim</span>
+                                <span class="text-xs font-medium text-slate-500">Anonim</span>
                             @else
                                 <p class="font-bold">{{ $aspirasi->name }}</p>
                                 <p class="text-slate-600">{{ $aspirasi->npm }}</p>

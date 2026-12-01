@@ -62,6 +62,11 @@
                 </p>
 
                 <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="/informasi/akademis#jadwal"
+                       class="inline-flex min-h-11 items-center rounded-full bg-[#334EAC] px-6 py-3 text-sm font-semibold text-white hover:bg-[#293f8b]">
+                        Cek Jadwal Kelas
+                    </a>
+
                     <a href="{{ url($ctaPrimary['url']) }}"
                        class="group/cta inline-flex items-center gap-2 rounded-full border border-white bg-white px-6 py-3 text-sm font-semibold text-[#072B63] shadow-lg transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#334EAC] hover:bg-[#334EAC] hover:text-white hover:shadow-xl">
                         <span>{{ $ctaPrimary['text'] }}</span>

@@ -21,13 +21,9 @@
         <!-- Detail Artikel -->
         <article class="bg-white rounded-2xl p-8 md:p-12 border border-slate-200 shadow-xs space-y-8">
             <div class="space-y-4">
-                <div class="flex items-center gap-3">
-                    <span class="px-3.5 py-1 rounded-full text-xs font-black bg-[#334EAC]/10 text-[#334EAC] border border-[#334EAC]/10 uppercase">
-                        {{ $post['category'] }}
-                    </span>
-                    <span class="text-xs font-bold text-slate-400 font-mono">{{ $post['date_label'] }}</span>
-                    <span class="text-xs font-bold text-slate-400">• {{ $post['read_time'] }}</span>
-                </div>
+                <p class="text-xs font-medium text-slate-500">
+                    {{ implode(' · ', array_filter([$post['category'], $post['date_label'], $post['read_time']])) }}
+                </p>
 
                 <h1 class="text-3xl md:text-4xl font-black text-slate-900 tracking-tight leading-snug">
                     {{ $post['title'] }}
