@@ -11,14 +11,18 @@ class PeriodController extends Controller
  public function index() { return view('admin.periods.index',['periods'=>Period::with('divisions')->withCount(['members','divisions'])->orderByDesc('id')->get()]); }
  public function save(Request $request, ?Period $period=null) {
   $data=$request->validate(['name'=>'required|string|max:100','cabinet_name'=>'nullable|string|max:100','description'=>'nullable|string|max:5000','is_published'=>'required|boolean','clone_from'=>'nullable|exists:periods,id']);
-  DB::transaction(function() use($data,$period) {
+  DB::transaction(function() use($data,$period,$request) {
    $source=$data['clone_from']??null; unset($data['clone_from']);
    $data['label']=$data['name'];
    if(!$period) { $data['slug']=Str::slug($data['name']).'-'.Str::lower(Str::random(8)); $period=Period::create($data+['status'=>'demisioner','is_active'=>false]); }
-   else $period->update($data);
+   else {
+    $period = Period::query()->lockForUpdate()->findOrFail($period->id);
+    $this->authorizeArchive($request, $period);
+    $period->update($data);
+   }
    // Copy assignments only: historical members and divisions retain their original ownership.
    if($source && (int)$source!==$period->id) $period->divisions()->syncWithoutDetaching(Period::findOrFail($source)->divisions()->pluck('divisions.id'));
-  });
+  }, 5);
   return redirect()->route('admin.periods')->with('success','Periode tersimpan.');
  }
  public function activate(Period $period) {
@@ -31,19 +35,29 @@ class PeriodController extends Controller
   },5);
   return back()->with('success','Periode aktif diperbarui.');
  }
- public function destroy(Period $period)
+ public function destroy(Request $request, Period $period)
  {
-  DB::transaction(function () use ($period) {
+  DB::transaction(function () use ($period, $request) {
    $current = Period::query()->lockForUpdate()->findOrFail($period->id);
    if ($current->is_active) {
     throw ValidationException::withMessages(['period' => 'Jadikan periode lain aktif sebelum menghapus periode ini.']);
+   }
+   if ($current->members()->exists() || $current->divisions()->exists()) {
+    $this->authorizeArchive($request, $current);
    }
    $current->delete();
   }, 5);
 
   return back()->with('success', 'Periode kepengurusan dihapus.');
  }
+ private function authorizeArchive(Request $request, Period $period): void
+ {
+  abort_if(! $period->is_active && ! in_array($request->input('unlock_archive'), ['1', 1], true),
+   403, 'Buka kunci arsip sebelum mengubah periode ini.');
+ }
+
  public function banner(Request $request, Period $period, int $division) {
+  $this->authorizeArchive($request, $period);
   abort_unless($period->divisions()->where('divisions.id',$division)->exists(),404);
   $request->validate([
    'reset' => ['nullable', 'boolean'],
@@ -56,12 +70,14 @@ class PeriodController extends Controller
    if (! $path) throw ValidationException::withMessages(['banner_image' => 'Foto gagal disimpan. Silakan coba lagi.']);
   }
   try {
-   $old=DB::transaction(function() use($period,$division,$path) {
+   $old=DB::transaction(function() use($period,$division,$path,$request) {
+    $current = Period::query()->lockForUpdate()->findOrFail($period->id);
+    $this->authorizeArchive($request, $current);
     $row=DB::table('division_period')->where('period_id',$period->id)->where('division_id',$division)->lockForUpdate()->first();
     abort_unless($row,404);
     DB::table('division_period')->where('period_id',$period->id)->where('division_id',$division)->update(['banner_image'=>$path]);
     return $row->banner_image;
-   });
+   }, 5);
   } catch (\Throwable $e) { if($path) \Illuminate\Support\Facades\Storage::disk('public')->delete($path); throw $e; }
   // Only remove files owned by this uploader, after metadata has committed.
   if($old && str_starts_with($old,'division-banners/') && !DB::table('division_period')->where('banner_image',$old)->exists()) \Illuminate\Support\Facades\Storage::disk('public')->delete($old);

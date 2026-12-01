@@ -2,6 +2,8 @@
 
 use App\Models\Aspirasi;
 use App\Models\User;
+use App\Services\TrafficReport;
+use Illuminate\Support\Facades\Schedule;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -76,4 +78,11 @@ foreach (['academic:import-kurikulum'=>['kurikulum'], 'campus:import-legacy'=>['
     });
 }
 
-\Illuminate\Support\Facades\Schedule::command('media:prune')->daily();
+Schedule::command('media:prune --dry-run')->daily()->withoutOverlapping();
+
+Artisan::command('analytics:prune', function (TrafficReport $traffic) {
+    $deleted = $traffic->pruneBefore(today()->subDays(400));
+    $this->info("Data kunjungan lama yang dihapus: {$deleted}.");
+})->purpose('Hapus data kunjungan mentah yang berusia lebih dari 400 hari');
+
+Schedule::command('analytics:prune')->dailyAt('02:30')->withoutOverlapping();

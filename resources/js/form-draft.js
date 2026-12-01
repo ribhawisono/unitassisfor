@@ -3,13 +3,21 @@ const wib = new Intl.DateTimeFormat('id-ID', {
     timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
 });
 
+function newRevision() {
+    return Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
+}
+
+function draftKeys(key) {
+    return Object.keys(localStorage).filter(candidate => candidate === key || candidate.startsWith(key + ':'));
+}
+
 function readDraft(key) {
     try {
         const draft = JSON.parse(localStorage.getItem(key));
-        if (typeof draft?.revision === 'string' && Number.isFinite(Date.parse(draft.savedAt))
-            && draft.fields && Object.values(draft.fields).some(value => value === true
-                || (typeof value === 'string' && value.trim()))) {
-            return draft;
+        const time = Date.parse(draft?.savedAt);
+        if (typeof draft?.revision === 'string' && Number.isFinite(time) && draft.fields
+            && typeof draft.fields === 'object' && !Array.isArray(draft.fields)) {
+            return { ...draft, key, version: Number.isSafeInteger(draft.version) ? draft.version : time };
         }
     } catch {
         // The form remains usable if browser storage is unavailable.
@@ -17,11 +25,22 @@ function readDraft(key) {
     return null;
 }
 
-function removeDraft(key) {
+function readDrafts(key) {
     try {
-        localStorage.removeItem(key);
+        return draftKeys(key).map(readDraft).filter(Boolean)
+            .sort((a, b) => b.version - a.version || b.revision.localeCompare(a.revision));
     } catch {
-        // Browser storage may be disabled.
+        return [];
+    }
+}
+
+function removeDraft(draft) {
+    if (draft && readDraft(draft.key)?.revision === draft.revision) {
+        try {
+            localStorage.removeItem(draft.key);
+        } catch {
+            // Leave the recovery copy available if browser storage cannot be changed.
+        }
     }
 }
 
@@ -29,50 +48,102 @@ export function clearSavedDraft() {
     const saved = document.querySelector('[data-saved-draft-path]');
     if (!saved) return;
 
-    const key = prefix + saved.dataset.savedDraftPath;
-    if (readDraft(key)?.revision === saved.dataset.savedDraftRevision) removeDraft(key);
+    removeDraft(readDrafts(prefix + saved.dataset.savedDraftPath)
+        .find(draft => draft.revision === saved.dataset.savedDraftRevision));
 }
 
 export function formDraft(form, onRestore) {
     const key = prefix + window.location.pathname;
+    // Each write uses a fresh key so simultaneous edits and deletions cannot replace another revision.
+    const tabPrefix = key + ':' + newRevision();
     const banner = form.querySelector('[data-draft-banner]');
     const notice = banner.querySelector('[data-draft-time]');
+    const warning = form.querySelector('[data-draft-warning]');
+    const picker = banner.querySelector('[data-draft-choices]');
     const revision = form.elements.namedItem('_draft_revision');
     const fields = Array.from(form.elements).filter(field => field.name && field.matches(
         'textarea, select, input[type="text"], input[type="date"], input[type="datetime-local"], input[type="checkbox"]',
     ));
-    let pending;
+    let known = readDrafts(key)[0]?.revision;
+    let baseline;
+    let choices = [];
+    let own;
     let timer;
     let changed = false;
     let restoring = false;
+    let lastVersion = 0;
 
-    const showDraft = () => {
-        pending = readDraft(key);
-        banner.hidden = !pending;
-        if (pending) {
-            const time = wib.format(new Date(pending.savedAt)).replace('.', ':');
-            notice.textContent = `Draft lokal tersimpan pukul ${time} WIB ditemukan.`;
-        }
+    const snapshot = () => Object.fromEntries(fields.map(field => [
+        field.name, field.type === 'checkbox' ? field.checked : field.value,
+    ]));
+    const format = draft => wib.format(new Date(draft.savedAt)).replace('.', ':');
+    const showWarning = message => {
+        warning.hidden = false;
+        warning.textContent = message;
     };
+    const conflict = () => showWarning('Draft berubah di tab lain. Salinan tetap tersedia untuk dipulihkan secara terpisah.');
+    const selected = () => choices[Number(picker.value)];
+    const updateNotice = () => {
+        if (selected()) notice.textContent = `Draft lokal tersimpan pukul ${format(selected())} WIB ditemukan.`;
+    };
+
+    const belongsToTab = draft => draft.key.startsWith(tabPrefix + ':');
+
+    function showDrafts(preserveSelection = false) {
+        const previous = selected();
+        choices = readDrafts(key).filter(draft => !belongsToTab(draft));
+        if (preserveSelection && choices.length && previous && !choices.some(draft => draft.revision === previous.revision)) {
+            choices.push(previous);
+        }
+        picker.replaceChildren(...choices.map((draft, index) =>
+            new Option(`Salinan ${index + 1} · ${format(draft)} WIB`, index)));
+        const index = choices.findIndex(draft => draft.revision === previous?.revision);
+        picker.selectedIndex = Math.max(0, index);
+        picker.hidden = choices.length < 2;
+        banner.hidden = choices.length === 0;
+        updateNotice();
+    }
+
+    function captureBaseline() {
+        if (!baseline && fields.every(field => !field.matches('[data-editor-field]') || field.hasAttribute('data-editor-ready'))) {
+            baseline = JSON.stringify(snapshot());
+        }
+    }
+
+    function writeDraft(storagePrefix, values, latest) {
+        const version = Math.max(Date.now(), lastVersion + 1, (latest?.version ?? 0) + 1);
+        const draft = { revision: newRevision(), version, savedAt: new Date().toISOString(), fields: values };
+        const storageKey = storagePrefix + ':' + draft.revision;
+        try {
+            localStorage.setItem(storageKey, JSON.stringify(draft));
+            lastVersion = version;
+            return { ...draft, key: storageKey };
+        } catch {
+            showWarning('Draft tidak dapat disimpan di browser. Simpan perubahan sebelum meninggalkan halaman.');
+            return null;
+        }
+    }
 
     function save() {
         clearTimeout(timer);
-        if (!changed) return;
+        if (!changed || !baseline) return;
         form.dispatchEvent(new CustomEvent('editor-sync'));
-        const draft = {
-            revision: Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-'),
-            savedAt: new Date().toISOString(),
-            fields: Object.fromEntries(fields.map(field => [
-                field.name, field.type === 'checkbox' ? field.checked : field.value,
-            ])),
-        };
-        changed = false;
-        try {
-            localStorage.setItem(key, JSON.stringify(draft));
-            revision.value = draft.revision;
-        } catch {
-            revision.value = '';
+        const values = snapshot();
+        const latest = readDrafts(key)[0];
+        if (latest && latest.revision !== known && !belongsToTab(latest)) conflict();
+
+        if (JSON.stringify(values) === baseline) {
+            removeDraft(own);
+            own = null;
+        } else {
+            const draft = writeDraft(tabPrefix, values, latest);
+            if (!draft) return;
+            removeDraft(own);
+            own = draft;
         }
+        known = readDrafts(key)[0]?.revision;
+        changed = false;
+        revision.value = own?.revision ?? '';
     }
 
     function schedule(event) {
@@ -83,9 +154,21 @@ export function formDraft(form, onRestore) {
     }
 
     function restore() {
+        const draft = selected();
+        if (!draft) return;
+        const latest = readDrafts(key)[0];
+        const stale = readDraft(draft.key)?.revision !== draft.revision;
+        if (stale || (latest && latest.revision !== known && !belongsToTab(latest))) conflict();
+
+        // Flush this tab's current work before applying another snapshot.
+        save();
+        if (changed) return;
+        if (own && JSON.stringify(own.fields) !== JSON.stringify(draft.fields)
+            && !writeDraft(key + ':' + newRevision(), own.fields, readDrafts(key)[0])) return;
+
         restoring = true;
         for (const field of fields) {
-            const value = pending?.fields[field.name];
+            const value = draft.fields[field.name];
             if (field.type === 'checkbox' && typeof value === 'boolean') field.checked = value;
             else if (typeof value === 'string') field.value = value;
             else continue;
@@ -97,43 +180,62 @@ export function formDraft(form, onRestore) {
         restoring = false;
         changed = true;
         save();
-        banner.hidden = true;
+        if (own && !changed && !stale && latest?.revision === draft.revision) removeDraft(draft);
+        showDrafts();
         onRestore();
     }
 
     function discard() {
-        clearTimeout(timer);
-        changed = false;
-        removeDraft(key);
-        pending = null;
-        revision.value = '';
-        banner.hidden = true;
+        const draft = selected();
+        if (!draft) return;
+        const latest = readDrafts(key)[0];
+        if (readDraft(draft.key)?.revision !== draft.revision) {
+            conflict();
+            writeDraft(key + ':' + newRevision(), draft.fields, latest);
+        } else if (latest && latest.revision !== known && !belongsToTab(latest)) {
+            // The banner may still show the snapshot the user saw before the other tab wrote.
+            conflict();
+            known = latest.revision;
+        } else {
+            removeDraft(draft);
+        }
+        showDrafts();
     }
 
-    function prepareSubmit() {
-        save();
-        // A successful save acknowledges only the revision this page submitted.
-        revision.value ||= pending?.revision ?? '';
+    function storageChanged(event) {
+        if (event.storageArea !== localStorage
+            || (event.key !== null && event.key !== key && !event.key.startsWith(key + ':'))) return;
+        const latest = readDrafts(key)[0];
+        if (latest?.revision !== known || selected()) {
+            if (latest && latest.revision !== known) conflict();
+            showDrafts(true);
+        }
     }
 
     const events = [
+        [form, 'editor-ready', captureBaseline],
         [form, 'input', schedule],
         [form, 'change', schedule],
         [form, 'editor-dirty', schedule],
+        [picker, 'change', updateNotice],
         [banner.querySelector('[data-draft-restore]'), 'click', restore],
         [banner.querySelector('[data-draft-discard]'), 'click', discard],
+        [window, 'storage', storageChanged],
         [window, 'pagehide', save],
-        [window, 'pageshow', event => {
-            if (!event.persisted) return;
-            revision.value = '';
-            showDraft();
-        }],
+        [window, 'pageshow', event => { if (event.persisted) showDrafts(); }],
     ];
     for (const [target, event, handler] of events) target.addEventListener(event, handler);
-    showDraft();
+    captureBaseline();
+    showDrafts();
 
     return {
-        prepareSubmit,
+        prepareSubmit() {
+            save();
+            const current = readDrafts(key)[0];
+            const matchesForm = current && current.revision === known
+                && JSON.stringify(current.fields) === JSON.stringify(snapshot());
+            revision.value = own?.revision ?? (matchesForm ? current.revision : '');
+        },
         destroy() {
             save();
             for (const [target, event, handler] of events) target.removeEventListener(event, handler);

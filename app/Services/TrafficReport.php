@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\PageView;
+use DateTimeInterface;
 
 class TrafficReport
 {
@@ -33,5 +34,15 @@ class TrafficReport
             'paths' => (clone $query)->selectRaw('path, COUNT(*) as total')->groupBy('path')->orderByDesc('total')->orderBy('path')->limit(5)->get(),
             'locations' => (clone $query)->selectRaw('location, COUNT(*) as total')->groupBy('location')->orderByDesc('total')->orderBy('location')->limit(5)->get(),
         ];
+    }
+    public function pruneBefore(DateTimeInterface $cutoff): int
+    {
+        $query = PageView::where('viewed_date', '<', $cutoff->format('Y-m-d'));
+        $deleted = 0;
+        foreach ($query->select('id')->lazyById(1000)->chunk(1000) as $rows) {
+            $deleted += (clone $query)->whereKey($rows->pluck('id')->all())->delete();
+        }
+
+        return $deleted;
     }
 }

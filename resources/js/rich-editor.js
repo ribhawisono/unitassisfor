@@ -160,6 +160,8 @@ export default (initialValue = '', options = {}) => {
                 });
                 this.ready = true;
                 sync();
+                this.$refs.field.setAttribute('data-editor-ready', '');
+                this.$el.dispatchEvent(new CustomEvent('editor-ready', { bubbles: true }));
             });
         },
         uploadFeedback(message) {

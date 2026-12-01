@@ -1,9 +1,10 @@
-@props(['action', 'heading', 'item', 'consequence', 'method' => 'DELETE', 'trigger' => 'Hapus', 'confirm' => 'Hapus Permanen'])
+@props(['action', 'heading', 'item', 'consequence', 'method' => 'DELETE', 'trigger' => 'Hapus', 'confirm' => 'Hapus Permanen', 'archiveUnlocked' => false])
 
 @php($dialogId = 'confirm-'.Illuminate\Support\Str::uuid())
 
 <form x-data method="POST" action="{{ $action }}" class="inline-block">
     @csrf
+    @if ($archiveUnlocked)<input type="hidden" name="unlock_archive" value="1">@endif
     @if ($method !== 'POST')
         @method($method)
     @endif

@@ -59,7 +59,7 @@
                         <div class="px-6 py-3.5 bg-slate-50/80 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs relative z-10 mt-auto">
                             <span class="text-slate-500 font-medium">Materi Perkuliahan Semester {{ $sem['semester'] }}</span>
                             @if (!empty($sem['module_path']) && Storage::disk('public')->exists($sem['module_path']))
-                                <a href="{{ asset('storage/' . $sem['module_path']) }}" download
+                                <a href="{{ route('modules.download', $sem['semester']) }}" download
                                    class="inline-flex items-center gap-1.5 font-bold text-white bg-[#334EAC] hover:bg-[#334EAC] px-3.5 py-2.5 rounded-full transition-all shadow-sm">
                                     &darr; Download Modul
                                 </a>

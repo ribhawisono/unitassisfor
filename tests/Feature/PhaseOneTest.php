@@ -40,7 +40,7 @@ class PhaseOneTest extends TestCase
         $this->assertDatabaseHas('aspirasis', ['anonymous' => false, 'name' => 'Mahasiswa', 'npm' => '202433501234']);
     }
 
-    public function test_failed_aspirasi_insert_logs_driver_error_and_shows_failure(): void
+    public function test_failed_aspirasi_insert_logs_safe_context_and_shows_failure(): void
     {
         $message = 'Mohon perbarui jadwal praktikum.';
         Aspirasi::creating(static function (Aspirasi $entry): never {
@@ -48,10 +48,11 @@ class PhaseOneTest extends TestCase
                 new PDOException('Simulated database write failure', 1));
         });
 
-        Log::shouldReceive('error')->once()->with('Aspirasi database insert failed.', [
-            'code' => 1,
-            'error' => 'Simulated database write failure',
-        ]);
+        Log::shouldReceive('error')->once()->with('Aspirasi database insert failed.', \Mockery::on(
+            fn (array $context) => ($context['code'] ?? null) === 1
+                && \Illuminate\Support\Str::isUuid($context['correlation_id'] ?? '')
+                && count($context) === 2
+        ));
 
         $this->post('/kontak/aspirasi', ['anonymous' => '1', 'message' => $message])
             ->assertRedirect('/kontak/aspirasi')

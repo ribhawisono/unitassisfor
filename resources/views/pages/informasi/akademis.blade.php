@@ -67,7 +67,7 @@
               activeModal: null,
               copied: false,
               copyError: '',
-              allInfo: {{ Illuminate\Support\Js::from($informasi->map(function ($item) { $row = $item->toArray(); $row['content'] = \App\Support\ArticleHtml::sanitize($row['content'] ?? ''); return $row; })->values()) }},
+              allInfo: {{ Illuminate\Support\Js::from($informasi->map(function ($item) { $row = $item->toArray(); $row['image_url'] = $item->image_path ? \App\Services\SeoMetadata::image($item->image_path) : null; $row['content'] = \App\Support\ArticleHtml::sanitize($row['content'] ?? ''); return $row; })->values()) }},
               indexStatis: {{ Illuminate\Support\Js::from($indexStatis) }},
               init() {
                   this.readTab();
@@ -393,11 +393,11 @@
                          x-html="activeModal?.content"></div>
                 </template>
 
-                <template x-if="activeModal?.image_path">
+                <template x-if="activeModal?.image_url">
                     <div class="space-y-2 pt-2">
                         <p class="text-xs font-bold text-slate-500">Lampiran Infografis / Dokumen:</p>
-                        <a :href="'/storage/' + activeModal?.image_path" target="_blank" class="block rounded-2xl overflow-hidden border border-slate-200 hover:opacity-90 transition-opacity">
-                            <img loading="lazy" decoding="async" :src="'/storage/' + activeModal?.image_path" alt="Lampiran" class="w-full h-auto object-cover max-h-80">
+                        <a :href="activeModal?.image_url" target="_blank" class="block rounded-2xl overflow-hidden border border-slate-200 hover:opacity-90 transition-opacity">
+                            <img loading="lazy" decoding="async" :src="activeModal?.image_url" alt="Lampiran" class="w-full h-auto object-cover max-h-80">
                         </a>
                     </div>
                 </template>

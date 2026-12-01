@@ -14,7 +14,7 @@ use Throwable;
 class PruneOrphanMedia extends Command
 {
     protected $signature = 'media:prune {--hours= : Minimum file age in hours} {--dry-run : List candidate files without deleting}';
-    protected $description = 'Bersihkan foto sisipan lama yang tidak dirujuk konten apa pun';
+    protected $description = 'Periksa foto sisipan lama tanpa rujukan tersimpan. Gunakan --dry-run untuk melihat kandidat tanpa menghapus';
 
     public function handle(): int
     {

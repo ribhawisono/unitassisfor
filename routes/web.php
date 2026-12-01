@@ -95,6 +95,8 @@ Route::get('/about/struktural', function () {
 // ROUTE GROUP: INFORMASI MAHASISWA (Satu Pintu Akademis)
 // -------------------------------------------------------------
 Route::get('/modul', [\App\Http\Controllers\PublicCatalogController::class, 'academic'])->name('modules.index');
+Route::get('/modul/{module}/unduh', [\App\Http\Controllers\PublicCatalogController::class, 'downloadModule'])
+    ->whereNumber('module')->name('modules.download');
 
 Route::prefix('informasi')->group(function () {
 

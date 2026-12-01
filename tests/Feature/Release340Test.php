@@ -2,13 +2,17 @@
 
 namespace Tests\Feature;
 
+use App\Models\AcademicModule;
 use App\Models\Article;
+use App\Models\Aspirasi;
 use App\Models\Division;
 use App\Models\Event;
 use App\Models\Information;
 use App\Models\Member;
+use App\Models\PageView;
 use App\Models\Period;
 use App\Models\User;
+use App\Services\SiteSettings;
 use DOMDocument;
 use DOMXPath;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
@@ -16,8 +20,10 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\ViteManifestNotFoundException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Vite;
+use PDOException;
 use RuntimeException;
 use Tests\TestCase;
 
@@ -286,6 +292,119 @@ class Release340Test extends TestCase
         $this->delete($delete.'?unlock_archive=1')->assertRedirect();
         $this->assertModelMissing($member);
         Storage::disk('public')->assertMissing($member->photo_primary);
+    }
+
+    public function test_populated_period_archive_protects_metadata_banners_and_cascading_deletes(): void
+    {
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        $disk = Storage::fake('public');
+        $archive = Period::create(['slug' => 'populated-archive', 'label' => 'Arsip', 'is_active' => false]);
+        $division = Division::create(['slug' => 'archive-division', 'name' => 'Divisi Arsip']);
+        $archive->divisions()->attach($division);
+        $member = $archive->members()->create([
+            'name' => 'Pengurus lama', 'role' => 'Anggota', 'division_id' => $division->id,
+            'photo_primary' => 'images/logo-unitas.png',
+        ]);
+        $list = route('admin.periods');
+        $edit = route('admin.periods.update', $archive);
+        $delete = route('admin.periods.destroy', $archive);
+        $banner = route('admin.periods.banner', [$archive, $division]);
+        $fields = ['name' => 'Arsip terkoreksi', 'is_published' => 1];
+        $photo = fn () => UploadedFile::fake()->createWithContent('divisi.png', base64_decode(
+            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a7xkAAAAASUVORK5CYII='
+        ));
+
+        $this->get($list)->assertOk()->assertSee('Foto arsip terkunci')->assertDontSee($edit.'"', false);
+        $this->get(route('admin.periods', ['archive_period' => $archive->id, 'unlock_archive' => 1]))
+            ->assertOk()->assertSee('Kunci Kembali Arsip')->assertSee('Kelola foto')->assertSee('Hapus Periode');
+        $this->putJson($edit, $fields)->assertForbidden();
+        $this->post($banner, ['banner_image' => $photo()])->assertForbidden();
+        $this->postJson($banner, ['reset' => 1])->assertForbidden();
+        $this->deleteJson($delete)->assertForbidden();
+        $this->assertSame([], $disk->allFiles());
+        $this->assertModelExists($member);
+        $this->assertSame('Arsip', $archive->fresh()->label);
+
+        $unlock = ['unlock_archive' => 1];
+        $this->put($edit, $fields + $unlock)->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertSame('Arsip terkoreksi', $archive->fresh()->label);
+        $this->post($banner, $unlock + ['banner_image' => $photo()])->assertRedirect()->assertSessionHasNoErrors();
+        $path = $archive->divisions()->sole()->pivot->banner_image;
+        $disk->assertExists($path);
+        $this->post($banner, $unlock + ['reset' => 1])->assertRedirect()->assertSessionHasNoErrors();
+        $disk->assertMissing($path);
+        $this->delete($delete, $unlock)->assertRedirect();
+        $this->assertModelMissing($archive);
+        $this->assertModelMissing($member);
+        $this->assertDatabaseMissing('division_period', ['period_id' => $archive->id]);
+    }
+
+    public function test_public_module_download_uses_the_disk_and_returns_404_if_missing(): void
+    {
+        $disk = Storage::fake('public');
+        $path = 'modules/modul 100% #1.zip';
+        AcademicModule::updateOrCreate(['semester' => 1], ['module_path' => $path]);
+        $url = route('modules.download', 1);
+        $this->get($url)->assertNotFound();
+        $disk->put($path, 'Isi modul');
+        $response = $this->get($url)->assertOk()->assertDownload('modul-semester-1.zip');
+        $this->assertSame('Isi modul', $response->streamedContent());
+        $this->get('/modul')->assertOk()->assertSee('href="'.$url.'"', false);
+        $this->get(route('modules.download', 999))->assertNotFound();
+    }
+
+    public function test_anonymous_aspirasi_failures_flash_no_identifiers(): void
+    {
+        $identifiers = ['anonymous' => '1', 'name' => 'Nama Pribadi', 'npm' => '202433501234'];
+        $this->post('/kontak/aspirasi', $identifiers + ['message' => 'x'])->assertSessionHasErrors('message')
+            ->assertSessionMissing('_old_input.name')->assertSessionMissing('_old_input.npm');
+
+        Aspirasi::creating(fn () => throw new PDOException('Failed insert with private values'));
+        $this->post('/kontak/aspirasi', $identifiers + ['message' => 'Mohon tindak lanjut.'])
+            ->assertSessionHas('aspirasi_error')->assertSessionHas('_old_input.message', 'Mohon tindak lanjut.')
+            ->assertSessionMissing('_old_input.name')->assertSessionMissing('_old_input.npm');
+    }
+
+    public function test_sitemap_includes_only_effectively_published_information(): void
+    {
+        foreach ([
+            [true, 'published', null, true],
+            [true, 'draft', null, false],
+            [false, 'published', null, false],
+            [true, 'scheduled', now()->addDay(), false],
+            [true, 'scheduled', now()->subDay(), true],
+            [false, 'scheduled', now()->subDay(), false],
+        ] as $index => [$active, $status, $publishedAt, $visible]) {
+            $info = Information::create([
+                'title' => "Informasi $index", 'category' => 'Ensiklopedi Sisfor', 'excerpt' => 'Ringkasan.',
+                'is_active' => $active, 'status' => $status, 'published_at' => $publishedAt,
+            ]);
+            $expected[route('information.show', $info)] = $visible;
+        }
+        $response = $this->get('/sitemap.xml')->assertOk();
+        foreach ($expected as $url => $visible) {
+            $visible ? $response->assertSee('<loc>'.$url.'</loc>', false)
+                : $response->assertDontSee('<loc>'.$url.'</loc>', false);
+        }
+    }
+
+    public function test_site_settings_fall_back_when_a_database_lookup_fails(): void
+    {
+        Schema::shouldReceive('hasTable')->with('site_settings')->once()->andThrow(new PDOException('Connection interrupted'));
+        $settings = app(SiteSettings::class);
+        $this->assertSame($settings->defaults(), $settings->all());
+    }
+
+    public function test_analytics_retention_keeps_the_boundary_date(): void
+    {
+        $cutoff = today()->subDays(400);
+        foreach ([$cutoff->copy()->subDay(), $cutoff, today()] as $date) {
+            PageView::create(['path' => '/', 'visitor_hash' => 'fixture', 'location' => 'Lokal',
+                'viewed_date' => $date, 'created_at' => $date]);
+        }
+        $this->artisan('analytics:prune')->assertSuccessful();
+        $this->assertDatabaseCount('page_views', 2);
+        $this->assertDatabaseHas('page_views', ['viewed_date' => $cutoff->toDateString()]);
     }
 
     private function assertCleanErrorPage(string $html, int $code): void

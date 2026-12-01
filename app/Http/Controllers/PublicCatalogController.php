@@ -11,6 +11,7 @@ use App\Services\ContentMigration;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 
 class PublicCatalogController extends Controller
 {
@@ -149,6 +150,15 @@ class PublicCatalogController extends Controller
         }
 
         return view('pages.events.index', $data);
+    }
+
+    public function downloadModule(AcademicModule $module)
+    {
+        $disk = Storage::disk('public');
+        $path = $module->module_path;
+        abort_unless($path && $disk->exists($path), 404);
+
+        return $disk->download($path, "modul-semester-{$module->semester}.zip");
     }
 
     public function academic(Request $request)
