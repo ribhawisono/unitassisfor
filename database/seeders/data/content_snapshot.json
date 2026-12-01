@@ -1,7 +1,112 @@
 {
-    "articles": [],
+    "articles": [
+        {
+            "title": "Panduan Lengkap Belajar Laravel untuk Mahasiswa SI",
+            "slug": "belajar-laravel",
+            "excerpt": "Laravel adalah framework PHP terpopuler saat ini. Artikel ini membahas langkah-langkah awal membangun aplikasi web menggunakan Laravel dari instalasi hingga deployment.",
+            "content": "<p>Laravel adalah salah satu framework PHP yang paling banyak digunakan di dunia pengembangan web modern. Dengan arsitektur MVC (Model-View-Controller) yang rapi, Laravel memudahkan pengembang untuk membangun aplikasi web yang terstruktur dan scalable.</p><h3>Mengapa Mahasiswa Sistem Informasi Harus Belajar Laravel?</h3><p>Di dunia industri dan perkuliahan, Laravel sering menjadi standar untuk pembuatan tugas akhir, portofolio, hingga sistem informasi skala perusahaan. Ekosistemnya yang luas seperti Blade Templating, Eloquent ORM, dan Artisan CLI membuat proses development menjadi jauh lebih cepat.</p><h3>Langkah Awal Memulai</h3><ol><li><strong>Instalasi Composer & PHP:</strong> Pastikan sistem lu sudah terinstall Composer dan PHP versi terbaru.</li><li><strong>Membuat Proyek Baru:</strong> Jalankan perintah <code>composer create-project laravel/laravel nama-proyek</code>.</li><li><strong>Memahami Structure Folder:</strong> Pelajari peran folder <code>routes/web.php</code>, <code>app/Models</code>, dan <code>resources/views</code>.</li></ol>",
+            "author_name": "Lorenzo Calvin",
+            "author_npm": "",
+            "photo_primary": "images/IMG_5225.JPG",
+            "photo_secondary": null,
+            "photo_extra": null,
+            "category": "Tutorial",
+            "published_on": "2026-07-28",
+            "date_label": "28 Juli 2026",
+            "read_time": "5 min read",
+            "status": "published",
+            "published_at": null
+        },
+        {
+            "title": "Dari Tugas Kuliah ke Portofolio Nyata: Strategi Mahasiswa Sistem Informasi Siap Kerja Praktek",
+            "slug": "dari-tugas-kuliah-ke-portofolio-nyata-strategi-mahasiswa-sistem-informasi-siap-kerja-praktek",
+            "excerpt": "Banyak mahasiswa Sistem Informasi menganggap persiapan karier baru dimulai saat memasuki Semester 7 menjelang Kerja Prak...",
+            "content": "<p>Banyak mahasiswa Sistem Informasi menganggap persiapan karier baru dimulai saat memasuki <strong>Semester 7</strong> menjelang <em>Kerja Praktek (KP)</em>. Padahal, hampir setiap mata kuliah praktikum—mulai dari Rekayasa Perangkat Lunak, Pemrograman Web, hingga Sistem Informasi Geografis—sudah menghasilkan studi kasus nyata yang bisa diolah menjadi portofolio.</p><p></p><h2><strong>Mengapa Proyek Kampus Sering Gagal Menjadi Portofolio?</strong></h2><p></p><p>Masalah utamanya bukan pada kurangnya kemampuan teknis, melainkan cara dokumentasi yang berhenti sebatas laporan PDF. Kebanyakan proyek hanya berjalan di localhost tanpa riwayat kode yang rapi, <s>sekadar menggugurkan kewajiban absensi</s>, dan langsung dilupakan setelah nilai keluar.</p><p></p><blockquote>Rekruter dan pembimbing lapangan tidak hanya melihat seberapa rumit kode yang ditulis, tetapi bagaimana kamu merancang alur bisnis, merapikan struktur database, dan menyelesaikan masalah pengguna nyata.</blockquote><p></p><h2><strong>Tiga Langkah Mengemas Proyek Kuliah Jadi Nilai Jual</strong></h2><h3></h3><h3>1.Rapikan Repositori dan Dokumentasi Sistem</h3><p>Pastikan setiap proyek memiliki struktur yang mudah dipahami orang lain sebelum dipamerkan:</p><ul><li>Simpan kode sumber di <strong>GitHub</strong> dengan pesan <em>commit</em> yang jelas dan terstruktur.</li><li>Sertakan file README.md berisi arsitektur sistem, <em>tech stack</em> yang dipakai (misalnya Laravel, MySQL, atau Leaflet.js), serta tangkapan layar antarmuka.</li><li>Gunakan data simulasi yang realistis, bukan sekadar teks acak seperti <em>testing 123</em>.</li></ul><p></p><h3>2. Fokus pada Alur Bisnis dan Validasi Data</h3><p>Sebagai mahasiswa Sistem Informasi, keunggulan utama kamu terletak pada jembatan antara <u>kebutuhan operasional dan solusi teknologi</u>. Terapkan urutan kerja berikut saat membangun sistem:</p><ol><li>Petakan proses bisnis yang berjalan dan identifikasi titik lambatnya.</li><li>Rancang relasi tabel database yang bersih agar tidak terjadi duplikasi data.</li><li>Uji coba aplikasi di layar desktop maupun <em>smartphone</em> sebelum dipresentasikan.</li></ol><h3></h3><h3>3. Publikasikan dan Bagikan Studi Kasus</h3><p>Jangan ragu memublikasikan hasil riset atau pengembangan sistem melalui kanal resmi kampus maupun repositori terbuka. Mahasiswa SI Unindra bisa mengecek panduan kurikulum dan jadwal praktikum terbaru langsung melalui halaman <a href=\"/informasi/akademis\" target=\"_blank\" rel=\"noopener noreferrer\">Pusat Informasi Akademis</a> untuk menyelaraskan target proyek tiap semester.</p>",
+            "author_name": "Admin Unitas SI",
+            "author_npm": "ADMIN-UNITAS",
+            "photo_primary": "articles/MQl35wogvlNjFFXTIPZlaGfFNLBgKIdqiWJTLj4U.jpg",
+            "photo_secondary": null,
+            "photo_extra": null,
+            "category": "Mahasiswa",
+            "published_on": null,
+            "date_label": null,
+            "read_time": null,
+            "status": "published",
+            "published_at": null
+        },
+        {
+            "title": "Mematahkan Mitos \"Aktif Organisasi Bikin IPK Anjlok\": Strategi Manajemen Waktu Mahasiswa Sistem Informasi",
+            "slug": "mematahkan-mitos-aktif-organisasi-bikin-ipk-anjlok-strategi-manajemen-waktu-mahasiswa-sistem-informasi",
+            "excerpt": "Kekhawatiran bahwa bergabung dengan organisasi kemahasiswaan akan mengorbankan Indeks Prestasi Kumulatif (IPK) masih ser...",
+            "content": "Kekhawatiran bahwa bergabung dengan organisasi kemahasiswaan akan mengorbankan Indeks Prestasi Kumulatif (IPK) masih sering menghantui mahasiswa baru. Anggapan ini muncul dari pola pikir bahwa waktu kuliah dan kegiatan organisasi adalah dua kutub yang saling memakan porsi satu sama lain. Faktanya, penurunan nilai akademik jarang disebabkan oleh padatnya agenda organisasi, melainkan oleh buruknya manajemen prioritas dan kebiasaan menunda pekerjaan.<br><br>Bagi mahasiswa Program Studi Sistem Informasi, perkuliahan tidak hanya menuntut penguasaan teori di kelas, tetapi juga kemampuan analisis, koordinasi tim, dan penyelesaian masalah nyata. Keterampilan tersebut justru terasah secara langsung melalui dinamika berorganisasi—mulai dari menyusun proposal kegiatan, mengelola alur komunikasi lintas divisi, hingga mengeksekusi program kerja di bawah tenggat waktu yang ketat.<br><br>Agar performa akademik dan kontribusi organisasi berjalan beriringan tanpa mengorbankan kesehatan maupun nilai mata kuliah, ada beberapa prinsip manajemen waktu yang bisa diterapkan secara disiplin:<br><br>1. Gunakan Matriks Prioritas Berbasis Tenggat Waktu<br>Kesalahan paling umum aktivis kampus adalah memperlakukan semua agenda dengan tingkat urgensi yang sama. Pisahkan tugas ke dalam empat kuadran sederhana: kerjakan segera tugas kuliah atau administrasi proker yang tenggat waktunya di bawah 48 jam, jadwalkan waktu khusus untuk tugas mingguan, delegasikan pekerjaan teknis kepanitiaan yang bukan menjadi tanggung jawab utama, dan pangkas aktivitas non-produktif seperti scrolling media sosial tanpa tujuan di sela jam kosong kuliah.<br><br>2. Terapkan Sistem Time-Blocking Mingguan<br>Mengandalkan ingatan untuk mengingat jadwal kuis, rapat pleno, dan tenggat pengumpulan tugas kelompok adalah resep menuju kekacauan. Manfaatkan kalender digital (seperti Google Calendar atau iCalendar) untuk memblokir jadwal tetap perkuliahan terlebih dahulu. Setelah itu, isi slot waktu kosong di luar jam kuliah dengan jadwal rapat organisasi dan alokasi minimal 1–2 jam setiap hari khusus untuk mengulang materi kuliah atau mengerjakan tugas mandiri.<br><br>3. Maksimalkan Efisiensi di Waktu Jeda (Dead Time)<br>Mahasiswa sering kehilangan 2 hingga 3 jam setiap hari hanya karena menunggu pergantian jam mata kuliah atau terjebak kemacetan perjalanan pulang. Gunakan waktu jeda di kampus untuk langsung mencicil draf laporan, merapikan notulensi rapat, atau menyelesaikan tugas-tugas ringan. Semakin banyak pekerjaan selesai sebelum sampai di rumah, semakin utuh waktu istirahat di malam hari.<br><br>4. Komunikasikan Batasan Sejak Awal<br>Organisasi yang sehat dibangun di atas sistem kerja tim, bukan kerja satu orang. Saat memasuki pekan Ujian Tengah Semester (UTS) atau Ujian Akhir Semester (UAS), komunikasikan pembagian beban kerja secara transparan di internal divisi. Delegasi tugas yang jelas memastikan roda organisasi tetap berputar sementara setiap pengurus tetap memiliki ruang fokus untuk menghadapi ujian akademik.<br><br>Pada akhirnya, dunia industri dan korporat tidak hanya melihat deretan angka di transkrip nilai, tetapi juga rekam jejak kepemimpinan, ketahanan mental, serta kemampuan bekerja dalam tim. IPK yang tinggi dan pengalaman organisasi yang matang bukanlah dua pilihan yang harus dipertentangkan, melainkan dua aset utama yang saling melengkapi kesiapan karier mahasiswa Sistem Informasi.",
+            "author_name": "Admin Unitas SI",
+            "author_npm": "ADMIN-UNITAS",
+            "photo_primary": "articles/blsAC7siN6YUqGEpNIj8r1uB64YecXwpH03yOSI7.jpg",
+            "photo_secondary": null,
+            "photo_extra": null,
+            "category": "Mahasiswa",
+            "published_on": null,
+            "date_label": null,
+            "read_time": null,
+            "status": "published",
+            "published_at": null
+        },
+        {
+            "title": "Recap: Workshop Web Development Unitas SI 2026",
+            "slug": "recap-workshop-webdev",
+            "excerpt": "Workshop Web Development yang diadakan Unitas SI berjalan sukses dengan lebih dari 80 peserta aktif. Simak rangkuman keseruan dan ilmu yang dibagikan para mentor!",
+            "content": "<p>Unitas Sistem Informasi sukses menyelenggarakan Workshop Web Development 2026. Acara yang berlangsung secara hibrid ini diikuti oleh lebih dari 80 mahasiswa aktif Sistem Informasi Unindra.</p><h3>Materi yang Dibahas</h3><p>Peserta diajarkan langsung cara membangun RESTful API sederhana menggunakan Laravel, mengintegrasikannya dengan basis data MySQL, serta mendesain antarmuka yang bersih dan responsif menggunakan Tailwind CSS.</p>",
+            "author_name": "Divisi PPPM",
+            "author_npm": "",
+            "photo_primary": "images/IMG_5225.JPG",
+            "photo_secondary": null,
+            "photo_extra": null,
+            "category": "Kegiatan",
+            "published_on": "2026-08-20",
+            "date_label": "20 Agustus 2026",
+            "read_time": "3 min read",
+            "status": "published",
+            "published_at": null
+        },
+        {
+            "title": "Tips Lolos Seleksi Magang di Perusahaan Teknologi",
+            "slug": "tips-lolos-magang",
+            "excerpt": "Musim magang tiba! Berikut adalah tips dan strategi yang telah terbukti membantu mahasiswa Sistem Informasi berhasil lolos seleksi di perusahaan teknologi impian.",
+            "content": "<p>Menghadapi persaingan dunia kerja dan magang membutuhkan persiapan matang, mulai dari portofolio hingga kemampuan wawancara teknis.</p><h3>3 Poin Penting Sebelum Melamar</h3><ul><li><strong>Portofolio Nyata:</strong> Tampilkan proyek nyata yang pernah dibuat di GitHub/Figma, bukan sekadar tugas kuliah.</li><li><strong>CV ATS-Friendly:</strong> Gunakan format ringkas dan to the point.</li><li><strong>Pemahaman Fundamental:</strong> Kuasai konsep logika, basis data, dan struktur data secara mendasar.</li></ul>",
+            "author_name": "Divisi PSDM",
+            "author_npm": "",
+            "photo_primary": "images/IMG_5225.JPG",
+            "photo_secondary": null,
+            "photo_extra": null,
+            "category": "Karir",
+            "published_on": "2026-08-01",
+            "date_label": "1 Agustus 2026",
+            "read_time": "6 min read",
+            "status": "published",
+            "published_at": null
+        },
+        {
+            "title": "Mengenal UI/UX Design: Dari Figma ke Produk Nyata",
+            "slug": "ui-ux-figma",
+            "excerpt": "Desain antarmuka yang baik bukan hanya soal estetika, tapi soal pengalaman pengguna. Pelajari bagaimana Figma digunakan untuk merancang produk digital yang intuitif.",
+            "content": "<p>User Interface (UI) dan User Experience (UX) adalah dua fondasi utama dalam merancang produk digital yang sukses. Tanpa UX yang matang, aplikasi yang indah secara tampilan akan tetap membingungkan pengguna.</p><h3>Flow Perancangan di Figma</h3><p>Mulai dari wireframing low-fidelity, pembuatan komponen UI kit yang konsisten, hingga pembentukan prototype interaktif yang siap diserahterimakan ke tim developer.</p>",
+            "author_name": "Divisi Komwira",
+            "author_npm": "",
+            "photo_primary": "images/IMG_5225.JPG",
+            "photo_secondary": null,
+            "photo_extra": null,
+            "category": "Design",
+            "published_on": "2026-08-10",
+            "date_label": "10 Agustus 2026",
+            "read_time": "4 min read",
+            "status": "published",
+            "published_at": null
+        }
+    ],
     "events": [
         {
+            "status": "published",
+            "published_at": null,
             "slug": "aimpact-2025",
             "title": "AIMPACT 2025",
             "category": "Seminar",
@@ -14,18 +119,22 @@
             "gallery": []
         },
         {
+            "status": "published",
+            "published_at": null,
             "slug": "galaksi-vol-1",
             "title": "GALAKSI Vol. 1",
             "category": "Keakraban",
             "date": "2025-11-22",
             "date_label": "22 - 23 November 2025",
             "cover_image": "storage/events/QbbQAKgRun2titIhNZXJY4CWzmuWpb8ShHtUFhg2.jpg",
-            "excerpt": "Gathering dan keakraban keluarga besar mahasiswa Sistem Informasi Unindra di Puncak, Bogor.",
-            "description": "GALAKSI (Gathering and Leadership Activity of System Information) Vol. 1 diselenggarakan di Puncak, Bogor sebagai sarana mempererat keakraban, solidaritas, dan kepemimpinan mahasiswa.",
-            "drive_folder_id": "",
+            "excerpt": "Eratkan Solidaritas Mahasiswa Baru, Unitas Sistem Informasi Unindra Sukses Gelar Makrab GALAKSI Vol. 1",
+            "description": "BOGOR – Unit Aktivitas Mahasiswa Sistem Informasi (Unitas SI) Fakultas Teknik dan Ilmu Komputer (FTIK) Universitas Indraprasta PGRI (Unindra) sukses menyelenggarakan kegiatan Malam Keakraban (Makrab) bertajuk Gapai Langkah Keakraban Sistem Informasi (GALAKSI) Vol. 1 pada Sabtu–Minggu, 22–23 November 2025. Bertempat di Villa Sopo Tumbur, Cisarua, Kabupaten Bogor, kegiatan perdana ini diikuti oleh 28 mahasiswa baru Program Studi Sistem Informasi angkatan 2025 beserta jajaran panitia dan pengurus organisasi.\r\n\r\nMengusung tema \"Wadah Kebersamaan Mahasiswa/i Sistem Informasi untuk Saling Mengenal, Menguatkan Solidaritas, dan Mempererat Kekeluargaan\", GALAKSI Vol. 1 dirancang sebagai fondasi awal bagi mahasiswa baru agar tidak merasa asing di lingkungan perkuliahan sekaligus menumbuhkan rasa kepemilikan (sense of belonging) terhadap program studi dan organisasi kemahasiswaan.\r\n\r\nKetua Pelaksana GALAKSI Vol. 1, Muhamad Adriansyah, bersama Koordinator Unitas Sistem Informasi, Bintang Afif Hikam, memimpin langsung jalannya rangkaian kegiatan selama dua hari penuh. Acara ini turut mendapat dukungan dan kehadiran dari jajaran pimpinan fakultas serta program studi, di antaranya Wakil Dekan FTIK Atie Ernawati, M.T., Sekretaris Program Studi Sistem Informasi Dwi Marlina, dosen Sistem Informasi Irfan Hidayat, M.Kom., serta perwakilan Badan Eksekutif Mahasiswa (BEM) dan Dewan Perwakilan Mahasiswa (DPM).\r\n\r\nPada hari pertama, peserta dibekali sesi pengembangan diri bertajuk \"Mentality and Mindset\" (The Winning Mindset) yang disampaikan oleh Muhammad Aziz Muttaqqin, S.Pd., M.Pd. Sesi ini bertujuan membentuk ketangguhan mental dan pola pikir proaktif mahasiswa dalam menghadapi dinamika dunia perkuliahan. Selain materi pembekalan, suasana keakraban semakin terbangun melalui sesi pengenalan pengurus Unitas SI, malam api unggun, serta penampilan pentas seni dari masing-masing kelompok peserta.\r\n\r\nMemasuki hari kedua, kegiatan dilanjutkan dengan senam pagi bersama, berbagai permainan kelompok (team building games) untuk melatih kekompakan dan komunikasi lintas kelas, hingga sesi pembagian hadiah sebelum seluruh peserta bertolak kembali ke Jakarta pada Minggu siang.\r\n\r\nMelalui terselenggaranya GALAKSI Vol. 1, Unitas Sistem Informasi Unindra berharap hubungan kekeluargaan antarangkatan dapat terus terjaga secara solid dan berkelanjutan, sehingga melahirkan generasi mahasiswa Sistem Informasi yang aktif, adaptif, dan siap berkontribusi di lingkungan kampus.",
+            "drive_folder_id": "https://drive.google.com/drive/folders/1rATkeUng68x7Qp47pJhaH7mhxlqIsfRz?usp=sharing",
             "gallery": []
         },
         {
+            "status": "published",
+            "published_at": null,
             "slug": "galaksi-vol2",
             "title": "GALAKSI vol.2",
             "category": "Keakraban",
@@ -38,18 +147,22 @@
             "gallery": []
         },
         {
+            "status": "published",
+            "published_at": null,
             "slug": "ldo-2026",
-            "title": "LDO 2026",
+            "title": "LDO Sistem Informasi 2026",
             "category": "Kaderisasi",
             "date": "2026-04-11",
             "date_label": "11-12 April 2026",
-            "cover_image": "storage/events/3WBoKr0fSKinZNhK23TJnj9ULDex2UBwAymS2JBG.jpg",
-            "excerpt": "Latihan Dasar Organisasi untuk pembentukan karakter, kepemimpinan, dan kaderisasi pengurus baru.",
-            "description": "LDO 2026 dirancang untuk membekali calon pengurus Unitas SI dengan pemahaman manajemen organisasi, problem solving, serta nilai-nilai kepemimpinan yang solid.",
-            "drive_folder_id": "",
+            "cover_image": "storage/events/j64Y0CT7dMS9VlCtZGnmsrpxquHyicx7PenHpC6e.jpg",
+            "excerpt": "Bangun Solidaritas dan Kepemimpinan Muda, Unitas Sistem Informasi Unindra Sukses Gelar LDO 2026",
+            "description": "DEPOK – Unit Aktivitas Mahasiswa (Unitas) Sistem Informasi Universitas Indraprasta PGRI (Unindra) resmi menggelar Latihan Dasar Organisasi (LDO) 2026 pada Sabtu hingga Minggu, 11–12 April 2026, bertempat di Villa Graha Madani, Depok. Mengusung tema \"Dengan solidaritas, menguatkan pondasi dan mengasah potensi\", kegiatan kaderisasi tingkat dasar ini diikuti oleh 31 mahasiswa aktif Program Studi Sistem Informasi angkatan 2025–2026.\r\n\r\nSebagai gerbang awal pembentukan karakter kader, LDO 2026 dirancang untuk menjembatani pemahaman teoretis dengan praktik nyata dinamika berorganisasi. Sepanjang dua hari pelaksanaan, para peserta dibekali serangkaian materi strategis mulai dari pengenalan Keluarga Besar Mahasiswa Unindra (KBMU) dan Buku Pedoman Organisasi, literasi digital dan pengelolaan informasi, dasar-dasar kepemimpinan, kerangka berpikir kritis berbasis fakta, hingga tata kelola kesekretariatan serta administrasi dasar.\r\n\r\nTidak sekadar pemaparan di dalam ruangan, setiap materi langsung diuji melalui sesi implementasi lapangan. Peserta dilatih menyusun alur administrasi persuratan secara berjenjang, memetakan minat dan bakat melalui diskusi per divisi, hingga mengasah kekompakan tim dalam simulasi post-to-post yang menuntut ketepatan strategi, komunikasi efektif, dan pengambilan keputusan di bawah tekanan waktu.\r\n\r\nKetua Pelaksana LDO 2026, Syahrul Firmansyah, menegaskan bahwa esensi utama dari kegiatan ini adalah menumbuhkan rasa saling percaya dan tanggung jawab kolektif di antara para calon penerus estafet organisasi.\r\n\r\n\"Organisasi yang kuat lahir dari pondasi solidaritas yang kokoh. Melalui LDO ini, kami ingin rekan-rekan angkatan 2025–2026 tidak hanya paham secara konsep, tetapi juga teruji secara mental, kritis dalam bersikap, dan siap berkontribusi nyata bagi Unitas Sistem Informasi,\" ungkap Syahrul.\r\n\r\nDi sela-sela rangkaian sesi kepemimpinan, forum juga menetapkan pemimpin angkatan berdasarkan merit, kapasitas kepemimpinan, serta keberanian dalam mengambil tanggung jawab. Melalui penilaian tersebut, Muhammad Daffa Athaya resmi terpilih sebagai Ketua Angkatan Sistem Informasi 2026 untuk mengoordinasikan solidaritas dan pergerakan rekan-rekan seangkatannya ke depan.\r\n\r\nRangkaian kegiatan ditutup dengan refleksi bersama di sekeliling api unggun yang mempererat ikatan emosional antara panitia, pengurus, dan seluruh peserta. Dalam momen penutup tersebut, Daffa Athaya menegaskan komitmen angkatannya untuk menjaga soliditas dan siap menjawab tantangan organisasi ke depan.\r\n\r\n\"Api unggun malam ini bukan akhir dari proses belajar kita, melainkan titik awal pembuktian. Amanah ini bukan soal posisi, melainkan tanggung jawab untuk memastikan angkatan kita bergerak solid, disiplin, dan siap berkontribusi nyata bagi Unitas Sistem Informasi,\" tegas Daffa.\r\n\r\nDengan tuntasnya LDO 2026, Unitas Sistem Informasi Unindra optimistis melahirkan generasi kader yang solid, adaptif, dan berintegritas tinggi.",
+            "drive_folder_id": null,
             "gallery": []
         },
         {
+            "status": "published",
+            "published_at": null,
             "slug": "meet-up-siconnect-2025",
             "title": "Meet-up SICONNECT 2025",
             "category": "Keakraban",
@@ -62,6 +175,8 @@
             "gallery": []
         },
         {
+            "status": "published",
+            "published_at": null,
             "slug": "musun-si-2025",
             "title": "Musun SI 2025",
             "category": "Organisasi",
@@ -74,18 +189,22 @@
             "gallery": []
         },
         {
+            "status": "published",
+            "published_at": null,
             "slug": "musun-si-26",
             "title": "Musun SI 26",
             "category": "Organisasi",
             "date": "2026-08-22",
             "date_label": "22-23 Agustus 2026",
-            "cover_image": "storage/events/IBvDD9djGRYg2bXVFCSb6Wgu7uSCxtrydLAfwy61.jpg",
+            "cover_image": "storage/events/k8TX6qU3jDLkki8GZhaaplyPBqafvuYAjzReG0uf.jpg",
             "excerpt": "Musyawarah Unitas Sistem Informasi periode 2025/2026 dan regenerasi kepengurusan.",
-            "description": "Musun SI 26 merupakan agenda tahunan Laporan Pertanggungjawaban (LPJ) pengurus periode 2025/2026 serta prosesi pemilihan struktur pengurus Unitas SI selanjutnya.",
+            "description": "Estafet Kepemimpinan Berlanjut: Unitas Sistem Informasi Sukses Gelar Musyawarah Unitas (MUSUN) 2026\r\n\r\nJAKARTA – Unit Aktivitas Mahasiswa (Unitas) Sistem Informasi Universitas Indraprasta PGRI (Unindra) resmi menyelenggarakan Musyawarah Unitas (MUSUN) Sistem Informasi 2026 pada Sabtu hingga Minggu, 22–23 Agustus 2026, bertempat di Aula Kampus A Universitas Indraprasta PGRI. Mengusung tema \"Pelaksanaan proses musyawarah sebagai dasar evaluasi dan penetapan kepengurusan Unitas Sistem Informasi\", forum tertinggi organisasi ini menjadi momentum krusial untuk mengevaluasi kinerja pengurus sekaligus memastikan regenerasi kepemimpinan berjalan secara bertanggung jawab.  \r\n\r\nRangkaian persidangan berlangsung khidmat selama dua hari penuh dengan dihadiri oleh mahasiswa aktif Program Studi Sistem Informasi serta jajaran tamu undangan. Sesuai dengan ketetapan organisasi, jalannya forum difokuskan pada Sidang Pendahuluan dan Sidang Paripurna yang membedah Laporan Pertanggungjawaban (LPJ) kepengurusan periode 2025/2026 serta pembahasan dan pengesahan pedoman internal organisasi (Adhistana).\r\n\r\nKetua Pelaksana MUSUN Sistem Informasi 2026, Lorenzo Calvin, menyampaikan apresiasinya kepada seluruh panitia dan peserta sidang yang telah menjaga kondusivitas forum hingga akhir rangkaian acara. Menurutnya, dinamika diskusi selama dua hari persidangan merupakan bentuk kepedulian mahasiswa terhadap kemajuan organisasi ke depan.\"MUSUN bukan sekadar agenda formalitas tahunan, melainkan ruang evaluasi objektif agar fondasi organisasi kita semakin solid. Terima kasih kepada seluruh panitia dan peserta yang telah mengawal jalannya sidang dari awal hingga penetapan keputusan akhir,\" ujar Lorenzo\r\n\r\nPuncak kegiatan ditandai dengan prosesi pendemisioneran kepengurusan Unitas Sistem Informasi periode 2025/2026 yang dipimpin oleh Koordinator demisioner, Bintang Afif Hikam, diikuti dengan penetapan Muhammad Daffa Athaya sebagai Koordinator terpilih Unitas Sistem Informasi untuk periode selanjutnya.Dalam kesempatan yang sama, Bintang Afif selaku Koordinator periode 2025/2026 menyampaikan rasa terima kasih atas dedikasi seluruh jajaran pengurus selama satu periode terakhir dan berharap kepengurusan baru dapat membawa inovasi yang lebih progresif.Menyambut amanah barunya, Daffa Athaya menegaskan komitmennya untuk melanjutkan program-program positif yang telah dirintis sebelumnya serta memperkuat kolaborasi antaranggota maupun dengan pihak eksternal kampus.\r\n\r\nDengan disahkannya seluruh ketetapan sidang dan resminya pergantian koordinator, Musyawarah Unitas Sistem Informasi 2026 resmi ditutup, menandai dimulainya babak baru kepengurusan Unitas Sistem Informasi Universitas Indraprasta PGRI.",
             "drive_folder_id": "1E-MOE7boT9KvWdmPRkcSVMG5Lwz72T6C",
             "gallery": []
         },
         {
+            "status": "published",
+            "published_at": null,
             "slug": "nexora-2026",
             "title": "Meet-up N.E.X.O.R.A",
             "category": "Keakraban",
@@ -98,26 +217,37 @@
             "gallery": []
         },
         {
+            "status": "published",
+            "published_at": null,
             "slug": "sibelajar-goes-to-school",
             "title": "SiBelajar Goes to School",
             "category": "Pengabdian",
             "date": "2026-05-11",
             "date_label": "11 - 26 Mei 2026",
-            "cover_image": "storage/events/bZP6h4MGJAfo73nRuQMn4zzHgW0CKO5zfZWq62bE.jpg",
-            "excerpt": "Tiga pertemuan di SMAS Kharismawita, dari konsep sistem informasi hingga praktik HTML dan CSS bersama siswa kelas X.",
-            "description": "SiBelajar Goes to School 2026: Mahasiswa SI Bawa Materi Teknologi ke Kelas X SMAS Kharismawita\r\n\r\nProgram pengabdian Unitas Sistem Informasi Unindra berlangsung tiga pertemuan dalam dua hari, 11 sampai 26 Mei 2026, dengan materi konsep sistem informasi, algoritma dasar, HTML, dan CSS.\r\n\r\nPembuka\r\n\r\nPada Mei 2026, Unitas Sistem Informasi Universitas Indraprasta PGRI menjalankan program SI Belajar Goes to School. Program ini membawa pengenalan teknologi informasi dan pemrograman dasar ke siswa SMAS Kharismawita. Kegiatan berlangsung dalam tiga pertemuan, masing-masing terdiri dari dua hari, dimulai 11 Mei dan ditutup 26 Mei 2026.\r\n\r\nLatar Belakang\r\n\r\nSI Belajar Goes to School adalah bagian dari program pengabdian masyarakat Unitas SI. Tujuannya membagikan ilmu seputar teknologi informasi, pemrograman dasar, dan literasi digital kepada sekolah. Pada pertemuan pertama, siswa diperkenalkan pada dasar sistem informasi. Pertemuan kedua dan ketiga berfokus pada logika pemrograman dan membuat halaman web sederhana.\r\n\r\nJalannya Kegiatan\r\n\r\nPertemuan 1 (11 dan 13 Mei)\r\nHari pertama dimulai dengan briefing panitia pukul 09.10 WIB. Perjalanan ke sekolah sempat terlambat karena kepadatan lalu lintas, dan panitia tiba pukul 09.55 WIB. Setelah set up kelas, acara dibuka pukul 10.55 WIB dengan pengenalan kampus, Program Studi Sistem Informasi, Unitas SI, dan program SI Belajar Goes to School. Materi tentang konsep sistem informasi, komponen sistem informasi, dan komponen pemrograman disampaikan hingga pukul 11.40 WIB, lalu dilanjutkan diskusi interaktif. Hari kedua, 13 Mei, berjalan lebih cepat. Panitia sudah siap pukul 08.40 WIB, dan materi yang sama disampaikan kembali, ditutup diskusi dan dokumentasi bersama.\r\n\r\nPertemuan 2 (18 dan 22 Mei)\r\nPada 18 Mei, panitia mengalami keterlambatan yang sama karena lalu lintas. Setelah menyiapkan laboratorium komputer hingga pukul 11.00 WIB, sesi dibuka dengan materi algoritma dasar dan pengenalan struktur dasar HTML. Acara ditutup dengan permainan interaktif. Pada 22 Mei, persiapan lebih cepat dan materi yang sama disampaikan kembali, dilanjutkan permainan interaktif dan penutupan pukul 10.30 WIB.\r\n\r\nPertemuan 3 (25 dan 26 Mei)\r\nPertemuan terakhir berisi materi HTML dasar dan CSS dasar, dilanjutkan praktik implementasi langsung oleh peserta. Pada 25 Mei, sesi praktik selesai pukul 12.30 WIB, lalu acara ditutup dengan pembagian hadiah. Pada 26 Mei, jadwal dimajukan menyesuaikan agenda sekolah. Setelah praktik, peserta menerima hadiah dan sertifikat, lalu dilakukan dokumentasi bersama panitia, tamu undangan, dan siswa kelas X.1 dan X.2.\r\n\r\nPenutupan Program\r\n\r\nRangkaian penutupan dilaksanakan pukul 09.30 WIB dan dihadiri tamu undangan. Sambutan disampaikan oleh perwakilan Kemahasiswaan Unindra, Ibu Rasya Rani, dilanjutkan Saudari Jamilah dari DPM Unindra dan Saudari Nisrina dari BEM Unindra. Penutupan dari pihak sekolah disampaikan oleh Wakil Kepala Sekolah SMAS Kharismawita, Ibu Rahmatin Dhuha, S.Ag. Setelah itu, Ketua Pelaksana menyampaikan sambutan penutup. Panitia menutup acara dengan final check perlengkapan dan kepulangan hingga pukul 10.20 WIB.",
-            "drive_folder_id": "",
+            "cover_image": "storage/events/evzsqWFQu59FuXkbkAaLhOVY7mgkpTEj7HvhRJX5.jpg",
+            "excerpt": "Perkuat Literasi Digital Generasi Muda, Unitas Sistem Informasi Unindra Gelar SIBELAJAR Goes To School di SMAS Kharismawita",
+            "description": "JAKARTA – Unit Aktivitas Mahasiswa (Unitas) Sistem Informasi, Badan Eksekutif Mahasiswa Fakultas Teknik dan Ilmu Komputer (BEM FTIK) Universitas Indraprasta PGRI (Unindra), resmi menuntaskan program pengabdian masyarakat bertajuk SIBELAJAR Goes To School (SGTS) di SMAS Kharismawita Jakarta, Jagakarsa, Jakarta Selatan. Mengusung tema \"Pengenalan Sistem Informasi dan Dasar-Dasar Pemrograman\", kegiatan edukatif ini menyasar 32 siswa dan siswi kelas X.1 serta X.2 melalui enam kali pertemuan intensif sepanjang 11 hingga 26 Mei 2026.\r\n\r\nProgram ini dirancang sebagai jembatan antara lingkungan akademik perguruan tinggi dan sekolah menengah untuk memperkenalkan logika berpikir komputasional secara aplikatif. Mengingat konsep pemrograman sering kali dianggap abstrak, panitia mengemas rangkaian materi secara bertahap dan interaktif, mulai dari teori dasar hingga praktik langsung di laboratorium komputer sekolah.\r\n\r\nPada rangkaian pertemuan perdana (11 dan 13 Mei 2026), peserta dibekali pemahaman mengenai konsep dasar Sistem Informasi, komponen Input-Proses-Output, serta peran teknologi informasi dalam kehidupan sehari-hari. Memasuki pertemuan kedua (18 dan 22 Mei 2026), fokus pembelajaran bergeser ke laboratorium komputer untuk membedah logika algoritma dasar dan pengenalan struktur HTML yang dipadukan dengan permainan interaktif. Puncaknya, pada pertemuan ketiga (25 dan 26 Mei 2026), para siswa ditantang mengimplementasikan kode HTML dan CSS dasar secara mandiri untuk membangun tampilan halaman web sederhana.\r\n\r\nKetua Pelaksana SIBELAJAR Goes To School, Rizky Dwi Alvanto, menuturkan bahwa tingginya antusiasme siswa selama sesi praktik menjadi bukti bahwa pendekatan belajar langsung sangat efektif memantik minat pelajar terhadap dunia teknologi. \r\n\r\n\"Kami ingin mematahkan anggapan bahwa coding dan sistem informasi itu rumit atau menakutkan. Melihat teman-teman kelas X antusias mencoba menulis baris kode HTML dan CSS pertama mereka di laboratorium komputer adalah pencapaian utama dari program ini,\" ujar Rizky. \r\n\r\nRangkaian acara resmi ditutup pada Selasa, 26 Mei 2026, melalui prosesi seremonial yang dihadiri oleh jajaran tamu undangan lintas elemen, di antaranya perwakilan Kemahasiswaan Unindra Dr. Rasya Rani Noviyanti, M.Pd., perwakilan BEM Universitas Nisrina Salsabila, perwakilan DPM Universitas Jamilah Rizkinah, serta Wakil Kepala Sekolah SMAS Kharismawita Rahmatin Dhuha, S.Ag.\r\n\r\nPenyerahan plakat kenang-kenangan kepada pihak sekolah, pembagian sertifikat, serta pemberian apresiasi hadiah bagi siswa paling aktif menandai berakhirnya seluruh rangkaian kegiatan. Melalui program ini, Unitas Sistem Informasi Unindra berharap dapat terus berkontribusi mencetak generasi muda yang melek teknologi dan siap menghadapi tantangan era digital.",
+            "drive_folder_id": "https://drive.google.com/drive/folders/1WOpDdu1O2SP8OI9v42IWYRkUEqH_8Mce?usp=sharing",
             "gallery": []
         }
     ],
-    "informations": [],
+    "informations": [
+        {
+            "title": "testing",
+            "category": "Panduan KRS & Praktikum",
+            "excerpt": "testing",
+            "content": "testing",
+            "image_path": null,
+            "is_active": false
+        }
+    ],
     "meta": {
         "version": "3.3.0",
-        "exported_at": "2026-12-01T00:11:06+00:00",
+        "exported_at": "2026-12-01T08:35:33+07:00",
         "counts": {
-            "articles": 0,
+            "articles": 6,
             "events": 9,
-            "informations": 0
+            "informations": 1
         }
     }
 }
