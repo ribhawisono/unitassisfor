@@ -11,6 +11,7 @@ use App\Http\Middleware\AdminContentPreview;
 use App\Models\Event;
 use App\Models\AcademicModule;
 use App\Http\Controllers\ArticleSubmissionController;
+use App\Http\Controllers\AcademicScheduleWorkspaceController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AspirasiController;
@@ -253,6 +254,14 @@ Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function
     Route::delete('/periods/{period}', [\App\Http\Controllers\PeriodController::class, 'destroy'])->name('admin.periods.destroy');
     Route::post('/periods/{period}/activate', [\App\Http\Controllers\PeriodController::class, 'activate'])->name('admin.periods.activate');
     Route::get('/settings', [\App\Http\Controllers\SiteSettingsController::class, 'index'])->name('admin.settings');
+    Route::prefix('/academic/schedules')->controller(AcademicScheduleWorkspaceController::class)->name('admin.academic.workspace.')->group(function () {
+        Route::post('/import', 'import')->name('import');
+        Route::post('/workspace', 'open')->name('open');
+        Route::get('/workspace/{classId}', 'show')->whereNumber('classId')->name('show');
+        Route::post('/workspace/{classId}', 'store')->whereNumber('classId')->name('store');
+        Route::put('/workspace/{classId}/{scheduleId}', 'update')->whereNumber(['classId', 'scheduleId'])->name('update');
+        Route::delete('/workspace/{classId}/{scheduleId}', 'delete')->whereNumber(['classId', 'scheduleId'])->name('delete');
+    });
     Route::get('/academic/{kind}', [\App\Http\Controllers\AcademicAdminController::class, 'index'])->name('admin.academic.index');
     Route::post('/academic/{kind}', [\App\Http\Controllers\AcademicAdminController::class, 'save'])->name('admin.academic.store');
     Route::put('/academic/{kind}/{id}', [\App\Http\Controllers\AcademicAdminController::class, 'save'])->whereNumber('id')->name('admin.academic.update');

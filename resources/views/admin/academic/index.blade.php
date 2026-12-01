@@ -1,4 +1,5 @@
 @php
+    $importActive = $kind === 'schedules' && (request('panel') === 'import' || $errors->import->any() || session()->has('scheduleImportReport'));
     $emptyForm = [];
     foreach ($fields as $field) {
         $emptyForm[$field['name']] = match (true) {
@@ -59,10 +60,12 @@
                     </div>
                 @endif
             </div>
+            @unless ($importActive)
             <button type="button" @click="openCreate()" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#334EAC] px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#293f8b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334EAC] focus-visible:ring-offset-2">
                 <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
                 Tambah
             </button>
+            @endunless
         </header>
 
         @if (session('warning'))
@@ -72,6 +75,11 @@
             <p role="status" class="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">{{ session('success') }}</p>
         @endif
 
+        @if ($kind === 'schedules')
+            @include('admin.academic.schedule-tools')
+        @endif
+
+        @unless ($importActive)
         @if ($kind === 'schedules')
             <form method="GET" action="{{ route('admin.academic.index', $kind) }}" class="mb-4 flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-white p-4">
                 <label class="grid gap-1 text-sm font-semibold text-slate-700">
@@ -254,5 +262,6 @@
                 </form>
             </section>
         </div>
+        @endunless
     </div>
 </x-admin-layout>

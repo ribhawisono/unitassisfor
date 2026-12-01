@@ -1,6 +1,4 @@
-@php
-    $jadwalData = app(\App\Services\AcademicResolver::class)->schedules();
-@endphp
+@props(['jadwalData'])
 
 <section x-show="search === '' && activeTab === 'jadwal'" x-transition x-cloak id="jadwal" role="tabpanel" aria-labelledby="tab-jadwal" class="space-y-6"
          x-data="jadwalKuliah(@js($jadwalData))"
