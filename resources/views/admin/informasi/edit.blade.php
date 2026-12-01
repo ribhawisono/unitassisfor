@@ -9,7 +9,8 @@
             <a href="{{ route('admin.informasi') }}" class="text-xs font-bold text-slate-500 hover:text-slate-800">&larr; Batal</a>
         </div>
 
-        <form action="{{ route('admin.informasi.update', $info->id) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+        <form x-data="contentForm" data-content-draft @input="changed($event)" @change="changed($event)" @editor-dirty="dirty = true" @beforeunload.window="guardLeave($event)" @pageshow.window="submitting = false" @submit="handleSubmit($event)" action="{{ route('admin.informasi.update', $info->id) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+            <x-draft-recovery />
             @csrf
             @method('PUT')
 
@@ -41,7 +42,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
                 <div class="space-y-1">
                     <label class="text-xs font-bold text-slate-700">Ganti Lampiran Gambar (Kosongkan jika tidak diubah)</label>
-                    <input type="file" name="image_path" accept="image/*" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
+                    <input type="file" name="image_path" accept=".jpg,.jpeg,.png,.webp" data-max-upload-bytes="2097152" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
                     @if($info->image_path)
                         <p class="text-[11px] text-slate-500 mt-1">
                             File saat ini: <a href="{{ asset('storage/' . $info->image_path) }}" target="_blank" class="text-[#334EAC] underline font-bold">Lihat Lampiran</a>

@@ -171,7 +171,8 @@ class AdminController extends Controller
         $data['author_npm'] = 'ADMIN-UNITAS';
         \App\Support\ContentImage::withOptimized($request, ArticleMedia::FIELDS, fn ($optimizedRequest, $uploads) => AdminMedia::save(new Article, array_replace($data, $uploads), $optimizedRequest, ArticleMedia::FIELDS, 'articles'));
 
-        return redirect()->route('admin.articles')->with('success', 'Artikel berhasil disimpan.');
+        return redirect()->route('admin.articles')->with('success', 'Artikel berhasil disimpan.')
+            ->with('saved_content_draft', $this->savedContentDraft($request, route('admin.articles.create', [], absolute: false)));
     }
 
     public function editArticle($id)
@@ -199,7 +200,8 @@ class AdminController extends Controller
         $data['excerpt'] = $data['excerpt'] ?? Str::limit(strip_tags($data['content']), 120);
         \App\Support\ContentImage::withOptimized($request, ArticleMedia::FIELDS, fn ($optimizedRequest, $uploads) => AdminMedia::save($article, array_replace($data, $uploads), $optimizedRequest, ArticleMedia::FIELDS, 'articles'));
 
-        return redirect()->route('admin.articles')->with('success', 'Artikel berhasil diperbarui!');
+        return redirect()->route('admin.articles')->with('success', 'Artikel berhasil diperbarui!')
+            ->with('saved_content_draft', $this->savedContentDraft($request, route('admin.articles.edit', $id, absolute: false)));
     }
 
     public function destroyArticle($id)
@@ -297,7 +299,8 @@ class AdminController extends Controller
         $data = $this->validateEvent($request, $event);
         \App\Support\ContentImage::withOptimized($request, ['cover_image'], fn ($optimizedRequest, $uploads) => AdminMedia::save($event, array_replace($data, $uploads), $optimizedRequest, ['cover_image'], 'events'));
 
-        return redirect()->back()->with('success', 'Event baru berhasil ditambahkan!');
+        return redirect()->back()->with('success', 'Event baru berhasil ditambahkan!')
+            ->with('saved_content_draft', $this->savedContentDraft($request, route('admin.events', [], absolute: false)));
     }
 
     public function editEvent($id)
@@ -313,7 +316,8 @@ class AdminController extends Controller
         $data = $this->validateEvent($request, $event);
         \App\Support\ContentImage::withOptimized($request, ['cover_image'], fn ($optimizedRequest, $uploads) => AdminMedia::save($event, array_replace($data, $uploads), $optimizedRequest, ['cover_image'], 'events'));
 
-        return redirect()->route('admin.events')->with('success', 'Data event berhasil diperbarui!');
+        return redirect()->route('admin.events')->with('success', 'Data event berhasil diperbarui!')
+            ->with('saved_content_draft', $this->savedContentDraft($request, route('admin.events.edit', $id, absolute: false)));
     }
 
     public function destroyEvent($id)
@@ -321,6 +325,15 @@ class AdminController extends Controller
         Event::findOrFail($id)->delete();
 
         return redirect()->back()->with('success', 'Event berhasil dihapus!');
+    }
+
+    private function savedContentDraft(Request $request, string $path): ?array
+    {
+        $revision = $request->input('_draft_revision');
+
+        return is_string($revision) && preg_match('/^\d{1,10}(?:-\d{1,10}){3}$/D', $revision)
+            ? ['path' => $request->getBaseUrl().$path, 'revision' => $revision]
+            : null;
     }
 
     private function publicationData(Request $request, Article|Event|null $record = null): array
@@ -407,7 +420,8 @@ class AdminController extends Controller
         $data['is_active'] = $request->boolean('is_active');
         AdminMedia::save(new Information, $data, $request, ['image_path'], 'informasi');
 
-        return redirect()->back()->with('success', 'Informasi baru berhasil ditambahkan!');
+        return redirect()->back()->with('success', 'Informasi baru berhasil ditambahkan!')
+            ->with('saved_content_draft', $this->savedContentDraft($request, route('admin.informasi', [], absolute: false)));
     }
 
     public function editInformasi($id)
@@ -434,7 +448,8 @@ class AdminController extends Controller
         $data['is_active'] = $request->boolean('is_active');
         AdminMedia::save($info, $data, $request, ['image_path'], 'informasi');
 
-        return redirect()->route('admin.informasi')->with('success', 'Data informasi berhasil diperbarui!');
+        return redirect()->route('admin.informasi')->with('success', 'Data informasi berhasil diperbarui!')
+            ->with('saved_content_draft', $this->savedContentDraft($request, route('admin.informasi.edit', $id, absolute: false)));
     }
 
     public function destroyInformasi($id)

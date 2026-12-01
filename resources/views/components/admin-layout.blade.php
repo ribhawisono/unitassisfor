@@ -1,7 +1,10 @@
 <x-site-layout body-class="bg-slate-100 text-slate-800 antialiased">
     <x-slot:head>{{ $head ?? '' }}</x-slot:head>
 
-    <div class="min-h-screen lg:flex">
+    <div data-admin-shell class="min-h-screen lg:flex">
+        @if ($savedDraft = session('saved_content_draft'))
+            <span hidden data-saved-draft-path="{{ $savedDraft['path'] }}" data-saved-draft-revision="{{ $savedDraft['revision'] }}"></span>
+        @endif
         <x-admin-sidebar />
         <main class="min-w-0 flex-1 space-y-8 p-4 sm:p-6 lg:p-10">
             @if (session('success'))

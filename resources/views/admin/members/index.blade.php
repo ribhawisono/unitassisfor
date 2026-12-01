@@ -110,12 +110,12 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Foto Utama (Normal) *</label>
-                            <input type="file" name="photo_primary" required accept="image/*" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
+                            <input type="file" name="photo_primary" required accept=".jpg,.jpeg,.png,.webp" data-max-upload-bytes="2097152" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
                         </div>
 
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Foto Pose (Hover Opsional)</label>
-                            <input type="file" name="photo_secondary" accept="image/*" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
+                            <input type="file" name="photo_secondary" accept=".jpg,.jpeg,.png,.webp" data-max-upload-bytes="2097152" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
                         </div>
                     </div>
 

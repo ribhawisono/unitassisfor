@@ -33,7 +33,7 @@
 <dialog x-ref="photo" class="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-xl bg-white p-6 backdrop:bg-slate-950/60" @click.self="$el.close()">
 <h3 class="mb-4 font-bold">{{ $p->name ?? $p->label }} · {{ $division->name }}</h3>
 <form method="POST" enctype="multipart/form-data" action="{{ route('admin.periods.banner',[$p,$division->id]) }}" class="space-y-4">@csrf
-<label class="grid gap-2">Foto divisi (JPG, PNG, WebP; maksimal 2 MB)<input name="banner_image" type="file" accept="image/jpeg,image/png,image/webp" class="w-full min-w-0"></label>
+<label class="grid gap-2">Foto divisi (JPG, PNG, WebP; maksimal 2 MB)<input name="banner_image" type="file" accept=".jpg,.jpeg,.png,.webp" data-max-upload-bytes="2097152" class="w-full min-w-0"></label>
 <div class="flex flex-wrap gap-3"><button type="button" @click="$refs.photo.close()" class="rounded-lg border px-4 py-2">Batal</button><button class="rounded-lg bg-[#334EAC] px-4 py-2 text-white">Simpan</button><button name="reset" value="1" class="text-red-700 underline">Reset ke logo</button></div></form></dialog>
 </td></tr>@endforeach
 </tbody></table></div></details>@endforeach</section>

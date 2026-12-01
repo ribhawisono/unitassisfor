@@ -46,12 +46,12 @@
 
             <div class="space-y-1">
                 <label class="text-xs font-bold text-slate-700">Ganti Foto Formal (Kosongkan jika tidak diubah)</label>
-                <input type="file" name="photo_primary" accept="image/*" class="w-full bg-slate-50 border rounded-xl p-2 text-xs">
+                <input type="file" name="photo_primary" accept=".jpg,.jpeg,.png,.webp" data-max-upload-bytes="2097152" class="w-full bg-slate-50 border rounded-xl p-2 text-xs">
             </div>
 
             <div class="space-y-1">
                 <label class="text-xs font-bold text-slate-700">Ganti Foto Pose (Kosongkan jika tidak diubah)</label>
-                <input type="file" name="photo_secondary" accept="image/*" class="w-full bg-slate-50 border rounded-xl p-2 text-xs">
+                <input type="file" name="photo_secondary" accept=".jpg,.jpeg,.png,.webp" data-max-upload-bytes="2097152" class="w-full bg-slate-50 border rounded-xl p-2 text-xs">
             </div>
 
             <div class="space-y-1">
