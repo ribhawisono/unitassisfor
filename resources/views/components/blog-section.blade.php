@@ -62,17 +62,8 @@
                 <span class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out z-20" aria-hidden="true"></span>
 
                 <div class="relative z-10">
-                    {{-- Thumbnail photo or navy box --}}
-                    <a href="{{ url('/blog/' . ($post['slug'] ?? '')) }}" class="block overflow-hidden aspect-video w-full bg-slate-100" tabindex="-1" aria-hidden="true">
-                        @if(!empty($post['thumbnail']))
-                            <img data-image-fallback loading="lazy" decoding="async" src="{{ $post['thumbnail'] }}"
-                                 alt="{{ $post['title'] }}"
-                                 class="w-full h-full object-cover object-center"
-                                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                            <div class="hidden w-full h-full bg-[#072B63]"></div>
-                        @else
-                            <div class="w-full h-full bg-[#072B63]"></div>
-                        @endif
+                    <a href="{{ url('/blog/' . ($post['slug'] ?? '')) }}" class="block" tabindex="-1" aria-hidden="true">
+                        <x-card-thumbnail :src="$post['thumbnail'] ?? null" />
                     </a>
 
                     {{-- Card Body --}}

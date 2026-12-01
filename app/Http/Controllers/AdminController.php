@@ -336,7 +336,7 @@ class AdminController extends Controller
             : null;
     }
 
-    private function publicationData(Request $request, Article|Event|null $record = null): array
+    private function publicationData(Request $request, Article|Event|Information|null $record = null): array
     {
         $data = $request->validate([
             'status' => 'sometimes|required|in:published,draft,scheduled',
@@ -417,6 +417,7 @@ class AdminController extends Controller
         $data['content'] = isset($data['content']) ? ArticleHtml::sanitize($data['content']) : null;
         // Link attributes added by sanitization count toward the database-safe text limit too.
         validator($data, ['content' => 'nullable|string|max:16000'])->validate();
+        $data += $this->publicationData($request);
         $data['is_active'] = $request->boolean('is_active');
         AdminMedia::save(new Information, $data, $request, ['image_path'], 'informasi');
 
@@ -445,6 +446,7 @@ class AdminController extends Controller
         $data['content'] = isset($data['content']) ? ArticleHtml::sanitize($data['content']) : null;
         // Link attributes added by sanitization count toward the database-safe text limit too.
         validator($data, ['content' => 'nullable|string|max:16000'])->validate();
+        $data += $this->publicationData($request, $info);
         $data['is_active'] = $request->boolean('is_active');
         AdminMedia::save($info, $data, $request, ['image_path'], 'informasi');
 

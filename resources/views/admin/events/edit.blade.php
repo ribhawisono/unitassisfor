@@ -4,9 +4,12 @@
     </x-slot:head>
 
     <div class="max-w-5xl mx-auto bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
-        <div class="flex justify-between items-center border-b pb-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
             <h1 class="text-xl font-black text-slate-900">Edit Data Event</h1>
-            <a href="{{ route('admin.events') }}" class="text-xs font-bold text-slate-500 hover:text-slate-800">&larr; Batal</a>
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="{{ route('admin.events') }}" class="text-xs font-bold text-slate-500 hover:text-slate-800">&larr; Batal</a>
+                <x-admin-web-preview-link route-name="events.show" :parameter="$event->slug" :published="$event->isEffectivelyPublished()" edit />
+            </div>
         </div>
 
         <form x-data="contentForm" data-content-draft @input="changed($event)" @change="changed($event)" @editor-dirty="dirty = true" @content-upload="uploads = Math.max(0, uploads + $event.detail)" @beforeunload.window="guardLeave($event)" @pageshow.window="submitting = false" @submit="handleSubmit($event)" action="{{ route('admin.events.update', $event['id']) }}" method="POST" enctype="multipart/form-data" class="space-y-4">

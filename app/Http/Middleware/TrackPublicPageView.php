@@ -19,6 +19,7 @@ class TrackPublicPageView
     {
         // Write after the response has been sent; analytics failure must never break a public page.
         if (! $request->isMethod('GET') || $response->getStatusCode() !== 200
+            || $request->attributes->getBoolean('adminContentPreview')
             || $request->wantsJson() || $request->ajax()
             || ! str_contains($response->headers->get('Content-Type', ''), 'text/html')
             || $request->is('admin*', 'login', 'logout', 'up', 'sitemap.xml', 'storage/*', 'build/*', 'images/*')

@@ -2,9 +2,15 @@
 
 namespace Tests\Feature;
 
+use App\Models\Article;
+use App\Models\Event;
+use App\Models\Information;
+use App\Models\Period;
+use App\Models\User;
 use DOMDocument;
 use DOMXPath;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\ViteManifestNotFoundException;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Vite;
@@ -13,6 +19,10 @@ use Tests\TestCase;
 
 class Release340Test extends TestCase
 {
+    use RefreshDatabase;
+
+    private const PREVIEW_NOTICE = 'Mode Pratinjau Admin — Konten ini belum tayang untuk publik.';
+
     public function test_missing_page_renders_the_branded_404(): void
     {
         $response = $this->get('/phase-10-missing-page')
@@ -52,17 +62,131 @@ class Release340Test extends TestCase
 
     public function test_production_exception_renders_the_branded_500_without_a_database_or_build(): void
     {
+        $database = config('database.default');
         config(['app.debug' => false, 'database.default' => 'unavailable']);
         Vite::shouldReceive('asset')->once()->andThrow(new ViteManifestNotFoundException('Missing build'));
         Route::get('/phase-10-server-error', fn () => throw new RuntimeException('private error detail'));
 
-        $response = $this->get('/phase-10-server-error')
-            ->assertStatus(500)
-            ->assertSee('Terjadi Gangguan pada Server')
-            ->assertSee('Kembali ke Beranda')
-            ->assertDontSee('private error detail');
-
+        try {
+            $response = $this->get('/phase-10-server-error')
+                ->assertStatus(500)
+                ->assertSee('Terjadi Gangguan pada Server')
+                ->assertSee('Kembali ke Beranda')
+                ->assertDontSee('private error detail');
+        } finally {
+            config(['database.default' => $database]);
+        }
         $this->assertCleanErrorPage($response->getContent(), 500);
+    }
+
+    public function test_draft_and_scheduled_details_and_quick_links_require_admin_preview(): void
+    {
+        $details = [];
+        foreach (['draft', 'scheduled'] as $status) {
+            $publication = ['status' => $status, 'published_at' => $status === 'scheduled' ? now()->addHour() : null];
+            $article = Article::create($publication + [
+                'title' => "Artikel pratinjau $status", 'slug' => "article-preview-$status",
+                'content' => 'Isi artikel untuk pratinjau.', 'author_name' => 'Admin',
+                'author_npm' => 'ADMIN', 'photo_primary' => 'article-preview.jpg',
+            ]);
+            $event = Event::create($publication + [
+                'title' => "Kegiatan pratinjau $status", 'slug' => "event-preview-$status", 'category' => 'Seminar',
+                'date' => '2090-12-01', 'date_label' => '1 Desember 2090',
+                'excerpt' => 'Ringkasan kegiatan.', 'description' => 'Isi kegiatan untuk pratinjau.',
+            ]);
+            $info = Information::create($publication + [
+                'title' => "Informasi pratinjau $status", 'category' => 'Ensiklopedi Sisfor',
+                'excerpt' => 'Ringkasan informasi.', 'content' => 'Isi informasi untuk pratinjau.',
+                'is_active' => true,
+            ]);
+            $details[] = ['articles', "blog/{$article->slug}", $article];
+            $details[] = ['events', "events/{$event->slug}", $event];
+            $details[] = ['informasi', "informasi/{$info->id}", $info];
+        }
+
+        foreach ($details as [, $path, $record]) {
+            $this->get("/$path?preview=1")->assertNotFound()->assertDontSee($record->title);
+            $this->get("/$path")->assertNotFound();
+        }
+        $this->get('/')->assertOk()->assertDontSee('Informasi pratinjau');
+        $this->get('/informasi/akademis')->assertOk()->assertDontSee('Informasi pratinjau');
+
+        $this->actingAs(User::factory()->create(['is_admin' => false]));
+        foreach ($details as [, $path]) {
+            $this->get("/$path?preview=1")->assertNotFound();
+        }
+
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        foreach ($details as [$section, $path, $record]) {
+            $previewUrl = url("/$path?preview=1");
+            $this->get($previewUrl)->assertOk()->assertSee($record->title)->assertSee(self::PREVIEW_NOTICE)
+                ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
+                ->assertHeader('Cache-Control', 'no-store, private');
+            $this->get("/$path")->assertNotFound();
+            $this->get(route("admin.$section"))->assertOk()->assertSee('href="'.$previewUrl.'"', false);
+            $this->get(route("admin.$section.edit", $record->id))->assertOk()
+                ->assertSee('Lihat di Web')->assertSee('href="'.$previewUrl.'"', false);
+        }
+
+        $this->travel(2)->hours();
+        $this->app['auth']->forgetGuards();
+        foreach ($details as [, $path, $record]) {
+            if ($record->status === 'scheduled') {
+                $this->get("/$path")->assertOk()->assertSee($record->title)->assertDontSee(self::PREVIEW_NOTICE);
+            }
+        }
+    }
+
+    public function test_empty_filtered_catalogs_offer_a_one_click_reset(): void
+    {
+        $this->get('/blog?q=phase10-no-result')->assertOk()
+            ->assertSee('Reset Semua Filter')->assertSee('href="'.route('blog.index').'"', false);
+        $this->get('/events?category=phase10-no-result')->assertOk()
+            ->assertSee('Reset Semua Filter')->assertSee('href="'.route('events.index').'"', false);
+        $this->get('/modul?module_q=phase10-no-result&module_semester=1&kelas=R3A')->assertOk()
+            ->assertSee('Reset Semua Filter')
+            ->assertSee('href="'.url('/modul?kelas=R3A').'#kurikulum"', false);
+
+        foreach (['/blog?q=phase10-no-result', '/events?category=phase10-no-result', '/modul?module_q=phase10-no-result'] as $url) {
+            $this->getJson($url)->assertOk()->assertJsonPath('pagination.total', 0)->assertSee('Reset Semua Filter');
+        }
+    }
+
+    public function test_admin_can_schedule_information_from_wib_and_keep_it_inactive(): void
+    {
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        $scheduled = now('Asia/Jakarta')->addDay()->startOfHour();
+        $fields = [
+            'title' => 'Pengumuman terjadwal', 'category' => 'Ensiklopedi Sisfor',
+            'excerpt' => 'Ringkasan pengumuman.', 'content' => 'Isi pengumuman.',
+            'status' => 'scheduled', 'published_at' => $scheduled->format('Y-m-d\TH:i'),
+            'is_active' => '0',
+        ];
+
+        $this->from(route('admin.informasi'))->post(route('admin.informasi.store'), $fields)
+            ->assertRedirect(route('admin.informasi'))->assertSessionHasNoErrors();
+        $info = Information::sole();
+        $this->assertSame('scheduled', $info->status);
+        $this->assertTrue($scheduled->equalTo($info->published_at));
+
+        $this->travel(2)->days();
+        $this->get(route('information.show', $info))->assertNotFound();
+        $this->put(route('admin.informasi.update', $info), array_replace($fields, ['is_active' => '1']))
+            ->assertRedirect(route('admin.informasi'))->assertSessionHasNoErrors();
+        $this->get(route('information.show', $info))->assertOk()->assertDontSee(self::PREVIEW_NOTICE);
+    }
+
+    public function test_inactive_period_can_be_deleted_but_active_period_is_protected(): void
+    {
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        $active = Period::create(['slug' => 'active-period', 'label' => 'Periode aktif', 'is_active' => true]);
+        $inactive = Period::create(['slug' => 'past-period', 'label' => 'Periode lama', 'is_active' => false]);
+        $this->get(route('admin.periods'))->assertOk()
+            ->assertSee('Hapus Periode Kepengurusan')->assertSee($inactive->label);
+        $this->deleteJson(route('admin.periods.destroy', $active))->assertUnprocessable()->assertJsonValidationErrors('period');
+        $this->assertModelExists($active);
+        $this->delete(route('admin.periods.destroy', $inactive))->assertRedirect();
+        $this->assertModelMissing($inactive);
     }
 
     private function assertCleanErrorPage(string $html, int $code): void

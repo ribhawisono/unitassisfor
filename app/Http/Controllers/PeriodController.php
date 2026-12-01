@@ -31,6 +31,18 @@ class PeriodController extends Controller
   },5);
   return back()->with('success','Periode aktif diperbarui.');
  }
+ public function destroy(Period $period)
+ {
+  DB::transaction(function () use ($period) {
+   $current = Period::query()->lockForUpdate()->findOrFail($period->id);
+   if ($current->is_active) {
+    throw ValidationException::withMessages(['period' => 'Jadikan periode lain aktif sebelum menghapus periode ini.']);
+   }
+   $current->delete();
+  }, 5);
+
+  return back()->with('success', 'Periode kepengurusan dihapus.');
+ }
  public function banner(Request $request, Period $period, int $division) {
   abort_unless($period->divisions()->where('divisions.id',$division)->exists(),404);
   $request->validate([

@@ -69,7 +69,9 @@ class SnapshotContent extends Command
                     ],
                 ))->all(),
                 'informations' => Information::orderBy('title')->orderBy('category')->orderBy('id')->get()
-                    ->map(fn (Information $information) => $information->only($information->getFillable()))->all(),
+                    ->map(fn (Information $information) => array_replace($information->only($information->getFillable()), [
+                        'published_at' => $information->getRawOriginal('published_at'),
+                    ]))->all(),
             };
             $snapshot['meta']['counts'][$module] = count($snapshot[$module]);
         }

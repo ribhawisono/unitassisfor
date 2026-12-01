@@ -200,7 +200,7 @@ class PublicCatalogController extends Controller
             ]);
         }
 
-        $informasi = Information::where('is_active', true)->latest()->get();
+        $informasi = Information::published()->latest()->get();
         $academicFaqs = app(AcademicResolver::class)->faqs('akademis');
         $academicTimelines = collect(app(AcademicResolver::class)->timelines());
         $academicGroups = collect(app(AcademicResolver::class)->groups());

@@ -82,6 +82,8 @@ class ContentSnapshotSeeder extends Seeder
             'informations.*.content' => 'nullable|string',
             'informations.*.image_path' => 'nullable|string|max:255',
             'informations.*.is_active' => 'required|boolean',
+            'informations.*.status' => 'sometimes|required|in:published,draft,scheduled',
+            'informations.*.published_at' => 'nullable|required_if:informations.*.status,scheduled|date',
         ]);
 
         if ($validator->fails()) {

@@ -2,6 +2,7 @@
     'data' => null,
     'brand' => null,
     'navItems' => null,
+    'mobileSticky' => true,
 ])
 
 @php
@@ -21,7 +22,7 @@
     $focus = 'focus-visible:ring-2 focus-visible:ring-[#334EAC] focus-visible:ring-offset-2';
 @endphp
 
-<header class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white"
+<header class="{{ $mobileSticky ? 'sticky' : 'lg:sticky' }} top-0 z-50 w-full border-b border-slate-200 bg-white"
         x-data="{ mobileOpen: false, activeDropdown: null }"
         @keydown.escape="if (mobileOpen && !$event.defaultPrevented) { mobileOpen = false; $refs.mobileToggle.focus() }">
     <nav class="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8" aria-label="Navigasi utama">

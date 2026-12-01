@@ -40,7 +40,7 @@
     }
     $indexStatis = array_merge($indexStatis, array_values($jadwalGrup));
 @endphp
-<x-site-layout body-class="w-full min-h-screen bg-white text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
+<x-site-layout inline-scroll-to-top body-class="w-full min-h-screen bg-white text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
     <x-slot:head>
     <meta name="description" content="Pusat Informasi Akademis, KRS, Biaya Kuliah, Ujian, dan Ensiklopedi Sistem Informasi Unindra">
 
@@ -57,7 +57,7 @@
     </x-slot:head>
 
 
-    <x-navbar />
+    <x-navbar :mobile-sticky="false" />
 
     <main class="flex-1 py-16 px-6 max-w-7xl mx-auto w-full space-y-10"
           @hashchange.window="readTab()" @popstate.window="readTab()"
@@ -204,7 +204,7 @@
 
         <section x-show="search === '' && activeTab === 'kurikulum'" x-transition x-cloak class="space-y-8" id="kurikulum" role="tabpanel" aria-labelledby="tab-kurikulum">
           <div x-data="reactiveCatalog({ pageName: 'module_page', section: 'kurikulum' })" class="space-y-5">
-            <form x-ref="filters" @submit.prevent="submit(false)" method="GET" action="{{ route('academic.index') }}#kurikulum" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-end gap-3 rounded-xl border border-slate-200 bg-white p-4">
+            <form x-ref="filters" @submit.prevent="submit(false)" method="GET" action="{{ route(request()->routeIs('modules.index') ? 'modules.index' : 'academic.index') }}#kurikulum" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-end gap-3 rounded-xl border border-slate-200 bg-white p-4">
               @foreach(request()->except(['module_q','module_semester','module_page']) as $key=>$value) @if(is_scalar($value))<input type="hidden" name="{{ $key }}" value="{{ $value }}">@endif @endforeach
               <label class="grid w-full min-w-0 gap-1 text-sm font-semibold">Cari mata kuliah<input name="module_q" type="search" value="{{ $moduleSearch }}" @input.debounce.300ms="submit(true)" class="w-full min-w-0 rounded-lg border p-3"></label>
               <label class="grid w-full min-w-0 gap-1 text-sm font-semibold">Semester<select name="module_semester" @change="submit(false)" class="w-full min-w-0 rounded-lg border p-3"><option value="">Semua semester</option>@foreach($curriculum as $sem)<option value="{{ $sem['semester'] }}" @selected((string)$sem['semester']===$moduleSemester)>Semester {{ $sem['semester'] }}</option>@endforeach</select></label>
@@ -227,6 +227,7 @@
                             <div class="absolute top-0 left-0 w-full h-1 bg-[#334EAC] transition-all duration-300 origin-center scale-x-75 group-hover:scale-x-100"></div>
 
                             <div class="space-y-3 pt-1">
+                                <x-card-thumbnail :src="$info->image_path ? \App\Services\SeoMetadata::image($info->image_path) : null" class="rounded-xl" />
                                 <h3 class="font-black text-slate-900 text-base leading-snug group-hover:text-[#334EAC] transition-colors line-clamp-2">
                                     {{ $info->title }}
                                 </h3>
@@ -302,6 +303,7 @@
                             <div class="absolute top-0 left-0 w-full h-1 bg-amber-500 transition-all duration-300 origin-center scale-x-75 group-hover:scale-x-100"></div>
 
                             <div class="space-y-3 pt-1">
+                                <x-card-thumbnail :src="$info->image_path ? \App\Services\SeoMetadata::image($info->image_path) : null" class="rounded-xl" />
                                 <h3 class="font-black text-slate-900 text-base leading-snug group-hover:text-amber-600 transition-colors line-clamp-2">
                                     {{ $info->title }}
                                 </h3>
@@ -338,6 +340,7 @@
                             <div class="absolute top-0 left-0 w-full h-1 bg-[#334EAC] transition-all duration-300 origin-center scale-x-75 group-hover:scale-x-100"></div>
 
                             <div class="space-y-3 pt-1">
+                                <x-card-thumbnail :src="$info->image_path ? \App\Services\SeoMetadata::image($info->image_path) : null" class="rounded-xl" />
                                 <h3 class="font-black text-slate-900 text-base leading-snug group-hover:text-[#334EAC] transition-colors line-clamp-2">
                                     {{ $info->title }}
                                 </h3>

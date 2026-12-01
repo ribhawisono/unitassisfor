@@ -7,6 +7,7 @@ use App\Models\Period;
 use App\Models\Division;
 use App\Models\Member;
 use App\Models\Information;
+use App\Http\Middleware\AdminContentPreview;
 use App\Models\Event;
 use App\Models\AcademicModule;
 use App\Http\Controllers\ArticleSubmissionController;
@@ -18,7 +19,7 @@ use App\Http\Controllers\AspirasiController;
 // HOMEPAGE (Dengan Info Corner Random dari Database)
 // -------------------------------------------------------------
 Route::get('/', function () {
-    $infoCorner = Information::where('is_active', true)->latest()->take(3)->get();
+    $infoCorner = Information::published()->latest()->take(3)->get();
     return view('welcome', compact('infoCorner'));
 });
 
@@ -93,10 +94,20 @@ Route::get('/about/struktural', function () {
 // -------------------------------------------------------------
 // ROUTE GROUP: INFORMASI MAHASISWA (Satu Pintu Akademis)
 // -------------------------------------------------------------
+Route::get('/modul', [\App\Http\Controllers\PublicCatalogController::class, 'academic'])->name('modules.index');
+
 Route::prefix('informasi')->group(function () {
 
     // Pusat Informasi Akademis (DB MySQL + JSON Kurikulum Modul)
     Route::get('/akademis', [\App\Http\Controllers\PublicCatalogController::class,'academic'])->name('academic.index');
+
+    Route::get('/{information}', function (string $information) {
+        $previewAllowed = request()->attributes->getBoolean('adminContentPreview');
+        $info = Information::query()->unless($previewAllowed, fn ($query) => $query->published())->findOrFail($information);
+        $adminPreview = ! $info->isEffectivelyPublished();
+
+        return view('pages.informasi.show', compact('info', 'adminPreview'));
+    })->whereNumber('information')->middleware(AdminContentPreview::class)->name('information.show');
 
     Route::redirect('/denah', '/informasi/denah-kampus');
     Route::get('/denah-kampus', function () {
@@ -119,7 +130,9 @@ Route::prefix('events')->group(function () {
     Route::get('/', [\App\Http\Controllers\PublicCatalogController::class,'events'])->name('events.index');
 
     Route::get('/{slug}', function ($slug) {
-        $record = Event::published()->where('slug', $slug)->first();
+        $previewAllowed = request()->attributes->getBoolean('adminContentPreview');
+        $record = Event::query()->unless($previewAllowed, fn ($query) => $query->published())->where('slug', $slug)->first();
+        $adminPreview = $record && ! $record->isEffectivelyPublished();
         if (!$record && !\App\Services\ContentMigration::imported('events') && !Event::withTrashed()->where('slug',$slug)->exists()) {
             $legacy = collect(\App\Services\ContentMigration::legacy('events'))->firstWhere('slug',$slug);
             if($legacy) $record = new Event($legacy);
@@ -132,14 +145,16 @@ Route::prefix('events')->group(function () {
             ->map(fn ($path) => Event::mediaUrl($path));
         $documentationUrl = $record->documentationUrl();
 
-        return view('pages.events.show', compact('event', 'photos', 'documentationUrl'));
-    });
+        return view('pages.events.show', compact('event', 'photos', 'documentationUrl', 'adminPreview'));
+    })->middleware(AdminContentPreview::class)->name('events.show');
 
 });
 
 // -------------------------------------------------------------
 // ROUTE GROUP: PARTISIPASI & LAYANAN MAHASISWA
 // -------------------------------------------------------------
+Route::redirect('/aspirasi', '/kontak/aspirasi');
+
 Route::prefix('kontak')->group(function () {
 
     Route::view('/', 'pages.kontak.index')->name('contact.index');
@@ -160,7 +175,9 @@ Route::prefix('blog')->group(function () {
     Route::get('/', [\App\Http\Controllers\PublicCatalogController::class, 'blog'])->name('blog.index');
 
     Route::get('/{slug}', function ($slug) {
-        $dbPost = \App\Models\Article::published()->where('slug', $slug)->first();
+        $previewAllowed = request()->attributes->getBoolean('adminContentPreview');
+        $dbPost = \App\Models\Article::query()->unless($previewAllowed, fn ($query) => $query->published())
+            ->where('slug', $slug)->first();
 
         if ($dbPost) {
             $post = [
@@ -188,7 +205,9 @@ Route::prefix('blog')->group(function () {
                 ];
             });
 
-            return view('pages.blog.show', compact('post', 'relatedPosts'));
+            $adminPreview = ! $dbPost->isEffectivelyPublished();
+
+            return view('pages.blog.show', compact('post', 'relatedPosts', 'adminPreview'));
         }
 
         abort_if(\App\Services\ContentMigration::imported('blog')
@@ -207,7 +226,7 @@ Route::prefix('blog')->group(function () {
         $relatedPosts = $posts->where('slug', '!=', $slug)->take(3)->values()->all();
 
         return view('pages.blog.show', compact('post', 'relatedPosts'));
-    });
+    })->middleware(AdminContentPreview::class)->name('blog.show');
 
 });
 
@@ -228,6 +247,7 @@ Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function
     Route::get('/periods', [\App\Http\Controllers\PeriodController::class, 'index'])->name('admin.periods');
     Route::post('/periods', [\App\Http\Controllers\PeriodController::class, 'save'])->name('admin.periods.store');
     Route::put('/periods/{period}', [\App\Http\Controllers\PeriodController::class, 'save'])->name('admin.periods.update');
+    Route::delete('/periods/{period}', [\App\Http\Controllers\PeriodController::class, 'destroy'])->name('admin.periods.destroy');
     Route::post('/periods/{period}/activate', [\App\Http\Controllers\PeriodController::class, 'activate'])->name('admin.periods.activate');
     Route::get('/settings', [\App\Http\Controllers\SiteSettingsController::class, 'index'])->name('admin.settings');
     Route::get('/academic/{kind}', [\App\Http\Controllers\AcademicAdminController::class, 'index'])->name('admin.academic.index');
