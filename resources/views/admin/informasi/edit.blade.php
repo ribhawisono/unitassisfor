@@ -50,7 +50,7 @@
                     <input type="file" name="image_path" accept=".jpg,.jpeg,.png,.webp" data-max-upload-bytes="2097152" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
                     @if($info->image_path)
                         <p class="text-[11px] text-slate-500 mt-1">
-                            File saat ini: <a href="{{ asset('storage/' . $info->image_path) }}" target="_blank" class="text-[#334EAC] underline font-bold">Lihat Lampiran</a>
+                            File saat ini: <a href="{{ \App\Services\SeoMetadata::image($info->image_path) }}" target="_blank" class="text-[#334EAC] underline font-bold">Lihat Lampiran</a>
                         </p>
                     @endif
                 </div>

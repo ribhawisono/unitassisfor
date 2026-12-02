@@ -68,18 +68,71 @@ class SnapshotMedia
         return $files;
     }
 
-    public function restore(array $files): void
+    public function assertNoConflictingFiles(array $files): void
     {
         if ($files) {
             File::ensureDirectoryExists($this->publicRoot);
         }
+
         foreach ($files as $path) {
-            $source = PublicMediaPath::within($this->bundle, $path);
-            if ($source === null) {
-                throw new RuntimeException('Berkas media snapshot konten tidak valid.');
+            [$source, $target] = $this->restorePaths($path);
+            $hash = hash_file('sha256', $source);
+            if ($hash === false || (file_exists($target) && ! $this->matchesHash($target, $hash))) {
+                throw new RuntimeException('Media snapshot berbeda dari berkas yang sudah ada: '.$path);
             }
-            $this->copy($source, $this->publicRoot, $path);
         }
+    }
+
+    public function restore(array $files): void
+    {
+        foreach ($files as $path) {
+            [$source, $target] = $this->restorePaths($path);
+            $hash = hash_file('sha256', $source);
+            if ($hash === false) {
+                throw new RuntimeException('Berkas media snapshot konten gagal dibaca.');
+            }
+            if ($this->matchesHash($target, $hash)) {
+                continue;
+            }
+
+            File::ensureDirectoryExists(dirname($target));
+            $temporary = tempnam(dirname($target), '.snapshot-');
+            if ($temporary === false) {
+                throw new RuntimeException('Berkas sementara media snapshot gagal dibuat.');
+            }
+
+            try {
+                if (! copy($source, $temporary) || ! chmod($temporary, 0644) || ! $this->matchesHash($temporary, $hash)) {
+                    throw new RuntimeException('Berkas media snapshot konten gagal disalin.');
+                }
+
+                // A hard link publishes the verified copy atomically and cannot replace an existing target.
+                @link($temporary, $target);
+                if (! $this->matchesHash($target, $hash)) {
+                    throw new RuntimeException('Media snapshot gagal dipasang atau berbeda dari berkas yang sudah ada: '.$path);
+                }
+            } finally {
+                unlink($temporary);
+            }
+        }
+    }
+
+    private function restorePaths(string $path): array
+    {
+        $source = PublicMediaPath::within($this->bundle, $path);
+        $target = PublicMediaPath::within($this->publicRoot, $path);
+        if ($source === null || ! is_file($source) || ! is_readable($source) || $target === null) {
+            throw new RuntimeException('Jalur media snapshot konten tidak valid.');
+        }
+
+        return [$source, $target];
+    }
+
+    private function matchesHash(string $path, string $hash): bool
+    {
+        clearstatcache(true, $path);
+
+        return ! is_link($path) && is_file($path) && hash_file('sha256', $path) === $hash;
     }
 
     private function bundleEntries(): array

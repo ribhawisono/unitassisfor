@@ -56,7 +56,8 @@ class ImageOptimizer
                 default => function_exists('imagewebp') && @imagewebp($canvas, $temporary, $quality),
             };
             clearstatcache(true, $temporary);
-            if (! $written || ! filesize($temporary) || ! @getimagesize($temporary)) return $file;
+            $outputBytes = filesize($temporary);
+            if (! $written || ! $outputBytes || $outputBytes > $file->getSize() || ! @getimagesize($temporary)) return $file;
             $result = new UploadedFile($temporary, $file->getClientOriginalName(), $size['mime'], null, true);
             $temporary = null; // Ownership moves to ContentImage until storage/DB work finishes.
             return $result;

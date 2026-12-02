@@ -22,7 +22,7 @@
 
         <!-- Grid 3 Kampus -->
         <section class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-            @foreach($denahList as $kampus)
+            @forelse($denahList as $kampus)
                 <div class="bg-white rounded-3xl border border-slate-200 shadow-xs hover:shadow-xl hover:border-[#334EAC] transition-all duration-300 overflow-hidden flex flex-col justify-between group">
                     
                     <div class="space-y-5">
@@ -73,7 +73,9 @@
 
                     @endif
                 </div>
-            @endforeach
+            @empty
+                <p>Informasi lokasi kampus belum tersedia.</p>
+            @endforelse
         </section>
 
     </main>

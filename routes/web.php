@@ -48,39 +48,33 @@ Route::get('/about/unitas', function () {
 })->name('about.unitas');
 
 Route::get('/about/struktural', function () {
-    $periods = Period::where('is_published', true)->with(['divisions', 'members.division'])->get();
+    $periods = Period::where('is_published', true)->get();
     $allPeriodData = [];
     $selectedPeriod = request('periode') ? $periods->firstWhere('slug', request('periode')) : ($periods->firstWhere('is_active', true) ?? $periods->first());
     abort_if(request('periode') && !$selectedPeriod, 404);
 
-    foreach ($periods as $p) {
-        $slug = $p->slug;
-        $periodData = ['divisions' => [], 'members' => []];
+    if ($selectedPeriod) {
+        $selectedPeriod->load(['divisions', 'members.division']);
+        $allPeriodData[$selectedPeriod->slug] = [
+            'divisions' => $selectedPeriod->divisions->map(fn ($d) => [
+                'id' => $d->slug,
+                'name' => $d->name, 'banner' => $d->pivot->banner_image ? (Str::startsWith($d->pivot->banner_image, 'images/') ? asset($d->pivot->banner_image) : Storage::disk('public')->url($d->pivot->banner_image)) : asset('images/logo-unitas.png')
+            ])->toArray(),
+            'members' => $selectedPeriod->members->map(function (Member $m) {
+                $primary = $m->primaryPortraitUrl();
+                $secondary = Member::portraitUrl($m->photo_secondary) ?? $primary;
 
-            $currentPeriod = $p;
-            if ($currentPeriod) {
-                $members = $currentPeriod->members;
-                $divisionIds = $members->pluck('division_id')->unique();
-                $divisions = $currentPeriod->divisions;
-
-                $periodData = [
-                    'divisions' => $divisions->map(fn($d) => [
-                        'id' => $d->slug,
-                        'name' => $d->name, 'banner' => $d->pivot->banner_image ? (Str::startsWith($d->pivot->banner_image, 'images/') ? asset($d->pivot->banner_image) : Storage::disk('public')->url($d->pivot->banner_image)) : asset('images/logo-unitas.png')
-                    ])->toArray(),
-                    'members' => $members->map(fn($m) => [
-                        'id' => $m->id,
-                        'division' => $m->division?->slug ?? '',
-                        'role' => $m->role,
-                        'name' => $m->name,
-                        'photo_primary' => Str::startsWith($m->photo_primary, 'images/') ? asset($m->photo_primary) : asset('storage/' . $m->photo_primary),
-                        'photo_secondary' => $m->photo_secondary ? (Str::startsWith($m->photo_secondary, 'images/') ? asset($m->photo_secondary) : asset('storage/' . $m->photo_secondary)) : null,
-                        'tupoksi' => is_array($m->tupoksi) ? $m->tupoksi : []
-                    ])->toArray()
+                return [
+                    'id' => $m->id,
+                    'division' => $m->division?->slug ?? '',
+                    'role' => $m->role,
+                    'name' => $m->name,
+                    'photo_primary' => $primary,
+                    'photo_secondary' => $secondary,
+                    'tupoksi' => is_array($m->tupoksi) ? $m->tupoksi : [],
                 ];
-            }
-
-        $allPeriodData[$slug] = $periodData;
+            })->toArray(),
+        ];
     }
 
     $structure = [

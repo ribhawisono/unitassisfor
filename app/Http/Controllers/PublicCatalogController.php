@@ -114,14 +114,13 @@ class PublicCatalogController extends Controller
         }
 
         $perPage = 6;
-        $events = $query->orderBy('date', $sort === 'oldest' ? 'asc' : 'desc')
-            ->orderBy('id')
-            ->paginate($perPage)
-            ->withQueryString();
+        $query->orderBy('date', $sort === 'oldest' ? 'asc' : 'desc')->orderBy('id');
         $categories = Event::published()->select('category')->distinct()->orderBy('category')->pluck('category');
-        if (! ContentMigration::imported('events')) {
+        if (ContentMigration::imported('events')) {
+            $events = $query->paginate($perPage)->withQueryString();
+        } else {
             $legacy = collect(ContentMigration::legacy('events'));
-            $known = Event::withTrashed()->pluck('slug')->all();
+            $known = Event::withTrashed()->whereIn('slug', $legacy->pluck('slug'))->pluck('slug')->all();
             $legacy = $legacy->reject(fn ($row) => in_array($row['slug'], $known, true));
             $categories = $categories->merge($legacy->pluck('category'))->unique()->sort()->values();
             $legacy = $legacy->filter(fn ($row) => ($category === '' || $row['category'] === $category) && ($search === '' || Str::contains($row['title'].' '.($row['excerpt'] ?? ''), $search, ignoreCase: true)))->map(fn ($row) => new Event($row));

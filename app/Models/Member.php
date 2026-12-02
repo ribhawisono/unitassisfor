@@ -12,6 +12,20 @@ class Member extends Model
         'tupoksi' => 'array',
     ];
 
+    public function primaryPortraitUrl(): string
+    {
+        return self::portraitUrl($this->photo_primary) ?? asset('images/content-placeholder.svg');
+    }
+
+    public static function portraitUrl(?string $path): ?string
+    {
+        if (blank($path) || (str_starts_with($path, 'images/') && ! is_file(public_path($path)))) {
+            return null;
+        }
+
+        return \App\Services\SeoMetadata::image($path);
+    }
+
     public function division()
     {
         return $this->belongsTo(Division::class);

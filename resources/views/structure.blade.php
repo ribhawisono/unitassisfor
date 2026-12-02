@@ -48,6 +48,9 @@ $allStructureData = $structure['data'];
 
             @if($selectedPeriod?->cabinet_name)<p class="text-xl font-bold text-white">{{ $selectedPeriod->cabinet_name }}</p>@endif
             @if($selectedPeriod && !$selectedPeriod->is_active)<span class="inline-block rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs text-white">Arsip Demisioner</span>@endif
+            @if(empty($periods))
+                <p>Belum ada periode kepengurusan yang dipublikasikan.</p>
+            @endif
             @if(count($periods) > 1)
             <div class="inline-flex items-center gap-3 bg-white/20 backdrop-blur-xl px-5 py-2.5 rounded-2xl border border-white/40 shadow-2xl mt-2">
                 <span class="text-xs font-bold text-white uppercase tracking-wider drop-shadow-sm">PERIODE:</span>
@@ -73,9 +76,9 @@ $allStructureData = $structure['data'];
                 @foreach($data24['divisions'] as $div)
                 <button
                     type="button"
-                    @click="activeDiv = '{{ $div['id'] }}'"
-                    :aria-pressed="activeDiv === '{{ $div['id'] }}' ? 'true' : 'false'"
-                    :class="activeDiv === '{{ $div['id'] }}' 
+                    @click="activeDiv = @js($div['id'])"
+                    :aria-pressed="activeDiv === @js($div['id']) ? 'true' : 'false'"
+                    :class="activeDiv === @js($div['id'])
                             ? 'bg-[#334EAC] text-white font-bold shadow-lg shadow-[#334EAC]/30 border-[#334EAC]'
                             : 'bg-white/20 text-white border-white/40 hover:border-[#334EAC] hover:bg-white/30 backdrop-blur-xl'"
                     class="shrink-0 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#334EAC] px-3 sm:px-4 md:px-6 py-2.5 rounded-full text-xs md:text-sm transition-all duration-300 uppercase tracking-wider cursor-pointer border font-semibold drop-shadow-sm text-center">
@@ -85,7 +88,7 @@ $allStructureData = $structure['data'];
             </div>
 
             @foreach($data24['divisions'] as $div)
-            <div x-show="activeDiv === '{{ $div['id'] }}'" class="space-y-12" x-cloak>
+            <div x-show="activeDiv === @js($div['id'])" class="space-y-12" x-cloak>
                 <div class="flex justify-center flex-wrap gap-8 items-start">
                     @foreach($data24['members'] as $m)
                     @if($m['division'] === $div['id'])
@@ -94,7 +97,7 @@ $allStructureData = $structure['data'];
 
                         <div class="relative w-full h-72 rounded-xl overflow-hidden mb-5 bg-slate-900/40 border border-white/30 z-10">
                             @if(!empty($m['photo_primary']))
-                            <img loading="lazy" decoding="async" src="{{ asset($m['photo_primary']) }}" alt="{{ $m['name'] }}" class="absolute inset-0 w-full h-full object-cover">
+                            <img loading="lazy" decoding="async" src="{{ $m['photo_primary'] }}" alt="{{ $m['name'] }}" class="absolute inset-0 w-full h-full object-cover">
                             @else
                             <svg class="w-24 h-24 fill-current text-slate-300 mx-auto my-auto mt-16" viewBox="0 0 24 24">
                                 <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
@@ -119,7 +122,7 @@ $allStructureData = $structure['data'];
         {{-- ======================================================== --}}
         <div x-show="selectedPeriod !== '2024-2025'" class="space-y-10 md:space-y-12" x-cloak>
             @foreach(array_diff(array_keys($allStructureData), ['2024-2025']) as $pKey)
-            <div x-show="selectedPeriod === '{{ $pKey }}'" class="space-y-10 md:space-y-12" x-cloak>
+            <div x-show="selectedPeriod === @js((string) $pKey)" class="space-y-10 md:space-y-12" x-cloak>
                 @php
                 $divs = $allStructureData[$pKey]['divisions'] ?? [];
                 $members = $allStructureData[$pKey]['members'] ?? [];
@@ -130,9 +133,9 @@ $allStructureData = $structure['data'];
                     @foreach($divs as $div)
                     <button
                         type="button"
-                        @click="activeDiv = '{{ $div['id'] }}'"
-                        :aria-pressed="activeDiv === '{{ $div['id'] }}' ? 'true' : 'false'"
-                        :class="activeDiv === '{{ $div['id'] }}' 
+                        @click="activeDiv = @js($div['id'])"
+                        :aria-pressed="activeDiv === @js($div['id']) ? 'true' : 'false'"
+                        :class="activeDiv === @js($div['id'])
                                     ? 'bg-[#334EAC] text-white font-bold shadow-lg shadow-[#334EAC]/30 border-[#334EAC]'
                                     : 'bg-white/20 text-white border-white/40 hover:border-[#334EAC] hover:bg-white/30 backdrop-blur-xl'"
                         class="shrink-0 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#334EAC] px-3 sm:px-4 md:px-6 py-2.5 rounded-full text-xs md:text-sm transition-all duration-300 uppercase tracking-wider cursor-pointer border font-semibold drop-shadow-sm text-center">
@@ -143,12 +146,12 @@ $allStructureData = $structure['data'];
 
                 {{-- Looping Divisi --}}
                 @foreach($divs as $div)
-                <div x-show="activeDiv === '{{ $div['id'] }}'" class="space-y-8 md:space-y-12" x-cloak>
+                <div x-show="activeDiv === @js($div['id'])" class="space-y-8 md:space-y-12" x-cloak>
 
                     {{-- HEADER BANNER CARD KHUSUS MOBILE (TEKS FULL LENGKAP DI CENTER-BOTTOM OVERLAY) --}}
-                    <template x-if="covers[selectedPeriod] && covers[selectedPeriod]['{{ $div['id'] }}']">
+                    <template x-if="covers[selectedPeriod] && covers[selectedPeriod][@js($div['id'])]">
                         <div class="block md:hidden relative w-full aspect-video rounded-2xl overflow-hidden border border-white/30 shadow-2xl bg-slate-900 group mb-4">
-                            <img loading="lazy" decoding="async" :src="covers[selectedPeriod]['{{ $div['id'] }}']"
+                            <img loading="lazy" decoding="async" :src="covers[selectedPeriod][@js($div['id'])]"
                                 alt="Banner Divisi {{ $div['name'] }}"
                                 class="w-full h-full object-cover object-center">
 
@@ -216,12 +219,12 @@ $allStructureData = $structure['data'];
                                                     }"
                                 @mouseenter="startHover()" @mouseleave="endHover()">
 
-                                <img loading="lazy" decoding="async" src="{{ asset($m['photo_primary']) }}" alt="{{ $m['name'] }}"
+                                <img loading="lazy" decoding="async" src="{{ $m['photo_primary'] }}" alt="{{ $m['name'] }}"
                                     :class="isFormal ? 'opacity-100 scale-100' : 'opacity-0 scale-110'"
                                     class="absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-in-out"
                                     onerror="this.onerror=null;this.src='{{ asset('images/logo-unitas.png') }}'">
 
-                                <img loading="lazy" decoding="async" src="{{ asset($m['photo_secondary']) }}" alt="{{ $m['name'] }} Pose"
+                                <img loading="lazy" decoding="async" src="{{ $m['photo_secondary'] }}" alt="{{ $m['name'] }} Pose"
                                     :class="!isFormal ? 'opacity-100 scale-100' : 'opacity-0 scale-95'"
                                     class="absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-in-out"
                                     onerror="this.onerror=null;this.src='{{ asset('images/logo-unitas.png') }}'">
@@ -272,12 +275,12 @@ $allStructureData = $structure['data'];
                                                     }"
                                 @mouseenter="startHover()" @mouseleave="endHover()">
 
-                                <img loading="lazy" decoding="async" src="{{ asset($m['photo_primary']) }}" alt="{{ $m['name'] }}"
+                                <img loading="lazy" decoding="async" src="{{ $m['photo_primary'] }}" alt="{{ $m['name'] }}"
                                     :class="isFormal ? 'opacity-100 scale-100' : 'opacity-0 scale-110'"
                                     class="absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-in-out"
                                     onerror="this.onerror=null;this.src='{{ asset('images/logo-unitas.png') }}'">
 
-                                <img loading="lazy" decoding="async" src="{{ asset($m['photo_secondary']) }}" alt="{{ $m['name'] }} Pose"
+                                <img loading="lazy" decoding="async" src="{{ $m['photo_secondary'] }}" alt="{{ $m['name'] }} Pose"
                                     :class="!isFormal ? 'opacity-100 scale-100' : 'opacity-0 scale-95'"
                                     class="absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-in-out"
                                     onerror="this.onerror=null;this.src='{{ asset('images/logo-unitas.png') }}'">
@@ -336,12 +339,12 @@ $allStructureData = $structure['data'];
                                                 }"
                                 @mouseenter="startHover()" @mouseleave="endHover()">
 
-                                <img loading="lazy" decoding="async" src="{{ asset($kadiv['photo_primary']) }}" alt="{{ $kadiv['name'] }}"
+                                <img loading="lazy" decoding="async" src="{{ $kadiv['photo_primary'] }}" alt="{{ $kadiv['name'] }}"
                                     :class="isFormal ? 'opacity-100 scale-100' : 'opacity-0 scale-110'"
                                     class="absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-in-out"
                                     onerror="this.onerror=null;this.src='{{ asset('images/logo-unitas.png') }}'">
 
-                                <img loading="lazy" decoding="async" src="{{ asset($kadiv['photo_secondary']) }}" alt="{{ $kadiv['name'] }} Pose"
+                                <img loading="lazy" decoding="async" src="{{ $kadiv['photo_secondary'] }}" alt="{{ $kadiv['name'] }} Pose"
                                     :class="!isFormal ? 'opacity-100 scale-100' : 'opacity-0 scale-95'"
                                     class="absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-in-out"
                                     onerror="this.onerror=null;this.src='{{ asset('images/logo-unitas.png') }}'">
@@ -380,12 +383,12 @@ $allStructureData = $structure['data'];
                                                         }"
                                     @mouseenter="startHover()" @mouseleave="endHover()">
 
-                                    <img loading="lazy" decoding="async" src="{{ asset($m['photo_primary']) }}" alt="{{ $m['name'] }}"
+                                    <img loading="lazy" decoding="async" src="{{ $m['photo_primary'] }}" alt="{{ $m['name'] }}"
                                         :class="isFormal ? 'opacity-100 scale-100' : 'opacity-0 scale-110'"
                                         class="absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-in-out"
                                         onerror="this.onerror=null;this.src='{{ asset('images/logo-unitas.png') }}'">
 
-                                    <img loading="lazy" decoding="async" src="{{ asset($m['photo_secondary']) }}" alt="{{ $m['name'] }} Pose"
+                                    <img loading="lazy" decoding="async" src="{{ $m['photo_secondary'] }}" alt="{{ $m['name'] }} Pose"
                                         :class="!isFormal ? 'opacity-100 scale-100' : 'opacity-0 scale-95'"
                                         class="absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-in-out"
                                         onerror="this.onerror=null;this.src='{{ asset('images/logo-unitas.png') }}'">

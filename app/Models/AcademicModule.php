@@ -36,7 +36,7 @@ class AcademicModule extends Model
     {
         $phpFileLimit = ini_parse_quantity(ini_get('upload_max_filesize'));
         $phpPostLimit = ini_parse_quantity(ini_get('post_max_size'));
-        $limits = [200 * 1024];
+        $limits = [9 * 1024];
 
         if ($phpFileLimit > 0) {
             $limits[] = intdiv($phpFileLimit, 1024);

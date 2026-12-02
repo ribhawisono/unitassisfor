@@ -49,8 +49,8 @@
                                 </td>
                                 <td class="p-4">
                                     @if($info->image_path)
-                                        <a href="{{ asset('storage/' . $info->image_path) }}" target="_blank" class="inline-flex items-center gap-1.5 text-[#334EAC] hover:text-[#334EAC] font-bold">
-                                            <img src="{{ asset('storage/' . $info->image_path) }}" alt="" class="w-8 h-8 rounded-lg object-cover border border-slate-200">
+                                        <a href="{{ \App\Services\SeoMetadata::image($info->image_path) }}" target="_blank" class="inline-flex items-center gap-1.5 text-[#334EAC] hover:text-[#334EAC] font-bold">
+                                            <img src="{{ \App\Services\SeoMetadata::image($info->image_path) }}" alt="" class="w-8 h-8 rounded-lg object-cover border border-slate-200">
                                             <span>Lihat File</span>
                                         </a>
                                     @else

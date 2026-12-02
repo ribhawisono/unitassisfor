@@ -39,9 +39,9 @@ DB_PORT=3306
 DB_DATABASE=NAMA_DATABASE_LENGKAP
 DB_USERNAME=NAMA_USER_MYSQL_LENGKAP
 DB_PASSWORD="KATA_SANDI_MYSQL"
-SESSION_DRIVER=database
+SESSION_DRIVER=file
 SESSION_SECURE_COOKIE=true
-CACHE_STORE=database
+CACHE_STORE=file
 ```
 
 Unggah tanpa cache konfigurasi lokal. Bila cache konfigurasi dari unggahan lama masih ada, hapus `bootstrap/cache/config.php` melalui pengelola berkas agar Laravel membaca `.env` produksi. Aturan `.htaccess` di akar melayani aset dari `public/` dan meneruskan media publik ke Laravel. Instalasi ini dapat berjalan tanpa `php artisan storage:link`.

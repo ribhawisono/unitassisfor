@@ -14,7 +14,7 @@
             </div>
             <div>
                 <dt class="text-slate-600">Penyimpanan Media</dt>
-                <dd class="mt-1 font-semibold {{ $mediaReady ? 'text-emerald-800' : 'text-amber-800' }}">{{ $mediaReady ? 'public/storage terhubung' : 'public/storage belum terhubung' }}</dd>
+                <dd class="mt-1 font-semibold {{ $mediaReady ? 'text-emerald-800' : 'text-amber-800' }}">{{ $mediaReady ? 'Direktori media dapat dibaca dan ditulis' : 'Periksa izin direktori media' }}</dd>
             </div>
             <div>
                 <dt class="text-slate-600">PHP GD</dt>

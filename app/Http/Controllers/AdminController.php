@@ -39,11 +39,8 @@ class AdminController extends Controller
 
         $traffic = $reports->forRange($request->query('range'));
         $activePeriod = Period::where('is_active', true)->first();
-        $storageLink = public_path('storage');
-        $storageTarget = config('filesystems.links')[$storageLink] ?? storage_path('app/public');
-        $resolvedStorageLink = realpath($storageLink);
-        $mediaReady = $resolvedStorageLink !== false && is_dir($storageLink)
-            && $resolvedStorageLink === realpath($storageTarget);
+        $root = Storage::disk('public')->path('');
+        $mediaReady = is_dir($root) && is_readable($root) && is_writable($root);
         $gdAvailable = extension_loaded('gd');
         $unpublished = collect([Article::class, Event::class, Information::class])->sum(
             fn ($model) => $model::whereIn('status', [Article::STATUS_DRAFT, Article::STATUS_SCHEDULED])

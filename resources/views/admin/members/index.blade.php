@@ -58,7 +58,7 @@
                         @forelse($members as $m)
                             <tr class="hover:bg-slate-50">
                                 <td class="p-4">
-                                    <img src="{{ \Illuminate\Support\Str::startsWith($m->photo_primary, 'images/') ? asset($m->photo_primary) : asset('storage/' . $m->photo_primary) }}"
+                                    <img src="{{ $m->primaryPortraitUrl() }}"
                                          class="w-10 h-10 rounded-full object-cover border border-slate-200 shadow-xs"
                                          onerror="this.onerror=null;this.src='{{ asset('images/logo-unitas.png') }}'">
                                 </td>

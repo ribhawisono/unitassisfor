@@ -196,11 +196,14 @@ class ContentSnapshot
             $this->validateCms($snapshot);
             $files = $this->mediaFiles($path, $meta);
 
-            return DB::transaction(function () use ($path, $snapshot, $meta, $files) {
+            $media = new SnapshotMedia($path);
+            $media->assertNoConflictingFiles($files);
+            $media->restore($files);
+
+            return DB::transaction(function () use ($snapshot, $meta, $files) {
                 $this->restoreCms($snapshot);
                 $this->restoreTables($snapshot);
                 $this->restoreImportScopes($meta['import_scopes'] ?? []);
-                (new SnapshotMedia($path))->restore($files);
 
                 return ['records' => array_sum($meta['counts']), 'media' => count($files)];
             });
