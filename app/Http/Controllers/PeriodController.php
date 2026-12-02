@@ -1,5 +1,6 @@
 <?php
 namespace App\Http\Controllers;
+use App\Support\ManagementPhoto;
 use App\Models\Period;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -61,7 +62,7 @@ class PeriodController extends Controller
   abort_unless($period->divisions()->where('divisions.id',$division)->exists(),404);
   $request->validate([
    'reset' => ['nullable', 'boolean'],
-   'banner_image' => [Rule::requiredIf(fn () => ! $request->boolean('reset')), 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+   'banner_image' => [Rule::requiredIf(fn () => ! $request->boolean('reset')), 'nullable', ...ManagementPhoto::rules()],
   ]);
   $path = null;
   if (! $request->boolean('reset')) {

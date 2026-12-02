@@ -95,7 +95,7 @@
             <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                 <h2 class="text-base font-extrabold text-slate-800">Tambah Pengurus Baru</h2>
 
-                <form action="{{ route('admin.members.store') }}" method="POST" enctype="multipart/form-data" x-data="{ period: @js((string) old('period_id', $selectedPeriodId)) }" class="space-y-4">
+                <form action="{{ route('admin.members.store') }}" method="POST" enctype="multipart/form-data" data-management-photos x-data="{ period: @js((string) old('period_id', $selectedPeriodId)) }" class="space-y-4">
                     @csrf
                     @if ($archiveUnlocked)<input type="hidden" name="unlock_archive" value="1">@endif
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -134,12 +134,14 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Foto Utama (Normal) *</label>
-                            <input type="file" name="photo_primary" required accept=".jpg,.jpeg,.png,.webp" data-max-upload-bytes="2097152" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
+                            <input type="file" name="photo_primary" required accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-management-photo class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
+                            <p class="text-xs text-slate-600">Format: JPG, JPEG, PNG. Maksimal 8 MB (otomatis dikompres sebelum upload).</p>
                         </div>
 
                         <div class="space-y-1">
                             <label class="text-xs font-bold text-slate-700">Foto Pose (Hover Opsional)</label>
-                            <input type="file" name="photo_secondary" accept=".jpg,.jpeg,.png,.webp" data-max-upload-bytes="2097152" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
+                            <input type="file" name="photo_secondary" accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-management-photo class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-medium">
+                            <p class="text-xs text-slate-600">Format: JPG, JPEG, PNG. Maksimal 8 MB (otomatis dikompres sebelum upload).</p>
                         </div>
                     </div>
 
@@ -156,4 +158,5 @@
 
 </dialog>
 @endif
-</div></x-admin-layout>
+</div><script defer src="{{ asset('js/management-photos.js') }}"></script>
+</x-admin-layout>

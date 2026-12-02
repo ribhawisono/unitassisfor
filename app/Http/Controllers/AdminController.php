@@ -10,6 +10,7 @@ use App\Support\ArticleMedia;
 use App\Support\AdminMedia;
 use Illuminate\Validation\Rule;
 use App\Support\PublicSlug;
+use App\Support\ManagementPhoto;
 use App\Models\ArticleSubmission;
 use App\Models\Article;
 use App\Models\Aspirasi;
@@ -262,8 +263,8 @@ class AdminController extends Controller
             'period_id'       => 'required|integer|exists:periods,id',
             'division_id'     => ['required', 'integer', Rule::exists('division_period', 'division_id')->where('period_id', $request->integer('period_id'))],
             'tupoksi'         => 'nullable|string|max:5000',
-            'photo_primary'   => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'photo_secondary' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'photo_primary'   => ['required', ...ManagementPhoto::rules()],
+            'photo_secondary' => ['nullable', ...ManagementPhoto::rules()],
         ]);
 
         $data['tupoksi'] = array_values(array_filter(array_map('trim', explode(',', $data['tupoksi'] ?? ''))));
@@ -302,8 +303,8 @@ class AdminController extends Controller
             'period_id'       => 'required|integer|exists:periods,id',
             'division_id'     => ['required', 'integer', Rule::exists('division_period', 'division_id')->where('period_id', $request->integer('period_id'))],
             'tupoksi'         => 'nullable|string|max:5000',
-            'photo_primary'   => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'photo_secondary' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'photo_primary'   => ['nullable', ...ManagementPhoto::rules()],
+            'photo_secondary' => ['nullable', ...ManagementPhoto::rules()],
         ]);
 
         $data['tupoksi'] = array_values(array_filter(array_map('trim', explode(',', $data['tupoksi'] ?? ''))));

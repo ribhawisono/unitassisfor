@@ -9,7 +9,7 @@
             <a href="{{ $returnUrl }}" class="text-xs font-bold text-slate-500 hover:text-slate-800">&larr; Batal</a>
         </div>
 
-        <form action="{{ route('admin.members.update', $member->id) }}" method="POST" enctype="multipart/form-data" x-data="{ period: @js((string) old('period_id', $member->period_id)) }" class="space-y-4">
+        <form action="{{ route('admin.members.update', $member->id) }}" method="POST" enctype="multipart/form-data" data-management-photos x-data="{ period: @js((string) old('period_id', $member->period_id)) }" class="space-y-4">
             @csrf
             @method('PUT')
             @if ($archiveUnlocked)
@@ -50,12 +50,14 @@
 
             <div class="space-y-1">
                 <label class="text-xs font-bold text-slate-700">Ganti Foto Formal (Kosongkan jika tidak diubah)</label>
-                <input type="file" name="photo_primary" accept=".jpg,.jpeg,.png,.webp" data-max-upload-bytes="2097152" class="w-full bg-slate-50 border rounded-xl p-2 text-xs">
+                <input type="file" name="photo_primary" accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-management-photo class="w-full bg-slate-50 border rounded-xl p-2 text-xs">
+                <p class="text-xs text-slate-600">Format: JPG, JPEG, PNG. Maksimal 8 MB (otomatis dikompres sebelum upload).</p>
             </div>
 
             <div class="space-y-1">
                 <label class="text-xs font-bold text-slate-700">Ganti Foto Pose (Kosongkan jika tidak diubah)</label>
-                <input type="file" name="photo_secondary" accept=".jpg,.jpeg,.png,.webp" data-max-upload-bytes="2097152" class="w-full bg-slate-50 border rounded-xl p-2 text-xs">
+                <input type="file" name="photo_secondary" accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-management-photo class="w-full bg-slate-50 border rounded-xl p-2 text-xs">
+                <p class="text-xs text-slate-600">Format: JPG, JPEG, PNG. Maksimal 8 MB (otomatis dikompres sebelum upload).</p>
             </div>
 
             <div class="space-y-1">
@@ -68,4 +70,5 @@
             </button>
         </form>
     </div>
-</dialog></x-admin-layout>
+</dialog><script defer src="{{ asset('js/management-photos.js') }}"></script>
+</x-admin-layout>

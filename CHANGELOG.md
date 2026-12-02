@@ -4,6 +4,11 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+## [3.7.2] - 2026-12-02
+
+- Foto utama dan foto pose Pengurus serta foto divisi pada Periode Kepengurusan menerima JPG, JPEG, dan PNG hingga 8 MB per foto, mengikuti batas PHP jika lebih rendah.
+- Browser mengompres foto sebelum unggah, membatasi sisi terpanjang hingga 1800 piksel saat optimasi, dan mempertahankan transparansi PNG. Total berkas yang dikirim harus kurang dari 9 MB.
+
 ## [3.7.0]
 
 - Tutup rute perubahan akademik lama dan arahkan URL lama ke `/admin/akademik` dengan filter arsip yang relevan. Hapus tautan grup mahasiswa dari halaman publik.
