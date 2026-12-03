@@ -39,7 +39,7 @@ class ContentAdminController extends Controller
 
     public function save(Request $request, string $kind, ?int $id = null)
     {
-        [$table,,$fields] = $this->definition($kind);
+        [$table,$title,$fields] = $this->definition($kind);
         if ($id) {
             abort_unless(DB::table($table)->where('id', $id)->exists(), 404);
         }
@@ -72,19 +72,15 @@ class ContentAdminController extends Controller
             $data['total_sks'] = $data['teori_sks'] + $data['praktikum_sks'] + $data['praktek_sks'];
         }
         $data['updated_at'] = now();
-        if ($id) {
-            DB::table($table)->where('id', $id)->update($data);
-        } else {
-            DB::table($table)->insert($data + ['created_at' => now()]);
-        }
+        \App\Services\AdminTableActivity::save($table, $title, $id, $data);
 
         return redirect()->route('admin.content.index', $kind)->with('success', 'Data tersimpan.');
     }
 
     public function delete(string $kind, int $id)
     {
-        [$table] = $this->definition($kind);
-        DB::table($table)->where('id',$id)->delete();
+        [$table,$title] = $this->definition($kind);
+        \App\Services\AdminTableActivity::delete($table, $title, $id);
 
         return back()->with('success','Data dihapus.');
     }

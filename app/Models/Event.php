@@ -2,12 +2,21 @@
 
 namespace App\Models;
 
+use App\Traits\LogsAdminActivity;
+
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Event extends Model
 {
+    use LogsAdminActivity;
+
+    protected function activityModule(): string
+    {
+        return 'Event';
+    }
+
     use SoftDeletes;
 
     public const STATUS_PUBLISHED = 'published';

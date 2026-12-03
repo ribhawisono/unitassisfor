@@ -130,7 +130,10 @@ class AcademicSchedules
 
         DB::table('academic_classes')->upsert($key + ['created_at' => now(), 'updated_at' => now()], array_keys($key), ['term_id']);
 
-        return $query->first();
+        $class = $query->first();
+        \App\Models\AdminActivityLog::record('created', 'Jadwal', 'Kelas '.$code, 'academic_classes', $class->id);
+
+        return $class;
     }
 
     public static function conflicts(int $termId, ?int $classId, array $data, ?int $id = null): array
@@ -156,6 +159,13 @@ class AcademicSchedules
         $data['class_id'] = $classId;
         $data['updated_at'] = now();
 
+        $before = $id === null ? null : DB::table('academic_schedules')->lockForUpdate()->find($id);
+        $readDates = fn ($scheduleId) => DB::table('academic_schedule_dates')->where('schedule_id', $scheduleId)
+            ->orderBy('phase')->orderBy('meeting_date')->get(['phase', 'meeting_date'])->map(fn ($row) => (array) $row)->all();
+        if ($before) {
+            $before->dates = $readDates($id);
+        }
+
         if ($id === null) {
             $id = DB::table('academic_schedules')->insertGetId($data + ['created_at' => now()]);
         } else {
@@ -172,6 +182,10 @@ class AcademicSchedules
                 ]);
             }
         }
+
+        $after = DB::table('academic_schedules')->find($id);
+        $after->dates = $readDates($id);
+        AdminTableActivity::record('academic_schedules', 'Jadwal', $before, $after);
 
         return $id;
     }

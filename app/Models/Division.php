@@ -2,10 +2,19 @@
 
 namespace App\Models;
 
+use App\Traits\LogsAdminActivity;
+
 use Illuminate\Database\Eloquent\Model;
 
 class Division extends Model
 {
+    use LogsAdminActivity;
+
+    protected function activityModule(): string
+    {
+        return 'Divisi';
+    }
+
     protected $guarded = ['id'];
 
     public function periods()

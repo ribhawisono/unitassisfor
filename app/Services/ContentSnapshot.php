@@ -205,6 +205,7 @@ class ContentSnapshot
                 $this->restoreTables($snapshot);
                 $this->restoreImportScopes($meta['import_scopes'] ?? []);
 
+                \App\Models\AdminActivityLog::record('restored', 'Sistem', 'Snapshot konten');
                 return ['records' => array_sum($meta['counts']), 'media' => count($files)];
             });
         }) ?: throw new RuntimeException('Pemulihan snapshot konten sedang berlangsung.');

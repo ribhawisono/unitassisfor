@@ -185,7 +185,8 @@ class AcademicScheduleWorkspaceController extends Controller
         $class = $this->findClass($classId);
         AcademicSchedules::forTerm($class->term_id, function () use ($class, $scheduleId) {
             $current = $this->findClass($class->id, $class->term_id);
-            abort_unless($this->schedules($current->id)->where('id', $scheduleId)->delete(), 404);
+            abort_unless($this->schedules($current->id)->where('id', $scheduleId)->exists(), 404);
+            \App\Services\AdminTableActivity::delete('academic_schedules', 'Jadwal', $scheduleId);
         });
 
         return redirect()->route('admin.academic.workspace.show', $classId)->with('success', 'Jadwal berhasil dihapus.');

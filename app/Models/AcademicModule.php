@@ -2,12 +2,21 @@
 
 namespace App\Models;
 
+use App\Traits\LogsAdminActivity;
+
 use App\Services\ContentMigration;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
 class AcademicModule extends Model
 {
+    use LogsAdminActivity;
+
+    protected function activityModule(): string
+    {
+        return 'Modul Akademik';
+    }
+
     protected $primaryKey = 'semester';
 
     public $incrementing = false;

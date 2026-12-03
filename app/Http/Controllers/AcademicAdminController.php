@@ -133,7 +133,7 @@ class AcademicAdminController extends Controller
     public function save(Request $request, string $kind, ?int $id = null)
     {
         abort_unless(isset($this->tables[$kind]), 404);
-        [$table] = $this->tables[$kind];
+        [$table, $title] = $this->tables[$kind];
 
         if ($id !== null) {
             abort_unless(DB::table($table)->where('id', $id)->exists(), 404);
@@ -165,11 +165,7 @@ class AcademicAdminController extends Controller
         $data['is_published'] = $request->boolean('is_published');
         $data['updated_at'] = now();
 
-        if ($id === null) {
-            DB::table($table)->insert($data + ['created_at' => now()]);
-        } else {
-            DB::table($table)->where('id', $id)->update($data);
-        }
+        \App\Services\AdminTableActivity::save($table, $title, $id, $data);
 
         return redirect()->route('admin.academic.index', ['kind' => $kind])
             ->with('success', 'Data akademik tersimpan.');
@@ -178,7 +174,8 @@ class AcademicAdminController extends Controller
     public function delete(string $kind, int $id)
     {
         abort_unless(isset($this->tables[$kind]), 404);
-        DB::table($this->tables[$kind][0])->where('id', $id)->delete();
+        [$table, $title] = $this->tables[$kind];
+        \App\Services\AdminTableActivity::delete($table, $title, $id);
 
         return back()->with('success', 'Data dihapus.');
     }

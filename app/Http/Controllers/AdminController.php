@@ -49,7 +49,8 @@ class AdminController extends Controller
         );
         $activeTerm = app(\App\Services\AcademicResolver::class)->activeTerm();
         $activeMembers = $activePeriod ? $activePeriod->members()->count() : 0;
-        return response()->view('admin.dashboard', compact('pendingCount', 'approvedCount', 'membersCount', 'aspirasiCount', 'traffic', 'activePeriod', 'activeTerm', 'activeMembers', 'mediaReady', 'gdAvailable', 'unpublished'))
+        $recentActivity = \App\Models\AdminActivityLog::latest()->orderByDesc('id')->limit(6)->get();
+        return response()->view('admin.dashboard', compact('recentActivity', 'pendingCount', 'approvedCount', 'membersCount', 'aspirasiCount', 'traffic', 'activePeriod', 'activeTerm', 'activeMembers', 'mediaReady', 'gdAvailable', 'unpublished'))
             ->header('Cache-Control', 'private, no-store');
     }
 
@@ -143,6 +144,9 @@ class AdminController extends Controller
         $updated = ArticleSubmission::whereKey($id)->where('status', 'pending')->update(['status' => $status]);
         $submission = ArticleSubmission::findOrFail($id);
         abort_unless($updated === 1, 409, 'Kiriman sudah diproses.');
+
+        \App\Models\AdminActivityLog::record($status === 'approved' ? 'approved' : 'updated', 'Kiriman Artikel',
+            $submission->title, ArticleSubmission::class, $submission->id, ['status' => ['old' => 'pending', 'new' => $status]]);
 
         return $submission;
     }

@@ -29,10 +29,11 @@ class PeriodController extends Controller
  public function activate(Period $period) {
   DB::transaction(function() use($period) {
    // Lock the complete period set in a consistent order before switching the active pointer.
-   $periods = Period::query()->orderBy('id')->lockForUpdate()->get(['id']);
+   $periods = Period::query()->orderBy('id')->lockForUpdate()->get();
    abort_unless($periods->contains('id', $period->id), 404);
-   Period::query()->where('id', '!=', $period->id)->update(['status'=>'demisioner','is_active'=>false]);
-   Period::query()->whereKey($period->id)->update(['status'=>'active','is_active'=>true,'is_published'=>true]);
+   foreach ($periods as $item) {
+    $item->update($item->is($period) ? ['status'=>'active','is_active'=>true,'is_published'=>true] : ['status'=>'demisioner','is_active'=>false]);
+   }
   },5);
   return back()->with('success','Periode aktif diperbarui.');
  }
@@ -77,6 +78,8 @@ class PeriodController extends Controller
     $row=DB::table('division_period')->where('period_id',$period->id)->where('division_id',$division)->lockForUpdate()->first();
     abort_unless($row,404);
     DB::table('division_period')->where('period_id',$period->id)->where('division_id',$division)->update(['banner_image'=>$path]);
+    \App\Models\AdminActivityLog::record('updated', 'Periode', $current->name.' · Divisi #'.$division,
+        Period::class, $current->id, ['banner_image' => ['old' => $row->banner_image, 'new' => $path]]);
     return $row->banner_image;
    }, 5);
   } catch (\Throwable $e) { if($path) \Illuminate\Support\Facades\Storage::disk('public')->delete($path); throw $e; }

@@ -4,6 +4,11 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+## [3.8.0] - 2026-12-03
+
+- Histori Aktivitas mencatat tindakan admin, identitas pelaku, perangkat, dan perubahan data secara permanen. Admin dapat mencari dan menyaring catatan dalam zona waktu WIB.
+- Dashboard menampilkan enam aktivitas terbaru, penjelasan pengunjung unik, dan nama halaman populer beserta jalurnya.
+
 ## [3.7.2] - 2026-12-02
 
 - Foto utama dan foto pose Pengurus serta foto divisi pada Periode Kepengurusan menerima JPG, JPEG, dan PNG hingga 8 MB per foto, mengikuti batas PHP jika lebih rendah.

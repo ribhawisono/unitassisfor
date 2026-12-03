@@ -126,6 +126,9 @@ class AcademicPeriods
             $periods->insert($attributes + ['academic_year' => $year, 'term' => $nextParity, 'created_at' => now()]);
         }
 
+        \App\Models\AdminActivityLog::record('updated', 'Jadwal', 'Pergantian periode akademik', 'academic_terms', $term->id,
+            ['periode' => ['old' => $term->academic_year.' '.$term->term, 'new' => $year.' '.$nextParity]]);
+
         return $nextParity;
     }
 
@@ -155,6 +158,9 @@ class AcademicPeriods
                 'published_at' => now(),
                 'updated_at' => now(),
             ]);
+
+            \App\Models\AdminActivityLog::record('restored', 'Jadwal', 'Periode '.$period->academic_year.' '.$period->term,
+                'academic_terms', $periodId, ['schedule_archived_at' => ['old' => $period->schedule_archived_at, 'new' => null]]);
 
             return $period;
         };

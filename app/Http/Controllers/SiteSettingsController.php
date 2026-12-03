@@ -112,6 +112,7 @@ class SiteSettingsController extends Controller
             validator($value, ['slides.*.duration' => 'required|integer|between:2000,20000', 'slides.*.focus' => ['required', 'regex:/^(center|left|right|top|bottom|[0-9]{1,3}%)( (center|left|right|top|bottom|[0-9]{1,3}%))?$/']])->validate();
         }
         DB::transaction(function () use ($key, $value, $input, $request) {
+            $previous = SiteSetting::whereKey($key)->first()?->value;
             // The compare-and-swap condition prevents two editors from silently overwriting each other.
             if ($input['version'] == 0) {
                 $saved = DB::table('site_settings')->insertOrIgnore(['key' => $key, 'value' => json_encode($value, JSON_THROW_ON_ERROR), 'version' => 1, 'updated_by' => $request->user()->id, 'created_at' => now(), 'updated_at' => now()]);
@@ -121,6 +122,8 @@ class SiteSettingsController extends Controller
             if (! $saved) {
                 throw ValidationException::withMessages(['version' => 'Pengaturan telah diubah admin lain. Buka ulang halaman dan bandingkan perubahan sebelum menyimpan.']);
             }
+            \App\Models\AdminActivityLog::record($input['version'] == 0 ? 'created' : 'updated', 'Sistem', $key,
+                SiteSetting::class, null, ['value' => ['old' => $previous, 'new' => $value]]);
         });
 
         return back()->with('success', 'Pengaturan website tersimpan.');

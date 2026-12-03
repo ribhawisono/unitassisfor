@@ -234,6 +234,7 @@ Route::prefix('blog')->group(function () {
 // ROUTE GROUP: PANEL ADMIN UNITAS SI (Protected Auth)
 // -------------------------------------------------------------
 Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function () {
+    Route::get('/activity-logs', [\App\Http\Controllers\AdminActivityLogController::class, 'index'])->name('admin.activity-logs');
     Route::post('/media/upload', [\App\Http\Controllers\MediaUploadController::class, 'store'])->middleware('throttle:30,1')->name('admin.media.upload');
     Route::get('/', [AdminController::class, 'index'])->name('admin.dashboard');
     Route::view('/panduan', 'admin.panduan')->name('admin.panduan');

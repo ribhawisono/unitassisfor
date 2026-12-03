@@ -2,10 +2,19 @@
 
 namespace App\Models;
 
+use App\Traits\LogsAdminActivity;
+
 use Illuminate\Database\Eloquent\Model;
 
 class Member extends Model
 {
+    use LogsAdminActivity;
+
+    protected function activityModule(): string
+    {
+        return 'Pengurus';
+    }
+
     protected $guarded = ['id'];
     
     protected $casts = [

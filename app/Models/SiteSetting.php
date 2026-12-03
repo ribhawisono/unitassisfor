@@ -2,10 +2,19 @@
 
 namespace App\Models;
 
+use App\Traits\LogsAdminActivity;
+
 use Illuminate\Database\Eloquent\Model;
 
 class SiteSetting extends Model
 {
+    use LogsAdminActivity;
+
+    protected function activityModule(): string
+    {
+        return 'Sistem';
+    }
+
     protected $primaryKey = 'key';
 
     public $incrementing = false;
