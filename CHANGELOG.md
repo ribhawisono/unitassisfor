@@ -8,6 +8,7 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 - Histori Aktivitas mencatat tindakan admin, identitas pelaku, perangkat, dan perubahan data secara permanen. Admin dapat mencari dan menyaring catatan dalam zona waktu WIB.
 - Dashboard menampilkan enam aktivitas terbaru, penjelasan pengunjung unik, dan nama halaman populer beserta jalurnya.
+- Menu sidebar admin kini dikelompokkan menjadi Utama, Akademik & Perkuliahan, Organisasi, dan Publikasi & Kampus.
 
 ## [3.7.2] - 2026-12-02
 

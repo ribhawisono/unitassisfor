@@ -20,10 +20,10 @@
         ['admin.panduan', 'admin.panduan', 'Panduan Admin'],
     ];
     $groups = [
-        'Utama' => [0,1,16],
-        'Akademik & Perkuliahan' => [2,10,13,3,4],
-        'Publikasi & Kampus' => [7,5,8,9,11,12,6],
-        'Organisasi' => [14,15],
+        'Utama' => [0, 1, 2],
+        'Akademik & Perkuliahan' => [3, 4, 11, 14, 13, 5],
+        'Organisasi' => [16, 15],
+        'Publikasi & Kampus' => [10, 8, 6, 9, 7, 12],
     ];
     $isActive = function ($link) {
         if (!request()->routeIs($link[1])) return false;
