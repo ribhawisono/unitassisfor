@@ -3,6 +3,7 @@
 namespace App\Traits;
 
 use App\Models\AdminActivityLog;
+use App\Services\AdminTableActivity;
 use Illuminate\Support\Arr;
 
 trait LogsAdminActivity
@@ -17,7 +18,11 @@ trait LogsAdminActivity
             }
             $changes = [];
             foreach (Arr::except($model->getDirty(), ['updated_at', 'created_at', 'password', 'remember_token']) as $field => $value) {
-                $changes[$field] = ['old' => $model->getOriginal($field), 'new' => $model->getAttribute($field)];
+                $old = $model->getOriginal($field);
+                $new = $model->getAttribute($field);
+                if (AdminTableActivity::normalizedValue($old) !== AdminTableActivity::normalizedValue($new)) {
+                    $changes[$field] = ['old' => $old, 'new' => $new];
+                }
             }
             if ($changes) {
                 $action = match (true) {

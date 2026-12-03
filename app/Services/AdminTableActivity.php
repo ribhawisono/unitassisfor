@@ -8,6 +8,22 @@ use Illuminate\Support\Facades\DB;
 
 class AdminTableActivity
 {
+    public static function normalizedValue(mixed $value): mixed
+    {
+        if ($value instanceof \DateTimeInterface) {
+            return $value->format('U.u');
+        }
+        if (is_array($value)) {
+            if (! array_is_list($value)) {
+                ksort($value);
+            }
+
+            return array_map(self::normalizedValue(...), $value);
+        }
+
+        return is_string($value) ? trim($value) : $value;
+    }
+
     public static function save(string $table, string $module, ?int $id, array $data): void
     {
         DB::transaction(function () use ($table, $module, $id, $data) {
@@ -31,7 +47,7 @@ class AdminTableActivity
         $changes = [];
         if ($before && $after) {
             foreach (Arr::except((array) $after, ['updated_at', 'created_at']) as $field => $new) {
-                if ($new !== $before->$field) {
+                if (self::normalizedValue($new) !== self::normalizedValue($before->$field)) {
                     $changes[$field] = ['old' => $before->$field, 'new' => $new];
                 }
             }
