@@ -53,14 +53,40 @@ $allStructureData = $structure['data'];
                 <p>Belum ada periode kepengurusan yang dipublikasikan.</p>
             @endif
             @if(count($periods) > 1)
-            <div :class="{ 'max-w-full [&>select]:min-w-0': ['psdm', 'komwira', 'pppm'].includes(activeDiv) }" class="max-md:bg-white max-md:border-slate-200 max-md:shadow-sm max-md:px-4 max-md:py-1.5 max-md:focus-within:border-[#334EAC] max-md:focus-within:ring-2 max-md:focus-within:ring-[#334EAC]/20 max-md:backdrop-blur-none inline-flex items-center gap-3 bg-white/20 backdrop-blur-xl px-5 py-2.5 rounded-2xl border border-white/40 shadow-2xl mt-2">
-                <span class="max-md:text-slate-700 max-md:drop-shadow-none text-xs font-bold text-white uppercase tracking-wider drop-shadow-sm">PERIODE:</span>
-                <select x-model="selectedPeriod" @change="window.location.href = '?periode=' + encodeURIComponent(selectedPeriod)"
-                    class="max-md:bg-transparent max-md:border-0! max-md:ring-0! max-md:outline-none! max-md:shadow-none! max-md:focus:border-0! max-md:focus:ring-0! max-md:focus:outline-none! max-md:focus-visible:outline-none! max-md:pl-2 max-md:pr-6 max-md:py-0.5 max-md:text-center max-md:text-slate-800 bg-transparent text-sm font-extrabold text-white focus-visible:ring-2 focus-visible:ring-[#334EAC] cursor-pointer">
+            <div class="relative z-40 inline-block max-w-full" x-data="{ periodOpen: false }"
+                @click.outside="periodOpen = false"
+                @focusout="if ($event.relatedTarget && !$el.contains($event.relatedTarget)) periodOpen = false"
+                @keydown.escape.window="if (periodOpen) { periodOpen = false; $refs.trigger.focus() }"
+                x-effect="if (periodOpen) $nextTick(() => $refs.options.querySelector('[aria-selected=true]')?.focus({ preventScroll: true }))">
+                <button type="button" x-ref="trigger" @click="periodOpen = !periodOpen" @keydown.down.prevent="periodOpen = true"
+                    :aria-expanded="periodOpen.toString()" aria-haspopup="listbox" aria-controls="structure-period-options"
+                    aria-label="Pilih Periode" aria-describedby="structure-current-period"
+                    class="inline-flex max-w-full items-center justify-center gap-2.5 rounded-full border px-5 py-2.5 text-xs sm:text-sm transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334EAC] max-md:bg-white max-md:border-slate-200 max-md:text-slate-800 max-md:shadow-sm max-md:hover:border-[#334EAC] md:bg-white/10 md:backdrop-blur-md md:border-white/20 md:text-white md:hover:bg-white/15 md:hover:border-white/35">
+                    <span class="font-bold tracking-wider">PERIODE:</span>
+                    <span id="structure-current-period" class="min-w-0 break-words font-semibold">{{ $selectedPeriod->label }} ({{ $selectedPeriod->is_active ? 'Aktif' : 'Demisioner' }})</span>
+                    <svg aria-hidden="true" class="size-4 shrink-0 transition-transform duration-200" :class="periodOpen ? 'rotate-180' : ''"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div id="structure-period-options" x-ref="options" role="listbox" aria-label="Periode kepengurusan"
+                    x-cloak x-show="periodOpen"
+                    x-transition:enter="transition duration-150 ease-out" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
+                    x-transition:leave="transition duration-150 ease-in" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-1"
+                    @keydown.down.prevent="($event.target.nextElementSibling || $el.firstElementChild).focus()"
+                    @keydown.up.prevent="($event.target.previousElementSibling || $el.lastElementChild).focus()"
+                    @keydown.home.prevent="$el.firstElementChild.focus()" @keydown.end.prevent="$el.lastElementChild.focus()"
+                    @keydown.space.prevent="$event.target.click()"
+                    class="absolute left-1/2 top-full z-40 mt-2 w-max min-w-[240px] max-w-[calc(100vw-2rem)] max-h-[50dvh] -translate-x-1/2 overflow-y-auto rounded-2xl border p-1.5 shadow-2xl max-md:bg-white max-md:border-slate-200 md:bg-slate-900/95 md:backdrop-blur-xl md:border-white/15">
                     @foreach($periods as $p)
-                    <option value="{{ $p['id'] }}" class="max-md:bg-white max-md:text-slate-900 bg-slate-900 text-white font-semibold">{{ $p['label'] }} ({{ $p['active'] ? 'Aktif' : 'Demisioner' }})</option>
+                        <a href="{{ url('/about/struktural').'?periode='.urlencode($p['id']) }}" role="option" tabindex="-1"
+                            aria-selected="{{ $p['id'] === $selectedPeriod->slug ? 'true' : 'false' }}"
+                            class="flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2 text-left text-xs sm:text-sm transition-colors focus-visible:outline-none focus-visible:underline {{ $p['id'] === $selectedPeriod->slug ? 'bg-[#334EAC] text-white font-semibold' : 'font-medium max-md:text-slate-700 max-md:hover:bg-slate-100 md:text-slate-200 md:hover:bg-white/10' }}">
+                            <span>{{ $p['label'] }} ({{ $p['active'] ? 'Aktif' : 'Demisioner' }})</span>
+                            @if($p['id'] === $selectedPeriod->slug)
+                                <span aria-hidden="true" class="size-1.5 shrink-0 rounded-full bg-current"></span>
+                            @endif
+                        </a>
                     @endforeach
-                </select>
+                </div>
             </div>
             @endif
         </div>
