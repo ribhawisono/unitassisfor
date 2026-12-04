@@ -329,11 +329,11 @@ $allStructureData = $structure['data'];
                     <div class="flex min-w-0 flex-col gap-8 md:gap-12" :class="{ 'division-mandate-enter': divisionSwitch }">
                         <section class="max-md:bg-transparent max-md:border-slate-200 order-first mx-auto w-full max-w-4xl border-t border-white/10 bg-slate-950/90 px-4 py-6 lg:order-last">
                             <h2 class="max-md:text-slate-900 text-lg md:text-xl font-extrabold tracking-tight text-white">{{ $div['full_name'] }}</h2>
-                            <ol type="a" class="max-md:text-slate-700 mt-3 list-[lower-alpha] pl-5 grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-2.5 text-sm md:text-[15px] leading-relaxed text-slate-200 text-left">
+                            <ul class="max-md:text-slate-700 mt-3 list-disc pl-5 grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-2.5 text-sm md:text-[15px] leading-relaxed text-slate-200 text-left">
                                 @foreach($div['tupoksi'] as $duty)
                                     <li class="min-w-0 break-words">{{ $duty }}</li>
                                 @endforeach
-                            </ol>
+                            </ul>
                         </section>
                     @endif
                     @if($kadiv)
