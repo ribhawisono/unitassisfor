@@ -7,7 +7,7 @@ $allStructureData = $structure['data'];
 @endphp
 
 <!-- WRAPPER UTAMA -->
-<div class="relative isolate w-full max-w-full min-w-0 min-h-screen bg-slate-950 text-slate-800"
+<div class="max-md:bg-slate-50 relative isolate w-full max-w-full min-w-0 min-h-screen bg-slate-950 text-slate-800"
     id="struktur"
     x-data="divisionNavigation({
         selectedPeriod: @js($defaultPeriod),
@@ -40,25 +40,25 @@ $allStructureData = $structure['data'];
 
         {{-- Header Section & Dropdown Periode --}}
         <div class="text-center max-w-3xl mx-auto space-y-4 pt-4">
-            <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-lg">
+            <h1 class="max-md:text-slate-900 max-md:drop-shadow-none text-3xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-lg">
                 Struktural Organisasi Unitas SI
             </h1>
-            <p class="text-white text-sm md:text-base font-semibold max-w-xl mx-auto drop-shadow-md">
+            <p class="max-md:text-slate-600 max-md:drop-shadow-none text-white text-sm md:text-base font-semibold max-w-xl mx-auto drop-shadow-md">
                 Mengenal jajaran pengurus, pembagian divisi, dan tugas pokok pengurus Unitas Sistem Informasi Universitas Indraprasta PGRI.
             </p>
 
-            @if($selectedPeriod?->cabinet_name)<p class="text-xl font-bold text-white">{{ $selectedPeriod->cabinet_name }}</p>@endif
-            @if($selectedPeriod && !$selectedPeriod->is_active)<span class="inline-block rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs text-white">Arsip Demisioner</span>@endif
+            @if($selectedPeriod?->cabinet_name)<p class="max-md:text-slate-900 text-xl font-bold text-white">{{ $selectedPeriod->cabinet_name }}</p>@endif
+            @if($selectedPeriod && !$selectedPeriod->is_active)<span class="max-md:text-slate-700 max-md:bg-white max-md:border-slate-200 inline-block rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs text-white">Arsip Demisioner</span>@endif
             @if(empty($periods))
                 <p>Belum ada periode kepengurusan yang dipublikasikan.</p>
             @endif
             @if(count($periods) > 1)
-            <div :class="{ 'max-w-full [&>select]:min-w-0': ['psdm', 'komwira', 'pppm'].includes(activeDiv) }" class="inline-flex items-center gap-3 bg-white/20 backdrop-blur-xl px-5 py-2.5 rounded-2xl border border-white/40 shadow-2xl mt-2">
-                <span class="text-xs font-bold text-white uppercase tracking-wider drop-shadow-sm">PERIODE:</span>
+            <div :class="{ 'max-w-full [&>select]:min-w-0': ['psdm', 'komwira', 'pppm'].includes(activeDiv) }" class="max-md:bg-white max-md:border-slate-200 max-md:shadow-md max-md:backdrop-blur-none inline-flex items-center gap-3 bg-white/20 backdrop-blur-xl px-5 py-2.5 rounded-2xl border border-white/40 shadow-2xl mt-2">
+                <span class="max-md:text-slate-700 max-md:drop-shadow-none text-xs font-bold text-white uppercase tracking-wider drop-shadow-sm">PERIODE:</span>
                 <select x-model="selectedPeriod" @change="window.location.href = '?periode=' + encodeURIComponent(selectedPeriod)"
-                    class="bg-transparent text-sm font-extrabold text-white focus-visible:ring-2 focus-visible:ring-[#334EAC] cursor-pointer">
+                    class="max-md:bg-white max-md:border max-md:border-slate-300 max-md:text-slate-800 bg-transparent text-sm font-extrabold text-white focus-visible:ring-2 focus-visible:ring-[#334EAC] cursor-pointer">
                     @foreach($periods as $p)
-                    <option value="{{ $p['id'] }}" class="bg-slate-900 text-white font-semibold">{{ $p['label'] }} ({{ $p['active'] ? 'Aktif' : 'Demisioner' }})</option>
+                    <option value="{{ $p['id'] }}" class="max-md:bg-white max-md:text-slate-800 bg-slate-900 text-white font-semibold">{{ $p['label'] }} ({{ $p['active'] ? 'Aktif' : 'Demisioner' }})</option>
                     @endforeach
                 </select>
             </div>
@@ -73,7 +73,7 @@ $allStructureData = $structure['data'];
             $data24 = $allStructureData['2024-2025'] ?? ['divisions'=>[], 'members'=>[]];
             @endphp
 
-            <div class="flex max-w-full gap-2 overflow-x-auto px-1 py-2 mt-6 md:mt-0 mb-8 md:mb-12 md:items-center md:justify-center md:gap-3 md:flex-wrap">
+            <div class="no-scrollbar flex max-w-full gap-2 overflow-x-auto px-1 py-2 mt-6 md:mt-0 mb-8 md:mb-12 md:items-center md:justify-center md:gap-3 md:flex-wrap">
                 @foreach($data24['divisions'] as $div)
                 <button
                     type="button"
@@ -81,7 +81,7 @@ $allStructureData = $structure['data'];
                     :aria-pressed="activeDiv === @js($div['id']) ? 'true' : 'false'"
                     :class="activeDiv === @js($div['id'])
                             ? 'bg-[#334EAC] text-white font-bold shadow-lg shadow-[#334EAC]/30 border-[#334EAC]'
-                            : 'bg-white/20 text-white border-white/40 hover:border-[#334EAC] hover:bg-white/30 backdrop-blur-xl'"
+                            : 'max-md:bg-white max-md:text-slate-700 max-md:border-slate-200 max-md:hover:bg-blue-50/50 max-md:backdrop-blur-none bg-white/20 text-white border-white/40 hover:border-[#334EAC] hover:bg-white/30 backdrop-blur-xl'"
                     class="shrink-0 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#334EAC] px-3 sm:px-4 md:px-6 py-2.5 rounded-full text-xs md:text-sm transition-all duration-300 uppercase tracking-wider cursor-pointer border font-semibold drop-shadow-sm text-center">
                     {{ $div['name'] }}
                 </button>
@@ -93,7 +93,7 @@ $allStructureData = $structure['data'];
                 <div class="flex justify-center flex-wrap gap-8 items-start">
                     @foreach($data24['members'] as $m)
                     @if($m['division'] === $div['id'])
-                    <div class="group bg-slate-900/40 backdrop-blur-2xl rounded-2xl p-6 border {{ $m['role'] === 'Koordinator' ? 'border-[#334EAC] ring-4 ring-[#334EAC]/30' : 'border-white/40' }} shadow-2xl hover:border-[#334EAC] transition-all duration-300 transform hover:-translate-y-2 relative overflow-hidden w-full sm:w-[calc(50%-16px)] lg:w-[calc(33.333%-22px)] max-w-sm">
+                    <div class="max-md:bg-white max-md:backdrop-blur-none max-md:shadow-md group bg-slate-900/40 backdrop-blur-2xl rounded-2xl p-6 border {{ $m['role'] === 'Koordinator' ? 'border-[#334EAC] ring-4 ring-[#334EAC]/30 max-md:ring-[#334EAC]/15' : 'border-white/40 max-md:border-slate-200' }} shadow-2xl hover:border-[#334EAC] transition-all duration-300 transform hover:-translate-y-2 relative overflow-hidden w-full sm:w-[calc(50%-16px)] lg:w-[calc(33.333%-22px)] max-w-sm">
                         <div class="absolute top-0 inset-x-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out z-20"></div>
 
                         <div class="relative w-full h-72 rounded-xl overflow-hidden mb-5 bg-slate-900/40 border border-white/30 z-10">
@@ -107,8 +107,8 @@ $allStructureData = $structure['data'];
                         </div>
 
                         <div class="text-center space-y-1 relative z-10">
-                            <span class="text-[11px] font-bold text-white uppercase tracking-wider block drop-shadow-sm">{{ $m['role'] }}</span>
-                            <h3 class="text-lg font-extrabold text-white group-hover:text-[#334EAC] transition-colors drop-shadow-sm">{{ $m['name'] }}</h3>
+                            <span class="max-md:text-[#334EAC] max-md:drop-shadow-none text-[11px] font-bold text-white uppercase tracking-wider block drop-shadow-sm">{{ $m['role'] }}</span>
+                            <h3 class="max-md:text-slate-900 max-md:drop-shadow-none text-lg font-extrabold text-white group-hover:text-[#334EAC] transition-colors drop-shadow-sm">{{ $m['name'] }}</h3>
                         </div>
                     </div>
                     @endif
@@ -130,7 +130,7 @@ $allStructureData = $structure['data'];
                 @endphp
 
                 {{-- Filter Tab Divisi --}}
-                <div class="relative flex max-w-full gap-2 overflow-x-auto px-1 py-2 mt-6 md:mt-0 mb-6 md:mb-12 md:items-center md:justify-center md:gap-3 md:flex-wrap">
+                <div class="no-scrollbar relative flex max-w-full gap-2 overflow-x-auto px-1 py-2 mt-6 md:mt-0 mb-6 md:mb-12 md:items-center md:justify-center md:gap-3 md:flex-wrap">
                     <span x-ref="divisionAnchor" aria-hidden="true" class="pointer-events-none absolute top-0 h-px w-px"></span>
                     @foreach($divs as $div)
                     <button
@@ -139,7 +139,7 @@ $allStructureData = $structure['data'];
                         :aria-pressed="activeDiv === @js($div['id']) ? 'true' : 'false'"
                         :class="activeDiv === @js($div['id'])
                                     ? 'bg-[#334EAC] text-white font-bold shadow-lg shadow-[#334EAC]/30 border-[#334EAC]'
-                                    : 'bg-white/20 text-white border-white/40 hover:border-[#334EAC] hover:bg-white/30 backdrop-blur-xl'"
+                                    : 'max-md:bg-white max-md:text-slate-700 max-md:border-slate-200 max-md:hover:bg-blue-50/50 max-md:backdrop-blur-none bg-white/20 text-white border-white/40 hover:border-[#334EAC] hover:bg-white/30 backdrop-blur-xl'"
                         class="shrink-0 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-[#334EAC] px-3 sm:px-4 md:px-6 py-2.5 rounded-full text-xs md:text-sm transition-all duration-300 uppercase tracking-wider cursor-pointer border font-semibold drop-shadow-sm text-center">
                         {{ $div['name'] }}
                     </button>
@@ -156,14 +156,14 @@ $allStructureData = $structure['data'];
 
                     {{-- HEADER BANNER CARD KHUSUS MOBILE (TEKS FULL LENGKAP DI CENTER-BOTTOM OVERLAY) --}}
                     <template x-if="covers[selectedPeriod] && covers[selectedPeriod][@js($div['id'])]">
-                        <div class="block md:hidden relative w-full aspect-video rounded-2xl overflow-hidden border border-white/30 shadow-2xl bg-slate-900 group mb-4">
+                        <div class="max-md:border-slate-200 max-md:shadow-md block md:hidden relative w-full aspect-video rounded-2xl overflow-hidden border border-white/30 shadow-2xl bg-slate-900 group mb-4">
                             <img loading="lazy" decoding="async" :src="covers[selectedPeriod][@js($div['id'])]"
                                 alt="Banner Divisi {{ $div['name'] }}"
                                 class="w-full h-full object-cover object-center">
 
-                            <!-- Gradient Overlay Pekat di Bawah Biar Teks Sangat Jelas -->
+                            @if($div['id'] === 'koordinator')
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-
+                            @endif
                             <!-- Teks Nama Lengkap Divisi di Center-Bottom -->
                             @unless($showMandate)
                             <div class="absolute bottom-3 inset-x-4 text-center">
@@ -181,7 +181,7 @@ $allStructureData = $structure['data'];
                     <div class="flex justify-center">
                         @foreach($members as $m)
                         @if($m['division'] === 'koordinator' && $m['role'] === 'Koordinator')
-                        <div class="group bg-slate-900/40 backdrop-blur-2xl rounded-2xl p-6 border border-[#334EAC] ring-4 ring-[#334EAC]/20 shadow-2xl hover:border-[#334EAC] transition-all duration-300 transform hover:-translate-y-2 relative overflow-hidden w-full max-w-sm">
+                        <div class="max-md:bg-white max-md:backdrop-blur-none max-md:ring-[#334EAC]/15 max-md:shadow-lg group bg-slate-900/40 backdrop-blur-2xl rounded-2xl p-6 border border-[#334EAC] ring-4 ring-[#334EAC]/20 shadow-2xl hover:border-[#334EAC] transition-all duration-300 transform hover:-translate-y-2 relative overflow-hidden w-full max-w-sm">
 
                             <div class="absolute top-0 inset-x-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out z-20"></div>
 
@@ -213,15 +213,15 @@ $allStructureData = $structure['data'];
                             </div>
 
                             <div class="text-center space-y-1 relative z-10">
-                                <span class="text-[11px] font-bold text-white uppercase tracking-wider block drop-shadow-sm">{{ $m['role'] }}</span>
-                                <h3 class="text-lg font-extrabold text-white group-hover:text-[#334EAC] transition-colors drop-shadow-sm">{{ $m['name'] }}</h3>
+                                <span class="max-md:text-[#334EAC] max-md:drop-shadow-none text-[11px] font-bold text-white uppercase tracking-wider block drop-shadow-sm">{{ $m['role'] }}</span>
+                                <h3 class="max-md:text-slate-900 max-md:drop-shadow-none text-lg font-extrabold text-white group-hover:text-[#334EAC] transition-colors drop-shadow-sm">{{ $m['name'] }}</h3>
                             </div>
 
                             {{-- TUPOKSI INDIVIDU KOORDINATOR --}}
                             @if(!empty($m['tupoksi']))
-                            <div class="mt-4 pt-4 border-t border-white/20 text-left relative z-10">
+                            <div class="max-md:border-slate-200 mt-4 pt-4 border-t border-white/20 text-left relative z-10">
                                 <span class="text-[10px] font-bold text-[#334EAC] uppercase tracking-wider block mb-2 drop-shadow-sm">Detail Tugas:</span>
-                                <ul class="text-xs text-white space-y-1.5 list-disc pl-4 font-semibold leading-relaxed drop-shadow-sm">
+                                <ul class="max-md:text-slate-700 max-md:drop-shadow-none text-xs text-white space-y-1.5 list-disc pl-4 font-semibold leading-relaxed drop-shadow-sm">
                                     @foreach($m['tupoksi'] as $tup)
                                     <li>{{ $tup }}</li>
                                     @endforeach
@@ -237,7 +237,7 @@ $allStructureData = $structure['data'];
                     <div class="grid grid-cols-1 sm:grid-cols-2 {{ $pKey === '2025-2026' ? 'lg:grid-cols-4' : 'lg:grid-cols-3' }} gap-6 items-start">
                         @foreach($members as $m)
                         @if($m['division'] === 'koordinator' && $m['role'] !== 'Koordinator')
-                        <div class="group bg-slate-900/40 backdrop-blur-2xl rounded-2xl p-6 border border-white/30 shadow-2xl hover:border-[#334EAC] transition-all duration-300 transform hover:-translate-y-2 relative overflow-hidden">
+                        <div class="max-md:bg-white max-md:backdrop-blur-none max-md:border-slate-200 max-md:shadow-md group bg-slate-900/40 backdrop-blur-2xl rounded-2xl p-6 border border-white/30 shadow-2xl hover:border-[#334EAC] transition-all duration-300 transform hover:-translate-y-2 relative overflow-hidden">
 
                             <div class="absolute top-0 inset-x-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out z-20"></div>
 
@@ -269,15 +269,15 @@ $allStructureData = $structure['data'];
                             </div>
 
                             <div class="text-center space-y-1 relative z-10">
-                                <span class="text-[11px] font-bold text-white uppercase tracking-wider block drop-shadow-sm">{{ $m['role'] }}</span>
-                                <h3 class="text-base font-extrabold text-white group-hover:text-[#334EAC] transition-colors drop-shadow-sm">{{ $m['name'] }}</h3>
+                                <span class="max-md:text-[#334EAC] max-md:drop-shadow-none text-[11px] font-bold text-white uppercase tracking-wider block drop-shadow-sm">{{ $m['role'] }}</span>
+                                <h3 class="max-md:text-slate-900 max-md:drop-shadow-none text-base font-extrabold text-white group-hover:text-[#334EAC] transition-colors drop-shadow-sm">{{ $m['name'] }}</h3>
                             </div>
 
                             {{-- TUPOKSI INDIVIDU BPH --}}
                             @if(!empty($m['tupoksi']))
-                            <div class="mt-4 pt-4 border-t border-white/20 text-left relative z-10">
+                            <div class="max-md:border-slate-200 mt-4 pt-4 border-t border-white/20 text-left relative z-10">
                                 <span class="text-[10px] font-bold text-[#334EAC] uppercase tracking-wider block mb-2 drop-shadow-sm">Detail Tugas:</span>
-                                <ul class="text-xs text-white space-y-1.5 list-disc pl-4 font-semibold leading-relaxed drop-shadow-sm">
+                                <ul class="max-md:text-slate-700 max-md:drop-shadow-none text-xs text-white space-y-1.5 list-disc pl-4 font-semibold leading-relaxed drop-shadow-sm">
                                     @foreach($m['tupoksi'] as $tup)
                                     <li>{{ $tup }}</li>
                                     @endforeach
@@ -301,9 +301,9 @@ $allStructureData = $structure['data'];
 
                     @if($showMandate)
                     <div class="flex min-w-0 flex-col gap-8 md:gap-12" :class="{ 'division-mandate-enter': divisionSwitch }">
-                        <section class="order-first mx-auto w-full max-w-4xl border-t border-white/10 bg-slate-950/90 px-4 py-6 lg:order-last">
-                            <h2 class="text-lg md:text-xl font-extrabold tracking-tight text-white">{{ $div['full_name'] }}</h2>
-                            <ol type="a" class="mt-3 list-[lower-alpha] pl-5 grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-2.5 text-sm md:text-[15px] leading-relaxed text-slate-200 text-left">
+                        <section class="max-md:bg-transparent max-md:border-slate-200 order-first mx-auto w-full max-w-4xl border-t border-white/10 bg-slate-950/90 px-4 py-6 lg:order-last">
+                            <h2 class="max-md:text-slate-900 text-lg md:text-xl font-extrabold tracking-tight text-white">{{ $div['full_name'] }}</h2>
+                            <ol type="a" class="max-md:text-slate-700 mt-3 list-[lower-alpha] pl-5 grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-2.5 text-sm md:text-[15px] leading-relaxed text-slate-200 text-left">
                                 @foreach($div['tupoksi'] as $duty)
                                     <li class="min-w-0 break-words">{{ $duty }}</li>
                                 @endforeach
@@ -312,7 +312,7 @@ $allStructureData = $structure['data'];
                     @endif
                     @if($kadiv)
                     <div class="flex justify-center">
-                        <div class="group bg-slate-900/40 backdrop-blur-2xl rounded-2xl p-6 border border-[#334EAC] ring-4 ring-[#334EAC]/20 shadow-2xl hover:border-[#334EAC] transition-all duration-300 transform hover:-translate-y-2 relative overflow-hidden w-full max-w-sm">
+                        <div class="max-md:bg-white max-md:backdrop-blur-none max-md:ring-[#334EAC]/15 max-md:shadow-lg group bg-slate-900/40 backdrop-blur-2xl rounded-2xl p-6 border border-[#334EAC] ring-4 ring-[#334EAC]/20 shadow-2xl hover:border-[#334EAC] transition-all duration-300 transform hover:-translate-y-2 relative overflow-hidden w-full max-w-sm">
 
                             <div class="absolute top-0 inset-x-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out z-20"></div>
 
@@ -344,8 +344,8 @@ $allStructureData = $structure['data'];
                             </div>
 
                             <div class="text-center space-y-1 relative z-10">
-                                <span class="text-[11px] font-bold text-white uppercase tracking-wider block drop-shadow-sm">Kepala Divisi</span>
-                                <h3 class="text-lg font-extrabold text-white group-hover:text-[#334EAC] transition-colors drop-shadow-sm">{{ $kadiv['name'] }}</h3>
+                                <span class="max-md:text-[#334EAC] max-md:drop-shadow-none text-[11px] font-bold text-white uppercase tracking-wider block drop-shadow-sm">Kepala Divisi</span>
+                                <h3 class="max-md:text-slate-900 max-md:drop-shadow-none text-lg font-extrabold text-white group-hover:text-[#334EAC] transition-colors drop-shadow-sm">{{ $kadiv['name'] }}</h3>
                             </div>
                         </div>
                     </div>
@@ -358,7 +358,7 @@ $allStructureData = $structure['data'];
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
                             @foreach($members as $m)
                             @if($m['division'] === $div['id'] && $m['id'] !== ($kadiv['id'] ?? null))
-                            <div class="group bg-slate-900/40 backdrop-blur-2xl rounded-2xl p-6 border border-white/30 shadow-2xl hover:border-[#334EAC] transition-all duration-300 transform hover:-translate-y-2 relative overflow-hidden">
+                            <div class="max-md:bg-white max-md:backdrop-blur-none max-md:border-slate-200 max-md:shadow-md group bg-slate-900/40 backdrop-blur-2xl rounded-2xl p-6 border border-white/30 shadow-2xl hover:border-[#334EAC] transition-all duration-300 transform hover:-translate-y-2 relative overflow-hidden">
 
                                 <div class="absolute top-0 inset-x-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out z-20"></div>
 
@@ -390,8 +390,8 @@ $allStructureData = $structure['data'];
                                 </div>
 
                                 <div class="text-center space-y-1 relative z-10">
-                                    <span class="text-[11px] font-bold text-white uppercase tracking-wider block drop-shadow-sm">Anggota Divisi</span>
-                                    <h3 class="text-lg font-extrabold text-white group-hover:text-[#334EAC] transition-colors drop-shadow-sm">{{ $m['name'] }}</h3>
+                                    <span class="max-md:text-[#334EAC] max-md:drop-shadow-none text-[11px] font-bold text-white uppercase tracking-wider block drop-shadow-sm">Anggota Divisi</span>
+                                    <h3 class="max-md:text-slate-900 max-md:drop-shadow-none text-lg font-extrabold text-white group-hover:text-[#334EAC] transition-colors drop-shadow-sm">{{ $m['name'] }}</h3>
                                 </div>
                             </div>
                             @endif
