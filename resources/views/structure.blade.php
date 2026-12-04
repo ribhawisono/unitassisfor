@@ -53,10 +53,10 @@ $allStructureData = $structure['data'];
                 <p>Belum ada periode kepengurusan yang dipublikasikan.</p>
             @endif
             @if(count($periods) > 1)
-            <div :class="{ 'max-w-full [&>select]:min-w-0': ['psdm', 'komwira', 'pppm'].includes(activeDiv) }" class="max-md:bg-white max-md:border-slate-200 max-md:shadow-sm max-md:has-focus-visible:ring-2 max-md:has-focus-visible:ring-[#334EAC] max-md:backdrop-blur-none inline-flex items-center gap-3 bg-white/20 backdrop-blur-xl px-5 py-2.5 rounded-2xl border border-white/40 shadow-2xl mt-2">
+            <div :class="{ 'max-w-full [&>select]:min-w-0': ['psdm', 'komwira', 'pppm'].includes(activeDiv) }" class="max-md:bg-white max-md:border-slate-200 max-md:shadow-sm max-md:px-4 max-md:py-1.5 max-md:focus-within:border-[#334EAC] max-md:focus-within:ring-2 max-md:focus-within:ring-[#334EAC]/20 max-md:backdrop-blur-none inline-flex items-center gap-3 bg-white/20 backdrop-blur-xl px-5 py-2.5 rounded-2xl border border-white/40 shadow-2xl mt-2">
                 <span class="max-md:text-slate-700 max-md:drop-shadow-none text-xs font-bold text-white uppercase tracking-wider drop-shadow-sm">PERIODE:</span>
                 <select x-model="selectedPeriod" @change="window.location.href = '?periode=' + encodeURIComponent(selectedPeriod)"
-                    class="max-md:bg-transparent max-md:border-0 max-md:shadow-none max-md:ring-0 max-md:focus:ring-0 max-md:focus:outline-none max-md:text-slate-800 bg-transparent text-sm font-extrabold text-white focus-visible:ring-2 focus-visible:ring-[#334EAC] cursor-pointer">
+                    class="max-md:bg-transparent max-md:border-0! max-md:ring-0! max-md:outline-none! max-md:shadow-none! max-md:focus:border-0! max-md:focus:ring-0! max-md:focus:outline-none! max-md:focus-visible:outline-none! max-md:pl-2 max-md:pr-6 max-md:py-0.5 max-md:text-center max-md:text-slate-800 bg-transparent text-sm font-extrabold text-white focus-visible:ring-2 focus-visible:ring-[#334EAC] cursor-pointer">
                     @foreach($periods as $p)
                     <option value="{{ $p['id'] }}" class="max-md:bg-white max-md:text-slate-900 bg-slate-900 text-white font-semibold">{{ $p['label'] }} ({{ $p['active'] ? 'Aktif' : 'Demisioner' }})</option>
                     @endforeach
