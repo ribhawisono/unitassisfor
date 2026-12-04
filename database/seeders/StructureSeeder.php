@@ -172,6 +172,8 @@ class StructureSeeder extends Seeder
                 'tupoksi'         => [],
             ]);
         }
+        DivisionMandates::backfill();
+
         // A fresh install seeds members after the migration that backfills these pairs.
         $columns = ['division_id', 'period_id'];
         DB::table('division_period')->insertOrIgnoreUsing($columns, DB::table('members')->select($columns)->distinct());

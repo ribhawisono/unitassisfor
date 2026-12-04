@@ -2,6 +2,7 @@
 namespace App\Http\Controllers;
 use App\Support\ManagementPhoto;
 use App\Models\Period;
+use App\Models\Division;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -9,7 +10,13 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 class PeriodController extends Controller
 {
- public function index() { return view('admin.periods.index',['periods'=>Period::with('divisions')->withCount(['members','divisions'])->orderByDesc('id')->get()]); }
+ public function index()
+ {
+  return view('admin.periods.index', [
+   'periods' => Period::with('divisions')->withCount(['members','divisions'])->orderByDesc('id')->get(),
+   'mandateDivisions' => Division::whereIn('slug', Division::MANDATE_SLUGS)->orderBy('name')->get(),
+  ]);
+ }
  public function save(Request $request, ?Period $period=null) {
   $data=$request->validate(['name'=>'required|string|max:100','cabinet_name'=>'nullable|string|max:100','description'=>'nullable|string|max:5000','is_published'=>'required|boolean','clone_from'=>'nullable|exists:periods,id']);
   DB::transaction(function() use($data,$period,$request) {

@@ -15,7 +15,16 @@ class Division extends Model
         return 'Divisi';
     }
 
-    protected $guarded = ['id'];
+    public const MANDATE_SLUGS = ['psdm', 'komwira', 'pppm'];
+
+    protected $fillable = ['slug', 'name', 'full_name', 'tupoksi'];
+
+    public static function dutyLines(?string $text): array
+    {
+        $lines = preg_split('/\r\n|\r|\n/', $text ?? '');
+
+        return array_values(array_filter(array_map('trim', $lines), fn ($line) => $line !== ''));
+    }
 
     public function periods()
     {

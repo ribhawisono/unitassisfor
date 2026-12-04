@@ -9,18 +9,19 @@ $allStructureData = $structure['data'];
 <!-- WRAPPER UTAMA -->
 <div class="relative isolate w-full max-w-full min-w-0 min-h-screen bg-slate-950 text-slate-800"
     id="struktur"
-    x-data="{ 
+    x-data="divisionNavigation({
         selectedPeriod: @js($defaultPeriod),
         activeDiv: @js($structure['data'][$defaultPeriod]['divisions'][0]['id'] ?? ''),
         covers: @js($divisionalCovers)
-     }"
+     })"
     x-init="$watch('selectedPeriod', value => { activeDiv = 'koordinator'; })">
 
     <!-- LAYER FIXED BACKGROUND FULL 16:9 (KHUSUS DESKTOP) -->
     <div x-show="selectedPeriod !== '2024-2025'" class="hidden md:block fixed inset-0 z-0 pointer-events-none overflow-hidden" x-cloak>
         <template x-for="entry in Object.entries(covers).flatMap(([period, divisions]) => Object.entries(divisions).map(([division, url]) => ({ period, division, url })))"
                   :key="entry.period + '-' + entry.division">
-                <div x-show="selectedPeriod === entry.period && activeDiv === entry.division"
+                <div :class="{ 'division-photo-fade': divisionSwitch }"
+                    x-show="selectedPeriod === entry.period && activeDiv === entry.division"
                     x-transition:enter="transition opacity duration-500 ease-out"
                     x-transition:enter-start="opacity-0"
                     x-transition:enter-end="opacity-100"
@@ -52,7 +53,7 @@ $allStructureData = $structure['data'];
                 <p>Belum ada periode kepengurusan yang dipublikasikan.</p>
             @endif
             @if(count($periods) > 1)
-            <div class="inline-flex items-center gap-3 bg-white/20 backdrop-blur-xl px-5 py-2.5 rounded-2xl border border-white/40 shadow-2xl mt-2">
+            <div :class="{ 'max-w-full [&>select]:min-w-0': ['psdm', 'komwira', 'pppm'].includes(activeDiv) }" class="inline-flex items-center gap-3 bg-white/20 backdrop-blur-xl px-5 py-2.5 rounded-2xl border border-white/40 shadow-2xl mt-2">
                 <span class="text-xs font-bold text-white uppercase tracking-wider drop-shadow-sm">PERIODE:</span>
                 <select x-model="selectedPeriod" @change="window.location.href = '?periode=' + encodeURIComponent(selectedPeriod)"
                     class="bg-transparent text-sm font-extrabold text-white focus-visible:ring-2 focus-visible:ring-[#334EAC] cursor-pointer">
@@ -129,11 +130,12 @@ $allStructureData = $structure['data'];
                 @endphp
 
                 {{-- Filter Tab Divisi --}}
-                <div class="flex max-w-full gap-2 overflow-x-auto px-1 py-2 mt-6 md:mt-0 mb-6 md:mb-12 md:items-center md:justify-center md:gap-3 md:flex-wrap">
+                <div class="relative flex max-w-full gap-2 overflow-x-auto px-1 py-2 mt-6 md:mt-0 mb-6 md:mb-12 md:items-center md:justify-center md:gap-3 md:flex-wrap">
+                    <span x-ref="divisionAnchor" aria-hidden="true" class="pointer-events-none absolute top-0 h-px w-px"></span>
                     @foreach($divs as $div)
                     <button
                         type="button"
-                        @click="activeDiv = @js($div['id'])"
+                        @click="selectDivision(@js($div['id']), $el)"
                         :aria-pressed="activeDiv === @js($div['id']) ? 'true' : 'false'"
                         :class="activeDiv === @js($div['id'])
                                     ? 'bg-[#334EAC] text-white font-bold shadow-lg shadow-[#334EAC]/30 border-[#334EAC]'
@@ -146,6 +148,10 @@ $allStructureData = $structure['data'];
 
                 {{-- Looping Divisi --}}
                 @foreach($divs as $div)
+                @php
+                    $showMandate = in_array($div['id'], \App\Models\Division::MANDATE_SLUGS, true)
+                        && filled($div['full_name']) && count($div['tupoksi']) > 0;
+                @endphp
                 <div x-show="activeDiv === @js($div['id'])" class="space-y-8 md:space-y-12" x-cloak>
 
                     {{-- HEADER BANNER CARD KHUSUS MOBILE (TEKS FULL LENGKAP DI CENTER-BOTTOM OVERLAY) --}}
@@ -159,39 +165,15 @@ $allStructureData = $structure['data'];
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
 
                             <!-- Teks Nama Lengkap Divisi di Center-Bottom -->
+                            @unless($showMandate)
                             <div class="absolute bottom-3 inset-x-4 text-center">
-                                @if(isset($divisionInfo[$div['id']]))
-                                <h4 class="text-xs sm:text-sm font-extrabold text-white tracking-wide drop-shadow-md leading-tight">
-                                    {{ $divisionInfo[$div['id']]['name'] }}
-                                </h4>
-                                @else
                                 <h4 class="text-sm font-extrabold text-white tracking-wide drop-shadow-md">
                                     {{ $div['name'] }}
                                 </h4>
-                                @endif
                             </div>
+                            @endunless
                         </div>
                     </template>
-
-                    {{-- Tupoksi Kotak Divisi --}}
-                    @if(isset($divisionInfo[$div['id']]))
-                    <div class="max-w-4xl mx-auto space-y-3">
-                        {{-- Judul Luar khusus Desktop Saja (Di Mobile udah pindah ke dalam Banner Foto) --}}
-                        <h3 class="hidden md:block text-lg md:text-xl font-extrabold text-center tracking-tight text-white drop-shadow-md">
-                            {{ $divisionInfo[$div['id']]['name'] }}
-                        </h3>
-
-                        <div class="bg-slate-900/60 md:bg-slate-900/40 backdrop-blur-2xl rounded-2xl p-6 md:p-8 border border-white/30 shadow-2xl relative overflow-hidden group">
-                            <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left"></div>
-                            <span class="text-xs font-bold text-[#334EAC] uppercase tracking-wider block mb-3 drop-shadow-sm">Tupoksi Utama Divisi</span>
-                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs text-white font-semibold list-disc pl-4 leading-relaxed drop-shadow-md marker:text-[#334EAC]">
-                                @foreach($divisionInfo[$div['id']]['tupoksi'] as $tup)
-                                <li>{{ $tup }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    </div>
-                    @endif
 
                     @if($div['id'] === 'koordinator')
 
@@ -317,6 +299,17 @@ $allStructureData = $structure['data'];
                     }
                     @endphp
 
+                    @if($showMandate)
+                    <div class="flex min-w-0 flex-col gap-8 md:gap-12" :class="{ 'division-mandate-enter': divisionSwitch }">
+                        <section class="order-first mx-auto w-full max-w-4xl border-t border-white/10 bg-slate-950/90 px-4 py-6 lg:order-last">
+                            <h2 class="text-lg md:text-xl font-extrabold tracking-tight text-white">{{ $div['full_name'] }}</h2>
+                            <ol type="a" class="mt-3 list-[lower-alpha] pl-5 grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-2.5 text-sm md:text-[15px] leading-relaxed text-slate-200 text-left">
+                                @foreach($div['tupoksi'] as $duty)
+                                    <li class="min-w-0 break-words">{{ $duty }}</li>
+                                @endforeach
+                            </ol>
+                        </section>
+                    @endif
                     @if($kadiv)
                     <div class="flex justify-center">
                         <div class="group bg-slate-900/40 backdrop-blur-2xl rounded-2xl p-6 border border-[#334EAC] ring-4 ring-[#334EAC]/20 shadow-2xl hover:border-[#334EAC] transition-all duration-300 transform hover:-translate-y-2 relative overflow-hidden w-full max-w-sm">
@@ -357,6 +350,8 @@ $allStructureData = $structure['data'];
                         </div>
                     </div>
                     @endif
+
+                    @if($showMandate)</div>@endif
 
                     {{-- Anggota Divisi --}}
                     <div>

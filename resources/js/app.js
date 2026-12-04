@@ -3,6 +3,8 @@ import { installUploadGuard } from './upload-guard';
 import installSubmitGuard from './submit-guard';
 import './bootstrap';
 import Alpine from 'alpinejs';
+import divisionNavigation from './division-navigation';
+Alpine.data('divisionNavigation', divisionNavigation);
 import contentForm from './content-form';
 import toastNotifications from './toast';
 import './image-fallback';

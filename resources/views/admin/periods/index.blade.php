@@ -58,5 +58,27 @@
 @endif
 </td></tr>@endforeach
 </tbody></table></div></details>@endforeach</section>
+<section class="space-y-4">
+    <h2 class="text-lg font-bold">Identitas &amp; Tupoksi Divisi (Global)</h2>
+    <p class="text-sm text-slate-600">Perubahan berlaku untuk semua periode yang menggunakan divisi ini.</p>
+    @foreach($mandateDivisions as $division)
+        @php($bag = $errors->getBag('mandate'.$division->id))
+        <details class="rounded-xl border bg-white p-4" @if($bag->any()) open @endif>
+            <summary class="cursor-pointer font-semibold">{{ $division->name }}</summary>
+            <form method="POST" action="{{ route('admin.divisions.mandate', $division) }}" class="mt-4 grid gap-4">
+                @csrf
+                @method('PUT')
+                <label class="grid gap-1">Nama lengkap divisi
+                    <input required maxlength="255" name="full_name" class="rounded-lg border p-2" value="{{ $bag->any() ? old('full_name') : $division->full_name }}">
+                </label>
+                <label class="grid gap-1">Tupoksi (satu tugas per baris)
+                    <textarea required maxlength="10000" name="tupoksi" rows="7" class="rounded-lg border p-2">{{ $bag->any() ? old('tupoksi') : $division->tupoksi }}</textarea>
+                </label>
+                @foreach($bag->all() as $message)<p class="text-sm text-red-700">{{ $message }}</p>@endforeach
+                <button class="justify-self-start rounded-lg bg-[#334EAC] px-4 py-2 text-white">Simpan perubahan</button>
+            </form>
+        </details>
+    @endforeach
+</section>
 </div><script defer src="{{ asset('js/management-photos.js') }}"></script>
 </x-admin-layout>

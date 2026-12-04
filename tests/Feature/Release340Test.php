@@ -236,16 +236,16 @@ class Release340Test extends TestCase
             'status' => 'published', 'is_active' => false,
         ]);
 
-        $link = public_path('storage');
-        $target = config('filesystems.links')[$link] ?? storage_path('app/public');
-        $linked = is_dir($link) && realpath($link) === realpath($target);
+        Storage::fake('public');
         $this->get('/admin')->assertOk()->assertSee('Status Sistem dan Serah Terima')->assertSee('Kabinet Serah Terima')
             ->assertSee('6 konten (Draft dan Scheduled)')->assertSee(route('admin.panduan'))
-            ->assertSee($linked ? 'public/storage terhubung' : 'public/storage belum terhubung')
+            ->assertSee('Direktori media dapat dibaca dan ditulis')
             ->assertSee(extension_loaded('gd') ? 'GD tersedia' : 'GD belum tersedia');
 
-        config(['filesystems.links' => [$link => storage_path('missing-phase-10-target')]]);
-        $this->get('/admin')->assertOk()->assertSee('public/storage belum terhubung');
+        $missing = \Mockery::mock(\Illuminate\Filesystem\FilesystemAdapter::class);
+        $missing->shouldReceive('path')->with('')->andReturn(storage_path('absent-'.uniqid()));
+        Storage::set('public', $missing);
+        $this->get('/admin')->assertOk()->assertSee('Periksa izin direktori media');
     }
 
     public function test_member_archive_mutations_require_explicit_unlock_for_both_source_and_destination(): void

@@ -128,3 +128,20 @@
 .rich-editor figcaption { min-height: 2rem; padding: .4rem; border: 1px dashed #cbd5e1; border-radius: .5rem; cursor: text; }
 .rich-editor figcaption:empty::before { content: attr(data-placeholder); color: #64748b; pointer-events: none; }
 form button:disabled { opacity: .6; cursor: wait; }
+
+@media (prefers-reduced-motion: no-preference) {
+    #struktur .division-photo-fade {
+        transition-property: opacity;
+        transition-duration: 300ms;
+        transition-timing-function: ease-out;
+    }
+
+    .division-mandate-enter {
+        animation: division-mandate-enter 200ms ease-out;
+    }
+}
+
+@keyframes division-mandate-enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}

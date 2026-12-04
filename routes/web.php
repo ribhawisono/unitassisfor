@@ -58,6 +58,8 @@ Route::get('/about/struktural', function () {
         $allPeriodData[$selectedPeriod->slug] = [
             'divisions' => $selectedPeriod->divisions->map(fn ($d) => [
                 'id' => $d->slug,
+                'full_name' => $d->full_name,
+                'tupoksi' => $d->dutyLines($d->tupoksi),
                 'name' => $d->name, 'banner' => $d->pivot->banner_image ? (Str::startsWith($d->pivot->banner_image, 'images/') ? asset($d->pivot->banner_image) : Storage::disk('public')->url($d->pivot->banner_image)) : asset('images/logo-unitas.png')
             ])->toArray(),
             'members' => $selectedPeriod->members->map(function (Member $m) {
@@ -245,6 +247,7 @@ Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function
     Route::put('/content/{kind}/{id}', [\App\Http\Controllers\ContentAdminController::class,'save'])->whereNumber('id')->name('admin.content.update');
     Route::delete('/content/{kind}/{id}', [\App\Http\Controllers\ContentAdminController::class,'delete'])->whereNumber('id')->name('admin.content.delete');
 
+    Route::put('/divisions/{division}/mandate', [\App\Http\Controllers\DivisionMandateController::class, 'update'])->name('admin.divisions.mandate');
     Route::post('/periods/{period}/divisions/{division}/banner', [\App\Http\Controllers\PeriodController::class, 'banner'])->whereNumber('division')->name('admin.periods.banner');
     Route::get('/periods', [\App\Http\Controllers\PeriodController::class, 'index'])->name('admin.periods');
     Route::post('/periods', [\App\Http\Controllers\PeriodController::class, 'save'])->name('admin.periods.store');

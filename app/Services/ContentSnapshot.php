@@ -288,6 +288,10 @@ class ContentSnapshot
                     // Distinct rows can share descriptive keys in legacy data. Match each once.
                     $id = (clone $row)->whereNotIn('id', $matched)->orderBy('id')->value('id');
                     if ($id === null) {
+                        if ($table === 'divisions') {
+                            // Legacy archives omit the mandate. Supply defaults only for new rows.
+                            $data += \Database\Seeders\DivisionMandates::DEFAULTS[$data['slug']] ?? [];
+                        }
                         $id = DB::table($table)->insertGetId($data);
                     } else {
                         DB::table($table)->where('id', $id)->update($data);
