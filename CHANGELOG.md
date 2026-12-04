@@ -4,6 +4,20 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+## [3.8.1] - 2026-12-04
+
+### Added
+- **Identitas Resmi & Tupoksi Divisi (`/about/struktural`):** Menambahkan tampilan nama lengkap resmi serta daftar Tugas Pokok dan Fungsi (Tupoksi) berurutan (*a, b, c...*) untuk divisi **PSDM**, **KOMWIRA**, dan **PPPM** dengan tata letak editorial bersih di bawah kartu Kepala Divisi.
+- **Skema Database & Editor Admin:** Menambahkan kolom `full_name` dan `tupoksi` pada tabel `divisions` beserta migrasi *backfill* dan formulir pengelolaan di panel Admin yang terintegrasi dengan `AdminActivityLog`.
+
+### Changed
+- **Custom Period Switcher (Mobile & Desktop):** Mengganti dropdown `<select>` bawaan OS pada pemilih periode kepengurusan menjadi komponen *custom pill dropdown* berbasis Alpine.js dengan posisi rata tengah, lebar dinamis mengikuti teks periode aktif/demisioner, dan animasi transisi halus.
+- **Penyelarasan Tema Mobile (`< 768px`):** Mengonversi tampilan halaman `/about/struktural` pada layar mobile ke tema terang minimalis (kartu putih dengan aksen `#334EAC`) agar selaras dengan navbar dan footer, sementara tampilan *dark glassmorphism* pada desktop tetap dipertahankan.
+
+### Fixed
+- **Artefak Dropdown & Focus Ring:** Menghilangkan kotak fokus persegi panjang bawaan browser serta *double highlight* saat pemilih periode diklik pada perangkat mobile maupun desktop.
+- **Tampilan Banner & Tab Divisi Mobile:** Menghapus gradasi gelap bagian bawah pada foto grup divisi (PSDM, KOMWIRA, PPPM) agar wajah seluruh pengurus terlihat utuh, serta menyembunyikan *scrollbar* horizontal pada bar navigasi tab tanpa mengurangi fungsi *swipe*.
+
 ## [3.8.0] - 2026-12-03
 
 - Histori Aktivitas mencatat tindakan admin, identitas pelaku, perangkat, dan perubahan data secara permanen. Admin dapat mencari dan menyaring catatan dalam zona waktu WIB.
