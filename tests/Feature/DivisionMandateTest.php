@@ -19,22 +19,25 @@ class DivisionMandateTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_public_divisions_have_one_ordered_list_and_archives_have_none(): void
+    public function test_current_divisions_list_their_mandates_and_archives_have_none(): void
     {
         $this->seed(StructureSeeder::class);
         $page = $this->get('/about/struktural?periode=2025-2026')->assertOk();
         $doc = new DOMDocument();
         $doc->loadHTML('<?xml encoding="utf-8" ?>'.$page->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
         $xpath = new DOMXPath($doc);
-        $this->assertSame(3, $xpath->query('//ol[@type="a"]')->length);
-        foreach (DivisionMandates::DEFAULTS as $slug => $data) {
-            $section = $xpath->query('//section[h2="'.$data['full_name'].'"]');
+        $current = $xpath->query("//div[@x-show=\"selectedPeriod === '2025-2026'\"]");
+        $archive = $xpath->query("//div[@x-show=\"selectedPeriod === '2024-2025'\"]");
+        $this->assertSame(1, $current->length);
+        $this->assertSame(1, $archive->length);
+        $this->assertSame(3, $xpath->query('.//section[h2]/ul', $current->item(0))->length);
+        foreach (DivisionMandates::DEFAULTS as $data) {
+            $section = $xpath->query('.//section[h2="'.$data['full_name'].'"]', $current->item(0));
             $this->assertSame(1, $section->length);
-            $list = $xpath->query('./ol[@type="a"]/li', $section->item(0));
-            $this->assertSame(['psdm' => 4, 'komwira' => 7, 'pppm' => 6][$slug], $list->length);
+            $list = $xpath->query('./ul/li', $section->item(0));
             $this->assertSame(explode("\n", $data['tupoksi']), array_map(fn ($li) => $li->textContent, iterator_to_array($list)));
+            $this->assertSame(0, $xpath->query('.//section[h2="'.$data['full_name'].'"]', $archive->item(0))->length);
         }
-        $this->get('/about/struktural?periode=2024-2025')->assertOk()->assertDontSee('<ol type="a"', false);
         $psdm = Division::whereSlug('psdm')->firstOrFail();
         $psdm->update(['full_name' => 'Nama pilihan admin', 'tupoksi' => null]);
         DivisionMandates::backfill();

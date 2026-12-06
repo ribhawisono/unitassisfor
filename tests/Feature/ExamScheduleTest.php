@@ -37,6 +37,22 @@ class ExamScheduleTest extends TestCase
         $this->get(route('admin.exams'))->assertOk()->assertSee('KB33B783');
     }
 
+    public function test_exam_pagination_renders_indonesian_labels_and_preserves_the_filter(): void
+    {
+        app()->setLocale('id');
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        $document = $this->document();
+        $document['jadwal'] = array_map(
+            fn ($number) => array_replace($document['jadwal'][0], ['mata_kuliah' => 'Kuliah '.$number]),
+            range(1, 31)
+        );
+        $this->post(route('admin.exams.import'), ['json' => json_encode($document)])->assertSessionHasNoErrors();
+        $this->get(route('admin.exams', ['jenis' => 'UAS']))
+            ->assertOk()->assertSee('Sebelumnya')->assertSee('Berikutnya')
+            ->assertSee('Navigasi halaman')->assertSee('Menampilkan')
+            ->assertSee('jenis=UAS&amp;page=2', false)->assertDontSee('pagination.');
+    }
+
     public function test_replacing_evening_schedule_preserves_regular_courses_and_both_class_views(): void
     {
         $this->actingAs(User::factory()->create(['is_admin' => true]));
