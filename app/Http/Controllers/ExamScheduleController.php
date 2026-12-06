@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AdminActivityLog;
 use App\Models\ExamSchedule;
+use App\Services\ExamScheduleCatalog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
@@ -47,11 +48,20 @@ class ExamScheduleController extends Controller
         foreach ($this->scheduleRules() as $key => $rule) {
             $rules['jadwal.*.'.$key] = $rule;
         }
+        foreach (is_array($input['jadwal'] ?? null) ? $input['jadwal'] : [] as $i => $row) {
+            if (isset($row['kategori_kelas'])) {
+                $input['jadwal'][$i]['kategori_kelas'] = ExamScheduleCatalog::canonicalClass($row['kategori_kelas']);
+            }
+        }
         $data = Validator::make($input, $rules, $this->messages())->validate();
         $period = Arr::except($data, ['jadwal']) + ['prodi' => 'Sistem Informasi'];
         DB::transaction(function () use ($request, $period, $data) {
             if ($request->boolean('replace_existing')) {
-                ExamSchedule::where($period)->delete();
+                $classes = collect($data['jadwal'])->pluck('kategori_kelas')->unique();
+                // Match historical spellings using the same whitespace rules as the public catalog.
+                $storedClasses = ExamSchedule::where($period)->distinct()->pluck('kategori_kelas')
+                    ->filter(fn ($value) => $classes->containsStrict(ExamScheduleCatalog::canonicalClass($value)));
+                ExamSchedule::where($period)->whereIn('kategori_kelas', $storedClasses)->delete();
             }
             foreach ($data['jadwal'] as $row) {
                 ExamSchedule::create($period + $row);

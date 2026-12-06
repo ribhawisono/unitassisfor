@@ -37,6 +37,26 @@ class ExamScheduleTest extends TestCase
         $this->get(route('admin.exams'))->assertOk()->assertSee('KB33B783');
     }
 
+    public function test_replacing_evening_schedule_preserves_regular_courses_and_both_class_views(): void
+    {
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        $data = $this->document();
+        $evening = ['kategori_kelas' => 'Sore (Karyawan A)', 'mata_kuliah' => 'Audit Sore'] + $data['jadwal'][0];
+        $data['jadwal'][] = $evening;
+        $post = route('admin.exams.import');
+        $this->post($post, ['json' => json_encode($data)])->assertSessionHasNoErrors();
+        ExamSchedule::where('kategori_kelas', 'Sore (Karyawan A)')->update(['kategori_kelas' => ' SORE (Karyawan A) ']);
+        $data['jadwal'] = [['kategori_kelas' => ' sore (KARYAWAN A) ', 'mata_kuliah' => 'Kerja Praktek (KP)', 'tanggal' => null] + $evening];
+        $this->post($post, ['json' => json_encode($data), 'replace_existing' => 1])->assertSessionHasNoErrors();
+        $this->assertDatabaseCount('exam_schedules', 2);
+        $this->assertDatabaseMissing('exam_schedules', ['mata_kuliah' => 'Audit Sore']);
+        foreach (['Reguler' => 'Audit Sistem Informasi', 'Sore (Karyawan A)' => 'Kerja Praktek (KP)'] as $class => $course) {
+            $this->get(route('exam.public', ['tab' => 'jadwal-ujian', 'jenis' => 'UAS', 'kelas' => ' '.strtoupper($class).' ']))
+                ->assertOk()->assertViewHas('examClass', $class)->assertSee($course)
+                ->assertViewHas('examCatalog', fn ($catalog) => $catalog['UAS']['rows']->where('kelas', $class)->pluck('course')->values()->all() === [$course]);
+        }
+    }
+
     public function test_manual_store_update_and_destroy_are_validated_and_logged(): void
     {
         $document = $this->document();

@@ -7,6 +7,20 @@ use Illuminate\Http\Request;
 
 class ExamScheduleCatalog
 {
+    public static function canonicalClass(mixed $value): ?string
+    {
+        if (is_string($value)) {
+            $key = mb_strtolower(trim($value));
+            foreach (ExamSchedule::CLASSES as $class) {
+                if (mb_strtolower($class) === $key) {
+                    return $class;
+                }
+            }
+        }
+
+        return null;
+    }
+
     public static function forPage(Request $request): array
     {
         $catalog = [];
@@ -23,11 +37,11 @@ class ExamScheduleCatalog
             }
             $rows = $query->where($period->getAttributes())->orderBy('tanggal')->orderBy('jam_mulai')
                 ->orderBy('mata_kuliah')->get()->map(function ($exam) {
-                    $separate = $exam->metode === 'Jadwal Tersendiri';
+                    $separate = $exam->tanggal === null || $exam->metode === 'Jadwal Tersendiri';
                     $day = $separate ? 'Jadwal Tersendiri' : ($exam->tanggal?->locale('id')->translatedFormat('l, j F Y') ?? $exam->hari ?? 'Tanggal belum tersedia');
                     return [
-                        'id' => $exam->id, 'kelas' => $exam->kategori_kelas, 'day' => $day,
-                        'slot' => implode(' – ', array_filter([$exam->jam_mulai, $exam->jam_selesai])) ?: 'Waktu belum tersedia',
+                        'id' => $exam->id, 'kelas' => self::canonicalClass($exam->kategori_kelas) ?? trim($exam->kategori_kelas), 'day' => $day,
+                        'slot' => ($times = array_filter([$exam->jam_mulai, $exam->jam_selesai])) ? implode(' - ', array_map(fn ($time) => substr($time, 0, 5), $times)).' WIB' : 'Waktu belum tersedia',
                         'building' => $exam->lokasi_gedung, 'code' => $exam->kdmk, 'course' => $exam->mata_kuliah,
                         'count' => $exam->jumlah_peserta, 'method' => $exam->metode,
                         'rooms' => preg_split('/\s*[,;\n]+\s*/u', $exam->ruang ?? '', -1, PREG_SPLIT_NO_EMPTY),
@@ -37,7 +51,7 @@ class ExamScheduleCatalog
             $catalog[$type] = ['period' => $period->semester.' '.$period->tahun_akademik, 'rows' => $rows];
         }
         $type = in_array($request->query('jenis'), ExamSchedule::TYPES, true) ? $request->query('jenis') : ($latestType ?? 'UTS');
-        $class = in_array($request->query('kelas'), ExamSchedule::CLASSES, true) ? $request->query('kelas') : ($catalog[$type]['rows'][0]['kelas'] ?? 'Reguler');
+        $class = self::canonicalClass($request->query('kelas')) ?? ($catalog[$type]['rows'][0]['kelas'] ?? 'Reguler');
         $period = $catalog[$type]['period'] ?? '';
         $seo = $request->query('tab') === 'jadwal-ujian' ? [
             'title' => trim("Jadwal $type $period")." ($class) — Sistem Informasi Unindra",
