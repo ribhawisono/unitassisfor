@@ -87,19 +87,21 @@
         </div>
     </div>
     <div class="flex flex-col items-start gap-3 lg:flex-row lg:flex-wrap lg:items-center">
-        <div role="group" aria-label="Kategori kelas" class="{{ $track }}">
+        <div role="group" aria-label="Kategori kelas" class="lg:h-11 {{ $track }}">
             @foreach (\App\Models\ExamSchedule::CLASSES as $class)
                 <button class="{{ $pill }}" :class="kelas === '{{ $class }}' ? 'bg-[#334EAC] text-white shadow-md' : 'text-slate-600'" :aria-pressed="kelas === '{{ $class }}'" @click="kelas = '{{ $class }}'">{{ $class }} (<span x-text="rowsFor('{{ $class }}').length"></span>)</button>
             @endforeach
         </div>
-        <label class="grid min-w-0 gap-1 text-sm font-semibold">Semester
-            <select x-model="semester" class="w-full min-w-0 rounded-lg border p-3">
+        <label class="relative block w-full lg:w-auto">
+            <span class="sr-only">Semester</span>
+            <select x-model="semester" class="h-11 w-full appearance-none rounded-lg border border-slate-200 bg-white py-2.5 pl-4 pr-10 text-sm font-semibold text-slate-900 focus:border-[#334EAC] focus:outline-none! focus:ring-1 focus:ring-[#334EAC]">
                 <option value="">Semua Semester</option>
                 <template x-for="number in semesters" :key="number"><option :value="number" x-text="'Semester ' + number"></option></template>
             </select>
+            <svg aria-hidden="true" class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m5 7.5 5 5 5-5"/></svg>
         </label>
-        <input type="search" x-model="term" aria-label="Cari mata kuliah atau KDMK" placeholder="Cari mata kuliah atau KDMK..." class="w-full min-w-0 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm focus:border-[#334EAC] focus:ring-[#334EAC] lg:w-80">
-        <button type="button" @click="sync(); copy(location.href, 'link')" class="{{ $copyButton }}">
+        <input type="search" x-model="term" aria-label="Cari mata kuliah atau KDMK" placeholder="Cari mata kuliah atau KDMK..." class="h-11 w-full min-w-0 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm focus:border-[#334EAC] focus:ring-[#334EAC] lg:w-80">
+        <button type="button" @click="sync(); copy(location.href, 'link')" class="h-11 {{ $copyButton }}">
             <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>
             <span x-text="copied === 'link' ? 'Link Tersalin!' : 'Salin Link Jadwal'">Salin Link Jadwal</span>
         </button>
@@ -122,14 +124,15 @@
             </header>
             <div class="grid gap-4 p-4 sm:p-5 lg:grid-cols-2">
                 <template x-for="row in day.rows" :key="row.id">
-                    <section class="relative overflow-hidden rounded-xl bg-white border border-slate-200 p-5 flex flex-col gap-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:border-[#334EAC]">
+                    <section class="group relative overflow-hidden rounded-xl bg-white border border-slate-200 p-5 flex flex-col gap-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:border-[#334EAC]">
+                        <span aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 origin-center scale-x-75 border-t-4 border-[#334EAC] transition-transform duration-300 group-hover:scale-x-100"></span>
                         <div class="flex flex-wrap items-center gap-2 text-sm">
                             <strong x-text="row.slot"></strong>
                             <span class="text-slate-500" x-text="row.method"></span>
                             <button type="button" class="ml-auto text-xs font-semibold text-slate-600 hover:underline" @click="copy(info(row), row.id)" x-text="copied === row.id ? 'Info Tersalin!' : 'Salin Info'">Salin Info</button>
                         </div>
                         <div>
-                            <h4 class="text-base font-semibold text-slate-900" x-text="row.course"></h4>
+                            <h4 class="text-base font-semibold text-slate-900 transition-colors group-hover:text-[#334EAC]" x-text="row.course"></h4>
                             <p class="text-xs text-slate-500" x-text="[row.code, row.semester && 'Semester ' + row.semester].filter(Boolean).join(' · ')"></p>
                         </div>
                         <div x-show="row.method === 'Luring'" class="flex flex-wrap gap-2">
