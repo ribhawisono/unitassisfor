@@ -1,7 +1,7 @@
 <section id="jadwal-ujian" role="tabpanel" aria-labelledby="tab-jadwal-ujian" x-cloak
     x-show="activeTab === 'jadwal-ujian' && search === ''" class="min-w-0 space-y-5 [overflow-wrap:anywhere]"
     x-data="{
-        catalog: @js($examCatalog), jenis: @js($examType), kelas: @js($examClass), term: '', notice: '', timer: null,
+        catalog: @js($examCatalog), jenis: @js($examType), kelas: @js($examClass), term: '', notice: '', linkCopied: false, timer: null,
         init() {
             this.$watch('jenis', () => this.sync());
             this.$watch('kelas', () => this.sync());
@@ -27,28 +27,42 @@
             }
             return Array.from(days, ([day, slots]) => ({day, slots:Array.from(slots, ([time, rows]) => ({time, rows}))}));
         },
-        async copy(text) {
-            try { await navigator.clipboard.writeText(text); this.notice = 'Berhasil disalin.'; }
-            catch { this.notice = 'Gagal menyalin. Pilih dan salin teks secara manual.'; }
+        async copy(text, isLink = false) {
+            try { await navigator.clipboard.writeText(text); this.linkCopied = isLink; this.notice = isLink ? 'Link Tersalin' : 'Berhasil disalin.'; }
+            catch { this.linkCopied = false; this.notice = 'Gagal menyalin. Pilih dan salin teks secara manual.'; }
             clearTimeout(this.timer);
-            this.timer = setTimeout(() => this.notice = '', 3500);
+            this.timer = setTimeout(() => { this.notice = ''; this.linkCopied = false; }, 3500);
         },
         info(row) {
             return [row.course + ' (' + row.code + ')', row.day, row.slot, [row.method, row.building, ...row.rooms].filter(Boolean).join(' · ')].join('\n');
         }
     }">
-    <div class="flex flex-wrap items-center gap-2">
-        @foreach (\App\Models\ExamSchedule::TYPES as $type)
-            <button class="rounded-full border px-4 py-2" :class="jenis === '{{ $type }}' && 'bg-[#334EAC] text-white'" :aria-pressed="jenis === '{{ $type }}'" @click="jenis = '{{ $type }}'">{{ $type }}</button>
-        @endforeach
-        <strong x-text="catalog[jenis]?.period"></strong>
+    @php
+        $track = 'inline-flex max-w-full items-stretch gap-1 rounded-full bg-slate-100 p-1';
+        $pill = 'min-w-0 rounded-full px-3 py-2 text-sm font-bold transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#334EAC] motion-reduce:transition-none';
+    @endphp
+    <div class="flex flex-wrap items-center gap-3">
+        <div role="group" aria-label="Jenis ujian" class="{{ $track }}">
+            @foreach (\App\Models\ExamSchedule::TYPES as $type)
+                <button class="{{ $pill }}" :class="jenis === '{{ $type }}' ? 'bg-white text-[#334EAC] shadow-sm' : 'text-slate-600'" :aria-pressed="jenis === '{{ $type }}'" @click="jenis = '{{ $type }}'">{{ $type }}</button>
+            @endforeach
+        </div>
+        <strong class="text-sm text-slate-600" x-text="catalog[jenis]?.period"></strong>
     </div>
-    <div class="flex flex-wrap items-center gap-2">
-        @foreach (\App\Models\ExamSchedule::CLASSES as $class)
-            <button class="rounded-xl border px-3 py-2" :aria-pressed="kelas === '{{ $class }}'" :class="kelas === '{{ $class }}' && 'border-[#334EAC] text-[#334EAC]'" @click="kelas = '{{ $class }}'">{{ $class }}</button>
-        @endforeach
-        <input type="search" x-model="term" aria-label="Cari mata kuliah atau KDMK" placeholder="Cari mata kuliah atau KDMK" class="max-w-full rounded-xl border p-2">
-        <button @click="sync(); copy(location.href)" class="font-bold text-[#334EAC]">Salin Link Jadwal</button>
+    <div class="flex flex-col items-start gap-3 lg:flex-row lg:flex-wrap lg:items-center">
+        <div role="group" aria-label="Kategori kelas" class="{{ $track }}">
+            @foreach (\App\Models\ExamSchedule::CLASSES as $class)
+                <button class="{{ $pill }}" :class="kelas === '{{ $class }}' ? 'bg-white text-[#334EAC] shadow-sm' : 'text-slate-600'" :aria-pressed="kelas === '{{ $class }}'" @click="kelas = '{{ $class }}'">{{ $class }}</button>
+            @endforeach
+        </div>
+        <input type="search" x-model="term" aria-label="Cari mata kuliah atau KDMK" placeholder="Cari mata kuliah atau KDMK..." class="w-full min-w-0 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm focus:border-[#334EAC] focus:ring-[#334EAC] lg:w-80">
+        <button @click="sync(); copy(location.href, true)" class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-[#334EAC] shadow-sm transition hover:border-[#334EAC] active:scale-[0.98]">
+            <svg aria-hidden="true" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <g x-show="!linkCopied"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></g>
+                <path x-show="linkCopied" x-transition.opacity d="m4 12 5 5L20 6"/>
+            </svg>
+            <span x-show="!linkCopied">Salin Link Jadwal</span><span x-show="linkCopied" x-transition.opacity>Link Tersalin</span>
+        </button>
     </div>
     <p role="status" x-show="notice" x-text="notice" class="fixed bottom-5 right-5 z-50 max-w-[85vw] rounded-xl bg-slate-900 p-3 text-white" @click="notice = ''"></p>
     <p x-show="!days.length">Tidak ada jadwal yang sesuai.</p>

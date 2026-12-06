@@ -40,39 +40,14 @@ class ExamScheduleController extends Controller
         if (!is_array($input)) {
             throw ValidationException::withMessages(['json' => 'Dokumen JSON tidak valid.']);
         }
-        $rules = [
-            'jenis_ujian' => ['required', Rule::in(ExamSchedule::TYPES)],
-            'tahun_akademik' => ['required', 'regex:~^\d{4}/\d{4}$~'],
-            'semester' => 'required|string|max:255',
-            'prodi' => 'sometimes|required|string|max:255',
+        $rules = $this->periodRules() + [
             'jadwal' => 'required|array|list|min:1',
-            'jadwal.*' => 'required|array:kategori_kelas,lokasi_gedung,hari,tanggal,jam_mulai,jam_selesai,kdmk,mata_kuliah,jumlah_peserta,metode,ruang',
-            'jadwal.*.kategori_kelas' => ['required', Rule::in(ExamSchedule::CLASSES)],
-            'jadwal.*.kdmk' => 'required|string|max:255',
-            'jadwal.*.mata_kuliah' => 'required|string|max:255',
-            'jadwal.*.tanggal' => 'nullable|date_format:Y-m-d',
-            'jadwal.*.jumlah_peserta' => 'nullable|integer|min:0|max:4294967295',
-            'jadwal.*.metode' => ['sometimes', Rule::in(['Luring', 'Daring', 'Jadwal Tersendiri'])],
-            'jadwal.*.ruang' => 'nullable|string|max:16000',
+            'jadwal.*' => 'required|array:'.implode(',', array_keys($this->scheduleRules())),
         ];
-        foreach (['hari', 'lokasi_gedung'] as $field) {
-            $rules['jadwal.*.'.$field] = 'nullable|string|max:255';
+        foreach ($this->scheduleRules() as $key => $rule) {
+            $rules['jadwal.*.'.$key] = $rule;
         }
-        foreach (['jam_mulai', 'jam_selesai'] as $field) {
-            $rules['jadwal.*.'.$field] = 'nullable|date_format:H:i';
-        }
-        $data = Validator::make($input, $rules, [
-            'required' => 'Kolom :attribute wajib diisi.',
-            'in' => 'Pilihan untuk :attribute tidak tersedia.',
-            'array' => 'Struktur :attribute tidak sesuai.',
-            'list' => 'Jadwal harus berupa daftar.',
-            'regex' => 'Gunakan format tahun akademik seperti 2026/2027.',
-            'date_format' => 'Gunakan format :format untuk :attribute.',
-            'integer' => 'Kolom :attribute harus berupa bilangan bulat.',
-            'string' => 'Kolom :attribute harus berupa teks.',
-            'min' => 'Nilai :attribute terlalu kecil.',
-            'max' => 'Nilai :attribute melebihi batas.',
-        ])->validate();
+        $data = Validator::make($input, $rules, $this->messages())->validate();
         $period = Arr::except($data, ['jadwal']) + ['prodi' => 'Sistem Informasi'];
         DB::transaction(function () use ($request, $period, $data) {
             if ($request->boolean('replace_existing')) {
@@ -87,10 +62,95 @@ class ExamScheduleController extends Controller
         return redirect()->route('admin.exams')->with('success', 'Jadwal ujian berhasil diimpor.');
     }
 
-    public function destroy(ExamSchedule $exam)
+    private function periodRules(): array
     {
-        $exam->delete();
+        return [
+            'jenis_ujian' => ['required', Rule::in(ExamSchedule::TYPES)],
+            'tahun_akademik' => ['required', 'regex:~^\d{4}/\d{4}$~'],
+            'semester' => 'required|string|max:255',
+            'prodi' => 'sometimes|required|string|max:255',
+        ];
+    }
+
+    private function scheduleRules(): array
+    {
+        $rules = [
+            'kategori_kelas' => ['required', Rule::in(ExamSchedule::CLASSES)],
+            'kdmk' => 'required|string|max:255',
+            'mata_kuliah' => 'required|string|max:255',
+            'tanggal' => 'nullable|date_format:Y-m-d',
+            'jumlah_peserta' => 'nullable|integer|min:0|max:4294967295',
+            'metode' => ['sometimes', Rule::in(['Luring', 'Daring', 'Jadwal Tersendiri'])],
+            'ruang' => 'nullable|string|max:16000',
+        ];
+        foreach (['hari', 'lokasi_gedung'] as $field) {
+            $rules[$field] = 'nullable|string|max:255';
+        }
+        foreach (['jam_mulai', 'jam_selesai'] as $field) {
+            $rules[$field] = 'nullable|date_format:H:i';
+        }
+        return $rules;
+    }
+
+    private function messages(): array
+    {
+        return [
+            'required' => 'Kolom :attribute wajib diisi.',
+            'in' => 'Pilihan untuk :attribute tidak tersedia.',
+            'array' => 'Struktur :attribute tidak sesuai.',
+            'list' => 'Jadwal harus berupa daftar.',
+            'regex' => 'Gunakan format tahun akademik seperti 2026/2027.',
+            'date_format' => 'Gunakan format :format untuk :attribute.',
+            'integer' => 'Kolom :attribute harus berupa bilangan bulat.',
+            'string' => 'Kolom :attribute harus berupa teks.',
+            'min' => 'Nilai :attribute terlalu kecil.',
+            'max' => 'Nilai :attribute melebihi batas.',
+        ];
+    }
+
+    private function manualData(Request $request, string $bag): array
+    {
+        $rules = $this->periodRules() + $this->scheduleRules();
+        $rules['prodi'] = 'required|string|max:255';
+        $rules['metode'] = ['required', Rule::in(['Luring', 'Daring', 'Jadwal Tersendiri'])];
+
+        return $request->validateWithBag($bag, $rules, $this->messages());
+    }
+
+    public function store(Request $request)
+    {
+        $data = $this->manualData($request, 'examCreate');
+        DB::transaction(function () use ($data) {
+            $exam = ExamSchedule::create($data);
+            $this->logAction('created', $exam);
+        });
+
+        return back()->with('success', 'Jadwal ujian ditambahkan.');
+    }
+
+    public function update(Request $request, ExamSchedule $examSchedule)
+    {
+        $data = $this->manualData($request, 'examEdit'.$examSchedule->id);
+        DB::transaction(function () use ($examSchedule, $data) {
+            $examSchedule->update($data);
+            $this->logAction('updated', $examSchedule);
+        });
+
+        return back()->with('success', 'Jadwal ujian diperbarui.');
+    }
+
+    public function destroy(ExamSchedule $examSchedule)
+    {
+        DB::transaction(function () use ($examSchedule) {
+            $examSchedule->delete();
+            $this->logAction('deleted', $examSchedule);
+        });
 
         return back()->with('success', 'Jadwal ujian dihapus.');
+    }
+
+    private function logAction(string $action, ExamSchedule $exam): void
+    {
+        AdminActivityLog::record($action, 'Jadwal Ujian', $exam->kdmk.' · '.$exam->mata_kuliah, ExamSchedule::class, $exam->id);
     }
 }

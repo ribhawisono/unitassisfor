@@ -241,7 +241,9 @@ Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function
     Route::controller(\App\Http\Controllers\ExamScheduleController::class)->group(function () {
         Route::get('jadwal-ujian', 'index')->name('admin.exams');
         Route::post('jadwal-ujian/import', 'import')->name('admin.exams.import');
-        Route::delete('jadwal-ujian/{exam}', 'destroy')->name('admin.exams.destroy');
+        Route::post('jadwal-ujian', 'store')->name('admin.exams.store');
+        Route::put('jadwal-ujian/{examSchedule}', 'update')->name('admin.exams.update');
+        Route::delete('jadwal-ujian/{examSchedule}', 'destroy')->name('admin.exams.destroy');
     });
 
     Route::get('/activity-logs', [\App\Http\Controllers\AdminActivityLogController::class, 'index'])->name('admin.activity-logs');
