@@ -68,6 +68,16 @@ class PhaseFiveBatchCTest extends TestCase
         $this->assertSame(1, $this->getJson('/events?q=Event+8&category=Keakraban')->json('pagination.total'));
         $this->assertStringContainsString('CMS Event 1', $this->getJson('/events?category=Seminar&sort=oldest')->json('html'));
         $this->assertSame(2, $this->getJson('/events?category=Seminar&page=2')->json('pagination.page'));
+        $url = '/events?q=CMS&category=Seminar&sort=oldest&page=99';
+        foreach ([false, true] as $imported) {
+            if ($imported) app(\App\Services\ContentMigration::class)->run('events');
+            $payload = $this->getJson($url)->assertOk()->assertJsonPath('pagination.page', 2)
+                ->assertJsonPath('query.page', 2)->assertJsonPath('pagination.total', 7)->json();
+            $this->assertStringContainsString('CMS Event 7', $payload['html']);
+            $this->get($url)->assertRedirect(url('/events').'?q=CMS&category=Seminar&sort=oldest&page=2');
+            $this->getJson('/events?q=absent-course&page=99')->assertJsonPath('pagination.page', 1)
+                ->assertJsonPath('pagination.total', 0);
+        }
     }
 
     public function test_module_json_html_parity_preserves_schedule_params_and_missing_file_fallback(): void

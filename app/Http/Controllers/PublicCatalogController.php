@@ -116,8 +116,11 @@ class PublicCatalogController extends Controller
         $perPage = 6;
         $query->orderBy('date', $sort === 'oldest' ? 'asc' : 'desc')->orderBy('id');
         $categories = Event::published()->select('category')->distinct()->orderBy('category')->pluck('category');
+        $requestedPage = $request->integer('page', 1);
+        $resolvePage = fn (int $total) => min(max(1, $requestedPage), max(1, (int) ceil($total / $perPage)));
         if (ContentMigration::imported('events')) {
-            $events = $query->paginate($perPage)->withQueryString();
+            $total = $query->count();
+            $events = $query->paginate($perPage, page: $resolvePage($total), total: $total)->withQueryString();
         } else {
             $legacy = collect(ContentMigration::legacy('events'));
             $known = Event::withTrashed()->whereIn('slug', $legacy->pluck('slug'))->pluck('slug')->all();
@@ -125,7 +128,7 @@ class PublicCatalogController extends Controller
             $categories = $categories->merge($legacy->pluck('category'))->unique()->sort()->values();
             $legacy = $legacy->filter(fn ($row) => ($category === '' || $row['category'] === $category) && ($search === '' || Str::contains($row['title'].' '.($row['excerpt'] ?? ''), $search, ignoreCase: true)))->map(fn ($row) => new Event($row));
             $merged = $query->get()->concat($legacy)->sortBy('date', SORT_REGULAR, $sort === 'newest')->values();
-            $page = max(1, $request->integer('page', 1));
+            $page = $resolvePage($merged->count());
             $events = (new LengthAwarePaginator($merged->forPage($page, $perPage), $merged->count(), $perPage, $page, ['path' => $request->url()]))->withQueryString();
         }
         $data = compact('events', 'categories', 'category', 'sort');
@@ -147,6 +150,10 @@ class PublicCatalogController extends Controller
                     'per_page' => $perPage,
                 ],
             ]);
+        }
+
+        if ($requestedPage !== $events->currentPage()) {
+            return redirect()->to($request->fullUrlWithQuery(['page' => $events->currentPage()]));
         }
 
         return view('pages.events.index', $data);

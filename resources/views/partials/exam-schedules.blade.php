@@ -3,15 +3,24 @@
     x-data="{
         catalog: @js($examCatalog), jenis: @js($examType), kelas: @js($examClass), term: '', semester: '', notice: '', copied: null, timer: null,
         init() {
-            this.$watch('jenis', () => { this.semester = ''; this.sync(); });
-            this.$watch('kelas', () => { this.semester = ''; this.sync(); });
+            if (this.activeTab === 'jadwal-ujian') {
+                const params = new URLSearchParams(location.search);
+                this.term = params.get('q') ?? '';
+                this.semester = params.get('semester') ?? '';
+            }
+            for (const field of ['jenis', 'kelas', 'semester', 'term']) this.$watch(field, () => this.sync());
             this.$watch('activeTab', () => this.sync());
             this.sync();
         },
         sync() {
             if (this.activeTab !== 'jadwal-ujian') return;
             const url = new URL(location.href);
-            url.searchParams.delete('open');
+            if (!this.semesters.includes(Number(this.semester))) this.semester = '';
+            for (const key of ['open', 'mode', 'hari', 'cari']) url.searchParams.delete(key);
+            for (const [key, value] of Object.entries({semester:this.semester, q:this.term.trim()})) {
+                if (value) url.searchParams.set(key, value);
+                else url.searchParams.delete(key);
+            }
             for (const [key, value] of Object.entries({tab:'jadwal-ujian', jenis:this.jenis, kelas:this.kelas})) url.searchParams.set(key, value);
             history.replaceState(null, '', url);
         },
@@ -27,7 +36,7 @@
             return this.rowsFor(this.kelas).filter(row => (!this.semester || row.semester === Number(this.semester)) && (row.course + ' ' + row.code).toLowerCase().includes(query));
         },
         get buildings() {
-            return [...new Set(this.rowsFor(this.kelas).map(row => row.building).filter(Boolean))].join(' · ');
+            return [...new Set(this.visibleRows.filter(row => row.method !== 'Daring').map(row => row.building).filter(Boolean))].join(' · ');
         },
         get days() {
             const days = new Map();
@@ -96,7 +105,7 @@
             <span class="sr-only">Semester</span>
             <select x-model="semester" class="h-11 w-full appearance-none rounded-lg border border-slate-200 bg-white py-2.5 pl-4 pr-10 text-sm font-semibold text-slate-900 focus:border-[#334EAC] focus:outline-none! focus:ring-1 focus:ring-[#334EAC]">
                 <option value="">Semua Semester</option>
-                <template x-for="number in semesters" :key="number"><option :value="number" x-text="'Semester ' + number"></option></template>
+                <template x-for="number in semesters" :key="number"><option :value="number" :selected="String(number) === semester" x-text="'Semester ' + number"></option></template>
             </select>
             <svg aria-hidden="true" class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m5 7.5 5 5 5-5"/></svg>
         </label>

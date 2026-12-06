@@ -38,7 +38,7 @@ class ExamScheduleCatalog
             }
             $rows = $query->where($period->getAttributes())->orderBy('tanggal')->orderBy('jam_mulai')
                 ->orderBy('mata_kuliah')->get()->map(function ($exam) use ($resolver) {
-                    $separate = $exam->tanggal === null || $exam->metode === 'Jadwal Tersendiri';
+                    $separate = $exam->metode === 'Jadwal Tersendiri';
                     $day = $separate ? 'Jadwal Tersendiri' : ($exam->tanggal?->locale('id')->translatedFormat('l, j F Y') ?? $exam->hari ?? 'Tanggal belum tersedia');
                     return [
                         'id' => $exam->id, 'kelas' => self::canonicalClass($exam->kategori_kelas) ?? trim($exam->kategori_kelas), 'day' => $day,

@@ -6,6 +6,7 @@ use App\Models\Article;
 use App\Models\ArticleSubmission;
 use App\Models\Event;
 use App\Models\Information;
+use App\Models\SiteSetting;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
@@ -66,6 +67,10 @@ class PruneOrphanMedia extends Command
                 foreach ($fields as $field) $this->collect($record->getRawOriginal($field), $references);
             }
         }
+        foreach (SiteSetting::select('key', 'value')->lazyById(250, 'key') as $setting) {
+            $this->collect($setting->getRawOriginal('value'), $references);
+        }
+
         return $references;
     }
 

@@ -85,7 +85,7 @@
                 @foreach ($errors->default->all() as $message)<p role="alert" class="text-sm text-red-700">{{ $message }}</p>@endforeach
                 <label class="block text-sm font-bold">Tempel JSON<textarea class="{{ $control }} font-mono" rows="5" name="json">{{ old('json') }}</textarea></label>
                 <label class="block text-sm font-bold">Atau unggah berkas JSON<input class="{{ $control }} file:mr-3 file:rounded-full file:bg-slate-100 file:px-3 file:py-1 file:font-semibold" type="file" name="file" accept=".json,application/json"></label>
-                <label class="block text-sm"><input type="checkbox" name="replace_existing" value="1" @checked(old('replace_existing'))> Timpa jadwal lama untuk periode &amp; jenis ujian yang sama</label>
+                <label class="block text-sm"><input type="checkbox" name="replace_existing" value="1" @checked(old('replace_existing'))> Timpa jadwal lama hanya untuk kelas yang tercantum dalam impor ini</label>
                 <button class="{{ $primary }}">Import JSON</button>
             </form>
         </div>

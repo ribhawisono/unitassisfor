@@ -73,7 +73,7 @@
                   this.$watch('activeTab', v => {
                       const url = new URL(location.href);
                       if (v !== 'jadwal-ujian') {
-                          for (const key of ['tab', 'jenis', 'kelas']) url.searchParams.delete(key);
+                          for (const key of ['tab', 'jenis', 'kelas', 'semester', 'q']) url.searchParams.delete(key);
                       }
                       if (url.hash !== '#' + v) {
                           url.hash = v;

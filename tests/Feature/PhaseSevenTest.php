@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Http\Controllers\HandoverController;
 use App\Models\Article;
 use App\Models\Event;
+use App\Models\ExamSchedule;
 use App\Models\PageView;
 use App\Models\Period;
 use App\Models\User;
@@ -70,16 +71,22 @@ class PhaseSevenTest extends TestCase
         $this->actingAs(User::factory()->create(['is_admin' => false]))->get('/admin/settings/export')->assertForbidden();
         $this->actingAs(User::factory()->create(['is_admin' => true]));
         $this->get('/admin/settings')->assertOk()->assertSee('Serah Terima &amp; Backup Data', false);
+        $exam = ExamSchedule::create([
+            'jenis_ujian' => 'UAS', 'tahun_akademik' => '2026/2027', 'exam_period' => 'Gasal',
+            'semester' => 5, 'kategori_kelas' => 'Reguler', 'mata_kuliah' => 'Analisis Sistem', 'kdmk' => 'SI501',
+        ]);
         $response = $this->get('/admin/settings/export')->assertOk()->assertDownload('unitas-si-backup-'.today()->toDateString().'.json');
         $data = json_decode($response->streamedContent(), true, 512, JSON_THROW_ON_ERROR);
         $this->assertSame('3.9.0', $data['metadata']['app_version']);
         foreach (HandoverController::TABLES as $table) {
             $this->assertArrayHasKey($table, $data['tables']);
         }
+        $this->assertSame([$exam->fresh()->getAttributes()], $data['tables']['exam_schedules']);
         $this->assertArrayNotHasKey('users', $data['tables']);
         $period = Period::create(['name' => '2026/2027', 'slug' => '2026-2027', 'label' => '2026/2027', 'status' => 'active', 'is_active' => true, 'is_published' => true]);
         $export = $this->get('/admin/settings/export?period='.$period->id)->assertOk();
         $data = json_decode($export->streamedContent(), true, 512, JSON_THROW_ON_ERROR);
+        $this->assertSame(['metadata', 'period', 'divisions', 'members'], array_keys($data));
         $this->assertSame($period->id, $data['period']['id']);
         $this->assertArrayHasKey('members',$data);
         $this->assertArrayHasKey('divisions',$data);

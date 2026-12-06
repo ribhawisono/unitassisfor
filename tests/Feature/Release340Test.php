@@ -333,7 +333,20 @@ class Release340Test extends TestCase
         $disk->assertExists($path);
         $this->post($banner, $unlock + ['reset' => 1])->assertRedirect()->assertSessionHasNoErrors();
         $disk->assertMissing($path);
+        $active = Period::create(['slug' => 'active-now', 'label' => 'Aktif', 'is_active' => true]);
+        $other = Division::create(['slug' => 'other', 'name' => 'Divisi lain']);
+        $archive->divisions()->updateExistingPivot($division, ['banner_image' => 'division-banners/old.jpg']);
+        $archive->divisions()->attach($other, ['banner_image' => 'division-banners/shared.jpg']);
+        $active->divisions()->attach($other, ['banner_image' => 'division-banners/shared.jpg']);
+        $member->update(['photo_primary' => 'members/old.jpg', 'photo_secondary' => 'members/shared.jpg']);
+        $active->members()->create(['name' => 'Pengurus aktif', 'role' => 'Anggota', 'division_id' => $division->id,
+            'photo_primary' => '/storage/members/shared.jpg']);
+        foreach (['members/old.jpg', 'members/shared.jpg', 'division-banners/old.jpg', 'division-banners/shared.jpg'] as $file) {
+            $disk->put($file, 'photo');
+        }
         $this->delete($delete, $unlock)->assertRedirect();
+        $disk->assertMissing(['members/old.jpg', 'division-banners/old.jpg']);
+        $disk->assertExists(['members/shared.jpg', 'division-banners/shared.jpg']);
         $this->assertModelMissing($archive);
         $this->assertModelMissing($member);
         $this->assertDatabaseMissing('division_period', ['period_id' => $archive->id]);

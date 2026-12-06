@@ -27,15 +27,22 @@ class DivisionMandateTest extends TestCase
         $doc->loadHTML('<?xml encoding="utf-8" ?>'.$page->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
         $xpath = new DOMXPath($doc);
         $current = $xpath->query("//div[@x-show=\"selectedPeriod === '2025-2026'\"]");
-        $archive = $xpath->query("//div[@x-show=\"selectedPeriod === '2024-2025'\"]");
         $this->assertSame(1, $current->length);
-        $this->assertSame(1, $archive->length);
         $this->assertSame(3, $xpath->query('.//section[h2]/ul', $current->item(0))->length);
         foreach (DivisionMandates::DEFAULTS as $data) {
             $section = $xpath->query('.//section[h2="'.$data['full_name'].'"]', $current->item(0));
             $this->assertSame(1, $section->length);
             $list = $xpath->query('./ul/li', $section->item(0));
             $this->assertSame(explode("\n", $data['tupoksi']), array_map(fn ($li) => $li->textContent, iterator_to_array($list)));
+        }
+
+        $page = $this->get('/about/struktural?periode=2024-2025')->assertOk();
+        $doc->loadHTML('<?xml encoding="utf-8" ?>'.$page->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
+        $xpath = new DOMXPath($doc);
+        $archive = $xpath->query("//div[@x-show=\"selectedPeriod === '2024-2025'\"]");
+        $this->assertSame(1, $archive->length);
+        $this->assertStringContainsString('M. Roihan Hidayatullah', $archive->item(0)->textContent);
+        foreach (DivisionMandates::DEFAULTS as $data) {
             $this->assertSame(0, $xpath->query('.//section[h2="'.$data['full_name'].'"]', $archive->item(0))->length);
         }
         $psdm = Division::whereSlug('psdm')->firstOrFail();

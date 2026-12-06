@@ -131,6 +131,26 @@ class ExamScheduleTest extends TestCase
         }
     }
 
+    public function test_undated_exams_distinguish_weekday_pending_date_and_separate_arrangements(): void
+    {
+        $document = $this->document();
+        $document['jadwal'] = [];
+        foreach ([['Luring', 'Senin'], ['Daring', null], ['Jadwal Tersendiri', 'Rabu']] as [$method, $day]) {
+            $document['jadwal'][] = [
+                'kategori_kelas' => 'Reguler', 'mata_kuliah' => $method, 'kdmk' => 'SI',
+                'metode' => $method, 'hari' => $day, 'tanggal' => null,
+            ];
+        }
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        $this->post(route('admin.exams.import'), ['json' => json_encode($document)])->assertSessionHasNoErrors();
+        $catalog = $this->get(route('exam.public'))->assertOk()->viewData('examCatalog');
+        $rows = $catalog['UAS']['rows']->keyBy('method');
+        foreach (['Luring' => 'Senin', 'Daring' => 'Tanggal belum tersedia', 'Jadwal Tersendiri' => 'Jadwal Tersendiri'] as $method => $day) {
+            $this->assertSame($day, $rows[$method]['day']);
+            $this->assertSame($method === 'Jadwal Tersendiri', $rows[$method]['separate']);
+        }
+    }
+
     public function test_public_schedule_and_server_rendered_share_preview(): void
     {
         $doc = $this->document();

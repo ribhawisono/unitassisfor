@@ -166,7 +166,7 @@ class Release330Test extends TestCase
     {
         $disk = Storage::fake('public');
         $this->travelTo(now()->startOfSecond());
-        $keep = ['article.png', 'secondary.png', 'article-body.png', 'deleted-event.png', 'event-body.png', 'gallery.png', 'information.png', 'info-body.png', 'submission.png', 'submission-body.png', 'encoded name.png'];
+        $keep = ['article.png', 'secondary.png', 'article-body.png', 'deleted-event.png', 'event-body.png', 'gallery.png', 'information.png', 'info-body.png', 'submission.png', 'submission-body.png', 'encoded name.png', 'gallery http.png', 'gallery https.png'];
         foreach ([...$keep, 'old-orphan.png', 'recent-orphan.png', 'boundary.png'] as $name) {
             $path = 'content-media/'.$name;
             $disk->put($path, str_repeat('x', 1024));
@@ -174,6 +174,10 @@ class Release330Test extends TestCase
         }
         $disk->put('articles/outside.png', 'outside'); touch($disk->path('articles/outside.png'), now()->subHours(48)->timestamp);
         Article::create(['title' => 'Artikel', 'slug' => 'article-prune', 'author_name' => 'Admin', 'author_npm' => 'ADMIN', 'photo_primary' => 'content-media/article.png', 'photo_secondary' => '/storage/content-media/secondary.png', 'photo_extra' => 'https://example.org/storage/content-media/encoded%20name.png?x=1', 'content' => '<img src="/storage/content-media/article-body.png">']);
+        \App\Models\SiteSetting::create(['key' => 'gallery', 'value' => array_map(
+            fn ($scheme) => ['image' => $scheme.'://'.parse_url(config('app.url'), PHP_URL_HOST).'/storage/content-media/gallery%20'.$scheme.'.png?v=2'],
+            ['http', 'https']
+        )]);
         $event = Event::create(['title' => 'Event', 'slug' => 'event-prune', 'excerpt' => 'Arsip acara', 'category' => 'Seminar', 'date' => '2026-11-30', 'date_label' => '30 November', 'cover_image' => 'https://placehold.co/storage/content-media/deleted-event.png', 'description' => '<img src="https://unitas.test/storage/content-media/event-body.png?v=2">', 'gallery' => [['url' => '/storage/content-media/gallery.png']]]);
         $event->delete();
         Information::create(['title' => 'Info', 'category' => 'Akademik', 'excerpt' => 'Info', 'image_path' => 'storage/content-media/information.png', 'content' => '<img src="/storage/content-media/info-body.png">', 'is_active' => false]);

@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 
 class HandoverController extends Controller
 {
-    public const TABLES = ['site_settings', 'periods', 'divisions', 'division_period', 'members', 'academic_terms', 'academic_classes', 'academic_schedules', 'academic_schedule_dates', 'academic_timelines', 'academic_group_links', 'faqs', 'academic_courses', 'academic_modules', 'campuses', 'campus_facilities', 'attribute_guides', 'attribute_steps', 'attribute_faqs', 'articles', 'events', 'information', 'article_submissions', 'aspirasis', 'content_imports', 'academic_import_scopes'];
+    public const TABLES = ['site_settings', 'periods', 'divisions', 'division_period', 'members', 'academic_terms', 'academic_classes', 'academic_schedules', 'exam_schedules', 'academic_schedule_dates', 'academic_timelines', 'academic_group_links', 'faqs', 'academic_courses', 'academic_modules', 'campuses', 'campus_facilities', 'attribute_guides', 'attribute_steps', 'attribute_faqs', 'articles', 'events', 'information', 'article_submissions', 'aspirasis', 'content_imports', 'academic_import_scopes'];
 
     public function export(Request $request)
     {

@@ -1,6 +1,9 @@
 <?php
 namespace App\Http\Controllers;
 use App\Support\ManagementPhoto;
+use App\Support\ArticleMedia;
+use App\Support\PublicMediaPath;
+use App\Models\Member;
 use App\Models\Period;
 use App\Models\Division;
 use Illuminate\Http\Request;
@@ -54,10 +57,41 @@ class PeriodController extends Controller
    if ($current->members()->exists() || $current->divisions()->exists()) {
     $this->authorizeArchive($request, $current);
    }
+   $portraits = $current->members()->lockForUpdate()->get(['photo_primary', 'photo_secondary']);
+   $paths = $portraits->pluck('photo_primary')->concat($portraits->pluck('photo_secondary'))
+       ->concat(DB::table('division_period')->where('period_id', $current->id)->lockForUpdate()->pluck('banner_image'));
    $current->delete();
+   DB::afterCommit(fn () => $this->removeUnusedPeriodMedia($paths->all()));
   }, 5);
 
   return back()->with('success', 'Periode kepengurusan dihapus.');
+ }
+ private function removeUnusedPeriodMedia(array $paths): void
+ {
+  $candidates = [];
+  foreach (array_filter($paths) as $path) {
+   $path = preg_replace('~^/?storage/~', '', $path);
+   if (Str::startsWith($path, ['members/', 'division-banners/']) && PublicMediaPath::allowed($path)) {
+    $candidates[$path] = true;
+   }
+  }
+  if (!$candidates) return;
+
+  // Legacy rows can refer to the same upload by a storage URL instead of a disk path.
+  $retain = static function (?string $reference) use (&$candidates): void {
+   $path = rawurldecode((string) parse_url($reference ?? '', PHP_URL_PATH));
+   unset($candidates[preg_replace('~^.*?/storage/|^storage/~', '', $path)]);
+  };
+  foreach (Member::select('id', 'photo_primary', 'photo_secondary')->lazyById() as $member) {
+   $retain($member->photo_primary);
+   $retain($member->photo_secondary);
+  }
+  foreach (DB::table('division_period')->whereNotNull('banner_image')->distinct()->pluck('banner_image') as $banner) {
+   $retain($banner);
+  }
+  foreach (array_keys($candidates) as $path) {
+   ArticleMedia::remove('public', $path);
+  }
  }
  private function authorizeArchive(Request $request, Period $period): void
  {

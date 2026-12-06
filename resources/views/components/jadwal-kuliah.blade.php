@@ -365,7 +365,7 @@
             },
 
             tabBerubah(v) {
-                this.tulisUrl(v === 'jadwal');
+                if (v !== 'jadwal-ujian') this.tulisUrl(v === 'jadwal');
             },
 
             tulisUrl(aktif) {

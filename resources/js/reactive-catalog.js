@@ -87,6 +87,11 @@ export default (config = {}) => ({
             const payload = await response.json();
             if (requestId !== this.sequence) return;
 
+            if (url.searchParams.has(this.pageName) && url.searchParams.get(this.pageName) !== String(payload.pagination.page)) {
+                url.searchParams.set(this.pageName, payload.pagination.page);
+                window.history.replaceState(window.history.state, '', url.href);
+                this.lastUrl = url.href;
+            }
             this.$refs.results.innerHTML = payload.html;
             this.announcement = `${payload.pagination.total} hasil ditemukan, halaman ${payload.pagination.page} dari ${payload.pagination.last_page}.`;
         } catch (error) {
