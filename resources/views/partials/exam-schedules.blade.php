@@ -125,7 +125,7 @@
             <div class="grid gap-4 p-4 sm:p-5 lg:grid-cols-2">
                 <template x-for="row in day.rows" :key="row.id">
                     <section class="group relative overflow-hidden rounded-xl bg-white border border-slate-200 p-5 flex flex-col gap-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:border-[#334EAC]">
-                        <span aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 origin-center scale-x-75 border-t-4 border-[#334EAC] transition-transform duration-300 group-hover:scale-x-100"></span>
+                        <span aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 origin-left scale-x-0 border-t-4 border-[#334EAC] transition-transform duration-300 group-hover:scale-x-100"></span>
                         <div class="flex flex-wrap items-center gap-2 text-sm">
                             <strong x-text="row.slot"></strong>
                             <span class="text-slate-500" x-text="row.method"></span>
