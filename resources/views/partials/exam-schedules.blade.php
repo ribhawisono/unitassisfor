@@ -1,10 +1,10 @@
 <section id="jadwal-ujian" role="tabpanel" aria-labelledby="tab-jadwal-ujian" x-cloak
     x-show="activeTab === 'jadwal-ujian' && search === ''" class="min-w-0 space-y-5 [overflow-wrap:anywhere]"
     x-data="{
-        catalog: @js($examCatalog), jenis: @js($examType), kelas: @js($examClass), term: '', notice: '', copied: null, timer: null,
+        catalog: @js($examCatalog), jenis: @js($examType), kelas: @js($examClass), term: '', semester: '', notice: '', copied: null, timer: null,
         init() {
-            this.$watch('jenis', () => this.sync());
-            this.$watch('kelas', () => this.sync());
+            this.$watch('jenis', () => { this.semester = ''; this.sync(); });
+            this.$watch('kelas', () => { this.semester = ''; this.sync(); });
             this.$watch('activeTab', () => this.sync());
             this.sync();
         },
@@ -19,9 +19,12 @@
             const key = category.trim().toLowerCase();
             return (this.catalog[this.jenis]?.rows ?? []).filter(row => row.kelas.trim().toLowerCase() === key);
         },
+        get semesters() {
+            return [...new Set(this.rowsFor(this.kelas).map(row => row.semester).filter(Boolean))].sort((a,b) => a-b);
+        },
         get visibleRows() {
             const query = this.term.trim().toLowerCase();
-            return this.rowsFor(this.kelas).filter(row => (row.course + ' ' + row.code).toLowerCase().includes(query));
+            return this.rowsFor(this.kelas).filter(row => (!this.semester || row.semester === Number(this.semester)) && (row.course + ' ' + row.code).toLowerCase().includes(query));
         },
         get buildings() {
             return [...new Set(this.rowsFor(this.kelas).map(row => row.building).filter(Boolean))].join(' · ');
@@ -89,6 +92,12 @@
                 <button class="{{ $pill }}" :class="kelas === '{{ $class }}' ? 'bg-[#334EAC] text-white shadow-md' : 'text-slate-600'" :aria-pressed="kelas === '{{ $class }}'" @click="kelas = '{{ $class }}'">{{ $class }} (<span x-text="rowsFor('{{ $class }}').length"></span>)</button>
             @endforeach
         </div>
+        <label class="grid min-w-0 gap-1 text-sm font-semibold">Semester
+            <select x-model="semester" class="w-full min-w-0 rounded-lg border p-3">
+                <option value="">Semua Semester</option>
+                <template x-for="number in semesters" :key="number"><option :value="number" x-text="'Semester ' + number"></option></template>
+            </select>
+        </label>
         <input type="search" x-model="term" aria-label="Cari mata kuliah atau KDMK" placeholder="Cari mata kuliah atau KDMK..." class="w-full min-w-0 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm focus:border-[#334EAC] focus:ring-[#334EAC] lg:w-80">
         <button type="button" @click="sync(); copy(location.href, 'link')" class="{{ $copyButton }}">
             <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>
@@ -113,24 +122,20 @@
             </header>
             <div class="grid gap-4 p-4 sm:p-5 lg:grid-cols-2">
                 <template x-for="row in day.rows" :key="row.id">
-                    <section class="flex min-w-0 flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-[#334EAC] hover:shadow-xl hover:shadow-[#334EAC]/10">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="rounded-full bg-[#334EAC] px-3 py-1 text-sm font-bold text-white" x-text="row.slot"></span>
-                            <span class="rounded-md bg-slate-100 px-2 py-1 font-mono text-xs font-bold text-slate-700" x-text="row.code"></span>
-                        </div>
-                        <h4 class="text-lg font-black leading-snug text-slate-900" x-text="row.course"></h4>
+                    <section class="relative overflow-hidden rounded-xl bg-white border border-slate-200 p-5 flex flex-col gap-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:border-[#334EAC]">
                         <div class="flex flex-wrap items-center gap-2 text-sm">
-                            <strong class="rounded-full px-2.5 py-1 text-xs uppercase" :class="{'bg-emerald-100 text-emerald-800':row.method === 'Luring', 'bg-amber-100 text-amber-800':row.method === 'Daring', 'bg-slate-100 text-slate-700':row.method === 'Jadwal Tersendiri'}" x-text="row.method"></strong>
-                            <span class="text-slate-600" x-text="row.building"></span>
-                            <template x-for="(room, i) in row.rooms" :key="i"><span class="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-semibold" x-text="room"></span></template>
+                            <strong x-text="row.slot"></strong>
+                            <span class="text-slate-500" x-text="row.method"></span>
+                            <button type="button" class="ml-auto text-xs font-semibold text-slate-600 hover:underline" @click="copy(info(row), row.id)" x-text="copied === row.id ? 'Info Tersalin!' : 'Salin Info'">Salin Info</button>
                         </div>
-                        <footer class="mt-auto flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 pt-3">
-                            <span class="mr-auto text-xs font-bold text-slate-600" x-show="row.count !== null" x-text="row.count + ' peserta'"></span>
-                            <button type="button" class="{{ $copyButton }}" @click="copy(info(row), row.id)">
-                                <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>
-                                <span x-text="copied === row.id ? 'Info Tersalin!' : 'Salin Info'">Salin Info</span>
-                            </button>
-                        </footer>
+                        <div>
+                            <h4 class="text-base font-semibold text-slate-900" x-text="row.course"></h4>
+                            <p class="text-xs text-slate-500" x-text="[row.code, row.semester && 'Semester ' + row.semester].filter(Boolean).join(' · ')"></p>
+                        </div>
+                        <div x-show="row.method === 'Luring'" class="flex flex-wrap gap-2">
+                            <template x-for="(room, i) in row.rooms" :key="i"><span class="rounded-lg border border-slate-200 px-2 py-1 text-xs" x-text="room.replace(/\s*\(\d+\)$/, '')"></span></template>
+                        </div>
+                        <p x-show="row.method === 'Daring'" class="text-sm text-slate-500">Ujian Online / E-Learning</p>
                     </section>
                 </template>
             </div>

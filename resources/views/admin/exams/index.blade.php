@@ -5,14 +5,14 @@
     $card = 'min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5';
     $control = 'mt-1 block min-h-11 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-normal focus:border-[#334EAC] focus:ring-[#334EAC]';
     $heading = 'text-lg font-black text-slate-900';
-    $labels = ['jenis_ujian'=>'Jenis ujian', 'tahun_akademik'=>'Tahun akademik', 'semester'=>'Semester', 'prodi'=>'Program studi',
+    $labels = ['jenis_ujian'=>'Jenis ujian', 'tahun_akademik'=>'Tahun akademik', 'exam_period'=>'Periode semester', 'semester'=>'Semester mata kuliah', 'prodi'=>'Program studi',
         'kategori_kelas'=>'Kategori kelas', 'kdmk'=>'KDMK', 'mata_kuliah'=>'Mata kuliah', 'metode'=>'Metode',
         'hari'=>'Hari', 'tanggal'=>'Tanggal', 'jam_mulai'=>'Jam mulai', 'jam_selesai'=>'Jam selesai',
         'lokasi_gedung'=>'Lokasi gedung', 'jumlah_peserta'=>'Jumlah peserta', 'ruang'=>'Ruang'];
     $choices = ['jenis_ujian'=>ExamSchedule::TYPES, 'kategori_kelas'=>ExamSchedule::CLASSES, 'metode'=>['Luring','Daring','Jadwal Tersendiri']];
     $types = ['tanggal'=>'date','jam_mulai'=>'time','jam_selesai'=>'time','jumlah_peserta'=>'number'];
-    $required = ['jenis_ujian','tahun_akademik','semester','prodi','kategori_kelas','kdmk','mata_kuliah','metode'];
-    $defaults = array_replace(array_fill_keys(array_keys($labels), ''), ['jenis_ujian'=>'UAS','semester'=>'Gasal','prodi'=>'Sistem Informasi','kategori_kelas'=>'Reguler','metode'=>'Luring']);
+    $required = ['jenis_ujian','tahun_akademik','exam_period','prodi','kategori_kelas','kdmk','mata_kuliah','metode'];
+    $defaults = array_replace(array_fill_keys(array_keys($labels), ''), ['jenis_ujian'=>'UAS','exam_period'=>'Gasal','prodi'=>'Sistem Informasi','kategori_kelas'=>'Reguler','metode'=>'Luring']);
     $bag = collect(array_keys($errors->getBags()))->first(fn ($key) => preg_match('/^exam(Create|Edit[0-9]+)$/', $key));
     $editId = $bag && str_starts_with($bag, 'examEdit') ? (int) substr($bag, 7) : null;
     $initial = $bag ? array_replace($defaults, array_intersect_key(session()->getOldInput(), $defaults)) : $defaults;
@@ -103,10 +103,12 @@
                 @forelse ($exams as $exam)
                     @php
                         $values = $exam->only(array_keys($labels));
+                        $automatic = $resolver->resolve($exam->mata_kuliah, $exam->kdmk);
+                        $values['semester'] = $exam->semester === $automatic ? '' : ($exam->semester ?? '');
                         $values['tanggal'] = $exam->tanggal?->format('Y-m-d');
                     @endphp
-                    <tr><td class="p-3"><strong>{{ $exam->mata_kuliah }}</strong><p>{{ $exam->kdmk }}</p></td>
-                        <td class="p-3">{{ $exam->jenis_ujian }} · {{ $exam->semester }} {{ $exam->tahun_akademik }}</td>
+                    <tr><td class="p-3"><strong>{{ $exam->mata_kuliah }}</strong><p>{{ $exam->kdmk }} @if($sem = $exam->semester ?? $automatic) · Sem {{ $sem }} @endif</p></td>
+                        <td class="p-3">{{ $exam->jenis_ujian }} · {{ $exam->exam_period }} {{ $exam->tahun_akademik }}</td>
                         <td class="p-3">{{ $exam->kategori_kelas }}</td><td class="p-3">{{ $exam->tanggal?->format('d/m/Y') ?? '—' }}</td>
                         <td class="p-3"><div class="flex items-center gap-3">
                             <button class="font-bold text-[#334EAC]" @click="openEditor(@js($values), @js(route('admin.exams.update', $exam)))">Edit</button>
@@ -130,7 +132,12 @@
                 <div class="my-4 grid gap-3 sm:grid-cols-2">
                     @foreach ($labels as $key => $label)
                         <label class="block text-sm font-bold">{{ $label }}
-                            @if (isset($choices[$key]))
+                            @if ($key === 'semester')
+                                <select class="{{ $control }}" name="semester" x-model="entry.semester">
+                                    <option value="">Otomatis dari Kurikulum</option>
+                                    @foreach(range(1, 8) as $number)<option value="{{ $number }}">Semester {{ $number }}</option>@endforeach
+                                </select>
+                            @elseif (isset($choices[$key]))
                                 <select class="{{ $control }}" name="{{ $key }}" x-model="entry.{{ $key }}" required>
                                     @foreach ($choices[$key] as $option)<option>{{ $option }}</option>@endforeach
                                 </select>

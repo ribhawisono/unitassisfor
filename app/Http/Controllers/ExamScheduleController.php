@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AdminActivityLog;
 use App\Models\ExamSchedule;
 use App\Services\ExamScheduleCatalog;
+use App\Services\ExamSemester;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
@@ -22,7 +23,7 @@ class ExamScheduleController extends Controller
             ->orderByDesc('tahun_akademik')->orderBy('tanggal')->orderBy('jam_mulai')
             ->orderBy('id')->paginate(30)->withQueryString();
 
-        return view('admin.exams.index', compact('exams'));
+        return view('admin.exams.index', ['exams' => $exams, 'resolver' => new ExamSemester()]);
     }
 
     public function import(Request $request)
@@ -41,6 +42,7 @@ class ExamScheduleController extends Controller
         if (!is_array($input)) {
             throw ValidationException::withMessages(['json' => 'Dokumen JSON tidak valid.']);
         }
+        $input['exam_period'] = $input['exam_period'] ?? $input['semester'] ?? null;
         $rules = $this->periodRules() + [
             'jadwal' => 'required|array|list|min:1',
             'jadwal.*' => 'required|array:'.implode(',', array_keys($this->scheduleRules())),
@@ -63,7 +65,9 @@ class ExamScheduleController extends Controller
                     ->filter(fn ($value) => $classes->containsStrict(ExamScheduleCatalog::canonicalClass($value)));
                 ExamSchedule::where($period)->whereIn('kategori_kelas', $storedClasses)->delete();
             }
+            $resolver = new ExamSemester();
             foreach ($data['jadwal'] as $row) {
+                $row['semester'] ??= $resolver->resolve($row['mata_kuliah'], $row['kdmk']);
                 ExamSchedule::create($period + $row);
             }
             AdminActivityLog::record('created', 'Jadwal Ujian', 'Import '.implode(' ', $period).' · '.count($data['jadwal']).' jadwal');
@@ -77,7 +81,7 @@ class ExamScheduleController extends Controller
         return [
             'jenis_ujian' => ['required', Rule::in(ExamSchedule::TYPES)],
             'tahun_akademik' => ['required', 'regex:~^\d{4}/\d{4}$~'],
-            'semester' => 'required|string|max:255',
+            'exam_period' => 'required|string|max:255',
             'prodi' => 'sometimes|required|string|max:255',
         ];
     }
@@ -85,6 +89,7 @@ class ExamScheduleController extends Controller
     private function scheduleRules(): array
     {
         $rules = [
+            'semester' => 'nullable|integer|between:1,8',
             'kategori_kelas' => ['required', Rule::in(ExamSchedule::CLASSES)],
             'kdmk' => 'required|string|max:255',
             'mata_kuliah' => 'required|string|max:255',
@@ -124,7 +129,12 @@ class ExamScheduleController extends Controller
         $rules['prodi'] = 'required|string|max:255';
         $rules['metode'] = ['required', Rule::in(['Luring', 'Daring', 'Jadwal Tersendiri'])];
 
-        return $request->validateWithBag($bag, $rules, $this->messages());
+        if (!$request->has('exam_period')) {
+            $request->merge(['exam_period' => $request->input('semester'), 'semester' => null]);
+        }
+        $data = $request->validateWithBag($bag, $rules, $this->messages());
+        $data['semester'] ??= (new ExamSemester())->resolve($data['mata_kuliah'], $data['kdmk']);
+        return $data;
     }
 
     public function store(Request $request)

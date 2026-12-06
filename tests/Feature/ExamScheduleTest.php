@@ -83,6 +83,24 @@ class ExamScheduleTest extends TestCase
         $this->assertDatabaseCount('admin_activity_logs', 3);
     }
 
+    public function test_import_resolves_course_semesters_for_the_dropdown(): void
+    {
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        $doc = $this->document();
+        $titles = [1 => 'Konsep Sistem Informasi #)', 5 => 'Tata Kelola Teknologi Informasi +)', 7 => 'Sistem Informasi Geografis (SIG)'];
+        $doc['jadwal'] = [];
+        foreach ($titles as $title) {
+            $doc['jadwal'][] = ['kategori_kelas' => 'Reguler', 'mata_kuliah' => $title, 'kdmk' => 'X'];
+        }
+        $this->post(route('admin.exams.import'), ['json' => json_encode($doc)])->assertSessionHasNoErrors();
+        foreach ($titles as $semester => $title) {
+            $this->assertDatabaseHas('exam_schedules', ['mata_kuliah' => $title, 'semester' => $semester]);
+        }
+        ExamSchedule::query()->update(['semester' => null]);
+        $this->get(route('exam.public', ['tab' => 'jadwal-ujian']))->assertOk()->assertSee('Semua Semester')
+            ->assertViewHas('examCatalog', fn ($catalog) => $catalog['UAS']['rows']->pluck('semester')->sort()->values()->all() === [1, 5, 7]);
+    }
+
     public function test_displayed_template_can_be_imported_without_editing(): void
     {
         $this->actingAs(User::factory()->create(['is_admin' => true]));
@@ -102,6 +120,8 @@ class ExamScheduleTest extends TestCase
         $doc = $this->document();
         $row = array_pop($doc['jadwal']);
         unset($doc['jadwal']);
+        $doc['exam_period'] = $doc['semester'];
+        unset($doc['semester']);
         ExamSchedule::create($doc + $row);
         $url = route('exam.public', ['tab' => 'jadwal-ujian', 'jenis' => 'UAS', 'kelas' => 'Reguler']);
         $this->get($url)->assertOk()->assertSee('Salin Link Jadwal')->assertSee('Audit Sistem Informasi')
