@@ -4,6 +4,23 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+## [3.9.1] - 2026-12-06
+
+### Added
+- **Sinkronisasi Parameter URL pada `Salin Link Jadwal` (`UX-01`):** Menyimpan filter `semester` dan kata kunci pencarian mata kuliah ke parameter URL sehingga tautan yang dibagikan langsung memuat tampilan filter yang sama di perangkat penerima, serta otomatis mereset semester yang tidak tersedia saat berpindah jenis ujian atau kelas.
+- **Cakupan Jadwal Ujian pada Backup Penuh (`DATA-01`):** Menambahkan tabel `exam_schedules` beserta seluruh field opsionalnya ke dalam aliran ekspor JSON backup serah terima penuh (`HandoverController`), sembari menjaga ekspor per periode kepengurusan tetap terfokus pada data struktur organisasi.
+
+### Changed
+- **Ringkasan Lokasi Gedung Dinamis (`UX-02`):** Menghitung daftar gedung pada banner periode jadwal ujian berdasarkan mata kuliah yang sedang tampil (`visibleRows`) dan menyembunyikannya otomatis saat hasil filter kosong atau seluruhnya bersifat `Daring`.
+- **Kejelasan Label Timpa Jadwal Admin (`UX-03`):** Memperjelas label checkbox pada modal impor jadwal ujian menjadi *"Timpa jadwal lama hanya untuk kelas yang tercantum dalam impor ini"*.
+- **Penguatan Cakupan Uji Arsip (`QA-01`):** Memperbarui `DivisionMandateTest` untuk menguji halaman periode arsip (`?periode=2024-2025`) secara langsung dan memastikan data anggota/divisi arsip termuat sebelum memverifikasi ketiadaan tupoksi periode aktif.
+
+### Fixed
+- **Lokalisasi Bahasa Indonesia & Pagination (`config/app.php`, `lang/id/`):** Menetapkan bahasa Indonesia (`id`) sebagai *default locale* dan melengkapi terjemahan ringkasan hasil serta label navigasi halaman (`pagination.php` & `lang/id.json`) sehingga kunci mentah seperti `pagination.next` tidak lagi bocor di tampilan publik.
+- **Proteksi Gambar Beranda pada Pembersihan Media (`UPL-01`):** Menyertakan nilai `site_settings` (termasuk normalisasi URL HTTP/HTTPS lokal) pada pemindaian awal dan verifikasi akhir `PruneOrphanMedia` agar gambar galeri beranda yang aktif tidak ikut terhapus saat artikel asalnya dihapus.
+- **Pembersihan Aset Foto & Banner Periode Arsip (`UPL-02`):** Menghapus file foto anggota (`members/`) dan banner divisi (`division-banners/`) yang dimiliki secara eksklusif setelah penghapusan periode arsip berhasil di-commit, sambil mempertahankan file yang masih digunakan periode aktif lainnya.
+- **Status Jadwal Ujian Tanpa Tanggal (`BUG-01`):** Memisahkan penentuan label *"Jadwal Tersendiri"* agar hanya muncul jika `metode` memang diatur ke `Jadwal Tersendiri`, sementara ujian `Luring`/`Daring` tanpa tanggal tetap menampilkan hari ujian atau keterangan *"Tanggal belum tersedia"*.
+- **Penanganan Halaman Pagination Event Kedaluwarsa (`BUG-02`):** Mengarahkan nomor halaman di luar batas (`out-of-range`) pada daftar kegiatan publik ke halaman terakhir yang tersedia pada respons HTML maupun JSON agar jumlah total dan daftar kegiatan tetap konsisten.
 
 ## [3.9.0] - 2026-12-06
 
