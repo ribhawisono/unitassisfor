@@ -4,6 +4,28 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+
+## [3.9.0] - 2026-12-06
+
+### Added
+- **Modul Jadwal Ujian Publik (`/informasi-akademik?tab=jadwal-ujian`):**
+  - Dukungan tab jenis ujian (**UTS**, **UAS**, **UPM**) serta pemisahan kategori kelas (**Reguler** dan **Sore / Karyawan A**) lengkap dengan penghitung jumlah mata kuliah aktif.
+  - **Filter Dropdown Semester Otomatis (`Semester 1–8`):** Menampilkan daftar semester yang tersedia pada periode & kelas aktif secara dinamis, terintegrasi dengan pencarian nama mata kuliah/KDMK, dan otomatis reset ke *Semua Semester* saat berpindah jenis ujian atau kelas.
+  - **Auto-Mapping Semester Berbasis Kurikulum:** Resolusi otomatis semester mata kuliah (1–8) berdasarkan kurikulum Sistem Informasi Unindra dan kamus fallback deterministik (mengabaikan penanda `#)` / `+)` serta mendukung aturan khusus seperti *Tata Kelola Teknologi Informasi* pada Semester 5).
+  - **Salin Jadwal & Link dengan Clipboard Fallback:** Fitur *Salin Link Jadwal* dan *Salin Info* per mata kuliah (mencakup tanggal, jam, metode, lokasi gedung, dan ruang ujian) yang kompatibel penuh baik di lingkungan HTTPS maupun plain HTTP.
+  - **Grup Jadwal Tersendiri:** Pengelompokan otomatis di bagian bawah untuk mata kuliah tanpa tanggal spesifik (seperti Kerja Praktek).
+- **Manajemen Jadwal Ujian Admin (`/admin/jadwal-ujian`):**
+  - Fitur Bulk Import via JSON dengan opsi *Timpa jadwal lama (`replace_existing`)* yang terisolasi per kombinasi periode, jenis ujian, dan kategori kelas.
+  - CRUD manual lengkap dengan indikator `Sem X` pada tabel admin dan opsi pemilihan semester (*Otomatis dari Kurikulum* atau manual `Semester 1–8`).
+- **Skema Database:**
+  - Penambahan tabel `exam_schedules` beserta pemisahan kolom `exam_period` (`Gasal`/`Genap`) dan kolom `semester` (`TINYINT UNSIGNED`, `1–8`), dilengkapi migrasi Laravel dan skrip SQL idempoten (`database/sql/v3.9.0_exam_course_semester.sql`).
+
+### Changed
+- **Minimalist Editorial Card UI:** Menghapus pengulangan teks nama gedung dan jumlah peserta dari kartu jadwal publik demi mengurangi beban kognitif (*cognitive overload*), menampilkan metadata ringkas (`KDMK · Semester X`), serta menyelaraskan tinggi dropdown (44px) dan animasi hover garis aksen biru kiri-ke-kanan dengan tab *Jadwal Kuliah*.
+
+### Fixed
+- Penanganan *case-insensitive* dan spasi ekstra (*whitespace*) pada filter kategori kelas sehingga import `Sore (Karyawan A)` tidak menimpa data `Reguler` pada periode yang sama.
+
 ## [3.8.1] - 2026-12-04
 
 ### Added
