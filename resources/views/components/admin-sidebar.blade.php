@@ -18,10 +18,11 @@
         ['admin.periods', 'admin.periods*', 'Periode Kepengurusan'],
         ['admin.members', 'admin.members*', 'Kelola Pengurus'],
         ['admin.panduan', 'admin.panduan', 'Panduan Admin'],
+        ['admin.exams', 'admin.exams*', 'Jadwal Ujian'],
     ];
     $groups = [
         'Utama' => [0, 1, 2],
-        'Akademik & Perkuliahan' => [3, 4, 11, 14, 13, 5],
+        'Akademik & Perkuliahan' => [3, 18, 4, 11, 14, 13, 5],
         'Organisasi' => [16, 15],
         'Publikasi & Kampus' => [10, 8, 6, 9, 7, 12],
     ];

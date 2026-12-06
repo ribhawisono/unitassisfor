@@ -14,7 +14,7 @@ class HandoverController extends Controller
     public function export(Request $request)
     {
         $input = $request->validate(['period' => 'nullable|integer|exists:periods,id']);
-        $metadata = ['exported_at' => now()->toAtomString(), 'app_version' => '3.0.0'];
+        $metadata = ['exported_at' => now()->toAtomString(), 'app_version' => config('app.version')];
         if (empty($input['period'])) {
             return response()->streamDownload(
                 fn () => $this->streamFullSnapshot($metadata),

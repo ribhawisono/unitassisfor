@@ -36,7 +36,7 @@
     }
     $indexStatis = array_merge($indexStatis, array_values($jadwalGrup));
 @endphp
-<x-site-layout inline-scroll-to-top body-class="w-full min-h-screen bg-white text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
+<x-site-layout :seo="$examSeo" inline-scroll-to-top body-class="w-full min-h-screen bg-white text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
     <x-slot:head>
     <meta name="description" content="Pusat Informasi Akademis, KRS, Biaya Kuliah, Ujian, dan Ensiklopedi Sistem Informasi Unindra">
 
@@ -71,7 +71,14 @@
                       this.$nextTick(() => document.getElementById('jadwal')?.scrollIntoView());
                   }
                   this.$watch('activeTab', v => {
-                      if (window.location.hash !== '#' + v) history.pushState(null, '', '#' + v);
+                      const url = new URL(location.href);
+                      if (v !== 'jadwal-ujian') {
+                          for (const key of ['tab', 'jenis', 'kelas']) url.searchParams.delete(key);
+                      }
+                      if (url.hash !== '#' + v) {
+                          url.hash = v;
+                          history.pushState(null, '', url);
+                      }
                       window.dispatchEvent(new CustomEvent('tab-berubah', { detail: v }));
                   });
                   const urlParams = new URLSearchParams(window.location.search);
@@ -80,15 +87,16 @@
                       const target = this.allInfo.find(i => i.id == openId);
                       if (target) {
                           this.activeModal = target;
-                          if (target.category === 'Panduan KRS & Praktikum') this.activeTab = 'krs';
+                          if (target.category === 'Panduan KRS & Praktikum') this.activeTab = 'ensiklopedi';
                           else if (target.category === 'Biaya & Syarat Ujian') this.activeTab = 'biaya';
                           else if (target.category === 'Ensiklopedi Sisfor') this.activeTab = 'ensiklopedi';
                       }
                   }
               },
               readTab() {
-                  const tab = location.hash.slice(1);
-                  this.activeTab = ['kurikulum', 'jadwal', 'krs', 'biaya', 'ensiklopedi'].includes(tab) ? tab : 'kurikulum';
+                  const hash = location.hash.slice(1);
+                  const tab = hash === 'krs' ? 'ensiklopedi' : hash || new URLSearchParams(location.search).get('tab');
+                  this.activeTab = ['kurikulum', 'jadwal', 'jadwal-ujian', 'biaya', 'ensiklopedi'].includes(tab) ? tab : 'kurikulum';
               },
               async copyLink(id) {
                   if (!id) return;
@@ -131,7 +139,7 @@
                 Pusat Informasi Akademis
             </h1>
             <p class="text-slate-500 text-sm md:text-base max-w-2xl mx-auto font-medium">
-                Cari jadwal kuliah, materi per semester, panduan KRS, dan informasi ujian.
+                Cari jadwal kuliah, jadwal ujian (UTS/UAS/UPM), materi per semester, dan informasi akademik.
             </p>
         </section>
 
@@ -153,10 +161,10 @@
                         class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
                     Jadwal Kuliah
                 </button>
-                <button role="tab" id="tab-krs" aria-controls="krs" :aria-selected="activeTab === 'krs'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'krs'; search = ''"
-                        :class="activeTab === 'krs' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
+                <button role="tab" id="tab-jadwal-ujian" aria-controls="jadwal-ujian" :aria-selected="activeTab === 'jadwal-ujian'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'jadwal-ujian'; search = ''"
+                        :class="activeTab === 'jadwal-ujian' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
                         class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
-                    Panduan KRS
+                    Jadwal Ujian
                 </button>
                 <button role="tab" id="tab-biaya" aria-controls="biaya" :aria-selected="activeTab === 'biaya'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'biaya'; search = ''"
                         :class="activeTab === 'biaya' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
@@ -213,10 +221,12 @@
           </div>
         </section>
         <x-jadwal-kuliah :jadwal-data="$jadwalAll" :schedule-classes="$scheduleClasses" />
+        @include('partials.exam-schedules')
         @php
             $krsData = $informasi->where('category', 'Panduan KRS & Praktikum');
         @endphp
-        <section x-show="search === '' && activeTab === 'krs'" x-transition x-cloak class="space-y-6" id="krs" role="tabpanel" aria-labelledby="tab-krs">
+        <section x-show="search === '' && activeTab === 'ensiklopedi'" x-transition x-cloak class="space-y-6" aria-label="Panduan KRS">
+            <h2 class="text-xl font-bold">Panduan KRS &amp; Praktikum</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @if ($krsData->count() > 0)
                     @foreach ($krsData as $info)

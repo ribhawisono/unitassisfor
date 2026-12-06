@@ -235,7 +235,15 @@ Route::prefix('blog')->group(function () {
 // -------------------------------------------------------------
 // ROUTE GROUP: PANEL ADMIN UNITAS SI (Protected Auth)
 // -------------------------------------------------------------
+Route::get('/informasi-akademik', [\App\Http\Controllers\PublicCatalogController::class, 'academic'])->name('exam.public');
+
 Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function () {
+    Route::controller(\App\Http\Controllers\ExamScheduleController::class)->group(function () {
+        Route::get('jadwal-ujian', 'index')->name('admin.exams');
+        Route::post('jadwal-ujian/import', 'import')->name('admin.exams.import');
+        Route::delete('jadwal-ujian/{exam}', 'destroy')->name('admin.exams.destroy');
+    });
+
     Route::get('/activity-logs', [\App\Http\Controllers\AdminActivityLogController::class, 'index'])->name('admin.activity-logs');
     Route::post('/media/upload', [\App\Http\Controllers\MediaUploadController::class, 'store'])->middleware('throttle:30,1')->name('admin.media.upload');
     Route::get('/', [AdminController::class, 'index'])->name('admin.dashboard');

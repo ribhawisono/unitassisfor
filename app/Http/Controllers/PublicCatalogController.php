@@ -220,7 +220,7 @@ class PublicCatalogController extends Controller
         $academicFaqs = $academic->faqs('akademis');
         $academicTimelines = collect($academic->timelines());
 
-        return view('pages.informasi.akademis', $data + compact(
+        return view('pages.informasi.akademis', $data + \App\Services\ExamScheduleCatalog::forPage($request) + compact(
             'informasi',
             'jadwalAll',
             'scheduleClasses',

@@ -72,7 +72,7 @@ class PhaseSevenTest extends TestCase
         $this->get('/admin/settings')->assertOk()->assertSee('Serah Terima &amp; Backup Data', false);
         $response = $this->get('/admin/settings/export')->assertOk()->assertDownload('unitas-si-backup-'.today()->toDateString().'.json');
         $data = json_decode($response->streamedContent(), true, 512, JSON_THROW_ON_ERROR);
-        $this->assertSame('3.0.0', $data['metadata']['app_version']);
+        $this->assertSame('3.9.0', $data['metadata']['app_version']);
         foreach (HandoverController::TABLES as $table) {
             $this->assertArrayHasKey($table, $data['tables']);
         }
@@ -295,7 +295,7 @@ class PhaseSevenTest extends TestCase
         $this->assertCount(3, $queries);
         foreach ($queries as $sql) $this->assertStringContainsString('limit 250', strtolower($sql));
         $this->assertSame($period->id, $payload['tables']['division_period'][0]['period_id']);
-        $this->assertSame('3.0.0', $payload['metadata']['app_version']);
+        $this->assertSame('3.9.0', $payload['metadata']['app_version']);
     }
 
     public function test_settings_overlay_preserves_saved_scalars_and_explicit_lists(): void

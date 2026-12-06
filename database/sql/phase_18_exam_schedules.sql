@@ -1,0 +1,21 @@
+CREATE TABLE exam_schedules (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    jenis_ujian VARCHAR(255) NOT NULL,
+    tahun_akademik VARCHAR(255) NOT NULL,
+    semester VARCHAR(255) NOT NULL,
+    prodi VARCHAR(255) NOT NULL DEFAULT 'Sistem Informasi',
+    kategori_kelas VARCHAR(255) NOT NULL,
+    lokasi_gedung VARCHAR(255) NULL,
+    hari VARCHAR(255) NULL,
+    tanggal DATE NULL,
+    jam_mulai VARCHAR(255) NULL,
+    jam_selesai VARCHAR(255) NULL,
+    kdmk VARCHAR(255) NOT NULL,
+    mata_kuliah VARCHAR(255) NOT NULL,
+    jumlah_peserta INT UNSIGNED NULL,
+    metode VARCHAR(255) NOT NULL DEFAULT 'Luring',
+    ruang TEXT NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL,
+    INDEX exam_schedules_jenis_ujian_index (jenis_ujian)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
