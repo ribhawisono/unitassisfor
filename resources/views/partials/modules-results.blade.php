@@ -5,7 +5,7 @@
                         $totalSksSemester = collect($sem['courses'])->sum('total_sks');
                     @endphp
 
-                    <div class="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white">
+                    <div class="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:border-[#334EAC]">
                         <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-5 sm:px-7 border-b bg-slate-50 border-slate-100">
                             <h3 class="text-lg font-black tracking-tight uppercase text-slate-900">
                                 Semester {{ $sem['semester'] }}
