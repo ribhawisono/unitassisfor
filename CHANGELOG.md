@@ -4,6 +4,14 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+## [3.9.3] - 2026-12-07
+
+### Removed
+- **Hero Search Bar Redundan di Pusat Informasi Akademis:** Menghapus kolom pencarian global di atas navigasi tab (`akademis.blade.php`) beserta indeks pencariannya agar tata letak lebih ringkas dan pencarian terfokus pada filter lokal di masing-masing tab.
+
+### Fixed
+- **Paritas Hover Kartu & Kontras Baris Kurikulum (`modules-results.blade.php`):** Menyamakan interaksi hover kartu semester (`SEMESTER 1–8`) dengan kartu `Jadwal Kuliah` (`hover:-translate-y-1`, `hover:shadow-xl`, `hover:border-[#334EAC]`), mempertahankan `border-slate-200` bersih saat diam, serta menjaga transisi baris mata kuliah (`hover:bg-slate-50/90`) agar keterbacaan teks tetap tajam.
+
 ## [3.9.2] - 2026-12-07
 
 ### Changed
