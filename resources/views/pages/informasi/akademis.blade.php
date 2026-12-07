@@ -1,41 +1,3 @@
-@php
-    $indexStatis = [];
-    $n = 0;
-    foreach ($curriculum as $sem) {
-        foreach ($sem['courses'] as $c) {
-            $indexStatis[] = [
-                'id' => 'kur-' . $n++,
-                'title' => $c['name'],
-                'excerpt' => 'Kurikulum Semester ' . $sem['semester'] . ' · Kode ' . $c['code'],
-                'content' => '',
-                'category' => 'Kurikulum',
-                'tab' => 'kurikulum',
-            ];
-        }
-    }
-
-    $jadwalGrup = [];
-    foreach ($jadwalAll['kelas'] ?? [] as $k) {
-        foreach (['kuliah', 'praktikum'] as $mode) {
-            foreach ($k[$mode] ?? [] as $j) {
-                $key = $mode . '|' . $k['semester'] . '|' . $j['mata_kuliah'];
-                if (!isset($jadwalGrup[$key])) {
-                    $jadwalGrup[$key] = [
-                        'id' => 'jdw-' . $n++,
-                        'title' => $j['mata_kuliah'],
-                        'excerpt' => ($mode === 'kuliah' ? 'Jadwal kuliah' : 'Jadwal praktikum lab') . ' Semester ' . $k['semester'],
-                        'content' => trim(($j['dosen'] ?? '') . ' ' . ($j['ruang'] ?? '')),
-                        'category' => 'Jadwal',
-                        'tab' => 'jadwal',
-                        'mode' => $mode,
-                        'semester' => (string) $k['semester'],
-                    ];
-                }
-            }
-        }
-    }
-    $indexStatis = array_merge($indexStatis, array_values($jadwalGrup));
-@endphp
 <x-site-layout :seo="$examSeo" inline-scroll-to-top body-class="w-full min-h-screen bg-white text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
     <x-slot:head>
     <meta name="description" content="Pusat Informasi Akademis, KRS, Biaya Kuliah, Ujian, dan Ensiklopedi Sistem Informasi Unindra">
@@ -55,6 +17,7 @@
 
     <x-navbar :mobile-sticky="false" />
 
+    {{-- Both schedule panels read the empty search value in their visibility conditions. --}}
     <main class="flex-1 py-16 px-6 max-w-7xl mx-auto w-full space-y-10"
           @hashchange.window="readTab()" @popstate.window="readTab()"
           x-data="{
@@ -65,7 +28,6 @@
               copyTimer: null,
               copyError: '',
               allInfo: {{ Illuminate\Support\Js::from($informasi->map(function ($item) { $row = $item->toArray(); $row['image_url'] = $item->image_path ? \App\Services\SeoMetadata::image($item->image_path) : null; $row['content'] = \App\Support\ArticleHtml::sanitize($row['content'] ?? ''); return $row; })->values()) }},
-              indexStatis: {{ Illuminate\Support\Js::from($indexStatis) }},
               init() {
                   this.readTab();
                   if (this.activeTab === 'jadwal') {
@@ -112,27 +74,6 @@
                   } catch {
                       this.copyError = 'Tautan gagal disalin. Salin alamat berikut secara manual: ' + link;
                   }
-              },
-              get searchResults() {
-                  if (this.search === '') return [];
-                  const q = this.search.toLowerCase();
-                  return [...this.indexStatis, ...this.allInfo].filter(i =>
-                      `${i.title || ''} ${i.excerpt || ''} ${i.content || ''}`.toLowerCase().includes(q)
-                  );
-              },
-              pilih(item) {
-                  if (item.tab === 'kurikulum') {
-                      this.activeTab = 'kurikulum';
-                      this.search = '';
-                  } else if (item.tab === 'jadwal') {
-                      this.activeTab = 'jadwal';
-                      this.search = '';
-                      window.dispatchEvent(new CustomEvent('jadwal-cari', {
-                          detail: { mode: item.mode, semester: item.semester, cari: item.title }
-                      }));
-                  } else {
-                      this.activeModal = item;
-                  }
               }
           }">
 
@@ -145,35 +86,29 @@
             </p>
         </section>
 
-        <div class="max-w-2xl mx-auto relative z-10">
-            <input type="text" x-model="search" aria-label="Cari informasi akademis" placeholder="Cari mata kuliah, jadwal, syarat ujian, atau istilah kampus..."
-                   class="public-filter pl-14">
-            <svg class="w-5 h-5 absolute left-5 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-        </div>
-
         <div class="p-1.5 bg-slate-200/60 rounded-3xl md:rounded-full max-w-4xl mx-auto w-full">
             <div role="tablist" aria-label="Informasi akademis" class="flex gap-1.5 overflow-x-auto snap-x snap-mandatory scrollbar-hide md:grid md:grid-cols-5 md:overflow-visible w-full">
-                <button role="tab" id="tab-kurikulum" aria-controls="kurikulum" :aria-selected="activeTab === 'kurikulum'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'kurikulum'; search = ''"
+                <button role="tab" id="tab-kurikulum" aria-controls="kurikulum" :aria-selected="activeTab === 'kurikulum'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'kurikulum'"
                         :class="activeTab === 'kurikulum' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
                         class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
                     Kurikulum & Materi
                 </button>
-                <button role="tab" id="tab-jadwal" aria-controls="jadwal" :aria-selected="activeTab === 'jadwal'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'jadwal'; search = ''"
+                <button role="tab" id="tab-jadwal" aria-controls="jadwal" :aria-selected="activeTab === 'jadwal'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'jadwal'"
                         :class="activeTab === 'jadwal' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
                         class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
                     Jadwal Kuliah
                 </button>
-                <button role="tab" id="tab-jadwal-ujian" aria-controls="jadwal-ujian" :aria-selected="activeTab === 'jadwal-ujian'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'jadwal-ujian'; search = ''"
+                <button role="tab" id="tab-jadwal-ujian" aria-controls="jadwal-ujian" :aria-selected="activeTab === 'jadwal-ujian'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'jadwal-ujian'"
                         :class="activeTab === 'jadwal-ujian' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
                         class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
                     Jadwal Ujian
                 </button>
-                <button role="tab" id="tab-biaya" aria-controls="biaya" :aria-selected="activeTab === 'biaya'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'biaya'; search = ''"
+                <button role="tab" id="tab-biaya" aria-controls="biaya" :aria-selected="activeTab === 'biaya'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'biaya'"
                         :class="activeTab === 'biaya' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
                         class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
                     Biaya & Ujian
                 </button>
-                <button role="tab" id="tab-ensiklopedi" aria-controls="ensiklopedi" :aria-selected="activeTab === 'ensiklopedi'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'ensiklopedi'; search = ''"
+                <button role="tab" id="tab-ensiklopedi" aria-controls="ensiklopedi" :aria-selected="activeTab === 'ensiklopedi'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'ensiklopedi'"
                         :class="activeTab === 'ensiklopedi' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
                         class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
                     Ensiklopedi Sisfor
@@ -181,37 +116,7 @@
             </div>
         </div>
 
-        <section x-show="search !== ''" x-transition x-cloak class="space-y-6">
-            <p class="text-xs font-bold text-slate-500 px-1">
-                Menampilkan <span x-text="searchResults.length"></span> hasil untuk "<span x-text="search"></span>" di semua kategori
-            </p>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <template x-for="info in searchResults" :key="info.id">
-                    <div class="relative overflow-hidden p-6 rounded-3xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-slate-500/10 hover:border-slate-400 group flex flex-col justify-between cursor-pointer"
-                         @click="pilih(info)">
-                        <div class="absolute top-0 left-0 w-full h-1 bg-slate-400 transition-all duration-300 origin-center scale-x-75 group-hover:scale-x-100"></div>
-
-                        <div class="space-y-3 pt-1">
-                            <p class="text-xs font-bold text-[#334EAC]" x-text="info.category || 'Info'"></p>
-                            <h3 class="font-black text-slate-900 text-base leading-snug group-hover:text-slate-700 transition-colors line-clamp-2" x-text="info.title"></h3>
-                            <p class="text-xs text-slate-500 leading-relaxed line-clamp-3" x-text="info.excerpt"></p>
-                        </div>
-
-                        <div class="pt-4 mt-5 border-t border-slate-100 flex items-center justify-between text-xs font-black text-slate-700">
-                            <span x-text="info.tab ? 'Buka' : 'Lihat Detail'"></span>
-                            <span class="transition-transform duration-300 group-hover:translate-x-1.5">&rarr;</span>
-                        </div>
-                    </div>
-                </template>
-
-                <div x-show="searchResults.length === 0" class="col-span-full p-12 text-center bg-white rounded-3xl border border-slate-200 space-y-2">
-                    <p class="text-sm text-slate-500 font-bold">Tidak ada informasi yang cocok dengan pencarianmu.</p>
-                    <p class="text-xs text-slate-400">Coba kata kunci lain, misalnya nama mata kuliah atau istilah kampus.</p>
-                </div>
-            </div>
-        </section>
-
-        <section x-show="search === '' && activeTab === 'kurikulum'" x-transition x-cloak class="space-y-8" id="kurikulum" role="tabpanel" aria-labelledby="tab-kurikulum">
+        <section x-show="activeTab === 'kurikulum'" x-transition x-cloak class="space-y-8" id="kurikulum" role="tabpanel" aria-labelledby="tab-kurikulum">
           <div x-data="reactiveCatalog({ pageName: 'module_page', section: 'kurikulum' })" class="space-y-5">
             <form x-ref="filters" @submit.prevent="submit(false)" method="GET" action="{{ route(request()->routeIs('modules.index') ? 'modules.index' : 'academic.index') }}#kurikulum" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-end gap-3 rounded-xl border border-slate-200 bg-white p-4">
               @foreach(request()->except(['module_q','module_semester','module_page']) as $key=>$value) @if(is_scalar($value))<input type="hidden" name="{{ $key }}" value="{{ $value }}">@endif @endforeach
@@ -227,7 +132,7 @@
         @php
             $krsData = $informasi->where('category', 'Panduan KRS & Praktikum');
         @endphp
-        <section x-show="search === '' && activeTab === 'ensiklopedi'" x-transition x-cloak class="space-y-6" aria-label="Panduan KRS">
+        <section x-show="activeTab === 'ensiklopedi'" x-transition x-cloak class="space-y-6" aria-label="Panduan KRS">
             <h2 class="text-xl font-bold">Panduan KRS &amp; Praktikum</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @if ($krsData->count() > 0)
@@ -291,7 +196,7 @@
         @php
             $biayaData = $informasi->where('category', 'Biaya & Syarat Ujian');
         @endphp
-        <section x-show="search === '' && activeTab === 'biaya'" x-transition x-cloak class="space-y-6" id="biaya" role="tabpanel" aria-labelledby="tab-biaya">
+        <section x-show="activeTab === 'biaya'" x-transition x-cloak class="space-y-6" id="biaya" role="tabpanel" aria-labelledby="tab-biaya">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @if ($biayaData->count() > 0)
                     @foreach ($biayaData as $info)
@@ -328,7 +233,7 @@
         @php
             $ensiklopediData = $informasi->where('category', 'Ensiklopedi Sisfor');
         @endphp
-        <section x-show="search === '' && activeTab === 'ensiklopedi'" x-transition x-cloak class="space-y-6" id="ensiklopedi" role="tabpanel" aria-labelledby="tab-ensiklopedi">
+        <section x-show="activeTab === 'ensiklopedi'" x-transition x-cloak class="space-y-6" id="ensiklopedi" role="tabpanel" aria-labelledby="tab-ensiklopedi">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @if ($ensiklopediData->count() > 0)
                     @foreach ($ensiklopediData as $info)
