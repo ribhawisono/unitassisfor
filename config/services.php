@@ -14,6 +14,10 @@ return [
     |
     */
 
+    'geoip' => [
+        'header_proxies' => array_filter(array_map('trim', explode(',', (string) env('TRUSTED_PROXY_IPS', '')))),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

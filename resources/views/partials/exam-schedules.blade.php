@@ -46,30 +46,9 @@
             }
             return Array.from(days, ([day, rows]) => ({day, rows}));
         },
-        async writeClipboard(text) {
-            if (window.isSecureContext && navigator.clipboard?.writeText) {
-                try { await navigator.clipboard.writeText(text); return; }
-                catch { /* Try the selection-based clipboard below. */ }
-            }
-            const previous = document.activeElement;
-            const field = document.createElement('textarea');
-            field.value = text;
-            field.readOnly = true;
-            field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
-            document.body.append(field);
-            try {
-                field.focus({preventScroll:true});
-                field.select();
-                field.setSelectionRange(0, field.value.length);
-                if (!document.execCommand('copy')) throw new Error('copy failed');
-            } finally {
-                field.remove();
-                previous?.focus({preventScroll:true});
-            }
-        },
         async copy(text, key) {
             try {
-                await this.writeClipboard(text);
+                await this.$writeClipboard(text);
                 this.copied = key;
                 this.notice = key === 'link' ? 'Link Tersalin!' : 'Info Tersalin!';
             } catch {
@@ -84,7 +63,6 @@
         }
     }">
     @php
-        $copyButton = 'relative z-10 inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-[#334EAC] shadow-sm transition hover:border-[#334EAC] hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-[#334EAC] active:scale-[0.98]';
         $track = 'inline-flex max-w-full items-stretch gap-1 rounded-full bg-slate-100 p-1';
         $pill = 'min-w-0 cursor-pointer rounded-full px-3 py-2 text-sm font-bold transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#334EAC] motion-reduce:transition-none';
     @endphp
@@ -103,15 +81,15 @@
         </div>
         <label class="relative block w-full lg:w-auto">
             <span class="sr-only">Semester</span>
-            <select x-model="semester" class="h-11 w-full appearance-none rounded-lg border border-slate-200 bg-white py-2.5 pl-4 pr-10 text-sm font-semibold text-slate-900 focus:border-[#334EAC] focus:outline-none! focus:ring-1 focus:ring-[#334EAC]">
+            <select x-model="semester" class="public-filter appearance-none pr-10">
                 <option value="">Semua Semester</option>
                 <template x-for="number in semesters" :key="number"><option :value="number" :selected="String(number) === semester" x-text="'Semester ' + number"></option></template>
             </select>
             <svg aria-hidden="true" class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m5 7.5 5 5 5-5"/></svg>
         </label>
-        <input type="search" x-model="term" aria-label="Cari mata kuliah atau KDMK" placeholder="Cari mata kuliah atau KDMK..." class="h-11 w-full min-w-0 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm focus:border-[#334EAC] focus:ring-[#334EAC] lg:w-80">
-        <button type="button" @click="sync(); copy(location.href, 'link')" class="h-11 {{ $copyButton }}">
-            <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>
+        <input type="search" x-model="term" aria-label="Cari mata kuliah atau KDMK" placeholder="Cari mata kuliah atau KDMK..." class="public-filter lg:w-80">
+        <button type="button" @click="sync(); copy(location.href, 'link')" class="h-11 public-copy-button">
+            <x-clipboard-icon />
             <span x-text="copied === 'link' ? 'Link Tersalin!' : 'Salin Link Jadwal'">Salin Link Jadwal</span>
         </button>
     </div>

@@ -194,16 +194,12 @@
 
                 <!-- KOLOM TENGAH: LOGO SHOWCASE (SYNC ZOOM) -->
                 <div class="lg:col-span-4 flex items-center justify-center py-4">
-                    <div class="relative w-72 h-72 md:w-80 md:h-80 flex items-center justify-center p-6 rounded-3xl transition-all duration-500"
-                         :class="activePart !== null ? 'bg-[#334EAC]/60 shadow-xl scale-105' : 'bg-transparent'">
+                    <div class="relative w-72 h-72 md:w-80 md:h-80 flex items-center justify-center p-6 bg-transparent">
                         
                         <img src="{{ asset('images/logo-parts/logo-full.png') }}" 
                              alt="Logo Unitas SI" 
-                             :class="{
-                                'scale-110 filter drop-shadow-[0_15px_25px_rgba(51,78,172,0.3)]': activePart !== null,
-                                'scale-100 opacity-90': activePart === null
-                             }"
-                             class="w-full h-full object-contain transition-all duration-500 ease-out"
+                             :class="{ 'scale-105': activePart !== null }"
+                             class="size-full rounded-full object-contain drop-shadow-md transition-transform duration-500 ease-out"
                              onerror="this.onerror=null;this.src='{{ asset('images/logo-unitas.png') }}'">
                     </div>
                 </div>
@@ -281,31 +277,31 @@
         </div>
 
         {{-- Stat Grid dengan Efek Hover Kartu Premium --}}
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             
             <!-- Stat 1 -->
-            <div class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group flex flex-col gap-2 cursor-default">
+            <div class="relative min-w-0 overflow-hidden p-3 sm:p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group flex flex-col gap-2 cursor-default">
                 <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                 <span class="text-xs font-bold text-slate-400 uppercase tracking-widest relative z-10">Tahun Berdiri</span>
                 <span class="text-3xl font-black text-slate-900 relative z-10">{{ $identity['founding_year'] }}</span>
             </div>
 
             <!-- Stat 2 -->
-            <div class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group flex flex-col gap-2 cursor-default">
+            <div class="relative min-w-0 overflow-hidden p-3 sm:p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group flex flex-col gap-2 cursor-default">
                 <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                 <span class="text-xs font-bold text-slate-400 uppercase tracking-widest relative z-10">Periode Aktif</span>
-                <span class="text-3xl font-black text-[#334EAC] relative z-10">{{ $activePeriod?->label ?? 'Belum ditetapkan' }}</span>
+                <span class="text-lg sm:text-2xl tracking-tight font-black text-[#334EAC] relative z-10">{{ $activePeriod?->label ?? 'Belum ditetapkan' }}</span>
             </div>
 
             <!-- Stat 3 -->
-            <div class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group flex flex-col gap-2 cursor-default">
+            <div class="relative min-w-0 overflow-hidden p-3 sm:p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group flex flex-col gap-2 cursor-default">
                 <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                 <span class="text-xs font-bold text-slate-400 uppercase tracking-widest relative z-10">Pengurus Aktif</span>
                 <span class="text-3xl font-black text-slate-900 relative z-10">{{ $activeMembers->count() }} <span class="text-base font-semibold text-slate-500">Orang</span></span>
             </div>
 
             <!-- Stat 4 -->
-            <div class="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group flex flex-col gap-2 cursor-default">
+            <div class="relative min-w-0 overflow-hidden p-3 sm:p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group flex flex-col gap-2 cursor-default">
                 <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                 <span class="text-xs font-bold text-slate-400 uppercase tracking-widest relative z-10">Struktur Divisi</span>
                 <span class="text-3xl font-black text-slate-900 relative z-10">{{ $activeMembers->pluck('division_id')->unique()->count() }} <span class="text-base font-semibold text-slate-500">Divisi</span></span>

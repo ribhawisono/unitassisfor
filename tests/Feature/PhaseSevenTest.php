@@ -343,22 +343,21 @@ class PhaseSevenTest extends TestCase
 
     public function test_location_headers_require_trusted_proxy_and_public_client_ip(): void
     {
-        \Illuminate\Http\Middleware\TrustProxies::at(['10.0.0.1']);
-        try {
-            $this->withHeaders(['User-Agent' => 'Student Browser', 'X-Vercel-IP-City' => 'Jakarta', 'X-Vercel-IP-Country' => 'ID']);
-            $this->withServerVariables(['REMOTE_ADDR' => '8.8.8.8'])->get('/')->assertOk();
-            $this->assertSame('Lokal / Jaringan Kampus', PageView::latest('id')->first()->location);
-            $this->withServerVariables(['REMOTE_ADDR' => '10.0.0.1'])->withHeader('X-Forwarded-For', '8.8.8.8')->get('/')->assertOk();
-            $this->assertSame('Jakarta, ID', PageView::latest('id')->first()->location);
-            $this->assertSame(hash('sha256', '8.8.8.8|Student Browser|'.today()->toDateString()), PageView::latest('id')->first()->visitor_hash);
-            $this->withHeader('X-Forwarded-For', '192.168.1.5')->get('/')->assertOk();
-            $this->assertSame('Lokal / Jaringan Kampus', PageView::latest('id')->first()->location);
-            $this->withHeaders(['X-Forwarded-For' => '8.8.8.8', 'X-Vercel-IP-City' => '', 'X-Vercel-IP-Country' => '', 'CF-IPCountry' => 'ID'])->get('/')->assertOk();
-            $this->assertSame('ID', PageView::latest('id')->first()->location);
-        } finally {
-            \Illuminate\Http\Middleware\TrustProxies::at([]);
-            \Illuminate\Http\Request::setTrustedProxies([], \Illuminate\Http\Request::HEADER_X_FORWARDED_FOR | \Illuminate\Http\Request::HEADER_X_FORWARDED_PROTO);
-        }
+        config(['services.geoip.header_proxies' => ['10.0.0.1']]);
+        \Illuminate\Support\Facades\Http::fake(['https://ipwho.is/*' => \Illuminate\Support\Facades\Http::response([
+            'success' => true, 'city' => 'Bandung', 'country' => 'Indonesia',
+        ])]);
+
+        $this->withHeaders(['User-Agent' => 'Student Browser', 'X-Vercel-IP-City' => 'Jakarta', 'X-Vercel-IP-Country' => 'ID']);
+        $this->withServerVariables(['REMOTE_ADDR' => '8.8.8.8'])->get('/')->assertOk();
+        $this->assertSame('Bandung, Indonesia', PageView::latest('id')->first()->location);
+        $this->withServerVariables(['REMOTE_ADDR' => '10.0.0.1'])->withHeader('X-Forwarded-For', '8.8.8.8')->get('/')->assertOk();
+        $this->assertSame('Jakarta, ID', PageView::latest('id')->first()->location);
+        $this->assertSame(hash('sha256', '8.8.8.8|Student Browser|'.today()->toDateString()), PageView::latest('id')->first()->visitor_hash);
+        $this->withHeader('X-Forwarded-For', '192.168.1.5')->get('/')->assertOk();
+        $this->assertSame('Lokal / Jaringan Kampus', PageView::latest('id')->first()->location);
+        $this->withHeaders(['X-Forwarded-For' => '8.8.8.8', 'X-Vercel-IP-City' => '', 'X-Vercel-IP-Country' => '', 'CF-IPCountry' => 'ID'])->get('/')->assertOk();
+        $this->assertSame('ID', PageView::latest('id')->first()->location);
     }
 
     public function test_admin_articles_paginate_at_25_records(): void

@@ -5,6 +5,10 @@ namespace App\Http\Middleware;
 use App\Models\PageView;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+use Symfony\Component\HttpFoundation\IpUtils;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
@@ -29,21 +33,60 @@ class TrackPublicPageView
         }
         try {
             $date = now()->toDateString();
-            $location = 'Lokal / Jaringan Kampus';
-            if ($request->isFromTrustedProxy() && filter_var($request->ip(), FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
-                $city = rawurldecode($request->header('X-Vercel-IP-City', ''));
-                $country = $request->header('X-Vercel-IP-Country', '');
-                $location = ($city && $country) ? "$city, $country" : ($request->header('CF-IPCountry') ?: $location);
-            }
             PageView::create([
                 'path' => mb_substr('/'.ltrim($request->path(), '/'), 0, 255),
                 'route_name' => $request->route()?->getName() ? mb_substr($request->route()->getName(), 0, 120) : null,
                 'visitor_hash' => hash('sha256', ($request->ip() ?? '0.0.0.0').'|'.($request->userAgent() ?? '').'|'.$date),
-                'location' => mb_substr(strip_tags($location), 0, 120),
+                'location' => mb_substr(strip_tags($this->location($request)), 0, 120),
                 'viewed_date' => $date, 'created_at' => now(),
             ]);
         } catch (Throwable $error) {
             report($error);
         }
+    }
+
+    private function location(Request $request): string
+    {
+        $ip = $request->ip();
+        if ($ip && IpUtils::checkIp($ip, ['127.0.0.0/8', '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', '::1', 'fc00::/7'])) {
+            return 'Lokal / Jaringan Kampus';
+        }
+
+        $fallback = 'Indonesia / Publik';
+        if (! filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_GLOBAL_RANGE)) {
+            return $fallback;
+        }
+
+        // Only explicitly configured edge servers can supply geolocation metadata.
+        if (IpUtils::checkIp((string) $request->server('REMOTE_ADDR'), config('services.geoip.header_proxies', []))) {
+            $country = $request->header('X-Vercel-IP-Country');
+            $city = rawurldecode($request->header('X-Vercel-IP-City', ''));
+            if ($city && $country) {
+                return "$city, $country";
+            }
+            if ($country = $request->header('CF-IPCountry')) {
+                return $country;
+            }
+        }
+
+        return Cache::remember('visitor-location:'.hash('sha256', $ip), now()->addHours(6), function () use ($ip, $fallback) {
+            try {
+                $response = Http::acceptJson()->connectTimeout(1)->timeout(2)
+                    ->get('https://ipwho.is/'.$ip, ['fields' => 'success,city,country']);
+            } catch (ConnectionException) {
+                return $fallback;
+            }
+
+            if (! $response->successful() || $response->json('success') !== true) {
+                return $fallback;
+            }
+
+            $city = $response->json('city');
+            $country = $response->json('country');
+
+            return is_string($country) && $country !== ''
+                ? (is_string($city) && $city !== '' ? "$city, $country" : $country)
+                : $fallback;
+        });
     }
 }

@@ -62,6 +62,7 @@
               search: '',
               activeModal: null,
               copied: false,
+              copyTimer: null,
               copyError: '',
               allInfo: {{ Illuminate\Support\Js::from($informasi->map(function ($item) { $row = $item->toArray(); $row['image_url'] = $item->image_path ? \App\Services\SeoMetadata::image($item->image_path) : null; $row['content'] = \App\Support\ArticleHtml::sanitize($row['content'] ?? ''); return $row; })->values()) }},
               indexStatis: {{ Illuminate\Support\Js::from($indexStatis) }},
@@ -100,13 +101,14 @@
               },
               async copyLink(id) {
                   if (!id) return;
+                  clearTimeout(this.copyTimer);
                   this.copyError = '';
                   this.copied = false;
                   const link = `${window.location.origin}${window.location.pathname}?open=${id}`;
                   try {
-                      await navigator.clipboard.writeText(link);
+                      await this.$writeClipboard(link);
                       this.copied = true;
-                      setTimeout(() => this.copied = false, 2000);
+                      this.copyTimer = setTimeout(() => this.copied = false, 3500);
                   } catch {
                       this.copyError = 'Tautan gagal disalin. Salin alamat berikut secara manual: ' + link;
                   }
@@ -144,8 +146,8 @@
         </section>
 
         <div class="max-w-2xl mx-auto relative z-10">
-            <input type="text" x-model="search" placeholder="Cari mata kuliah, jadwal, syarat ujian, atau istilah kampus..."
-                   class="w-full bg-white border border-slate-200 rounded-full px-6 py-4 text-sm font-bold text-slate-800 focus:outline-none focus:border-[#334EAC] focus:ring-4 focus:ring-[#334EAC]/10 transition-all shadow-sm pl-14">
+            <input type="text" x-model="search" aria-label="Cari informasi akademis" placeholder="Cari mata kuliah, jadwal, syarat ujian, atau istilah kampus..."
+                   class="public-filter pl-14">
             <svg class="w-5 h-5 absolute left-5 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
         </div>
 
@@ -213,9 +215,9 @@
           <div x-data="reactiveCatalog({ pageName: 'module_page', section: 'kurikulum' })" class="space-y-5">
             <form x-ref="filters" @submit.prevent="submit(false)" method="GET" action="{{ route(request()->routeIs('modules.index') ? 'modules.index' : 'academic.index') }}#kurikulum" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-end gap-3 rounded-xl border border-slate-200 bg-white p-4">
               @foreach(request()->except(['module_q','module_semester','module_page']) as $key=>$value) @if(is_scalar($value))<input type="hidden" name="{{ $key }}" value="{{ $value }}">@endif @endforeach
-              <label class="grid w-full min-w-0 gap-1 text-sm font-semibold">Cari mata kuliah<input name="module_q" type="search" value="{{ $moduleSearch }}" @input.debounce.300ms="submit(true)" class="w-full min-w-0 rounded-lg border p-3"></label>
-              <label class="grid w-full min-w-0 gap-1 text-sm font-semibold">Semester<select name="module_semester" @change="submit(false)" class="w-full min-w-0 rounded-lg border p-3"><option value="">Semua semester</option>@foreach($curriculum as $sem)<option value="{{ $sem['semester'] }}" @selected((string)$sem['semester']===$moduleSemester)>Semester {{ $sem['semester'] }}</option>@endforeach</select></label>
-              <button class="w-full min-w-0 rounded-lg bg-[#334EAC] px-5 py-3 font-semibold text-white">Cari</button>
+              <label class="grid w-full min-w-0 gap-1 text-sm font-semibold">Cari mata kuliah<input name="module_q" type="search" placeholder="Cari nama mata kuliah..." value="{{ $moduleSearch }}" @input.debounce.300ms="submit(true)" class="public-filter"></label>
+              <label class="grid w-full min-w-0 gap-1 text-sm font-semibold">Semester<select name="module_semester" @change="submit(false)" class="public-filter"><option value="">Semua semester</option>@foreach($curriculum as $sem)<option value="{{ $sem['semester'] }}" @selected((string)$sem['semester']===$moduleSemester)>Semester {{ $sem['semester'] }}</option>@endforeach</select></label>
+              <button class="h-11 w-full min-w-0 rounded-xl bg-[#334EAC] px-5 font-semibold text-white">Cari</button>
             </form>
             <x-reactive-results :total="$modules->total()" layout="modules">@include('partials.modules-results')</x-reactive-results>
           </div>
@@ -401,9 +403,9 @@
                 <p x-show="copyError" x-text="copyError" role="alert" class="break-all text-sm text-rose-700"></p>
                 <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                     <button @click="copyLink(activeModal?.id)"
-                            class="inline-flex items-center gap-2 px-4 py-2 bg-[#334EAC]/10 hover:bg-[#334EAC]/10 text-[#334EAC] font-bold text-xs rounded-full transition-all cursor-pointer border border-[#334EAC]/10">
-<svg x-show="copied" x-cloak aria-hidden="true" class="inline-block h-6 w-6 shrink-0 align-middle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg><svg x-show="!copied" aria-hidden="true" class="inline-block h-6 w-6 shrink-0 align-middle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
-                        <span x-text="copied ? 'Tautan tersalin' : 'Salin tautan informasi'"></span>
+                            class="public-copy-button h-11">
+                        <x-clipboard-icon />
+                        <span aria-live="polite" x-text="copied ? 'Tautan tersalin' : 'Salin tautan informasi'"></span>
                     </button>
 
                     <button @click="activeModal = null" class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-full transition-all cursor-pointer">

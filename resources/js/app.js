@@ -44,5 +44,27 @@ Alpine.data('adminNavigation', () => ({
 clearSavedDraft();
 installUploadGuard();
 installSubmitGuard();
+Alpine.magic('writeClipboard', () => async (text) => {
+    if (window.isSecureContext && navigator.clipboard?.writeText) {
+        try { await navigator.clipboard.writeText(text); return; }
+        catch { /* Try the selection-based clipboard below. */ }
+    }
+    const previous = document.activeElement;
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.readOnly = true;
+    field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+    document.body.append(field);
+    try {
+        field.focus({preventScroll:true});
+        field.select();
+        field.setSelectionRange(0, field.value.length);
+        if (!document.execCommand('copy')) throw new Error('copy failed');
+    } finally {
+        field.remove();
+        previous?.focus({preventScroll:true});
+    }
+});
+
 window.Alpine = Alpine;
 Alpine.start();

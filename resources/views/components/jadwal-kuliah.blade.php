@@ -22,16 +22,19 @@
         </div>
 
         <button type="button" @click="salinLink()"
-                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-[#334EAC] hover:border-[#334EAC] transition-colors">
-            <svg x-show="tersalin" x-cloak aria-hidden="true" class="inline-block h-6 w-6 shrink-0 align-middle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg><span x-text="tersalin ? 'Link tersalin' : 'Salin link jadwal ini'"></span>
+                class="public-copy-button h-11">
+            <x-clipboard-icon />
+            <span aria-live="polite" x-text="tersalin ? 'Link tersalin' : 'Salin link jadwal ini'"></span>
         </button>
     </div>
+
+    <p x-show="copyError" x-text="copyError" role="alert" class="break-all text-sm text-rose-700"></p>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <label class="flex flex-col gap-1.5">
             <span class="text-xs font-bold text-slate-600">Semester</span>
             <select x-model="semester" @change="normalize(); simpan()"
-                    class="w-full bg-white border border-slate-200 rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#334EAC]">
+                    class="public-filter">
                 @foreach (array_keys($scheduleClasses) as $semester)
                     <option value="{{ $semester }}">Semester {{ $semester }}</option>
                 @endforeach
@@ -41,7 +44,7 @@
         <label class="flex flex-col gap-1.5">
             <span class="text-xs font-bold text-slate-600">Kelas</span>
             <select x-model="kelas" @change="simpan()"
-                    class="w-full bg-white border border-slate-200 rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#334EAC]">
+                    class="public-filter">
                 <template x-for="k in kelasOptions" :key="k">
                     <option :value="k" x-text="k"></option>
                 </template>
@@ -51,7 +54,7 @@
         <label class="flex flex-col gap-1.5">
             <span class="text-xs font-bold text-slate-600">Cari mata kuliah atau dosen (semua kelas)</span>
             <input type="text" x-model="cari" @input="tulisUrl(true)" placeholder="Contoh: Pemrograman Web"
-                   class="w-full bg-white border border-slate-200 rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#334EAC]">
+                   class="public-filter">
         </label>
     </div>
 
@@ -242,6 +245,8 @@
             cari: '',
             tick: 0,
             tersalin: false,
+            copyTimer: null,
+            copyError: '',
 
             init() {
                 const hariIni = this.todayName();
@@ -384,12 +389,18 @@
                 history.replaceState(null, '', u.toString());
             },
 
-            salinLink() {
+            async salinLink() {
                 this.tulisUrl(true);
-                navigator.clipboard.writeText(window.location.href).then(() => {
+                clearTimeout(this.copyTimer);
+                this.copyError = '';
+                this.tersalin = false;
+                try {
+                    await this.$writeClipboard(window.location.href);
                     this.tersalin = true;
-                    setTimeout(() => this.tersalin = false, 2000);
-                });
+                    this.copyTimer = setTimeout(() => this.tersalin = false, 3500);
+                } catch {
+                    this.copyError = 'Tautan gagal disalin. Salin alamat ini secara manual: ' + window.location.href;
+                }
             },
 
             simpan() {
