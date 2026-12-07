@@ -69,4 +69,4 @@
                           : null" />
                 @endforelse
             </div>
-{{ $modules->links('vendor.pagination.curriculum') }}
+{{ $modules->links() }}

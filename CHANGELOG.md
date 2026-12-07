@@ -4,6 +4,12 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+## [3.9.5] - 2026-12-07
+
+### Changed
+- **Penyeragaman Global Tombol Pagination (`Sebelumnya` & `Berikutnya`) di Seluruh Web** — Menetapkan template pil editorial Web Unitas melalui `AppServiceProvider` dan `vendor/pagination/` untuk Kurikulum & Materi, Blog, Event, serta seluruh daftar berhalaman lainnya.
+- **Peningkatan Kontras & Ketegasan Visual Pagination** — Mempertegas tipografi dengan `font-semibold`, menandai halaman aktif dengan pil biru solid `#334EAC`, memperkuat border tombol, serta menambahkan latar biru solid dan pergeseran panah saat hover.
+
 ## [3.9.4] - 2026-12-07
 
 ### Changed
