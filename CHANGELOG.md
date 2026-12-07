@@ -4,6 +4,16 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+## [3.9.2] - 2026-12-07
+
+### Changed
+- **Penyeragaman Input Pencarian & Filter Publik:** Menyamakan tinggi kontrol (`44px`), sudut membulat (`rounded-xl`), border slate, *focus ring*, dan teks *placeholder* di seluruh halaman katalog dan informasi publik (`Blog`, `Event`, `Kurikulum & Materi`, `Jadwal Kuliah`, `Jadwal Praktikum Lab`, `Jadwal Ujian`, `Biaya & Ujian`, dan `Ensiklopedi Sisfor`).
+- **Paritas Tombol & Micro-Interaction `Salin Link`:** Menyeragamkan desain pil (`rounded-full`), komponen ikon (`clipboard-icon`), transisi hover/focus, status konfirmasi tersalin, serta *fallback* clipboard HTTP/HTTPS pada `Jadwal Kuliah`, `Jadwal Praktikum Lab`, `Jadwal Ujian`, dan modal berbagi informasi akademik.
+
+### Fixed
+- **Hover Logo & Mobile Card `/about/unitas`:** Menghilangkan kotak latar biru di luar lingkaran logo saat melakukan hover pada kartu *Makna & Filosofi Logo Unitas SI* (menyisakan animasi pembesaran `105%` pada *wrapper* transparan) serta memperbaiki pemotongan teks `2025/2026` di kartu `PERIODE AKTIF` pada layar mobile (`360px–414px`).
+- **Deteksi IP & Lokasi Pengunjung Proxy InfinityFree:** Mengaktifkan `trustProxies(at: '*')` di `bootstrap/app.php` dan memperbarui middleware `TrackPublicPageView` agar IP asli pengunjung terbaca dari header `X-Forwarded-For`, memisahkan trafik lokal (`Lokal / Jaringan Kampus`) dari pengunjung publik (via GeoIP `ipwho.is` ber-cache dengan *fallback* `Indonesia / Publik`).
+
 ## [3.9.1] - 2026-12-06
 
 ### Added
