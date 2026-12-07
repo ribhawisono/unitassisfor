@@ -5,11 +5,9 @@
                         $totalSksSemester = collect($sem['courses'])->sum('total_sks');
                     @endphp
 
-                    <div class="relative overflow-hidden rounded-3xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#334EAC]/10 hover:border-[#334EAC] group flex flex-col">
-                        <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out z-20"></div>
-
-                        <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-5 sm:px-7 border-b bg-slate-50 border-slate-100 relative z-10">
-                            <h3 class="text-lg font-black tracking-tight uppercase text-slate-900 group-hover:text-[#334EAC] transition-colors">
+                    <div class="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white">
+                        <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-5 sm:px-7 border-b bg-slate-50 border-slate-100">
+                            <h3 class="text-lg font-black tracking-tight uppercase text-slate-900">
                                 Semester {{ $sem['semester'] }}
                             </h3>
                             <span class="text-xs font-medium text-slate-500">
@@ -17,7 +15,7 @@
                             </span>
                         </div>
 
-                        <div class="p-5 overflow-x-auto relative z-10">
+                        <div class="p-5 overflow-x-auto">
                             <table class="w-full text-left border-collapse">
                                 <thead>
                                     <tr class="text-[11px] font-black uppercase text-slate-400 border-b border-slate-100">
@@ -29,9 +27,9 @@
                                 </thead>
                                 <tbody class="divide-y divide-slate-100 text-xs">
                                     @foreach ($sem['courses'] as $course)
-                                        <tr class="hover:bg-[#334EAC]/70 transition-colors">
+                                        <tr class="hover:bg-slate-50/90 transition-colors">
                                             <td class="py-3 px-3 font-mono font-bold text-slate-400">{{ $course['code'] }}</td>
-                                            <td class="py-3 px-3 font-bold text-slate-800">{{ $course['name'] }}</td>
+                                            <td class="py-3 px-3 font-bold text-slate-900">{{ $course['name'] }}</td>
                                             <td class="py-3 px-3 text-center">
                                                 <span class="text-xs font-medium text-slate-500">
                                                     {{ collect(['Teori' => $course['teori'], 'Praktikum' => $course['praktikum'], 'Praktek' => $course['praktek']])
@@ -49,7 +47,7 @@
                             </table>
                         </div>
 
-                        <div class="px-6 py-3.5 bg-slate-50/80 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs relative z-10 mt-auto">
+                        <div class="px-6 py-3.5 bg-slate-50/80 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs mt-auto">
                             <span class="text-slate-500 font-medium">Materi Perkuliahan Semester {{ $sem['semester'] }}</span>
                             @if (!empty($sem['module_path']) && Storage::disk('public')->exists($sem['module_path']))
                                 <a href="{{ route('modules.download', $sem['semester']) }}" download
