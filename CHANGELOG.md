@@ -4,6 +4,12 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+## [3.9.4] - 2026-12-07
+
+### Changed
+- **Paritas Animasi Hover Kartu Kurikulum (`modules-results.blade.php`)** — Menambahkan garis aksen biru di bagian atas kartu `SEMESTER 1–8` yang memanjang dari kiri ke kanan saat hover, sama seperti pada kartu `Jadwal Kuliah`.
+- **Peningkatan Desain & Micro-Interaction Tombol Pagination** — Memperbarui tombol `Sebelumnya` dan `Berikutnya` menjadi tombol bergaya editorial Web Unitas dengan transisi warna border, elevasi halus dan pergeseran ikon panah saat hover, serta tampilan status nonaktif yang rapi.
+
 ## [3.9.3] - 2026-12-07
 
 ### Removed

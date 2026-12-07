@@ -5,7 +5,8 @@
                         $totalSksSemester = collect($sem['courses'])->sum('total_sks');
                     @endphp
 
-                    <div class="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:border-[#334EAC]">
+                    <div class="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:border-[#334EAC]">
+                        <span class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out z-20" aria-hidden="true"></span>
                         <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-5 sm:px-7 border-b bg-slate-50 border-slate-100">
                             <h3 class="text-lg font-black tracking-tight uppercase text-slate-900">
                                 Semester {{ $sem['semester'] }}
@@ -68,4 +69,4 @@
                           : null" />
                 @endforelse
             </div>
-{{ $modules->links() }}
+{{ $modules->links('vendor.pagination.curriculum') }}
