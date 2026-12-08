@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -11,6 +12,7 @@ use App\Support\AdminMedia;
 use Illuminate\Validation\Rule;
 use App\Support\PublicSlug;
 use App\Support\ManagementPhoto;
+use App\Models\AdminActivityLog;
 use App\Models\ArticleSubmission;
 use App\Models\Article;
 use App\Models\Aspirasi;
@@ -154,10 +156,40 @@ class AdminController extends Controller
     // -------------------------------------------------------------
     // MODUL 2: BLOG & ARTIKEL ADMIN (FULL CRUD & FIX SLUG)
     // -------------------------------------------------------------
-    public function articles()
+    public function articles(Request $request)
     {
-        $articles = Article::latest()->orderByDesc('id')->paginate(25);
+        $articles = $this->filterPublication(Article::query(), $request)->latest()->orderByDesc('id')->paginate(25)->withQueryString();
         return view('admin.articles.index', compact('articles'));
+    }
+
+    private function filterPublication(Builder $query, Request $request): Builder
+    {
+        return match ($request->query('status')) {
+            'published' => $query->published(),
+            'archived', 'draft' => $query->where('status', $request->query('status')),
+            default => $query,
+        };
+    }
+
+    public function changePublication(string $kind, int $id, string $action)
+    {
+        $archive = $action === 'archive';
+        DB::transaction(function () use ($kind, $id, $archive) {
+            $query = $kind === 'articles' ? Article::query() : Event::query();
+            $record = $query->lockForUpdate()->findOrFail($id);
+            $previous = $record->status;
+            abort_unless($archive ? $record->isEffectivelyPublished() : $previous === 'archived', 409, 'Status publikasi sudah berubah.');
+
+            $record->status = $archive ? 'archived' : 'published';
+            if (! $archive && $record->published_at === null) {
+                $record->published_at = $record->created_at;
+            }
+            $record->saveQuietly();
+            AdminActivityLog::record($archive ? 'archived' : 'republished', $kind === 'articles' ? 'Artikel' : 'Event',
+                $record->title, $record::class, $record->id, ['status' => ['old' => $previous, 'new' => $record->status]]);
+        });
+
+        return back()->with('success', $archive ? 'Konten berhasil diarsipkan.' : 'Konten berhasil diterbitkan kembali.');
     }
 
     public function createArticle()
@@ -333,9 +365,9 @@ class AdminController extends Controller
     // -------------------------------------------------------------
     // MODUL 4: MANAJEMEN EVENT & KEGIATAN (FULL CRUD)
     // -------------------------------------------------------------
-    public function events()
+    public function events(Request $request)
     {
-        $events = Event::query()->orderByDesc('id')->get();
+        $events = $this->filterPublication(Event::query(), $request)->orderByDesc('id')->get();
 
         return view('admin.events.index', compact('events'));
     }
@@ -385,6 +417,10 @@ class AdminController extends Controller
 
     private function publicationData(Request $request, Article|Event|Information|null $record = null): array
     {
+        if ($record?->status === 'archived') {
+            return [];
+        }
+
         $data = $request->validate([
             'status' => 'sometimes|required|in:published,draft,scheduled',
         ], [

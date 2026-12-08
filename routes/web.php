@@ -305,6 +305,10 @@ Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function
     Route::post('/submissions/{id}/approve', [AdminController::class, 'approveSubmission'])->name('admin.submissions.approve');
     Route::post('/submissions/{id}/reject', [AdminController::class, 'rejectSubmission'])->name('admin.submissions.reject');
 
+    Route::patch('/{kind}/{id}/{action}', [AdminController::class, 'changePublication'])
+        ->whereIn('kind', ['articles', 'events'])->whereNumber('id')
+        ->whereIn('action', ['archive', 'republish'])->name('admin.publication.change');
+
     // Artikel Mandiri Admin (CRUD FULL)
     Route::get('/articles', [AdminController::class, 'articles'])->name('admin.articles');
     Route::get('/articles/create', [AdminController::class, 'createArticle'])->name('admin.articles.create');

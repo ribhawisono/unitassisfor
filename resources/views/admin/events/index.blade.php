@@ -14,6 +14,7 @@
         </header>
 
             <!-- Tabel Daftar Event -->
+            <x-publication-filters kind="events" />
             <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-xs" tabindex="0" aria-label="Tabel events">
                 <table class="w-full text-left text-xs">
                     <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase">
@@ -36,7 +37,9 @@
                                 <td class="p-4 font-semibold text-slate-600">{{ $e['date_label'] }}</td>
                                 <td class="p-4 text-slate-600">{{ $e->created_at?->copy()->setTimezone('Asia/Jakarta')->format('d M Y, H:i \W\I\B') ?? '—' }}</td>
                                 <td class="p-4">
-                                    @if ($e->isEffectivelyPublished())
+                                    @if ($e->status === 'archived')
+                                        <span class="whitespace-nowrap rounded-full border border-[#475569] bg-[#1E293B] px-2.5 py-1 font-bold text-[#CBD5E1]">Diarsipkan</span>
+                                    @elseif ($e->isEffectivelyPublished())
                                         <span class="rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 font-bold text-emerald-300">Terbit</span>
                                     @elseif ($e->status === 'scheduled' && $e->published_at?->isFuture())
                                         <span class="whitespace-nowrap rounded-full bg-amber-500/10 border border-amber-500/25 px-2.5 py-1 font-bold text-amber-300">Terjadwal ({{ $e->published_at->copy()->setTimezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB)</span>
@@ -45,6 +48,7 @@
                                     @endif
                                 </td>
                                 <td class="p-4 text-right space-x-2">
+                                    <x-publication-action kind="events" :record="$e" />
                                     <x-admin-web-preview-link route-name="events.show" :parameter="$e->slug" :published="$e->isEffectivelyPublished()" />
                                     <a href="{{ route('admin.events.edit', $e['id']) }}" class="admin-secondary">Edit</a>
                                     <x-admin-confirm-action :action="route('admin.events.destroy', $e['id'])"

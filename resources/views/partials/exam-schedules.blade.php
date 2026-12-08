@@ -36,8 +36,14 @@
             const query = this.term.trim().toLowerCase();
             return this.rowsFor(this.kelas).filter(row => (!this.semester || row.semester === Number(this.semester)) && (row.course + ' ' + row.code).toLowerCase().includes(query));
         },
-        get buildings() {
-            return [...new Set(this.visibleRows.filter(row => row.method !== 'Daring').map(row => row.building).filter(Boolean))].join(' · ');
+        examLocation(row) {
+            if (row.method === 'Daring') return 'Daring';
+            const rooms = (row.rooms || []).flatMap(room => {
+                const label = room.trim().replace(/\s*\(\d+\)$/, '');
+                if (!/^gedung unindra\b/i.test(label)) return [label];
+                return label.match(/(?:R\.\s*)?\d+\.\d+-\d+/gi) || [];
+            });
+            return ['Luring', ...rooms].filter(Boolean).join(' · ');
         },
         get days() {
             const days = new Map();
@@ -63,7 +69,7 @@
             this.timer = setTimeout(() => { this.notice = ''; this.copied = null; }, 3500);
         },
         info(row) {
-            return [row.course + ' (' + row.code + ')', row.day, row.slot, [row.method, row.building, ...row.rooms].filter(Boolean).join(' · ')].join('\n');
+            return [row.course + ' (' + row.code + ')', row.day, row.slot, this.examLocation(row)].join('\n');
         }
     }">
     @php
@@ -101,7 +107,6 @@
     <header class="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-[#334EAC] p-6 text-white shadow-lg shadow-[#334EAC]/20">
         <div class="space-y-1">
             <h2 class="text-xl font-black" x-text="[jenis, catalog[jenis]?.period].filter(Boolean).join(' · ')"></h2>
-            <p class="text-sm font-semibold text-blue-100" x-show="buildings" x-text="buildings"></p>
         </div>
         <span class="rounded-full bg-white px-3 py-1 text-sm font-bold text-[#334EAC]" x-text="visibleRows.length + ' mata kuliah'"></span>
     </header>
@@ -120,17 +125,13 @@
                         <span aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 origin-left scale-x-0 border-t-4 border-[#334EAC] transition-transform duration-300 group-hover:scale-x-100"></span>
                         <div class="flex flex-wrap items-center gap-2 text-sm">
                             <strong x-text="row.slot"></strong>
-                            <span class="text-slate-500" x-text="row.method"></span>
+                            <span class="text-slate-500" x-text="examLocation(row)"></span>
                             <button type="button" class="ml-auto text-xs font-semibold text-slate-600 hover:underline" @click="copy(info(row), row.id)" x-text="copied === row.id ? 'Berhasil tersalin' : 'Salin Info'">Salin Info</button>
                         </div>
                         <div>
                             <h4 class="text-base font-semibold text-slate-900 transition-colors group-hover:text-[#334EAC]" x-text="row.course"></h4>
                             <p class="text-xs text-slate-500" x-text="[row.code, row.semester && 'Semester ' + row.semester].filter(Boolean).join(' · ')"></p>
                         </div>
-                        <div x-show="row.method === 'Luring'" class="flex flex-wrap gap-2">
-                            <template x-for="(room, i) in row.rooms" :key="i"><span class="rounded-lg border border-slate-200 px-2 py-1 text-xs" x-text="room.replace(/\s*\(\d+\)$/, '')"></span></template>
-                        </div>
-                        <p x-show="row.method === 'Daring'" class="text-sm text-slate-500">Ujian Online / E-Learning</p>
                     </section>
                 </template>
             </div>

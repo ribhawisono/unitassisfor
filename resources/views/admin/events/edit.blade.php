@@ -67,6 +67,9 @@
                 </div>
             </div>
 
+            @if ($event->status === 'archived')
+                <p class="text-sm font-semibold">Diarsipkan</p>
+            @else
             @php($publicationStatus = old('status', $event['status']))
             <div x-data="{ publicationStatus: @js($publicationStatus) }" class="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div class="space-y-1">
@@ -82,6 +85,7 @@
                     <input id="published_at" type="datetime-local" name="published_at" value="{{ old('published_at', $event['published_at']?->format('Y-m-d\TH:i')) }}" :required="publicationStatus === 'scheduled'" :disabled="publicationStatus !== 'scheduled'" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
                 </div>
             </div>
+            @endif
 
             <button :disabled="submitting || uploads > 0" :aria-busy="submitting || uploads > 0" type="submit" class="admin-primary w-full"><svg x-cloak x-show="submitting || uploads > 0" aria-hidden="true" class="inline-block mr-2 h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
                 Simpan Perubahan Event &rarr;

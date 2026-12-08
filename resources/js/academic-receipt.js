@@ -1,13 +1,13 @@
 const blue = {
     mat: '#F8FAFC', card: '#FFFFFF', border: '#E2E8F0', header: '#334EAC', ink: '#FFFFFF',
-    primary: '#0F172A', secondary: '#475569', muted: '#64748B', badge: '#EEF2FF', accent: '#334EAC',
+    primary: '#0F172A', secondary: '#475569', muted: '#64748B', accent: '#334EAC',
 };
 const themes = {
     biru: blue,
-    putih: { ...blue, mat: '#F1F5F9', border: '#CBD5E1', header: '#F8FAFC', ink: '#0F172A', badge: '#F1F5F9', accent: '#1E293B' },
-    hitam: { mat: '#060911', card: '#111827', border: '#1F2937', header: '#090D16', ink: '#F8FAFC', primary: '#F1F5F9', secondary: '#CBD5E1', muted: '#94A3B8', badge: '#1E293B', accent: '#93C5FD' },
-    hijau: { ...blue, header: '#166534', badge: '#DCFCE7', accent: '#166534' },
-    pink: { ...blue, header: '#BE185D', badge: '#FCE7F3', accent: '#BE185D' },
+    putih: { ...blue, mat: '#F1F5F9', border: '#CBD5E1', header: '#F8FAFC', ink: '#0F172A', accent: '#0F172A' },
+    hitam: { mat: '#060911', card: '#111827', border: '#1F2937', header: '#090D16', ink: '#F8FAFC', primary: '#F1F5F9', secondary: '#CBD5E1', muted: '#94A3B8', accent: '#93C5FD' },
+    hijau: { ...blue, header: '#166534', accent: '#166534' },
+    pink: { ...blue, header: '#BE185D', accent: '#BE185D' },
 };
 const join = parts => parts.filter(Boolean).join(' · ');
 const group = (label, rows) => ({ label, rows });
@@ -17,12 +17,14 @@ export function scheduleReceipt(state, year) {
     const { kelas, semester, mode } = state;
     const groups = state.grupkan(state.aktif?.[mode] || []).map(day => group(day.hari, day.items.map(item => ({
         title: item.mata_kuliah,
-        details: [join([item.mulai + '–' + item.selesai, item.ruang || (mode === 'praktikum' && 'Lab Komputer'), item.sks && item.sks + ' SKS']), item.dosen,
-            ...state.tanggalGrup(item).filter(g => g.tanggal.length).map(g => g.nama + ' · ' + g.tanggal.map(t => t.label).join(', '))],
+        anchor: join([[item.mulai, item.selesai].filter(Boolean).join('–'), item.ruang || (mode === 'praktikum' && 'Lab Komputer')]),
+        meta: join([item.sks != null && item.sks + ' SKS', item.dosen]),
+        details: state.tanggalGrup(item).filter(g => g.tanggal.length)
+            .map(g => g.nama + ' · ' + g.tanggal.map(t => t.label).join(', ')),
     }))));
     if (!kelas || !groups.length) return null;
     const category = mode === 'praktikum' ? 'Jadwal Praktikum' : 'Jadwal Kuliah';
-    return { category, title: category + ' Kelas ' + kelas, filename: category + ' ' + kelas,
+    return { title: category + ' Kelas ' + kelas, filename: category + ' ' + kelas,
         subtitle: join([/^R\d/i.test(kelas) && 'Reguler', 'Semester ' + semester, year && 'TA ' + year]),
         params: { tab: 'jadwal', kelas, semester, ...(mode === 'praktikum' && { mode }) }, groups };
 }
@@ -31,9 +33,9 @@ export function examReceipt(state) {
     const { jenis, kelas, semester } = state;
     const rows = state.rowsFor(kelas).filter(r => semester && String(r.semester) === String(semester));
     if (!rows.length) return null;
-    return { category: 'Jadwal Ujian', title: 'Jadwal ' + jenis + ' Semester ' + semester,
+    return { title: 'Jadwal ' + jenis + ' Semester ' + semester,
         subtitle: join([kelas, state.catalog[jenis]?.period]), params: { tab: 'jadwal-ujian', jenis, kelas, semester },
-        groups: [group('', rows.map(r => ({ title: r.course, details: [join([r.day, r.slot, r.code]), join([r.method, r.building, ...r.rooms])] })))] };
+        groups: [group('', rows.map(r => ({ title: r.course, anchor: join([r.day, r.slot, state.examLocation(r)]), meta: r.code, details: [] })))] };
 }
 
 export function calendarReceipt(state, labels) {
@@ -42,7 +44,7 @@ export function calendarReceipt(state, labels) {
         .map(([key, label]) => group(label, state.rows.filter(r => r.year === year && r.semester === key)
             .map(r => ({ title: r.title, details: [r.date, r.description] })))).filter(g => g.rows.length);
     if (!groups.length) return null;
-    return { category: 'Kalender Akademik', title: 'Kalender Akademik ' + year, subtitle: labels[semester],
+    return { title: 'Kalender Akademik ' + year, subtitle: labels[semester],
         params: { tab: 'kalender-akademik', tahun: year, paritas: semester }, groups, notes: state.notes };
 }
 
@@ -54,8 +56,8 @@ export function curriculumReceipts(catalog, selected) {
     const rows = unit.courses.map(c => ({ title: c.name, details: [join([c.code, c.total_sks + ' SKS',
         ...['teori', 'praktikum', 'praktek'].filter(k => Number(c[k])).map(k => c[k] + ' SKS ' + k)])] }));
     return {
-        curriculum: rows.length && { category: 'Kurikulum', title: 'Kurikulum ' + subtitle, subtitle: rows.length + ' mata kuliah', params, groups: [group('', rows)] },
-        material: unit.has_module && { category: 'Materi Kuliah', title: 'Materi Kuliah ' + subtitle, subtitle: 'Modul perkuliahan', params,
+        curriculum: rows.length && { title: 'Kurikulum ' + subtitle, subtitle: rows.length + ' mata kuliah', params, groups: [group('', rows)] },
+        material: unit.has_module && { title: 'Materi Kuliah ' + subtitle, subtitle: 'Modul perkuliahan', params,
             groups: [group('', [{ title: 'Modul Perkuliahan ' + subtitle, details: [unit.module_url] }]), ...(rows.length ? [group('Mata kuliah', rows)] : [])] },
     };
 }
@@ -111,13 +113,6 @@ async function render(receipt, theme) {
     }
     text('UNITAS SISTEM INFORMASI', 23, 800, palette.ink);
     y += 26;
-    const category = receipt.category.toUpperCase();
-    ctx.font = '700 18px "Plus Jakarta Sans"';
-    const badgeTop = y, badgeWidth = ctx.measureText(category).width + 36;
-    commands.push(() => box(84, badgeTop, badgeWidth, 42, 21, palette.badge));
-    y += 9;
-    text(category, 18, 700, palette.accent, 102);
-    y += 25;
     text(receipt.title, 50, 800, palette.ink);
     text(receipt.subtitle, 26, 500, palette.ink);
     const headerEnd = y + 34;
@@ -128,6 +123,8 @@ async function render(receipt, theme) {
             if (i) rule();
             y += 16;
             text(row.title, 32, 700, palette.primary);
+            text(row.anchor, 28, 700, palette.accent);
+            text(row.meta, 22, 500, palette.muted);
             row.details.forEach(detail => text(detail, 24, 500, palette.secondary));
             y += 16;
         });

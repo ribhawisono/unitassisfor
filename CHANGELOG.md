@@ -4,6 +4,12 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+## [3.9.9] - 2026-12-08
+
+- Menyederhanakan kepala struk akademis dan menonjolkan jam serta ruang di bawah nama mata kuliah.
+- Merapikan lokasi ujian pada jadwal, salinan informasi, dan PNG agar hanya menampilkan metode serta kode ruang yang relevan.
+- Menambahkan filter status, pengarsipan, dan penerbitan kembali pada artikel serta event dengan tanggal terbit asli.
+
 ## [3.9.8] - 2026-12-08
 
 - Menambahkan pratinjau struk akademis dengan lima tema warna dan unduhan PNG untuk jadwal kelas, ujian, kalender, kurikulum, serta materi. Gambar memuat seluruh data pilihan meski pencarian atau filter hari aktif.

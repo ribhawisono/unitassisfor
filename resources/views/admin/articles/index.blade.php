@@ -8,6 +8,7 @@
                 <a href="{{ route('admin.articles.create') }}" class="admin-primary">+ Buat Artikel Baru</a>
             </div>
 
+            <x-publication-filters kind="articles" />
             <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-xs" tabindex="0" aria-label="Tabel articles">
                 <table class="w-full text-left text-xs">
                     <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase">
@@ -26,7 +27,9 @@
                                 <td class="p-4 font-semibold text-slate-600">{{ $a->author_name }}</td>
                                 <td class="p-4 text-slate-600">{{ $a->created_at->copy()->setTimezone('Asia/Jakarta')->format('d M Y, H:i \W\I\B') }}</td>
                                 <td class="p-4">
-                                    @if ($a->isEffectivelyPublished())
+                                    @if ($a->status === 'archived')
+                                        <span class="whitespace-nowrap rounded-full border border-[#475569] bg-[#1E293B] px-2.5 py-1 font-bold text-[#CBD5E1]">Diarsipkan</span>
+                                    @elseif ($a->isEffectivelyPublished())
                                         <span class="rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 font-bold text-emerald-300">Published</span>
                                     @elseif ($a->status === 'scheduled' && $a->published_at?->isFuture())
                                         <span class="whitespace-nowrap rounded-full bg-amber-500/10 border border-amber-500/25 px-2.5 py-1 font-bold text-amber-300">Scheduled ({{ $a->published_at->copy()->setTimezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB)</span>
@@ -35,6 +38,7 @@
                                     @endif
                                 </td>
                                 <td class="p-4 text-right space-x-2">
+                                    <x-publication-action kind="articles" :record="$a" />
                                     <x-admin-web-preview-link route-name="blog.show" :parameter="$a->slug" :published="$a->isEffectivelyPublished()" />
                                     <a href="{{ route('admin.articles.edit', $a->id) }}" class="admin-secondary">Edit</a>
                                     <x-admin-confirm-action :action="route('admin.articles.destroy', $a->id)"
