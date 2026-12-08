@@ -122,14 +122,33 @@
         </div>
 
         <section x-show="activeTab === 'kurikulum'" x-transition x-cloak class="space-y-8" id="kurikulum" role="tabpanel" aria-labelledby="tab-kurikulum">
+          @php
+              $receiptCatalog = collect($curriculum)->map(fn ($unit) => [
+                  'semester' => $unit['semester'], 'courses' => $unit['courses'],
+                  'has_module' => !empty($unit['module_path']) && Storage::disk('public')->exists($unit['module_path']),
+                  'module_url' => route('modules.download', $unit['semester']),
+              ])->values();
+          @endphp
+          <div x-data="{
+              units: @js($receiptCatalog), selected: @js($moduleSemester), kind: 'curriculum',
+              get available() { return this.$receipts.curriculumReceipts(this.units, this.selected); },
+              get receipt() { return this.available[this.available.material ? this.kind : 'curriculum']; }
+          }" @popstate.window="selected = new URLSearchParams(location.search).get('module_semester') || ''">
           <div x-data="reactiveCatalog({ pageName: 'module_page', section: 'kurikulum' })" class="space-y-5">
             <form x-ref="filters" @submit.prevent="submit(false)" method="GET" action="{{ route(request()->routeIs('modules.index') ? 'modules.index' : 'academic.index') }}#kurikulum" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-end gap-3 rounded-xl border border-slate-200 bg-white p-4">
               @foreach(request()->except(['module_q','module_semester','module_page']) as $key=>$value) @if(is_scalar($value))<input type="hidden" name="{{ $key }}" value="{{ $value }}">@endif @endforeach
               <label class="grid w-full min-w-0 gap-1 text-sm font-semibold">Cari mata kuliah<input name="module_q" type="search" placeholder="Cari nama mata kuliah..." value="{{ $moduleSearch }}" @input.debounce.300ms="submit(true)" class="public-filter"></label>
-              <label class="grid w-full min-w-0 gap-1 text-sm font-semibold">Semester<select name="module_semester" @change="submit(false)" class="public-filter"><option value="">Semua semester</option>@foreach($curriculum as $sem)<option value="{{ $sem['semester'] }}" @selected((string)$sem['semester']===$moduleSemester)>Semester {{ $sem['semester'] }}</option>@endforeach</select></label>
+              <label class="grid w-full min-w-0 gap-1 text-sm font-semibold">Semester<select name="module_semester" @change="selected = $event.target.value; submit(false)" class="public-filter"><option value="">Semua semester</option>@foreach($curriculum as $sem)<option value="{{ $sem['semester'] }}" @selected((string)$sem['semester']===$moduleSemester)>Semester {{ $sem['semester'] }}</option>@endforeach</select></label>
               <button class="h-11 w-full min-w-0 rounded-xl bg-[#334EAC] px-5 font-semibold text-white">Cari</button>
             </form>
+            <div x-cloak x-show="available.curriculum || available.material" class="flex flex-wrap items-end gap-2">
+              <label x-show="available.material" class="grid gap-1 text-sm font-semibold">Isi gambar
+                <select x-model="kind" class="public-filter"><option value="curriculum">Kurikulum</option><option value="material">Materi Kuliah</option></select>
+              </label>
+              <x-receipt-button />
+            </div>
             <x-reactive-results :total="$modules->total()" layout="modules">@include('partials.modules-results')</x-reactive-results>
+          </div>
           </div>
         </section>
         <x-jadwal-kuliah :jadwal-data="$jadwalAll" :schedule-classes="$scheduleClasses" />
@@ -304,5 +323,6 @@
 
     </main>
 
+    @include('partials.academic-receipt-preview')
     <x-footer />
 </x-site-layout>

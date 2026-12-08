@@ -1,14 +1,13 @@
 @php
     $years = $academicTimelines->pluck('academic_year')->unique()->values();
-    $semesters = ['ganjil' => 'Gasal', 'genap' => 'Genap'];
+    $semesters = ['semua' => 'Semua', 'ganjil' => 'Gasal', 'genap' => 'Genap'];
     foreach ($academicTimelines->pluck('term')->unique() as $term) {
         $semesters[$term] ??= ucfirst(str_replace('_', ' ', $term));
     }
-    $notes = $academicTimelines->pluck('catatan_kaki', 'academic_year');
     $calendarRows = $academicTimelines->map(function ($row) {
         return [
             'id' => $row->id, 'year' => $row->academic_year, 'semester' => $row->term,
-            'no' => $row->sort_order, 'date' => $row->date_label, 'title' => $row->title,
+            'note' => $row->catatan_kaki, 'no' => $row->sort_order, 'date' => $row->date_label, 'title' => $row->title,
             'description' => $row->description, 'source' => $row->source_url,
         ];
     })->values();
@@ -16,7 +15,7 @@
 <section id="kalender-akademik" role="tabpanel" aria-labelledby="tab-kalender-akademik" x-cloak
          x-show="activeTab === 'kalender-akademik'" class="space-y-6"
          x-data="{
-             rows: @js($calendarRows), years: @js($years), notes: @js($notes),
+             rows: @js($calendarRows), years: @js($years),
              year: '', semester: 'ganjil', query: '', notice: '',
              init() {
                  const params = new URLSearchParams(location.search);
@@ -25,9 +24,13 @@
                  if (!@js(array_keys($semesters)).includes(this.semester)) this.semester = 'ganjil';
                  this.query = params.get('agenda') || '';
              },
+             get notes() {
+                 return [...new Set(this.rows.filter(row => row.year === this.year && (this.semester === 'semua' || row.semester === this.semester)).map(row => row.note).filter(Boolean))];
+             },
+             get receipt() { return this.$receipts.calendarReceipt(this, @js($semesters)); },
              get visibleRows() {
                  const q = this.query.trim().toLocaleLowerCase('id');
-                 return this.rows.filter(row => row.year === this.year && row.semester === this.semester &&
+                 return this.rows.filter(row => row.year === this.year && (this.semester === 'semua' || row.semester === this.semester) &&
                      [row.title, row.date, row.description].join(' ').toLocaleLowerCase('id').includes(q));
              },
              async share() {
@@ -69,6 +72,7 @@
             <input x-model="query" type="search" placeholder="Cari agenda akademik..." class="public-filter focus:border-[#334EAC] focus:ring-[#334EAC]/15">
         </label>
         <button type="button" @click="share()" class="public-copy-button hover:-translate-y-0.5"><x-clipboard-icon /> Salin Link Kalender</button>
+        <x-receipt-button />
     </div>
     <p role="status" x-show="notice" x-text="notice" class="break-all text-sm text-[#334EAC]"></p>
     <div class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
@@ -95,7 +99,7 @@
         </div>
         <footer class="border-t border-slate-200 p-4 text-sm text-slate-600">
             <p>*Ujian Pengendali Mutu (UPM) susulan sesuai dengan syarat dan ketentuan yang berlaku.</p>
-            <p x-show="notes[year] && notes[year].replace(/^\*\s*/, '').trim() !== $el.previousElementSibling.textContent.slice(1)" x-text="notes[year]"></p>
+            <template x-for="note in notes" :key="note"><p x-show="note.replace(/^\*\s*/, '').trim() !== $el.parentNode.firstElementChild.textContent.slice(1)" x-text="note"></p></template>
         </footer>
     </div>
 </section>

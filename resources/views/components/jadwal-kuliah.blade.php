@@ -21,11 +21,14 @@
             </button>
         </div>
 
-        <button type="button" @click="salinLink()"
-                class="public-copy-button h-11">
-            <x-clipboard-icon />
-            <span aria-live="polite" x-text="tersalin ? 'Berhasil tersalin' : 'Salin link jadwal ini'"></span>
-        </button>
+        <div class="flex flex-wrap gap-2">
+            <button type="button" @click="salinLink()"
+                    class="public-copy-button h-11">
+                <x-clipboard-icon />
+                <span aria-live="polite" x-text="tersalin ? 'Berhasil tersalin' : 'Salin link jadwal ini'"></span>
+            </button>
+            <x-receipt-button />
+        </div>
     </div>
 
     <p x-show="copyError" x-text="copyError" role="alert" class="break-all text-sm text-rose-700"></p>
@@ -45,6 +48,7 @@
             <span class="text-xs font-bold text-slate-600">Kelas</span>
             <select x-model="kelas" @change="simpan()"
                     class="public-filter">
+                <option value="">Pilih kelas</option>
                 <template x-for="k in kelasOptions" :key="k">
                     <option :value="k" x-text="k"></option>
                 </template>
@@ -108,7 +112,8 @@
         <span x-text="'Semester ' + semester + ' · Kelas ' + kelas"></span>
     </p>
 
-    <template x-if="!aktif && !cariAktif">
+    <p x-show="!kelas && !cariAktif" class="text-sm text-slate-600">Pilih kelas untuk melihat jadwal.</p>
+    <template x-if="kelas && !aktif && !cariAktif">
         <div class="p-10 text-center bg-white rounded-xl border border-slate-200 space-y-3">
             <p class="text-sm font-bold text-slate-900">Jadwal untuk kelas ini belum tersedia.</p>
             <p class="text-sm text-slate-600">Pilih semester atau kelas lain, atau hubungi pengurus Unitas SI.</p>
@@ -236,7 +241,7 @@
     document.addEventListener('alpine:init', () => {
         Alpine.data('jadwalKuliah', (data, classes) => ({
             kelasList: data.kelas || [],
-            hariList: ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'],
+            hariList: ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'],
             kontakWa: 'https://wa.me/6289638943275',
             semester: '',
             kelas: '',
@@ -256,13 +261,17 @@
 
                 this.semester = p.get('semester') || saved.semester || (this.semesterOptions.includes('5') ? '5' : (this.semesterOptions[0] || ''));
                 this.kelas = p.get('kelas') || saved.kelas || '';
-                this.mode = p.get('mode') || saved.mode || 'kuliah';
-                this.hari = p.has('hari') ? p.get('hari') : (this.hariList.includes(hariIni) ? hariIni : '');
-                this.cari = p.get('cari') || '';
+                this.mode = (p.get('mode') || (p.get('tab') !== 'jadwal' && saved.mode)) === 'praktikum' ? 'praktikum' : 'kuliah';
+                this.hari = p.has('hari') ? p.get('hari') : (p.get('tab') !== 'jadwal' && this.hariList.includes(hariIni) ? hariIni : '');
+                this.cari = p.get('cari') || (p.get('tab') === 'jadwal' && p.get('q')) || '';
                 this.normalize();
 
                 if (window.location.hash === '#jadwal') this.tulisUrl(true);
                 setInterval(() => this.tick++, 60000);
+            },
+
+            get receipt() {
+                return this.$receipts.scheduleReceipt(this, data.tahun_ajaran);
             },
 
             get semesterOptions() {
@@ -346,7 +355,7 @@
                     this.semester = this.semesterOptions[0] || '';
                 }
                 if (!this.kelasOptions.includes(this.kelas)) {
-                    this.kelas = this.kelasOptions[0] || '';
+                    this.kelas = '';
                 }
             },
 

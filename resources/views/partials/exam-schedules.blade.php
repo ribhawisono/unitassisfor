@@ -28,6 +28,7 @@
             const key = category.trim().toLowerCase();
             return (this.catalog[this.jenis]?.rows ?? []).filter(row => row.kelas.trim().toLowerCase() === key);
         },
+        get receipt() { return this.$receipts.examReceipt(this); },
         get semesters() {
             return [...new Set(this.rowsFor(this.kelas).map(row => row.semester).filter(Boolean))].sort((a,b) => a-b);
         },
@@ -95,6 +96,7 @@
             <x-clipboard-icon />
             <span x-text="copied === 'link' ? 'Berhasil tersalin' : 'Salin Link Jadwal'">Salin Link Jadwal</span>
         </button>
+        <x-receipt-button />
     </div>
     <header class="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-[#334EAC] p-6 text-white shadow-lg shadow-[#334EAC]/20">
         <div class="space-y-1">

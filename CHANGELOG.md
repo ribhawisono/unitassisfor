@@ -4,6 +4,10 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+## [3.9.8] - 2026-12-08
+
+- Menambahkan pratinjau struk akademis dengan lima tema warna dan unduhan PNG untuk jadwal kelas, ujian, kalender, kurikulum, serta materi. Gambar memuat seluruh data pilihan meski pencarian atau filter hari aktif.
+
 ## [3.9.7] - 2026-12-08
 
 - Menerapkan tema biru malam pada panel admin, termasuk formulir, navigasi, tabel, dan grafik kunjungan.
