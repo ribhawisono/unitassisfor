@@ -68,10 +68,10 @@
         @endif
 
         @if (session('warning'))
-            <p role="status" class="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{{ session('warning') }}</p>
+            <p role="status" class="mb-4 rounded-lg border border-amber-500/25 bg-amber-500/10 p-3 text-sm text-amber-300">{{ session('warning') }}</p>
         @endif
         @if (session('success'))
-            <p role="status" class="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">{{ session('success') }}</p>
+            <p role="status" class="mb-4 rounded-lg border border-emerald-500/25 bg-emerald-500/10 p-3 text-sm font-semibold text-emerald-300">{{ session('success') }}</p>
         @endif
 
         <div class="max-w-full overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm" tabindex="0" role="region" aria-label="Tabel {{ $title }}">
@@ -102,7 +102,11 @@
                                 @endif
                             </td>
                             @if ($kind === 'timelines')
-                                <td class="p-3">{{ $terms->firstWhere('id', $row->term_id)?->academic_year ?? '—' }}<br>{{ $row->starts_on }}–{{ $row->ends_on }}</td>
+                                <td class="p-3">{{ $terms->firstWhere('id', $row->term_id)?->academic_year ?? '—' }}<br>@if ($row->month_only)
+                                    {{ substr($row->starts_on, 0, 7) }}@if (substr($row->ends_on, 0, 7) !== substr($row->starts_on, 0, 7))–{{ substr($row->ends_on, 0, 7) }}@endif
+                                @else
+                                    {{ $row->starts_on }}–{{ $row->ends_on }}
+                                @endif</td>
                                 <td class="p-3">{{ $row->is_published ? 'Terbit' : 'Draf' }}</td>
                             @else
                                 <td class="p-3">{{ ucfirst($row->placement) }}</td>
@@ -113,7 +117,7 @@
                                 <form method="POST" action="{{ route('admin.academic.delete', [$kind, $row->id]) }}" class="mt-2" onsubmit="return confirm('Hapus data ini?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button class="font-semibold text-red-700 underline underline-offset-2">Hapus</button>
+                                    <button class="font-semibold text-rose-300 underline underline-offset-2">Hapus</button>
                                 </form>
                             </td>
                         </tr>
@@ -169,7 +173,7 @@
                                 @else
                                     <input name="{{ $name }}" type="{{ $field['type'] }}" x-model="form.{{ $name }}" @required(!empty($field['required'])) class="min-w-0 rounded-lg border border-slate-300 p-3">
                                 @endif
-                                @error($name)<span class="text-xs font-medium text-red-700">{{ $message }}</span>@enderror
+                                @error($name)<span class="text-xs font-medium text-rose-300">{{ $message }}</span>@enderror
                             </label>
                         @endif
                     @endforeach

@@ -33,15 +33,15 @@
     </header>
 
     @if (session('reminder'))
-        <p role="status" class="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{{ session('reminder') }}</p>
+        <p role="status" class="mb-4 rounded-lg border border-amber-500/25 bg-amber-500/10 p-3 text-sm text-amber-300">{{ session('reminder') }}</p>
     @endif
     @if ($term->schedule_archived_at)
         <p role="status" class="mb-4 rounded-lg border border-slate-200 bg-slate-100 p-3 text-sm text-slate-700">Periode arsip · Jadwal hanya dapat dilihat.</p>
     @endif
-    @error('term_id')<p role="alert" class="mb-4 text-sm text-red-700">{{ $message }}</p>@enderror
+    @error('term_id')<p role="alert" class="mb-4 text-sm text-rose-300">{{ $message }}</p>@enderror
 
     @if (session('warning'))
-        <p role="status" class="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{{ session('warning') }}</p>
+        <p role="status" class="mb-4 rounded-lg border border-amber-500/25 bg-amber-500/10 p-3 text-sm text-amber-300">{{ session('warning') }}</p>
     @endif
 
     @if ($edit)
@@ -89,7 +89,7 @@
                                     <form method="POST" action="{{ route('admin.academic.workspace.delete', [$class->id, $row->id]) }}" x-data="{}" @submit="if (!confirm($el.dataset.message)) $event.preventDefault()" data-message="Hapus jadwal {{ $row->course_name }} dari kelas {{ $class->code }}?">
                                         @csrf
                                         @method('DELETE')
-                                        <button aria-label="Hapus {{ $row->course_name }}" class="font-bold text-red-700 underline underline-offset-2">Hapus</button>
+                                        <button aria-label="Hapus {{ $row->course_name }}" class="font-bold text-rose-300 underline underline-offset-2">Hapus</button>
                                     </form>
                                 </div>
                             </td>
@@ -107,7 +107,7 @@
     <section aria-labelledby="batch-title" class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <h2 id="batch-title" class="text-lg font-black text-slate-900">Tambah Jadwal Kelas {{ $class->code }}</h2>
         @if ($errors->workspaceBatch->has('rows') || $errors->workspaceBatch->has('rows.*'))
-            <p role="alert" class="mt-2 text-sm font-semibold text-red-700">{{ $errors->workspaceBatch->first('rows') ?: 'Periksa baris yang ditandai sebelum menyimpan kembali.' }}</p>
+            <p role="alert" class="mt-2 text-sm font-semibold text-rose-300">{{ $errors->workspaceBatch->first('rows') ?: 'Periksa baris yang ditandai sebelum menyimpan kembali.' }}</p>
         @endif
         <form method="POST" action="{{ route('admin.academic.workspace.store', $class->id) }}" class="mt-4 space-y-4"
               x-data="{ rows: @js($batchRows), defaults: @js($defaults), nextId: {{ count($batchRows) }} }">
@@ -115,7 +115,7 @@
             <template x-for="(row, index) in rows" :key="row.id">
                 <fieldset class="min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-4">
                     <legend class="px-1 text-sm font-bold text-slate-900" x-text="'Baris ' + (index + 1)"></legend>
-                    <p x-show="row.message" x-text="row.message" class="mb-2 text-sm font-semibold text-red-700"></p>
+                    <p x-show="row.message" x-text="row.message" class="mb-2 text-sm font-semibold text-rose-300"></p>
                     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         @foreach ($fields as $field)
                             @continue(! ($field['required'] ?? false) && ! in_array($field['name'], ['lecturer', 'room', 'sks'], true))
@@ -132,7 +132,7 @@
                         </div>
                         <p class="mt-2 text-xs text-slate-500">Gunakan format YYYY-MM-DD. Pisahkan tanggal dengan koma atau baris baru.</p>
                     </details>
-                    <button type="button" @click="rows.splice(index, 1)" :disabled="rows.length === 1" :aria-label="'Hapus baris ' + (index + 1)" class="mt-3 min-h-9 text-sm font-bold text-red-700 underline underline-offset-2 disabled:opacity-50">Hapus Baris</button>
+                    <button type="button" @click="rows.splice(index, 1)" :disabled="rows.length === 1" :aria-label="'Hapus baris ' + (index + 1)" class="mt-3 min-h-9 text-sm font-bold text-rose-300 underline underline-offset-2 disabled:opacity-50">Hapus Baris</button>
                 </fieldset>
             </template>
             <div x-cloak class="flex flex-wrap gap-2">

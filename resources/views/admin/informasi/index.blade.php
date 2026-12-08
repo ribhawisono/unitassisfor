@@ -40,8 +40,8 @@
                                 <td class="p-4">
                                     @php($published = $info->status === 'published' || ($info->status === 'scheduled' && $info->published_at?->lte(now())))
                                     <span @class(['rounded-full px-2.5 py-1 text-xs font-bold',
-                                        'bg-emerald-100 text-emerald-800' => $published,
-                                        'bg-amber-100 text-amber-800' => !$published && $info->status === 'scheduled',
+                                        'bg-emerald-500/10 border border-emerald-500/25 text-emerald-300' => $published,
+                                        'bg-amber-500/10 text-amber-300' => !$published && $info->status === 'scheduled',
                                         'bg-slate-100 text-slate-700' => $info->status === 'draft'])>
                                         {{ $published ? 'Terbit' : ($info->status === 'scheduled' ? 'Terjadwal' : 'Draf') }}
                                     </span>

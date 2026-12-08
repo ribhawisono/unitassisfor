@@ -38,7 +38,7 @@
 <section class="mt-8 space-y-4 rounded-xl border border-slate-200 bg-white p-5">
     <h2 class="text-lg font-bold">Pulihkan Snapshot Konten</h2>
     @error('snapshot', 'snapshot')
-        <p role="alert" class="text-sm font-semibold text-rose-800">{{ $message }}</p>
+        <p role="alert" class="text-sm font-semibold text-rose-300">{{ $message }}</p>
     @enderror
     @if ($snapshot)
         <p class="text-sm text-slate-600">

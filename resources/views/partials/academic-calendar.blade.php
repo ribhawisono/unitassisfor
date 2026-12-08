@@ -6,14 +6,9 @@
     }
     $notes = $academicTimelines->pluck('catatan_kaki', 'academic_year');
     $calendarRows = $academicTimelines->map(function ($row) {
-        $format = fn ($date) => \Illuminate\Support\Carbon::parse($date)->locale('id')->translatedFormat('j F Y');
-        $date = $format($row->starts_on);
-        if ($row->ends_on !== $row->starts_on) {
-            $date .= ' – '.$format($row->ends_on);
-        }
         return [
             'id' => $row->id, 'year' => $row->academic_year, 'semester' => $row->term,
-            'no' => $row->sort_order, 'date' => $date, 'title' => $row->title,
+            'no' => $row->sort_order, 'date' => $row->date_label, 'title' => $row->title,
             'description' => $row->description, 'source' => $row->source_url,
         ];
     })->values();
@@ -43,7 +38,7 @@
                  if (this.query.trim()) url.searchParams.set('agenda', this.query.trim());
                  try {
                      await this.$writeClipboard(url.href);
-                     this.notice = 'Tautan kalender tersalin.';
+                     this.notice = 'Berhasil tersalin';
                  } catch {
                      this.notice = 'Salin tautan ini: ' + url.href;
                  }

@@ -4,7 +4,7 @@
             @foreach($fields as $index=>$row)
                 <div data-list-row class="space-y-3 rounded-lg border border-slate-200 p-3">
                     @include('admin.settings.fields',['fields'=>$row,'defaults'=>$defaults[$index] ?? $defaults[0] ?? [],'prefix'=>$prefix.'['.$index.']','fieldId'=>$fieldId.'-'.$index])
-                    <button type="button" data-remove-row class="text-sm text-red-700 underline">Hapus baris</button>
+                    <button type="button" data-remove-row class="text-sm text-rose-300 underline">Hapus baris</button>
                 </div>
             @endforeach
         </div>
@@ -13,7 +13,7 @@
                 @if(isset($defaults[0]))
                     @include('admin.settings.fields',['fields'=>$defaults[0],'defaults'=>$defaults[0],'prefix'=>$prefix.'[__ROW__]','fieldId'=>$fieldId.'-__ROW__'])
                 @endif
-                <button type="button" data-remove-row class="text-sm text-red-700 underline">Hapus baris</button>
+                <button type="button" data-remove-row class="text-sm text-rose-300 underline">Hapus baris</button>
             </div>
         </template>
         @if(isset($defaults[0]))<button type="button" data-add-row class="rounded-lg border border-[#334EAC] px-3 py-2 text-sm font-semibold text-[#334EAC]">Tambah baris</button>@endif

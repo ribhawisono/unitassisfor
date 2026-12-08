@@ -19,8 +19,8 @@
         <input type="{{ $field['type'] }}" @if ($batch) :name="`rows[${index}][{{ $name }}]`" x-model="row.values.{{ $name }}" :aria-invalid="!!row.errors.{{ $name }}" @else name="{{ $name }}" value="{{ $value }}" @if ($errors->workspaceEdit->has($name)) aria-invalid="true" @endif @endif @required($field['required'] ?? false) @if ($field['type'] === 'number') min="0" max="{{ $name === 'sks' ? 20 : 999999 }}" @endif class="{{ $inputClass }}">
     @endif
     @if ($batch)
-        <span x-show="row.errors.{{ $name }}" x-text="row.errors.{{ $name }}" class="text-xs font-medium text-red-700"></span>
+        <span x-show="row.errors.{{ $name }}" x-text="row.errors.{{ $name }}" class="text-xs font-medium text-rose-300"></span>
     @else
-        @error($name, 'workspaceEdit')<span class="text-xs font-medium text-red-700">{{ $message }}</span>@enderror
+        @error($name, 'workspaceEdit')<span class="text-xs font-medium text-rose-300">{{ $message }}</span>@enderror
     @endif
 </label>

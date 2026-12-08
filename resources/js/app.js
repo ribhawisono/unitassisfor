@@ -44,22 +44,24 @@ Alpine.data('adminNavigation', () => ({
 clearSavedDraft();
 installUploadGuard();
 installSubmitGuard();
-Alpine.magic('writeClipboard', () => async (text) => {
+Alpine.magic('writeClipboard', (trigger) => async (text) => {
     if (window.isSecureContext && navigator.clipboard?.writeText) {
-        try { await navigator.clipboard.writeText(text); return; }
+        try { await navigator.clipboard.writeText(text); return true; }
         catch { /* Try the selection-based clipboard below. */ }
     }
     const previous = document.activeElement;
     const field = document.createElement('textarea');
     field.value = text;
     field.readOnly = true;
-    field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
-    document.body.append(field);
+    field.style.cssText = 'position:fixed;top:0;left:-10000px;opacity:0;pointer-events:none';
+    // A modal dialog makes the rest of the document inert.
+    (trigger.closest('dialog[open]') ?? previous?.closest('dialog[open]') ?? document.body).append(field);
     try {
         field.focus({preventScroll:true});
         field.select();
-        field.setSelectionRange(0, field.value.length);
+        field.setSelectionRange(0, text.length);
         if (!document.execCommand('copy')) throw new Error('copy failed');
+        return true;
     } finally {
         field.remove();
         previous?.focus({preventScroll:true});

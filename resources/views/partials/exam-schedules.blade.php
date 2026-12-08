@@ -50,10 +50,13 @@
             try {
                 await this.$writeClipboard(text);
                 this.copied = key;
-                this.notice = key === 'link' ? 'Link Tersalin!' : 'Info Tersalin!';
+                this.notice = 'Berhasil tersalin';
             } catch {
                 this.copied = null;
-                this.notice = 'Gagal menyalin. Pilih dan salin teks secara manual.';
+                clearTimeout(this.timer);
+                window.prompt('Penyalinan diblokir. Salin teks berikut secara manual.', text);
+                this.notice = '';
+                return;
             }
             clearTimeout(this.timer);
             this.timer = setTimeout(() => { this.notice = ''; this.copied = null; }, 3500);
@@ -90,7 +93,7 @@
         <input type="search" x-model="term" aria-label="Cari mata kuliah atau KDMK" placeholder="Cari mata kuliah atau KDMK..." class="public-filter lg:w-80">
         <button type="button" @click="sync(); copy(location.href, 'link')" class="h-11 public-copy-button">
             <x-clipboard-icon />
-            <span x-text="copied === 'link' ? 'Link Tersalin!' : 'Salin Link Jadwal'">Salin Link Jadwal</span>
+            <span x-text="copied === 'link' ? 'Berhasil tersalin' : 'Salin Link Jadwal'">Salin Link Jadwal</span>
         </button>
     </div>
     <header class="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-[#334EAC] p-6 text-white shadow-lg shadow-[#334EAC]/20">
@@ -116,7 +119,7 @@
                         <div class="flex flex-wrap items-center gap-2 text-sm">
                             <strong x-text="row.slot"></strong>
                             <span class="text-slate-500" x-text="row.method"></span>
-                            <button type="button" class="ml-auto text-xs font-semibold text-slate-600 hover:underline" @click="copy(info(row), row.id)" x-text="copied === row.id ? 'Info Tersalin!' : 'Salin Info'">Salin Info</button>
+                            <button type="button" class="ml-auto text-xs font-semibold text-slate-600 hover:underline" @click="copy(info(row), row.id)" x-text="copied === row.id ? 'Berhasil tersalin' : 'Salin Info'">Salin Info</button>
                         </div>
                         <div>
                             <h4 class="text-base font-semibold text-slate-900 transition-colors group-hover:text-[#334EAC]" x-text="row.course"></h4>

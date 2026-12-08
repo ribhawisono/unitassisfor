@@ -36,7 +36,7 @@
         @endforeach
         <dialog x-ref="rollover" @close="confirmed = false; phrase = ''" aria-labelledby="rollover-title" aria-describedby="rollover-impact" class="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl bg-white p-5 text-slate-900 shadow-xl backdrop:bg-slate-950/60 sm:p-6">
             <h3 id="rollover-title" class="text-lg font-black">{{ $switchLabel }}?</h3>
-            <div id="rollover-impact" class="mt-3 space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">
+            <div id="rollover-impact" class="mt-3 space-y-2 rounded-xl border border-amber-500/25 bg-amber-500/10 p-4 text-sm leading-relaxed text-amber-300">
                 <p class="font-bold">Dampak pergantian periode</p>
                 <p>
                     @if ($parity === 'ganjil')
@@ -101,7 +101,7 @@
                         <option value="{{ $semester }}">Semester {{ $semester }}</option>
                     @endforeach
                 </select>
-                @error('semester', 'workspace')<span class="text-xs text-red-700">{{ $message }}</span>@enderror
+                @error('semester', 'workspace')<span class="text-xs text-rose-300">{{ $message }}</span>@enderror
             </label>
             <label class="grid min-w-0 gap-1 text-sm font-semibold text-slate-700">
                 Kelas
@@ -111,10 +111,10 @@
                         <option :value="option" x-text="option"></option>
                     </template>
                 </select>
-                @error('code', 'workspace')<span class="text-xs text-red-700">{{ $message }}</span>@enderror
+                @error('code', 'workspace')<span class="text-xs text-rose-300">{{ $message }}</span>@enderror
             </label>
             <button type="submit" class="{{ $button }} sm:mt-5" :disabled="!classMap[semester]?.includes(code)">Buka Ruang Kerja</button>
-            @error('term_id', 'workspace')<p role="alert" class="text-sm text-red-700 sm:col-span-3">{{ $message }}</p>@enderror
+            @error('term_id', 'workspace')<p role="alert" class="text-sm text-rose-300 sm:col-span-3">{{ $message }}</p>@enderror
         </form>
     @endif
 </x-admin-layout>

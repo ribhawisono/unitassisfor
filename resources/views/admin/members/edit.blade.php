@@ -14,7 +14,7 @@
             @method('PUT')
             @if ($archiveUnlocked)
                 <input type="hidden" name="unlock_archive" value="1">
-                <p class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">Arsip terbuka untuk koreksi. Perubahan akan tersimpan pada data kepengurusan.</p>
+                <p class="rounded-lg border border-amber-500/25 bg-amber-500/10 p-3 text-sm text-amber-300">Arsip terbuka untuk koreksi. Perubahan akan tersimpan pada data kepengurusan.</p>
             @endif
 
             <div class="space-y-1">

@@ -27,9 +27,9 @@
                                 <td class="p-4 text-slate-600">{{ $a->created_at->copy()->setTimezone('Asia/Jakarta')->format('d M Y, H:i \W\I\B') }}</td>
                                 <td class="p-4">
                                     @if ($a->isEffectivelyPublished())
-                                        <span class="rounded-full bg-emerald-100 px-2.5 py-1 font-bold text-emerald-800">Published</span>
+                                        <span class="rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 font-bold text-emerald-300">Published</span>
                                     @elseif ($a->status === 'scheduled' && $a->published_at?->isFuture())
-                                        <span class="whitespace-nowrap rounded-full bg-amber-100 px-2.5 py-1 font-bold text-amber-800">Scheduled ({{ $a->published_at->copy()->setTimezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB)</span>
+                                        <span class="whitespace-nowrap rounded-full bg-amber-500/10 border border-amber-500/25 px-2.5 py-1 font-bold text-amber-300">Scheduled ({{ $a->published_at->copy()->setTimezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB)</span>
                                     @else
                                         <span class="rounded-full bg-slate-100 px-2.5 py-1 font-bold text-slate-700">Draft</span>
                                     @endif

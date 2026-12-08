@@ -33,10 +33,10 @@
             <div><p class="text-sm font-semibold text-slate-600">Akademik &amp; Perkuliahan</p><h1 class="mt-1 text-2xl font-black text-slate-900">Jadwal Ujian</h1></div>
             <button class="{{ $primary }} self-start" @click="openEditor()">+ Tambah Jadwal Manual</button>
         </header>
-        @if (session('success'))<p role="status" class="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">{{ session('success') }}</p>@endif
+        @if (session('success'))<p role="status" class="rounded-lg bg-emerald-500/10 p-3 text-sm text-emerald-300">{{ session('success') }}</p>@endif
         <div class="grid gap-5 xl:grid-cols-2">
             <section class="{{ $card }}" x-data="{ feedback: '', timer: null, async copy() {
-                try { await navigator.clipboard.writeText(this.$refs.template.textContent); this.feedback = 'Tersalin!'; }
+                try { await this.$writeClipboard(this.$refs.template.textContent); this.feedback = 'Berhasil tersalin'; }
                 catch { this.feedback = 'Pilih dan salin teks template secara manual.'; }
                 clearTimeout(this.timer); this.timer = setTimeout(() => this.feedback = '', 3000);
             } }">
@@ -82,7 +82,7 @@
             <form action="{{ route('admin.exams.import') }}" method="post" enctype="multipart/form-data" class="{{ $card }} space-y-3">
                 @csrf
                 <h2 class="{{ $heading }}">Import JSON</h2>
-                @foreach ($errors->default->all() as $message)<p role="alert" class="text-sm text-red-700">{{ $message }}</p>@endforeach
+                @foreach ($errors->default->all() as $message)<p role="alert" class="text-sm text-rose-300">{{ $message }}</p>@endforeach
                 <label class="block text-sm font-bold">Tempel JSON<textarea class="{{ $control }} font-mono" rows="5" name="json">{{ old('json') }}</textarea></label>
                 <label class="block text-sm font-bold">Atau unggah berkas JSON<input class="{{ $control }} file:mr-3 file:rounded-full file:bg-slate-100 file:px-3 file:py-1 file:font-semibold" type="file" name="file" accept=".json,application/json"></label>
                 <label class="block text-sm"><input type="checkbox" name="replace_existing" value="1" @checked(old('replace_existing'))> Timpa jadwal lama hanya untuk kelas yang tercantum dalam impor ini</label>
@@ -112,7 +112,7 @@
                         <td class="p-3">{{ $exam->kategori_kelas }}</td><td class="p-3">{{ $exam->tanggal?->format('d/m/Y') ?? '—' }}</td>
                         <td class="p-3"><div class="flex items-center gap-3">
                             <button class="font-bold text-[#334EAC]" @click="openEditor(@js($values), @js(route('admin.exams.update', $exam)))">Edit</button>
-                            <form method="post" action="{{ route('admin.exams.destroy', $exam) }}" onsubmit="return confirm('Hapus jadwal ujian ini?')">@csrf @method('DELETE')<button class="font-bold text-red-700">Hapus</button></form>
+                            <form method="post" action="{{ route('admin.exams.destroy', $exam) }}" onsubmit="return confirm('Hapus jadwal ujian ini?')">@csrf @method('DELETE')<button class="font-bold text-rose-300">Hapus</button></form>
                         </div></td>
                     </tr>
                 @empty <tr><td colspan="5" class="p-5 text-center text-slate-600">Belum ada jadwal ujian.</td></tr> @endforelse
@@ -125,7 +125,7 @@
                 <template x-if="editing"><input type="hidden" name="_method" value="PUT"></template>
                 <h2 id="exam-editor-title" class="{{ $heading }}" x-text="editing ? 'Edit Jadwal Ujian' : 'Tambah Jadwal Manual'"></h2>
                 @if ($bag)
-                    <div role="alert" class="my-3 rounded-lg bg-red-50 p-3 text-sm text-red-700" x-show="action === @js($editId ? route('admin.exams.update', $editId) : route('admin.exams.store'))">
+                    <div role="alert" class="my-3 rounded-lg bg-rose-500/10 p-3 text-sm text-rose-300" x-show="action === @js($editId ? route('admin.exams.update', $editId) : route('admin.exams.store'))">
                         @foreach ($errors->getBag($bag)->all() as $message)<p>{{ $message }}</p>@endforeach
                     </div>
                 @endif

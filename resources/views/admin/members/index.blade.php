@@ -21,7 +21,7 @@
 
             <div x-data class="space-y-4">
             @if ($selectedPeriod && ! $selectedPeriod->is_active)
-                <section class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
+                <section class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/25 bg-amber-500/10 p-4 text-sm text-amber-300">
                     <div>
                         <p class="font-semibold">Periode Arsip — Data dikunci secara default untuk menjaga histori kepengurusan.</p>
                         @if ($archiveUnlocked)
@@ -31,7 +31,7 @@
                     <a href="{{ route('admin.members', $archiveUnlocked
                         ? ['period_id' => $selectedPeriod->id]
                         : ['period_id' => $selectedPeriod->id, 'unlock_archive' => 1]) }}"
-                       class="rounded-lg border border-amber-300 bg-white px-3 py-2 font-bold">
+                       class="rounded-lg border border-amber-500/25 bg-white px-3 py-2 font-bold">
                         {{ $archiveUnlocked ? 'Kunci Kembali Arsip' : 'Buka Kunci untuk Koreksi' }}
                     </a>
                 </section>

@@ -175,57 +175,95 @@ form button:disabled { opacity: .6; cursor: wait; }
 /* Shared editorial styling for the admin shell and its CRUD forms. */
 @layer utilities {
     .admin-content h1 {
-        @apply text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl;
+        @apply text-2xl font-bold tracking-tight text-[#F1F5F9] sm:text-3xl;
     }
 
     .admin-content :is(section, header, form) > h2 {
-        @apply text-lg font-bold text-slate-900;
+        @apply text-lg font-bold text-[#F1F5F9];
     }
 
     .admin-control,
     .admin-content :is(select, input:not([type="hidden"], [type="checkbox"], [type="radio"], [type="file"], [type="color"], [type="range"], [type="button"], [type="submit"], [type="image"])) {
-        @apply h-11 min-w-0 max-w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-normal text-slate-800 focus:border-[#334EAC] focus:outline-none focus:ring-2 focus:ring-[#334EAC]/15;
+        @apply h-11 min-w-0 max-w-full rounded-xl border border-[#233252] bg-[#0B1220] px-3 py-2 text-sm font-normal text-[#F1F5F9] placeholder:text-[#64748B] focus:border-[#4F6EE0] focus:outline-none focus:ring-2 focus:ring-[#4F6EE0]/25;
     }
 
     .admin-content textarea {
-        @apply rounded-xl border border-slate-200 bg-white text-sm text-slate-800 focus:border-[#334EAC] focus:outline-none focus:ring-2 focus:ring-[#334EAC]/15;
+        @apply min-h-11 rounded-xl border border-[#233252] bg-[#0B1220] text-sm text-[#F1F5F9] placeholder:text-[#64748B] focus:border-[#4F6EE0] focus:outline-none focus:ring-2 focus:ring-[#4F6EE0]/25;
     }
 
     .admin-content :is(section, article, div, form).bg-white.border,
     .admin-content .overflow-x-auto.border,
     .admin-content :is(dialog, [role="dialog"]) {
-        @apply rounded-2xl border border-slate-200 bg-white shadow-xs;
+        @apply rounded-2xl border border-[#1E2B45] bg-[#111B2E] shadow-xs;
     }
 
     .admin-content thead {
-        @apply bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-500;
+        @apply bg-[#16223A] text-xs font-semibold uppercase tracking-wider text-[#94A3B8];
     }
 
     .admin-content th { @apply font-semibold; }
     .admin-content :is(td, th) { @apply px-4 py-3; }
-    .admin-content tbody tr { @apply transition-colors hover:bg-slate-50/90; }
+    .admin-content tbody tr { @apply transition-colors hover:bg-[#16223A]; }
 
     .admin-primary {
-        @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#334EAC] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#273d8a];
+        @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#334EAC] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#3F5EC9];
     }
 
     .admin-secondary {
-        @apply inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-all duration-200 hover:border-[#334EAC] hover:text-[#334EAC];
+        @apply inline-flex items-center justify-center gap-2 rounded-full border border-[#263656] bg-[#16223A] px-4 py-2 text-sm font-semibold text-[#CBD5E1] transition-all duration-200 hover:border-[#4F6EE0] hover:text-white;
     }
 
     .admin-content :is(a, button):focus-visible {
-        @apply outline-2 outline-offset-2 outline-[#334EAC];
+        @apply outline-2 outline-offset-2 outline-[#4F6EE0];
     }
 
     .admin-kpi {
-        @apply relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#334EAC]/40 hover:shadow-md;
+        @apply relative overflow-hidden rounded-2xl border border-[#1E2B45] bg-[#111B2E] p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4F6EE0]/50 hover:shadow-md;
     }
 
     .admin-kpi::before {
         content: '';
-        @apply absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-[#334EAC] transition-transform duration-200;
+        @apply absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-[#4F6EE0] transition-transform duration-200;
     }
 
     .admin-kpi:is(:hover, :focus-visible)::before { @apply scale-x-100; }
-    .admin-content .admin-kpi h2 { @apply text-xs font-semibold uppercase tracking-wider text-slate-500; }
+    .admin-content .admin-kpi h2 { @apply text-xs font-semibold uppercase tracking-wider text-[#94A3B8]; }
 }
+
+/* Keep native controls, shared Blade components and rich editors in the admin palette. */
+.admin-theme { color-scheme: dark; }
+.admin-content :is(h1, h2, h3, h4, .text-slate-900) { color: #F1F5F9; }
+.admin-content :is(.text-slate-700, .text-slate-800) { color: #CBD5E1; }
+.admin-content :is(.text-slate-500, .text-slate-600) { color: #94A3B8; }
+.admin-content .text-slate-400 { color: #64748B; }
+.admin-content .bg-white { background-color: #111B2E; }
+.admin-content :is(.bg-slate-50, .bg-slate-100, .bg-slate-200, thead) { background-color: #16223A; }
+.admin-content :is(.border-slate-100, .border-slate-200, .border-slate-300) { border-color: #1E2B45; }
+.admin-content :is(.divide-slate-100, .divide-slate-200) > :not(:last-child) { border-color: #1E2B45; }
+.admin-content .text-\[\#334EAC\] { color: #A7B9FF; }
+.admin-content .bg-white.border:hover { border-color: rgb(79 110 224 / 50%); }
+.admin-content tbody tr:hover { background-color: #16223A; }
+.admin-content :is(.hover\:bg-slate-50, .hover\:bg-slate-100):hover { background-color: #1E2B45; }
+.admin-content :is(input:not([type=checkbox], [type=radio], [type=file], [type=hidden]), select, textarea) {
+    background-color: #0B1220;
+    border-color: #233252;
+    color: #F1F5F9;
+}
+.admin-content :is(input, select, textarea):focus { border-color: #4F6EE0; }
+.admin-content .admin-secondary { border-color: #263656; }
+.admin-content .admin-secondary:hover { border-color: #4F6EE0; }
+.admin-content .admin-kpi .text-3xl { color: #F1F5F9; }
+.admin-content :is(.rich-editor .ql-toolbar, .ql-picker-options, .ql-tooltip) {
+    background: #16223A;
+    color: #CBD5E1;
+    border-color: #233252;
+}
+.admin-content .rich-editor .ql-container.ql-snow { background: #0B1220; border-color: #233252; }
+.admin-content .ql-editor.ql-blank::before { color: #94A3B8; }
+.admin-content .ql-snow .ql-stroke { stroke: #CBD5E1; }
+.admin-content .ql-snow :is(.ql-fill, .ql-picker) { fill: #CBD5E1; color: #CBD5E1; }
+
+.admin-content dialog { color: #CBD5E1; }
+.admin-content .rich-content blockquote { background: #16223A; color: #CBD5E1; }
+.admin-content .rich-content a { color: #A7B9FF; }
+.admin-content .article-figure figcaption { color: #94A3B8; }

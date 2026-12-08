@@ -22,7 +22,7 @@
                 <tr class="border-t align-top">
                     <td class="p-3">{{ $log->created_at->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB</td>
                     <td class="p-3">{{ $log->actor_name }} <span class="rounded-full bg-slate-100 px-2.5 py-1">{{ $log->actor_role }}</span></td>
-                    <td class="p-3"><span class="rounded-full bg-[#334EAC]/10 px-2.5 py-1 text-[#334EAC]">{{ $actions[$log->action] ?? $log->action }}</span></td>
+                    <td class="p-3"><span class="rounded-full border border-sky-500/25 bg-sky-500/10 px-2.5 py-1 text-sky-300">{{ $actions[$log->action] ?? $log->action }}</span></td>
                     <td class="p-3">{{ $log->module }}<strong class="block">{{ $log->subject_label }}</strong></td>
                     <td class="p-3">{{ $log->device_info ?? '—' }}<br>{{ $log->ip_address ?? '—' }}</td>
                     <td class="p-3">

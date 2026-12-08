@@ -29,16 +29,16 @@
                         <div class="px-5 py-4 flex items-center justify-between border-b border-slate-100 bg-slate-50">
                             <h3 class="text-base font-black text-slate-900">Semester {{ $sem['semester'] }}</h3>
                             @if($hasModule)
-                                <span class="px-2.5 py-1 bg-emerald-100 text-emerald-700 rounded-lg text-[10px] font-extrabold uppercase"><svg  aria-hidden="true" class="inline-block h-6 w-6 shrink-0 align-middle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Tersedia</span>
+                                <span class="px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 rounded-lg text-[10px] font-extrabold uppercase"><svg  aria-hidden="true" class="inline-block h-6 w-6 shrink-0 align-middle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Tersedia</span>
                             @else
                                 <span class="px-2.5 py-1 bg-slate-200 text-slate-500 rounded-lg text-[10px] font-extrabold uppercase">Belum ada</span>
                             @endif
                         </div>
                         <div class="p-5 flex-1 space-y-4">
                             @if($hasModule)
-                                <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-100 space-y-2">
-                                    <p class="text-[11px] text-emerald-700 font-bold">File aktif:</p>
-                                    <a href="{{ $downloadUrl }}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-900 underline break-all">
+                                <div class="p-3 bg-emerald-500/10 rounded-xl border border-emerald-500/25 space-y-2">
+                                    <p class="text-[11px] text-emerald-300 font-bold">File aktif:</p>
+                                    <a href="{{ $downloadUrl }}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 hover:text-emerald-300 underline break-all">
                                         semester-{{ $sem['semester'] }}-modul.zip
                                     </a>
                                 </div>
@@ -59,7 +59,7 @@
                                       onsubmit="return confirm('Hapus modul Semester {{ $sem['semester'] }}?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="w-full py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 hover:text-rose-700 font-bold rounded-xl text-xs transition-all cursor-pointer border border-rose-200">
+                                    <button type="submit" class="w-full py-2 bg-rose-500/10 hover:bg-rose-500/10 text-rose-300 hover:text-rose-300 font-bold rounded-xl text-xs transition-all cursor-pointer border border-rose-500/25">
                                         Hapus Modul
                                     </button>
                                 </form>

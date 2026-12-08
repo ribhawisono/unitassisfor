@@ -25,7 +25,7 @@
                                 <td class="p-4 font-bold text-slate-800">{{ $sub->title }}</td>
                                 <td class="p-4">
                                     <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase
-                                        {{ $sub->status === 'approved' ? 'bg-emerald-100 text-emerald-700' : ($sub->status === 'rejected' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700') }}">
+                                        {{ $sub->status === 'approved' ? 'border border-emerald-500/25 bg-emerald-500/10 text-emerald-300' : ($sub->status === 'rejected' ? 'border border-rose-500/25 bg-rose-500/10 text-rose-300' : 'border border-amber-500/25 bg-amber-500/10 text-amber-300') }}">
                                         {{ $sub->status }}
                                     </span>
                                 </td>

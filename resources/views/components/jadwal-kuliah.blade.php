@@ -24,7 +24,7 @@
         <button type="button" @click="salinLink()"
                 class="public-copy-button h-11">
             <x-clipboard-icon />
-            <span aria-live="polite" x-text="tersalin ? 'Link tersalin' : 'Salin link jadwal ini'"></span>
+            <span aria-live="polite" x-text="tersalin ? 'Berhasil tersalin' : 'Salin link jadwal ini'"></span>
         </button>
     </div>
 

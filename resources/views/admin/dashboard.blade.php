@@ -8,17 +8,17 @@
         <dl class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2 xl:grid-cols-4">
             <div>
                 <dt class="text-slate-600">Periode Kepengurusan Aktif</dt>
-                <dd @class(['mt-1 break-words font-semibold', 'text-amber-800' => !$activePeriod])>
+                <dd @class(['mt-1 break-words font-semibold', 'text-amber-300' => !$activePeriod])>
                     {{ $activePeriod ? ($activePeriod->name ?: $activePeriod->label) : 'Belum ada periode aktif.' }}
                 </dd>
             </div>
             <div>
                 <dt class="text-slate-600">Penyimpanan Media</dt>
-                <dd class="mt-1 font-semibold {{ $mediaReady ? 'text-emerald-800' : 'text-amber-800' }}">{{ $mediaReady ? 'Direktori media dapat dibaca dan ditulis' : 'Periksa izin direktori media' }}</dd>
+                <dd class="mt-1 font-semibold {{ $mediaReady ? 'text-emerald-300' : 'text-amber-300' }}">{{ $mediaReady ? 'Direktori media dapat dibaca dan ditulis' : 'Periksa izin direktori media' }}</dd>
             </div>
             <div>
                 <dt class="text-slate-600">PHP GD</dt>
-                <dd class="mt-1 font-semibold {{ $gdAvailable ? 'text-emerald-800' : 'text-amber-800' }}">{{ $gdAvailable ? 'GD tersedia' : 'GD belum tersedia' }}</dd>
+                <dd class="mt-1 font-semibold {{ $gdAvailable ? 'text-emerald-300' : 'text-amber-300' }}">{{ $gdAvailable ? 'GD tersedia' : 'GD belum tersedia' }}</dd>
             </div>
             <div>
                 <dt class="text-slate-600">Konten Menunggu Tayang</dt>
@@ -41,8 +41,8 @@
         @php
             $maximum = max(1, collect($traffic['buckets'])->max('total'));
         @endphp
-        <div class="flex items-end gap-1 h-48 mt-6" role="img" aria-label="Grafik jumlah kunjungan">
-            @foreach($traffic['buckets'] as $bucket)<div class="flex-1 min-w-0 rounded-t bg-[#334EAC]" style="height: {{ max(1, $bucket['total'] / $maximum * 100) }}%" title="{{ $bucket['label'] }}: {{ $bucket['total'] }} kunjungan"><span class="sr-only">{{ $bucket['label'] }}: {{ $bucket['total'] }}</span></div>@endforeach
+        <div class="flex items-end gap-1 h-48 mt-6 bg-[#16223A]" role="img" aria-label="Grafik jumlah kunjungan">
+            @foreach($traffic['buckets'] as $bucket)<div class="flex-1 min-w-0 rounded-t bg-[#4F6EE0]" style="height: {{ max(1, $bucket['total'] / $maximum * 100) }}%" title="{{ $bucket['label'] }}: {{ $bucket['total'] }} kunjungan"><span class="sr-only">{{ $bucket['label'] }}: {{ $bucket['total'] }}</span></div>@endforeach
         </div>
         @endif
         <div class="flex justify-between text-xs text-slate-500 border-t border-slate-200 pt-3"><span>{{ $traffic['start']->format('d M Y') }}</span><span>{{ $traffic['start']->copy()->addDays((int) $traffic['start']->diffInDays($traffic['end']) / 2)->format('d M') }}</span><span>{{ $traffic['end']->format('d M Y') }}</span></div>
@@ -53,7 +53,7 @@
         @endphp
         @foreach(['paths'=>'Top 5 Halaman Terpopuler','locations'=>'Lokasi Pengunjung Teratas'] as $kind=>$heading)
         <section class="bg-white border border-slate-200 rounded-xl p-5 min-w-0"><h2 class="font-bold mb-4">{{ $heading }}</h2><div class="overflow-x-auto">
-            @forelse($traffic[$kind] as $row)<div class="mb-4"><div class="flex justify-between gap-3 text-sm"><span class="break-all">{{ $kind === 'paths' ? ($pathLabels[$row->path] ?? $row->path) : $row->location }}</span><span class="shrink-0">{{ $row->total }} · {{ round($row->total / max(1,$traffic['total']) * 100, 1) }}%</span></div><div class="mt-2 h-1.5 bg-slate-50 rounded"><div class="h-full bg-[#334EAC]/15 rounded" style="width: {{ $row->total / max(1,$traffic['total']) * 100 }}%"></div></div></div>
+            @forelse($traffic[$kind] as $row)<div class="mb-4"><div class="flex justify-between gap-3 text-sm"><span class="break-all">{{ $kind === 'paths' ? ($pathLabels[$row->path] ?? $row->path) : $row->location }}</span><span class="shrink-0">{{ $row->total }} · {{ round($row->total / max(1,$traffic['total']) * 100, 1) }}%</span></div><div class="mt-2 h-1.5 bg-[#16223A] rounded"><div class="h-full bg-[#4F6EE0] rounded" style="width: {{ $row->total / max(1,$traffic['total']) * 100 }}%"></div></div></div>
             @empty<p class="text-sm text-slate-500">Data akan muncul setelah ada kunjungan.</p>@endforelse
         </div></section>
         @endforeach

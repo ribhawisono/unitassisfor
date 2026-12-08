@@ -292,7 +292,7 @@
                     <button @click="copyLink(activeModal?.id)"
                             class="public-copy-button h-11">
                         <x-clipboard-icon />
-                        <span aria-live="polite" x-text="copied ? 'Tautan tersalin' : 'Salin tautan informasi'"></span>
+                        <span aria-live="polite" x-text="copied ? 'Berhasil tersalin' : 'Salin tautan informasi'"></span>
                     </button>
 
                     <button @click="activeModal = null" class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-full transition-all cursor-pointer">

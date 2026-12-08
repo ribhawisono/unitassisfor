@@ -68,7 +68,7 @@
         <!-- Action Buttons -->
         <div class="flex justify-between items-center border-t border-slate-100 pt-6">
             <span class="text-xs font-bold text-slate-400">
-                Status Draf: <strong class="uppercase text-amber-600">{{ $submission->status }}</strong>
+                Status Draf: <strong class="uppercase text-amber-300">{{ $submission->status }}</strong>
             </span>
             
             <div class="flex gap-3">

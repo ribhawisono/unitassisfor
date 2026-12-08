@@ -16,7 +16,7 @@
             <h3 class="font-bold text-slate-900">Laporan Impor</h3>
             <p class="text-sm text-slate-700">{{ $report['saved'] }} jadwal disimpan · {{ $report['updated'] }} diperbarui · {{ $report['skipped'] }} dilewati · {{ count($report['invalid']) }} entri tidak valid</p>
             @if ($reminder)
-                <p class="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{{ $reminder }}</p>
+                <p class="rounded-lg border border-amber-500/25 bg-amber-500/10 p-3 text-sm text-amber-300">{{ $reminder }}</p>
             @endif
             @foreach (['conflicts' => 'Jadwal Bentrok', 'invalid' => 'Entri Tidak Valid'] as $group => $label)
                 @if ($report[$group] !== [])
@@ -38,13 +38,13 @@
         template: @js($template),
         async copyTemplate() {
             try {
-                await navigator.clipboard.writeText(this.template);
-                this.status = 'Template JSON disalin.';
+                await this.$writeClipboard(this.template);
+                this.status = 'Berhasil tersalin';
             } catch {
                 this.$refs.preview.open = true;
                 this.$refs.template.focus();
                 this.$refs.template.select();
-                this.status = document.execCommand('copy') ? 'Template JSON disalin.' : 'Template dipilih. Gunakan pintasan salin perangkat Anda.';
+                this.status = 'Template dipilih. Gunakan pintasan salin perangkat Anda.';
             }
         },
     }">
@@ -64,7 +64,7 @@
         @csrf
         <input type="hidden" name="import_term_id" value="{{ $term->id ?? '' }}">
         @foreach (['import_term_id', 'term_id'] as $field)
-            @error($field, 'import')<p role="alert" class="text-sm text-red-700">{{ $message }}</p>@enderror
+            @error($field, 'import')<p role="alert" class="text-sm text-rose-300">{{ $message }}</p>@enderror
         @endforeach
         <fieldset class="grid gap-2 text-sm text-slate-700">
             <legend class="mb-2 font-bold text-slate-900">Jika jadwal sudah ada</legend>
@@ -77,17 +77,17 @@
                 Timpa / perbarui jadwal yang sudah ada
             </label>
             <p class="text-xs text-slate-600">Mode timpa mencari kode atau nama mata kuliah pada kelas dan hari yang sama, lalu mencari jadwal yang waktunya bertumpang tindih jika mata kuliah belum ditemukan. Baris dengan lebih dari satu kecocokan atau bentrok lain dilewati.</p>
-            @error('conflict_mode', 'import')<p role="alert" class="text-xs text-red-700">{{ $message }}</p>@enderror
+            @error('conflict_mode', 'import')<p role="alert" class="text-xs text-rose-300">{{ $message }}</p>@enderror
         </fieldset>
         <label class="grid gap-1 text-sm font-semibold text-slate-700">
             Tempel JSON
             <textarea name="json" rows="10" spellcheck="false" class="{{ $control }} font-mono" maxlength="262144">{{ is_string(old('json')) ? old('json') : '' }}</textarea>
-            @error('json', 'import')<span class="text-xs text-red-700">{{ $message }}</span>@enderror
+            @error('json', 'import')<span class="text-xs text-rose-300">{{ $message }}</span>@enderror
         </label>
         <label class="grid max-w-md gap-1 text-sm font-semibold text-slate-700">
             Atau pilih berkas JSON (maks. 256 KB)
             <input type="file" name="json_file" accept=".json,application/json" class="{{ $control }}">
-            @error('json_file', 'import')<span class="text-xs text-red-700">{{ $message }}</span>@enderror
+            @error('json_file', 'import')<span class="text-xs text-rose-300">{{ $message }}</span>@enderror
         </label>
         <div><button class="{{ $button }}">Impor Jadwal</button></div>
     </form>

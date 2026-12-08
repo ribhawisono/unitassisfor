@@ -1,12 +1,14 @@
 @php
     $prompt = <<<'PROMPT'
-Baca foto surat edaran Rektor Universitas Indraprasta PGRI. Kembalikan hanya JSON valid mengikuti contoh. Salin semua agenda sesuai urutan dan semester pada surat. Gunakan Gasal atau Genap, tahun akademik YYYY/YYYY, serta tanggal ISO YYYY-MM-DD atau YYYY-MM-DD/YYYY-MM-DD untuk rentang. Salin keterangan dan catatan kaki persis dari sumber. Gunakan null bila tidak ada. Jika tanggal tidak terbaca atau ambigu, minta klarifikasi tanpa menebak.
+Baca foto surat edaran Rektor Universitas Indraprasta PGRI. Kembalikan hanya JSON valid mengikuti contoh. Salin semua agenda sesuai urutan dan semester pada surat. Gunakan Gasal atau Genap, tahun akademik YYYY/YYYY, serta tanggal ISO YYYY-MM-DD atau YYYY-MM-DD/YYYY-MM-DD untuk rentang tanggal. Bila surat hanya mencantumkan bulan, gunakan YYYY-MM atau YYYY-MM/YYYY-MM tanpa menambahkan hari. Salin keterangan dan catatan kaki persis dari sumber. Gunakan null bila tidak ada. Jika tanggal tidak terbaca atau ambigu, minta klarifikasi tanpa menebak.
 {
   "tahun_akademik": "2026/2027",
   "catatan_kaki": "*Ujian Pengendali Mutu (UPM) susulan sesuai dengan syarat dan ketentuan yang berlaku.",
   "items": [
     {"semester":"Gasal","no":1,"tanggal":"2026-09-01/2026-09-04","kegiatan":"Pengisian KRS","keterangan":"4 Hari"},
-    {"semester":"Genap","no":1,"tanggal":"2027-03-01","kegiatan":"Awal perkuliahan","keterangan":null}
+    {"semester":"Genap","no":1,"tanggal":"2027-03-01","kegiatan":"Awal perkuliahan","keterangan":null},
+    {"semester":"Genap","no":2,"tanggal":"2027-01/2027-02","kegiatan":"Registrasi","keterangan":null},
+    {"semester":"Genap","no":3,"tanggal":"2027-08","kegiatan":"Libur akademik","keterangan":null}
   ]
 }
 PROMPT;
@@ -18,7 +20,7 @@ PROMPT;
         async copyTemplate() {
             try {
                 await this.$writeClipboard(@js($prompt));
-                this.feedback = 'Template dan prompt tersalin.';
+                this.feedback = 'Berhasil tersalin';
             } catch {
                 this.$refs.prompt.open = true;
                 this.feedback = 'Pilih dan salin teks template.';
@@ -34,7 +36,7 @@ PROMPT;
         <label class="grid gap-2 text-sm font-semibold">JSON kalender
             <textarea name="calendar_json" rows="7" required class="rounded-xl border border-slate-200 p-3 font-mono text-sm">{{ old('calendar_json') }}</textarea>
         </label>
-        @error('calendar_json')<p role="alert" class="text-sm text-rose-700">{{ $message }}</p>@enderror
+        @error('calendar_json')<p role="alert" class="text-sm text-rose-300">{{ $message }}</p>@enderror
         <label class="grid gap-2 text-sm font-semibold">Metode impor
             <select name="mode" class="admin-control">
                 <option value="append">Tambahkan ke data yang ada</option>

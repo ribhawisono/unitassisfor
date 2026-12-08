@@ -27,6 +27,23 @@ class AcademicResolver{
              ->orWhere('agenda.type', 'kalender'))
          ->orderByDesc('periode.academic_year')->orderBy('agenda.sort_order')
          ->orderBy('agenda.starts_on')->orderBy('agenda.id')
-         ->get(['agenda.*', 'periode.term', 'periode.academic_year', 'periode.catatan_kaki'])->all();
+         ->get(['agenda.*', 'periode.term', 'periode.academic_year', 'periode.catatan_kaki'])
+         ->each(function ($agenda) {
+             $agenda->date_label = self::calendarDateLabel($agenda);
+         })->all();
+ }
+
+ private static function calendarDateLabel(object $agenda): string
+ {
+     $start = \Illuminate\Support\Carbon::parse($agenda->starts_on)->locale('id');
+     $end = \Illuminate\Support\Carbon::parse($agenda->ends_on)->locale('id');
+     $format = $agenda->month_only ? 'F Y' : 'j F Y';
+     $last = $end->translatedFormat($format);
+     if ($start->translatedFormat($format) === $last) {
+         return $last;
+     }
+
+     $firstFormat = $start->year === $end->year ? ($agenda->month_only ? 'F' : 'j F') : $format;
+     return $start->translatedFormat($firstFormat).' – '.$last;
  }
 }

@@ -36,7 +36,7 @@
                             <time datetime="{{ $aspirasi->created_at->toAtomString() }}">{{ $aspirasi->created_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB</time>
                         </td>
                         <td class="px-4 py-4">
-                            <span @class(['rounded-full px-2.5 py-1 text-xs font-bold', 'bg-[#334EAC]/10 text-[#334EAC]' => $reviewed, 'bg-slate-100 text-slate-700' => !$reviewed])>
+                            <span @class(['rounded-full px-2.5 py-1 text-xs font-bold', 'border border-sky-500/25 bg-sky-500/10 text-sky-300' => $reviewed, 'bg-slate-100 text-slate-700' => !$reviewed])>
                                 {{ $reviewed ? 'DITINJAU' : 'PENDING' }}
                             </span>
                         </td>
@@ -70,7 +70,7 @@
                                     <x-admin-confirm-action :action="route('admin.aspirasi.destroy', $aspirasi, absolute: false)"
                                         heading="Hapus Aspirasi" :item="Illuminate\Support\Str::limit($aspirasi->message, 100)"
                                         consequence="Pesan ini akan dihapus secara permanen dari kotak masuk aspirasi."
-                                        trigger="Hapus Aspirasi" class="rounded-lg border border-rose-200 text-rose-700" />
+                                        trigger="Hapus Aspirasi" class="rounded-lg border border-rose-500/25 text-rose-300" />
                                 </div>
                             </dialog>
                         </td>

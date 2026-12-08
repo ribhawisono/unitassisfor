@@ -1,4 +1,4 @@
-<x-site-layout body-class="bg-slate-50 text-slate-800 antialiased">
+<x-site-layout body-class="admin-theme bg-[#0A0F1D] text-[#CBD5E1] antialiased">
     <x-slot:head>{{ $head ?? '' }}</x-slot:head>
 
     <div data-admin-shell class="min-h-screen lg:flex">
@@ -8,10 +8,10 @@
         <x-admin-sidebar />
         <main class="admin-content min-w-0 flex-1 space-y-8 p-4 sm:p-6 lg:p-10">
             @if (session('success'))
-                <p role="status" class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">{{ session('success') }}</p>
+                <p role="status" class="rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-4 text-sm text-emerald-300">{{ session('success') }}</p>
             @endif
             @if ($errors->any())
-                <div role="alert" class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
+                <div role="alert" class="rounded-xl border border-rose-500/25 bg-rose-500/10 p-4 text-sm text-rose-300">
                     <ul class="list-disc pl-5">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>

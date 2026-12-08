@@ -2,7 +2,7 @@
     <h2 id="archive-heading" class="text-lg font-black text-slate-900">Arsip Periode</h2>
 
     @foreach ($errors->restore->all() as $message)
-        <p role="alert" class="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-800">{{ $message }}</p>
+        <p role="alert" class="rounded-lg border border-rose-500/25 bg-rose-500/10 p-3 text-sm font-semibold text-rose-300">{{ $message }}</p>
     @endforeach
 
     @if (! $archivedPeriod)

@@ -1,4 +1,4 @@
-<x-site-layout body-class="admin-content bg-slate-50 text-slate-800 font-sans min-h-screen flex items-center justify-center p-6">
+<x-site-layout body-class="admin-content admin-theme bg-[#0A0F1D] text-[#CBD5E1] font-sans min-h-screen flex items-center justify-center p-6">
     <x-slot:head>
     <title>Login Admin - Unitas SI</title>
     </x-slot:head>
@@ -11,13 +11,13 @@
         </div>
 
         @if(session('success'))
-            <div class="p-4 bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold rounded-xl">
+            <div class="p-4 bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-bold rounded-xl">
                 {{ session('success') }}
             </div>
         @endif
 
         @if($errors->any())
-            <div class="p-4 bg-rose-100 border border-rose-300 text-rose-800 text-xs font-bold rounded-xl">
+            <div class="p-4 bg-rose-500/10 border border-rose-500/25 text-rose-300 text-xs font-bold rounded-xl">
                 {{ $errors->first() }}
             </div>
         @endif

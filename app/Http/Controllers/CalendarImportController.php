@@ -43,22 +43,33 @@ class CalendarImportController extends Controller
         $rows = [];
         foreach ($calendar['items'] as $index => $item) {
             $dates = explode('/', trim($item['tanggal']));
-            foreach ($dates as $date) {
-                if (!preg_match('/^\d{4}-\d{2}-\d{2}$/D', $date)) {
-                    $this->invalidDate($index);
-                }
-                $parsed = \DateTimeImmutable::createFromFormat('!Y-m-d', $date);
-                if (!$parsed || $parsed->format('Y-m-d') !== $date) {
-                    $this->invalidDate($index);
-                }
-            }
+            $monthOnly = strlen($dates[0]) === 7;
+            $format = $monthOnly ? 'Y-m' : 'Y-m-d';
             $end = $dates[1] ?? $dates[0];
             if (count($dates) > 2 || $end < $dates[0]) {
                 $this->invalidDate($index);
             }
+            $bounds = [];
+            foreach ($dates as $date) {
+                if (!preg_match('/^[1-9]\d{3}-\d{2}(?:-\d{2})?$/D', $date)) {
+                    $this->invalidDate($index);
+                }
+                $parsed = \DateTimeImmutable::createFromFormat('!'.$format, $date);
+                if (!$parsed || $parsed->format($format) !== $date) {
+                    $this->invalidDate($index);
+                }
+                $bounds[] = $parsed;
+            }
+            $startDate = $bounds[0];
+            $endDate = $bounds[1] ?? $startDate;
+            if ($monthOnly) {
+                $endDate = $endDate->modify('last day of this month');
+            }
             $rows[$item['semester'] === 'Gasal' ? 'ganjil' : 'genap'][] = [
                 'type' => 'kalender', 'title' => trim($item['kegiatan']), 'description' => $item['keterangan'],
-                'sort_order' => $item['no'], 'starts_on' => $dates[0], 'ends_on' => $end,
+                'sort_order' => $item['no'], 'month_only' => $monthOnly,
+                'starts_on' => $startDate->format('Y-m-d'),
+                'ends_on' => $endDate->format('Y-m-d'),
                 'is_published' => true, 'created_at' => now(), 'updated_at' => now(),
             ];
         }
@@ -93,6 +104,6 @@ class CalendarImportController extends Controller
 
     private function invalidDate(int $index): never
     {
-        throw ValidationException::withMessages(['calendar_json' => 'Tanggal item '.($index + 1).' harus berupa YYYY-MM-DD atau rentang YYYY-MM-DD/YYYY-MM-DD yang berurutan.']);
+        throw ValidationException::withMessages(['calendar_json' => 'Tanggal item '.($index + 1).' harus berupa YYYY-MM atau YYYY-MM-DD. Untuk rentang, gunakan dua tanggal berurutan dengan format yang sama, dipisahkan garis miring.']);
     }
 }

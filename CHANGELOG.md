@@ -4,6 +4,12 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+## [3.9.7] - 2026-12-08
+
+- Menerapkan tema biru malam pada panel admin, termasuk formulir, navigasi, tabel, dan grafik kunjungan.
+- Menyatukan tombol salin publik dan admin dengan cadangan untuk HTTP serta konfirmasi setelah penyalinan berhasil.
+- Menambahkan dukungan agenda berbasis bulan dan rentang bulan pada impor JSON dan tampilan Kalender Akademik.
+
 ## [3.9.6] - 2026-12-08
 
 - Menghapus tombol Cek Jadwal Kelas dari hero beranda dan mempertahankan dua tautan utama.

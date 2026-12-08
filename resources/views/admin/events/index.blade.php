@@ -37,9 +37,9 @@
                                 <td class="p-4 text-slate-600">{{ $e->created_at?->copy()->setTimezone('Asia/Jakarta')->format('d M Y, H:i \W\I\B') ?? '—' }}</td>
                                 <td class="p-4">
                                     @if ($e->isEffectivelyPublished())
-                                        <span class="rounded-full bg-emerald-100 px-2.5 py-1 font-bold text-emerald-800">Terbit</span>
+                                        <span class="rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 font-bold text-emerald-300">Terbit</span>
                                     @elseif ($e->status === 'scheduled' && $e->published_at?->isFuture())
-                                        <span class="whitespace-nowrap rounded-full bg-amber-100 px-2.5 py-1 font-bold text-amber-800">Terjadwal ({{ $e->published_at->copy()->setTimezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB)</span>
+                                        <span class="whitespace-nowrap rounded-full bg-amber-500/10 border border-amber-500/25 px-2.5 py-1 font-bold text-amber-300">Terjadwal ({{ $e->published_at->copy()->setTimezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB)</span>
                                     @else
                                         <span class="rounded-full bg-slate-100 px-2.5 py-1 font-bold text-slate-700">Draf</span>
                                     @endif
