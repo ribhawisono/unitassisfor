@@ -12,6 +12,7 @@ class CalendarImportController extends Controller
 {
     public function __invoke(Request $request)
     {
+        $request->merge(["calendar_json" => preg_replace("/^\x{FEFF}|\x{00A0}/u", " ", (string) $request->input("calendar_json"))]);
         $input = $request->validate([
             'mode' => 'required|in:append,replace',
             'calendar_json' => 'required|string|max:250000|json',
