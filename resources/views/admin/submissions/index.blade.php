@@ -3,7 +3,7 @@
     <title>Kurasi Artikel - Admin Unitas SI</title>
     </x-slot:head>
 
-            <h1 class="text-3xl font-black text-slate-900">Kurasi Artikel Mahasiswa</h1>
+            <div><h1>Kurasi Artikel Mahasiswa</h1><p class="mt-1 text-sm text-slate-500">Tinjau isi kiriman mahasiswa sebelum menerbitkannya di blog.</p></div>
 
             <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-xs" tabindex="0" aria-label="Tabel submissions">
                 <table class="w-full text-left text-xs">
@@ -30,7 +30,7 @@
                                     </span>
                                 </td>
                                 <td class="p-4 text-right space-x-2">
-                                    <a href="{{ route('admin.submissions.show', $sub->id) }}" class="px-3 py-1.5 bg-[#334EAC] hover:bg-[#334EAC] text-white font-bold rounded-lg text-xs">Review Isi &rarr;</a>
+                                    <a href="{{ route('admin.submissions.show', $sub->id) }}" class="admin-primary">Review Isi &rarr;</a>
                                 </td>
                             </tr>
                         @empty

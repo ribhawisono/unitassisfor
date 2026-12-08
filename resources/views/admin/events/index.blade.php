@@ -5,10 +5,10 @@
 
     <div x-data="{ creating: @js(old('title') !== null || $errors->any()) }" class="space-y-6">
         <header class="flex flex-wrap items-center justify-between gap-3">
-            <h1 class="text-3xl font-black text-slate-900">Kelola Event & Kegiatan Unitas SI</h1>
+            <div><h1>Kelola Event & Kegiatan Unitas SI</h1><p class="mt-1 text-sm text-slate-500">Kelola jadwal kegiatan dan informasi acara yang tampil di website.</p></div>
             <button type="button" @click="creating = !creating; if (creating) $nextTick(() => $refs.createForm.scrollIntoView({ block: 'start' }))"
                     :aria-expanded="creating" aria-controls="create-record"
-                    class="inline-flex min-h-11 items-center rounded-full bg-[#334EAC] px-5 py-2 text-sm font-bold text-white">
+                    class="admin-primary min-h-11">
                 + Tambah
             </button>
         </header>
@@ -37,16 +37,16 @@
                                 <td class="p-4 text-slate-600">{{ $e->created_at?->copy()->setTimezone('Asia/Jakarta')->format('d M Y, H:i \W\I\B') ?? '—' }}</td>
                                 <td class="p-4">
                                     @if ($e->isEffectivelyPublished())
-                                        <span class="rounded-lg bg-emerald-100 px-2.5 py-1 font-bold text-emerald-800">Terbit</span>
+                                        <span class="rounded-full bg-emerald-100 px-2.5 py-1 font-bold text-emerald-800">Terbit</span>
                                     @elseif ($e->status === 'scheduled' && $e->published_at?->isFuture())
-                                        <span class="whitespace-nowrap rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-800">Terjadwal ({{ $e->published_at->copy()->setTimezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB)</span>
+                                        <span class="whitespace-nowrap rounded-full bg-amber-100 px-2.5 py-1 font-bold text-amber-800">Terjadwal ({{ $e->published_at->copy()->setTimezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB)</span>
                                     @else
-                                        <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-bold text-slate-700">Draf</span>
+                                        <span class="rounded-full bg-slate-100 px-2.5 py-1 font-bold text-slate-700">Draf</span>
                                     @endif
                                 </td>
                                 <td class="p-4 text-right space-x-2">
                                     <x-admin-web-preview-link route-name="events.show" :parameter="$e->slug" :published="$e->isEffectivelyPublished()" />
-                                    <a href="{{ route('admin.events.edit', $e['id']) }}" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs">Edit</a>
+                                    <a href="{{ route('admin.events.edit', $e['id']) }}" class="admin-secondary">Edit</a>
                                     <x-admin-confirm-action :action="route('admin.events.destroy', $e['id'])"
                                         heading="Hapus Kegiatan" :item="$e->title"
                                         confirm="Hapus Kegiatan"

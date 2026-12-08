@@ -5,7 +5,7 @@ if (array_key_exists('is_published', $initial)) $initial['is_published'] = (bool
 @endphp
 <x-admin-layout>
 <div x-data="{ form: {{ Illuminate\Support\Js::from($initial) }}, editing: {{ Illuminate\Support\Js::from($edit?->id ?? old('_edit')) }}, open(row=null) { this.form = row ? {...row} : {{ Illuminate\Support\Js::from($defaults) }}; this.editing=row?.id ?? null; this.$refs.modal.showModal(); } }" x-init="{{ ($errors->any() || $edit) ? '$refs.modal.showModal()' : '' }}" class="min-w-0 space-y-5">
-<header class="flex flex-wrap items-center justify-between gap-3"><h1 class="text-2xl font-black">{{ $title }}</h1><button type="button" @click="open()" class="inline-flex items-center gap-2 rounded-lg bg-[#334EAC] px-4 py-3 text-white"><svg class="h-4 w-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Tambah</button></header>
+<header class="flex flex-wrap items-center justify-between gap-3"><div><h1>{{ $title }}</h1><p class="mt-1 text-sm text-slate-500">Kelola entri dan urutannya pada halaman publik.</p></div><button type="button" @click="open()" class="admin-primary"><svg class="h-4 w-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Tambah</button></header>
 @if($kind==='campuses')<a class="inline-block text-sm font-semibold text-[#334EAC] underline" href="{{ route('admin.content.index','facilities') }}">Kelola fasilitas kampus</a>@endif
 @if($kind==='attributes')<div class="flex gap-4 text-sm font-semibold text-[#334EAC]"> <a class="underline" href="{{ route('admin.content.index','steps') }}">Kelola tahapan</a><a class="underline" href="{{ route('admin.content.index','attribute-faqs') }}">Kelola FAQ atribut</a></div>@endif
 @if($kind==='courses')<form method="GET"><label class="text-sm font-semibold">Semester <select name="semester" class="rounded-lg border p-2"><option value="">Semua</option>@foreach(range(1,8) as $n)<option value="{{ $n }}" @selected(request('semester')==$n)>{{ $n }}</option>@endforeach</select></label><button class="ml-2 rounded-lg border px-3 py-2">Filter</button></form>@endif
@@ -25,5 +25,5 @@ if (array_key_exists('is_published', $initial)) $initial['is_published'] = (bool
 @else<input name="{{ $key }}" x-model="form.{{ $key }}" type="{{ str_ends_with($key,'_sks') || $key==='sort_order' ? 'number' : 'text' }}" class="min-w-0 rounded-lg border p-3">@endif
 </label>@endif
 @endforeach
-<footer class="flex justify-end gap-3 sm:col-span-2"><button type="button" @click="$refs.modal.close()" class="rounded-lg border px-4 py-2">Batal</button><button class="rounded-lg bg-[#334EAC] px-4 py-2 text-white">Simpan</button></footer></form></dialog>
+<footer class="flex justify-end gap-3 sm:col-span-2"><button type="button" @click="$refs.modal.close()" class="admin-secondary">Batal</button><button class="admin-primary">Simpan</button></footer></form></dialog>
 </div></x-admin-layout>

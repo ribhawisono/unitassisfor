@@ -42,7 +42,7 @@
                         </td>
                         <td class="whitespace-nowrap px-4 py-4">
                             <button type="button" @click="$refs.review.showModal()" aria-haspopup="dialog"
-                                    class="rounded-lg bg-[#334EAC] px-3 py-2 font-semibold text-white hover:bg-[#334EAC]/90 focus-visible:ring-2 focus-visible:ring-[#334EAC] focus-visible:ring-offset-2">
+                                    class="admin-primary">
                                 Review Isi <span aria-hidden="true">→</span>
                             </button>
 
@@ -64,7 +64,7 @@
                                         <form method="POST" action="{{ route('admin.aspirasi.review', $aspirasi, absolute: false) }}">
                                             @csrf
                                             @method('PATCH')
-                                            <button class="rounded-lg bg-[#334EAC] px-4 py-2 font-semibold text-white">Tandai Sudah Ditinjau</button>
+                                            <button class="admin-primary">Tandai Sudah Ditinjau</button>
                                         </form>
                                     @endunless
                                     <x-admin-confirm-action :action="route('admin.aspirasi.destroy', $aspirasi, absolute: false)"

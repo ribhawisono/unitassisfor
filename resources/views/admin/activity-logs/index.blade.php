@@ -9,7 +9,7 @@
         <label>Tindakan <select name="action" class="block rounded-lg border p-2"><option value="">Semua tindakan</option>
             @foreach($actions as $key => $label)<option value="{{ $key }}" @selected(request('action') === $key)>{{ $label }}</option>@endforeach
         </select></label>
-        <button class="rounded-lg bg-[#334EAC] px-4 py-2 text-white">Terapkan</button>
+        <button class="admin-primary">Terapkan</button>
         <a class="p-2 underline" href="{{ route('admin.activity-logs') }}">Reset filter</a>
     </form>
     <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
@@ -21,8 +21,8 @@
             @forelse($logs as $log)
                 <tr class="border-t align-top">
                     <td class="p-3">{{ $log->created_at->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB</td>
-                    <td class="p-3">{{ $log->actor_name }} <span class="rounded bg-slate-100 px-2">{{ $log->actor_role }}</span></td>
-                    <td class="p-3"><span class="rounded bg-blue-50 px-2 text-[#334EAC]">{{ $actions[$log->action] ?? $log->action }}</span></td>
+                    <td class="p-3">{{ $log->actor_name }} <span class="rounded-full bg-slate-100 px-2.5 py-1">{{ $log->actor_role }}</span></td>
+                    <td class="p-3"><span class="rounded-full bg-[#334EAC]/10 px-2.5 py-1 text-[#334EAC]">{{ $actions[$log->action] ?? $log->action }}</span></td>
                     <td class="p-3">{{ $log->module }}<strong class="block">{{ $log->subject_label }}</strong></td>
                     <td class="p-3">{{ $log->device_info ?? '—' }}<br>{{ $log->ip_address ?? '—' }}</td>
                     <td class="p-3">

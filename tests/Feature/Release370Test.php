@@ -195,11 +195,10 @@ class Release370Test extends TestCase
         $disk->assertExists('articles/cover.png');
     }
 
-    public function test_homepage_links_directly_to_the_class_schedule(): void
+    public function test_home_hero_omits_schedule_cta_and_schedule_remains_available(): void
     {
         $this->get('/')->assertOk()
-            ->assertSee('href="/informasi/akademis#jadwal"', false)
-            ->assertSee('Cek Jadwal Kelas');
+            ->assertDontSee('Cek Jadwal Kelas');
         $this->get('/informasi/akademis')->assertOk()->assertSee('id="jadwal"', false);
     }
 

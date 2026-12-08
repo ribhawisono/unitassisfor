@@ -1,9 +1,9 @@
-<x-site-layout body-class="bg-slate-900 text-slate-800 font-sans min-h-screen flex items-center justify-center p-6">
+<x-site-layout body-class="admin-content bg-slate-50 text-slate-800 font-sans min-h-screen flex items-center justify-center p-6">
     <x-slot:head>
     <title>Login Admin - Unitas SI</title>
     </x-slot:head>
 
-    <div class="max-w-md w-full bg-white rounded-3xl p-8 shadow-2xl border border-slate-200 space-y-6">
+    <div class="max-w-md w-full bg-white rounded-3xl p-8 shadow-xs border border-slate-200 space-y-6">
         
         <div class="text-center space-y-2">
             <h1 class="text-2xl font-black text-slate-900">Admin Unitas SI</h1>
@@ -35,7 +35,7 @@
                 <input type="password" name="password" required placeholder="••••••••" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold focus:outline-none focus:border-[#334EAC]">
             </div>
 
-            <button type="submit" class="w-full py-3.5 bg-[#334EAC] hover:bg-[#334EAC] text-white font-extrabold rounded-xl text-xs transition-all shadow-lg shadow-[#334EAC]/20">
+            <button type="submit" class="admin-primary w-full">
                 Masuk ke Admin Panel &rarr;
             </button>
         </form>

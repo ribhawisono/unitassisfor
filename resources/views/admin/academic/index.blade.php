@@ -51,12 +51,21 @@
         <header class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div class="min-w-0">
                 <h1 class="text-2xl font-black text-slate-900">{{ $title }}</h1>
+                <p class="mt-2 text-sm text-slate-500">{{ $kind === 'timelines' ? 'Kelola agenda dan surat edaran per tahun akademik.' : 'Kelola pertanyaan dan jawaban yang tampil di website.' }}</p>
             </div>
-            <button type="button" @click="openCreate()" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#334EAC] px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#293f8b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334EAC] focus-visible:ring-offset-2">
+            <div class="flex flex-wrap items-center gap-2">
+            @if ($kind === 'timelines')
+                <button type="button" class="admin-secondary" @click="$refs.importDialog.showModal()">Import JSON</button>
+            @endif
+            <button type="button" @click="openCreate()" class="admin-primary shrink-0">
                 <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
                 Tambah
             </button>
+            </div>
         </header>
+        @if ($kind === 'timelines')
+            @include('admin.academic.calendar-import')
+        @endif
 
         @if (session('warning'))
             <p role="status" class="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{{ session('warning') }}</p>
@@ -93,7 +102,7 @@
                                 @endif
                             </td>
                             @if ($kind === 'timelines')
-                                <td class="p-3">{{ $row->academic_year ?? $row->term_id }}<br>{{ $row->starts_on }}–{{ $row->ends_on }}</td>
+                                <td class="p-3">{{ $terms->firstWhere('id', $row->term_id)?->academic_year ?? '—' }}<br>{{ $row->starts_on }}–{{ $row->ends_on }}</td>
                                 <td class="p-3">{{ $row->is_published ? 'Terbit' : 'Draf' }}</td>
                             @else
                                 <td class="p-3">{{ ucfirst($row->placement) }}</td>
@@ -165,8 +174,8 @@
                         @endif
                     @endforeach
                     <div class="sticky bottom-0 -mx-5 -mb-5 flex justify-end gap-3 border-t border-slate-200 bg-white p-4 sm:col-span-2">
-                        <button type="button" @click="closeModal()" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Batal</button>
-                        <button type="submit" class="rounded-lg bg-[#334EAC] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#293f8b]">Simpan</button>
+                        <button type="button" @click="closeModal()" class="admin-secondary">Batal</button>
+                        <button type="submit" class="admin-primary">Simpan</button>
                     </div>
                 </form>
             </section>

@@ -59,7 +59,7 @@
               readTab() {
                   const hash = location.hash.slice(1);
                   const tab = hash === 'krs' ? 'ensiklopedi' : hash || new URLSearchParams(location.search).get('tab');
-                  this.activeTab = ['kurikulum', 'jadwal', 'jadwal-ujian', 'biaya', 'ensiklopedi'].includes(tab) ? tab : 'kurikulum';
+                  this.activeTab = ['kurikulum', 'jadwal', 'jadwal-ujian', 'kalender-akademik', 'biaya', 'ensiklopedi'].includes(tab) ? tab : 'kurikulum';
               },
               async copyLink(id) {
                   if (!id) return;
@@ -86,31 +86,36 @@
             </p>
         </section>
 
-        <div class="p-1.5 bg-slate-200/60 rounded-3xl md:rounded-full max-w-4xl mx-auto w-full">
-            <div role="tablist" aria-label="Informasi akademis" class="flex gap-1.5 overflow-x-auto snap-x snap-mandatory scrollbar-hide md:grid md:grid-cols-5 md:overflow-visible w-full">
+        <div class="p-1.5 bg-slate-200/60 rounded-3xl md:rounded-full max-w-6xl mx-auto w-full">
+            <div role="tablist" aria-label="Informasi akademis" class="flex gap-1.5 overflow-x-auto snap-x snap-mandatory scrollbar-hide lg:grid lg:grid-cols-6 lg:overflow-visible w-full">
                 <button role="tab" id="tab-kurikulum" aria-controls="kurikulum" :aria-selected="activeTab === 'kurikulum'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'kurikulum'"
                         :class="activeTab === 'kurikulum' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
-                        class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
+                        class="shrink-0 snap-start whitespace-nowrap px-5 lg:px-0 lg:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
                     Kurikulum & Materi
                 </button>
                 <button role="tab" id="tab-jadwal" aria-controls="jadwal" :aria-selected="activeTab === 'jadwal'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'jadwal'"
                         :class="activeTab === 'jadwal' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
-                        class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
+                        class="shrink-0 snap-start whitespace-nowrap px-5 lg:px-0 lg:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
                     Jadwal Kuliah
                 </button>
                 <button role="tab" id="tab-jadwal-ujian" aria-controls="jadwal-ujian" :aria-selected="activeTab === 'jadwal-ujian'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'jadwal-ujian'"
                         :class="activeTab === 'jadwal-ujian' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
-                        class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
+                        class="shrink-0 snap-start whitespace-nowrap px-5 lg:px-0 lg:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
                     Jadwal Ujian
+                </button>
+                <button role="tab" id="tab-kalender-akademik" aria-controls="kalender-akademik" :aria-selected="activeTab === 'kalender-akademik'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'kalender-akademik'"
+                        :class="activeTab === 'kalender-akademik' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
+                        class="shrink-0 snap-start whitespace-nowrap px-5 lg:px-0 lg:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
+                    Kalender Akademik
                 </button>
                 <button role="tab" id="tab-biaya" aria-controls="biaya" :aria-selected="activeTab === 'biaya'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'biaya'"
                         :class="activeTab === 'biaya' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
-                        class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
+                        class="shrink-0 snap-start whitespace-nowrap px-5 lg:px-0 lg:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
                     Biaya & Ujian
                 </button>
                 <button role="tab" id="tab-ensiklopedi" aria-controls="ensiklopedi" :aria-selected="activeTab === 'ensiklopedi'" @keydown.right.prevent="$el.nextElementSibling?.focus()" @keydown.left.prevent="$el.previousElementSibling?.focus()" @click="activeTab = 'ensiklopedi'"
                         :class="activeTab === 'ensiklopedi' ? 'bg-[#334EAC] text-white shadow-md font-black' : 'text-slate-600 hover:text-slate-900 font-bold hover:bg-slate-300/40'"
-                        class="shrink-0 snap-start whitespace-nowrap px-5 md:px-0 md:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
+                        class="shrink-0 snap-start whitespace-nowrap px-5 lg:px-0 lg:w-full py-3 rounded-2xl md:rounded-full text-xs md:text-sm transition-all text-center cursor-pointer">
                     Ensiklopedi Sisfor
                 </button>
             </div>
@@ -129,6 +134,7 @@
         </section>
         <x-jadwal-kuliah :jadwal-data="$jadwalAll" :schedule-classes="$scheduleClasses" />
         @include('partials.exam-schedules')
+        @include('partials.academic-calendar')
         @php
             $krsData = $informasi->where('category', 'Panduan KRS & Praktikum');
         @endphp
@@ -166,30 +172,6 @@
                 @endif
             </div>
 
-            @if ($academicTimelines->isNotEmpty())
-                <section class="space-y-4" aria-labelledby="kalender-akademik-heading">
-                    <h2 id="kalender-akademik-heading" class="text-xl font-black text-slate-900">Kalender Akademik</h2>
-                    <div class="grid gap-4 md:grid-cols-2">
-                        @foreach ($academicTimelines as $item)
-                            <article class="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                                <div>
-                                    <h3 class="font-bold text-slate-900">{{ $item->title }}</h3>
-                                    <p class="mt-1 text-sm font-semibold text-[#334EAC]">{{ $item->starts_on }} — {{ $item->ends_on }}</p>
-                                </div>
-                                @if ($item->description)
-                                    <p class="text-sm leading-relaxed text-slate-600">{{ $item->description }}</p>
-                                @endif
-                                @if ($item->source_url)
-                                    <a class="inline-flex items-center gap-2 text-sm font-semibold text-[#334EAC] underline underline-offset-4" href="{{ $item->source_url }}" target="_blank" rel="noopener noreferrer">
-                                        Sumber resmi
-                                        <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6m-11 4L20 4M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>
-                                    </a>
-                                @endif
-                            </article>
-                        @endforeach
-                    </div>
-                </section>
-            @endif
 
         </section>
 

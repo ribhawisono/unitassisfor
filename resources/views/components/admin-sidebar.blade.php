@@ -38,19 +38,19 @@
 @endphp
 
 <div x-data="adminNavigation" class="sticky top-0 z-50 lg:static lg:shrink-0">
-    <header class="flex h-14 items-center justify-between bg-slate-900 px-4 text-white lg:hidden">
+    <header class="flex h-14 items-center justify-between border-b border-slate-200 bg-white px-4 text-slate-900 lg:hidden">
         <p class="font-extrabold">Admin Unitas SI</p>
         <button x-ref="toggle" type="button" @click="show()" :aria-expanded="open.toString()" aria-controls="admin-drawer" aria-label="Buka menu admin"
                 class="flex h-10 w-10 items-center justify-center rounded-lg focus-visible:ring-2 focus-visible:ring-[#334EAC]">
             <svg aria-hidden="true" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
     </header>
-    <aside class="hidden sticky top-0 h-dvh w-72 flex-col gap-4 overflow-y-auto bg-slate-900 p-4 text-white lg:flex">
+    <aside class="hidden sticky top-0 h-dvh w-72 flex-col gap-4 overflow-y-auto border-r border-slate-200 bg-white p-4 text-slate-900 lg:flex">
         <p class="text-lg font-extrabold">Admin Unitas SI</p>
     @include('partials.admin-navigation', ['placement' => 'desktop'])
     </aside>
     <dialog id="admin-drawer" x-ref="drawer" @cancel.prevent="close()" @click.self="close()"
-            aria-labelledby="admin-drawer-title" class="fixed inset-y-0 left-0 right-auto m-0 h-dvh max-h-none w-72 max-w-[85vw] overflow-y-auto bg-slate-900 p-4 text-white backdrop:bg-slate-950/60">
+            aria-labelledby="admin-drawer-title" class="fixed inset-y-0 left-0 right-auto m-0 h-dvh max-h-none w-72 max-w-[85vw] overflow-y-auto border-r border-slate-200 bg-white p-4 text-slate-900 backdrop:bg-slate-950/60">
         <div class="flex min-h-full min-w-0 flex-col">
         <div class="mb-4 flex items-center justify-between">
             <p id="admin-drawer-title" class="font-extrabold">Admin Unitas SI</p>

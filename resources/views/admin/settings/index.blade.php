@@ -20,7 +20,7 @@
                         @if(array_is_list($values[$key]))
                             <label class="flex gap-2 text-sm"><input type="checkbox" name="empty_list" value="1"> Kosongkan daftar ini</label>
                         @endif
-                        <button class="rounded-lg bg-[#334EAC] px-5 py-2.5 font-semibold text-white">Simpan bagian</button>
+                        <button class="admin-primary">Simpan bagian</button>
                     </form>
                 @endforeach
             </section>
@@ -29,7 +29,7 @@
 <section class="mt-8 rounded-xl border border-slate-200 bg-white p-5 space-y-4">
     <h2 class="text-lg font-bold">Serah Terima &amp; Backup Data</h2>
     <p class="text-sm text-slate-600">Unduh data untuk serah terima pengurus. Simpan berkas secara terbatas karena memuat data mahasiswa. Foto dan dokumen fisik perlu dicadangkan terpisah.</p>
-    <a href="{{ route('admin.settings.export') }}" class="inline-flex rounded-lg bg-[#334EAC] px-4 py-2 text-sm font-semibold text-white">Ekspor Data Serah Terima</a>
+    <a href="{{ route('admin.settings.export') }}" class="admin-primary">Ekspor Data Serah Terima</a>
     <form action="{{ route('admin.settings.export') }}" method="GET" class="flex flex-wrap items-end gap-3">
         <div class="min-w-0 w-full sm:w-auto"><label for="export-period" class="block text-sm font-semibold mb-2">Arsip Kepengurusan per Periode</label><select id="export-period" name="period" required class="w-full rounded-lg border-slate-200">@foreach(\App\Models\Period::orderByDesc('id')->get() as $period)<option value="{{ $period->id }}">{{ $period->name }}</option>@endforeach</select></div>
         <button class="rounded-lg border border-[#334EAC] text-[#334EAC] px-4 py-2 text-sm font-semibold">Ekspor Kepengurusan per Periode</button>
@@ -49,7 +49,7 @@
             heading="Pulihkan Snapshot Konten" item="Snapshot versi {{ $snapshot['version'] }}"
             consequence="Data dan berkas media yang cocok akan ditimpa oleh snapshot. Cadangkan perubahan di server sebelum memulihkan."
             trigger="Pulihkan Snapshot Konten" confirm="Pulihkan Konten"
-            class="min-h-11 rounded-full bg-[#334EAC] text-sm text-white hover:bg-[#293f8b]" />
+            class="admin-primary min-h-11" />
     @else
         <p class="text-sm text-slate-600">Snapshot konten belum tersedia atau berkasnya tidak lengkap.</p>
     @endif

@@ -5,9 +5,9 @@
 
     <div class="max-w-5xl mx-auto bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
-            <h1 class="text-xl font-black text-slate-900">Edit Artikel Resmi</h1>
+            <div><h1>Edit Artikel Resmi</h1><p class="mt-1 text-sm text-slate-500">Perbarui isi artikel, foto, atau jadwal terbit.</p></div>
             <div class="flex flex-wrap items-center gap-3">
-                <a href="{{ route('admin.articles') }}" class="text-xs font-bold text-slate-500 hover:text-slate-800">&larr; Batal</a>
+                <a href="{{ route('admin.articles') }}" class="admin-secondary">&larr; Batal</a>
                 <x-admin-web-preview-link route-name="blog.show" :parameter="$article->slug" :published="$article->isEffectivelyPublished()" edit />
             </div>
         </div>
@@ -53,7 +53,7 @@
                 </div>
             </div>
 
-            <button :disabled="submitting || uploads > 0" :aria-busy="submitting || uploads > 0" type="submit" class="w-full py-3 bg-[#334EAC] hover:bg-[#334EAC] text-white font-bold rounded-xl text-xs"><svg x-cloak x-show="submitting || uploads > 0" aria-hidden="true" class="inline-block mr-2 h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
+            <button :disabled="submitting || uploads > 0" :aria-busy="submitting || uploads > 0" type="submit" class="admin-primary w-full"><svg x-cloak x-show="submitting || uploads > 0" aria-hidden="true" class="inline-block mr-2 h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
                 Simpan Perubahan Artikel &rarr;
             </button>
         </form>

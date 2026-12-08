@@ -4,6 +4,13 @@ Semua catatan perubahan, rilis fitur, dan pembaruan sistem dicatat dalam dokumen
 
 ---
 
+## [3.9.6] - 2026-12-08
+
+- Menghapus tombol Cek Jadwal Kelas dari hero beranda dan mempertahankan dua tautan utama.
+- Menghitung divisi periode aktif tanpa memasukkan Koordinator dan BPH.
+- Menambahkan tab Kalender Akademik dengan filter, pencarian, dan tautan berbagi, serta impor JSON per tahun dengan validasi dan histori aktivitas.
+- Menyeragamkan hierarki halaman admin, kartu KPI, kontrol formulir, tabel, dialog, dan tombol dengan desain publik Web Unitas.
+
 ## [3.9.5] - 2026-12-07
 
 ### Changed

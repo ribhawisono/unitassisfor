@@ -4,8 +4,8 @@
     </x-slot:head>
 
             <div class="flex justify-between items-center">
-                <h1 class="text-3xl font-black text-slate-900">Artikel Mandiri Admin</h1>
-                <a href="{{ route('admin.articles.create') }}" class="px-5 py-2.5 bg-[#334EAC] hover:bg-[#334EAC] text-white font-bold rounded-xl text-xs">+ Buat Artikel Baru</a>
+                <div><h1>Artikel Mandiri Admin</h1><p class="mt-1 text-sm text-slate-500">Kelola draf, jadwal terbit, dan artikel yang sudah tayang.</p></div>
+                <a href="{{ route('admin.articles.create') }}" class="admin-primary">+ Buat Artikel Baru</a>
             </div>
 
             <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-xs" tabindex="0" aria-label="Tabel articles">
@@ -27,16 +27,16 @@
                                 <td class="p-4 text-slate-600">{{ $a->created_at->copy()->setTimezone('Asia/Jakarta')->format('d M Y, H:i \W\I\B') }}</td>
                                 <td class="p-4">
                                     @if ($a->isEffectivelyPublished())
-                                        <span class="rounded-lg bg-emerald-100 px-2.5 py-1 font-bold text-emerald-800">Published</span>
+                                        <span class="rounded-full bg-emerald-100 px-2.5 py-1 font-bold text-emerald-800">Published</span>
                                     @elseif ($a->status === 'scheduled' && $a->published_at?->isFuture())
-                                        <span class="whitespace-nowrap rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-800">Scheduled ({{ $a->published_at->copy()->setTimezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB)</span>
+                                        <span class="whitespace-nowrap rounded-full bg-amber-100 px-2.5 py-1 font-bold text-amber-800">Scheduled ({{ $a->published_at->copy()->setTimezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB)</span>
                                     @else
-                                        <span class="rounded-lg bg-slate-100 px-2.5 py-1 font-bold text-slate-700">Draft</span>
+                                        <span class="rounded-full bg-slate-100 px-2.5 py-1 font-bold text-slate-700">Draft</span>
                                     @endif
                                 </td>
                                 <td class="p-4 text-right space-x-2">
                                     <x-admin-web-preview-link route-name="blog.show" :parameter="$a->slug" :published="$a->isEffectivelyPublished()" />
-                                    <a href="{{ route('admin.articles.edit', $a->id) }}" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs">Edit</a>
+                                    <a href="{{ route('admin.articles.edit', $a->id) }}" class="admin-secondary">Edit</a>
                                     <x-admin-confirm-action :action="route('admin.articles.destroy', $a->id)"
                                         heading="Hapus Artikel" :item="$a->title"
                                         consequence="Artikel dan foto yang terkait akan dihapus. Tautan artikel tidak dapat dibuka lagi."

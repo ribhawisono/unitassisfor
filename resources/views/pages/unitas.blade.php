@@ -1,7 +1,5 @@
 @php
     $identity=app(\App\Services\SiteSettings::class)->get('brand');
-    $activePeriod=\App\Models\Period::where('is_active',true)->latest('id')->first();
-    $activeMembers=$activePeriod ? \App\Models\Member::where('period_id',$activePeriod->id)->get(['id','division_id']) : collect();
 @endphp
 <x-site-layout body-class="w-full min-h-screen bg-white text-slate-800 antialiased flex flex-col selection:bg-[#334EAC] selection:text-white">
     <x-slot:head>
@@ -297,14 +295,14 @@
             <div class="relative min-w-0 overflow-hidden p-3 sm:p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group flex flex-col gap-2 cursor-default">
                 <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                 <span class="text-xs font-bold text-slate-400 uppercase tracking-widest relative z-10">Pengurus Aktif</span>
-                <span class="text-3xl font-black text-slate-900 relative z-10">{{ $activeMembers->count() }} <span class="text-base font-semibold text-slate-500">Orang</span></span>
+                <span class="text-3xl font-black text-slate-900 relative z-10">{{ $memberCount }} <span class="text-base font-semibold text-slate-500">Orang</span></span>
             </div>
 
             <!-- Stat 4 -->
             <div class="relative min-w-0 overflow-hidden p-3 sm:p-6 rounded-2xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-[#334EAC]/20 hover:border-[#334EAC] group flex flex-col gap-2 cursor-default">
                 <div class="absolute top-0 left-0 w-full h-1.5 bg-[#334EAC] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
                 <span class="text-xs font-bold text-slate-400 uppercase tracking-widest relative z-10">Struktur Divisi</span>
-                <span class="text-3xl font-black text-slate-900 relative z-10">{{ $activeMembers->pluck('division_id')->unique()->count() }} <span class="text-base font-semibold text-slate-500">Divisi</span></span>
+                <span class="text-3xl font-black text-slate-900 relative z-10">{{ $divisionCount }} <span class="text-base font-semibold text-slate-500">Divisi</span></span>
             </div>
 
         </div>

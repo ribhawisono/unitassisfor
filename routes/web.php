@@ -44,7 +44,13 @@ Route::get('/about/prodi', function () {
 });
 
 Route::get('/about/unitas', function () {
-    return view('pages.unitas');
+    $activePeriod = Period::where('is_active', true)->latest('id')->first();
+    $memberCount = $activePeriod?->members()->count() ?? 0;
+    $divisionCount = $activePeriod?->divisions()
+        ->whereNotIn('divisions.name', ['Koordinator & BPH', 'Koordinator', 'BPH'])
+        ->count() ?? 0;
+
+    return view('pages.unitas', compact('activePeriod', 'memberCount', 'divisionCount'));
 })->name('about.unitas');
 
 Route::get('/about/struktural', function () {
@@ -280,6 +286,7 @@ Route::prefix('admin')->middleware(['auth', 'can:access-admin'])->group(function
     Route::get('/academic/{legacy}', [\App\Http\Controllers\AcademicAdminController::class, 'redirectLegacy'])
         ->whereIn('legacy', ['terms', 'classes', 'groups', 'schedules']);
     Route::get('/academic/{kind}', [\App\Http\Controllers\AcademicAdminController::class, 'index'])->whereIn('kind', ['timelines', 'faqs'])->name('admin.academic.index');
+    Route::post('/academic/timelines/import', \App\Http\Controllers\CalendarImportController::class)->name('admin.calendar.import');
     Route::post('/academic/{kind}', [\App\Http\Controllers\AcademicAdminController::class, 'save'])->whereIn('kind', ['timelines', 'faqs'])->name('admin.academic.store');
     Route::put('/academic/{kind}/{id}', [\App\Http\Controllers\AcademicAdminController::class, 'save'])->whereIn('kind', ['timelines', 'faqs'])->whereNumber('id')->name('admin.academic.update');
     Route::delete('/academic/{kind}/{id}', [\App\Http\Controllers\AcademicAdminController::class, 'delete'])->whereIn('kind', ['timelines', 'faqs'])->whereNumber('id')->name('admin.academic.delete');

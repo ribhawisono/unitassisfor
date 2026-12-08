@@ -10,7 +10,7 @@
 @endphp
 <x-admin-layout>
 <div x-data="{ open: {{ $errors->any() ? 'true' : 'false' }}, form: @js($initialForm), editing: @js($editingPeriod !== null), action: @js($initialAction) }" class="space-y-5">
-<header class="flex flex-wrap items-center justify-between gap-3"><h1 class="text-2xl font-black">Periode Kepengurusan</h1><button @click="form={is_published:true, clone_from:''}; editing=false; action='{{ route('admin.periods.store') }}'; open=true" class="rounded-lg bg-[#334EAC] px-4 py-3 text-white">+ Tambah</button></header>
+<header class="flex flex-wrap items-center justify-between gap-3"><div><h1>Periode Kepengurusan</h1><p class="mt-1 text-sm text-slate-500">Atur periode aktif dan akses arsip kepengurusan.</p></div><button @click="form={is_published:true, clone_from:''}; editing=false; action='{{ route('admin.periods.store') }}'; open=true" class="admin-primary">+ Tambah</button></header>
 @if(session('success'))<p role="status" class="rounded-lg bg-emerald-50 p-4 text-emerald-800">{{ session('success') }}</p>@endif
 <p class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">Periode arsip dikunci. Buka kunci periode yang dipilih untuk mengubah data, foto divisi, atau menghapus arsip yang berisi pengurus atau divisi.</p>
 <div class="max-w-full overflow-x-auto rounded-xl border bg-white"><table class="w-full min-w-[720px] text-left text-sm"><thead class="bg-slate-50"><tr><th class="p-4">Periode / Kabinet</th><th>Status</th><th>Pengurus / Divisi</th><th>Tindakan</th></tr></thead><tbody>
@@ -38,7 +38,7 @@
 @foreach(['name'=>'Nama Periode','cabinet_name'=>'Nama Kabinet','description'=>'Deskripsi'] as $key=>$label)<label class="grid gap-1 text-sm font-semibold">{{ $label }}<input name="{{ $key }}" x-model="form.{{ $key }}" class="w-full rounded-lg border p-3" @required($key==='name')></label>@endforeach
 <label class="grid gap-1 text-sm">Salin Struktur Divisi dari Periode Sebelumnya<select name="clone_from" x-model="form.clone_from" class="rounded-lg border p-3"><option value="">Tidak menyalin</option>@foreach($periods as $p)<option value="{{ $p->id }}">{{ $p->name }}</option>@endforeach</select></label>
 <label class="flex items-center gap-2"><input type="hidden" name="is_published" value="0"><input type="checkbox" name="is_published" value="1" x-model="form.is_published">Publikasikan</label>
-<div class="flex justify-end gap-3"><button type="button" @click="open=false" class="rounded-lg border px-4 py-2">Batal</button><button class="rounded-lg bg-[#334EAC] px-4 py-2 text-white">Simpan</button></div></form></dialog>
+<div class="flex justify-end gap-3"><button type="button" @click="open=false" class="admin-secondary">Batal</button><button class="admin-primary">Simpan</button></div></form></dialog>
 <section class="space-y-4"><h2 class="text-lg font-bold">Foto Divisi per Periode</h2>
 @foreach($periods as $p)
 <details class="rounded-xl border bg-white p-4"><summary class="cursor-pointer font-semibold">{{ $p->name ?? $p->label }}</summary>
@@ -52,7 +52,7 @@
 @if ($unlockedPeriod === $p->id)<input type="hidden" name="unlock_archive" value="1">@endif
 <label class="grid gap-2">Foto divisi<input name="banner_image" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-management-photo class="w-full min-w-0"></label>
 <p class="text-xs text-slate-600">Format: JPG, JPEG, PNG. Maksimal 8 MB (otomatis dikompres sebelum upload).</p>
-<div class="flex flex-wrap gap-3"><button type="button" @click="$refs.photo.close()" class="rounded-lg border px-4 py-2">Batal</button><button class="rounded-lg bg-[#334EAC] px-4 py-2 text-white">Simpan</button><button name="reset" value="1" class="text-red-700 underline">Reset ke logo</button></div></form></dialog>
+<div class="flex flex-wrap gap-3"><button type="button" @click="$refs.photo.close()" class="admin-secondary">Batal</button><button class="admin-primary">Simpan</button><button name="reset" value="1" class="text-red-700 underline">Reset ke logo</button></div></form></dialog>
 @else
     <span class="text-slate-600">Foto arsip terkunci</span>
 @endif
@@ -75,7 +75,7 @@
                     <textarea required maxlength="10000" name="tupoksi" rows="7" class="rounded-lg border p-2">{{ $bag->any() ? old('tupoksi') : $division->tupoksi }}</textarea>
                 </label>
                 @foreach($bag->all() as $message)<p class="text-sm text-red-700">{{ $message }}</p>@endforeach
-                <button class="justify-self-start rounded-lg bg-[#334EAC] px-4 py-2 text-white">Simpan perubahan</button>
+                <button class="admin-primary justify-self-start">Simpan perubahan</button>
             </form>
         </details>
     @endforeach

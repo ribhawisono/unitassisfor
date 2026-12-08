@@ -5,10 +5,10 @@
 
     <div x-data="{ creating: @js(old('title') !== null || $errors->any()) }" class="space-y-6">
         <header class="flex flex-wrap items-center justify-between gap-3">
-            <h1 class="text-3xl font-black text-slate-900">Kelola Information Corner</h1>
+            <div><h1>Kelola Information Corner</h1><p class="mt-1 text-sm text-slate-500">Atur pengumuman dan panduan yang ditampilkan untuk mahasiswa.</p></div>
             <button type="button" @click="creating = !creating; if (creating) $nextTick(() => $refs.createForm.scrollIntoView({ block: 'start' }))"
                     :aria-expanded="creating" aria-controls="create-record"
-                    class="inline-flex min-h-11 items-center rounded-full bg-[#334EAC] px-5 py-2 text-sm font-bold text-white">
+                    class="admin-primary min-h-11">
                 + Tambah
             </button>
         </header>
@@ -59,7 +59,7 @@
                                 </td>
                                 <td class="p-4 text-right space-x-2 whitespace-nowrap">
                                     <x-admin-web-preview-link route-name="information.show" :parameter="$info->id" :published="$info->isEffectivelyPublished()" />
-                                    <a href="{{ route('admin.informasi.edit', $info->id) }}" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs">
+                                    <a href="{{ route('admin.informasi.edit', $info->id) }}" class="admin-secondary">
                                         Edit
                                     </a>
                                     <x-admin-confirm-action :action="route('admin.informasi.destroy', $info->id)"
@@ -120,7 +120,7 @@
 
                     <x-information-publication-fields />
 
-                    <button type="submit" class="px-6 py-2.5 bg-[#334EAC] hover:bg-[#334EAC] text-white font-bold rounded-xl text-xs transition-all cursor-pointer">
+                    <button type="submit" class="admin-primary">
                         + Simpan Informasi
                     </button>
                 </form>

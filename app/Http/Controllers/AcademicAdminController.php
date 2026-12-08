@@ -111,7 +111,7 @@ class AcademicAdminController extends Controller
         return match ($kind) {
             'timelines' => [
                 ['name' => 'term_id', 'label' => 'Periode Akademik', 'type' => 'terms', 'required' => true],
-                ['name' => 'type', 'label' => 'Jenis Agenda', 'type' => 'select', 'options' => ['krs' => 'KRS', 'uts' => 'UTS', 'uas' => 'UAS', 'semester_pendek' => 'Semester Pendek', 'lainnya' => 'Lainnya'], 'required' => true],
+                ['name' => 'type', 'label' => 'Jenis Agenda', 'type' => 'select', 'options' => ['krs' => 'KRS', 'kalender' => 'Kalender Resmi', 'uts' => 'UTS', 'uas' => 'UAS', 'semester_pendek' => 'Semester Pendek', 'lainnya' => 'Lainnya'], 'required' => true],
                 ['name' => 'title', 'label' => 'Nama Agenda', 'type' => 'text', 'required' => true],
                 ['name' => 'starts_on', 'label' => 'Mulai', 'type' => 'date', 'required' => true],
                 ['name' => 'ends_on', 'label' => 'Selesai', 'type' => 'date', 'required' => true],
@@ -142,7 +142,7 @@ class AcademicAdminController extends Controller
         $rules = match ($kind) {
             'timelines' => [
                 'term_id' => 'required|exists:academic_terms,id',
-                'type' => 'required|in:krs,uts,uas,semester_pendek,lainnya',
+                'type' => 'required|in:kalender,krs,uts,uas,semester_pendek,lainnya',
                 'title' => 'required|string|max:255',
                 'starts_on' => 'required|date',
                 'ends_on' => 'required|date|after_or_equal:starts_on',

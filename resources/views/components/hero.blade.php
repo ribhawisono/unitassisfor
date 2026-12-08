@@ -62,11 +62,6 @@
                 </p>
 
                 <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="/informasi/akademis#jadwal"
-                       class="inline-flex min-h-11 items-center rounded-full bg-[#334EAC] px-6 py-3 text-sm font-semibold text-white hover:bg-[#293f8b]">
-                        Cek Jadwal Kelas
-                    </a>
-
                     <a href="{{ url($ctaPrimary['url']) }}"
                        class="group/cta inline-flex items-center gap-2 rounded-full border border-white bg-white px-6 py-3 text-sm font-semibold text-[#072B63] shadow-lg transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#334EAC] hover:bg-[#334EAC] hover:text-white hover:shadow-xl">
                         <span>{{ $ctaPrimary['text'] }}</span>
@@ -76,7 +71,7 @@
                     </a>
 
                     <a href="{{ url($ctaSecondary['url']) }}"
-                       class="group/cta inline-flex items-center gap-2 rounded-full border border-white bg-transparent px-6 py-3 text-sm font-semibold text-white transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#334EAC] hover:bg-[#334EAC] hover:shadow-xl">
+                       class="group/cta inline-flex items-center gap-2 rounded-full border border-white bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#334EAC] hover:bg-[#334EAC] hover:shadow-xl">
                         <span>{{ $ctaSecondary['text'] }}</span>
                         <svg class="size-4 transition-transform duration-300 group-hover/cta:translate-x-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />

@@ -1,4 +1,4 @@
-<x-site-layout body-class="bg-slate-100 text-slate-800 antialiased">
+<x-site-layout body-class="bg-slate-50 text-slate-800 antialiased">
     <x-slot:head>{{ $head ?? '' }}</x-slot:head>
 
     <div data-admin-shell class="min-h-screen lg:flex">
@@ -6,7 +6,7 @@
             <span hidden data-saved-draft-path="{{ $savedDraft['path'] }}" data-saved-draft-revision="{{ $savedDraft['revision'] }}"></span>
         @endif
         <x-admin-sidebar />
-        <main class="min-w-0 flex-1 space-y-8 p-4 sm:p-6 lg:p-10">
+        <main class="admin-content min-w-0 flex-1 space-y-8 p-4 sm:p-6 lg:p-10">
             @if (session('success'))
                 <p role="status" class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">{{ session('success') }}</p>
             @endif

@@ -85,13 +85,14 @@ class PhaseFiveBatchBTest extends TestCase
         $this->get('/')->assertOk();
     }
 
-    public function test_empty_timeline_and_group_links_do_not_render_on_academic_page(): void
+    public function test_empty_calendar_has_its_own_tab_and_empty_group_links_are_hidden(): void
     {
         $response = $this->get('/informasi/akademis')->assertOk();
 
         $response->assertDontSee('Kalender akademik belum diumumkan.')
             ->assertDontSee('Tautan grup resmi belum tersedia.')
-            ->assertDontSee('Kalender Akademik', false)
+            ->assertSee('id="tab-kalender-akademik"', false)
+            ->assertSee('Tidak ada agenda yang sesuai.')
             ->assertDontSee('Grup Mahasiswa', false);
     }
 

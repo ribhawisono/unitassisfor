@@ -4,7 +4,7 @@
     </x-slot:head>
 
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <h1 class="text-3xl font-black text-slate-900">Kelola Struktural Kepengurusan</h1>
+                <div><h1>Kelola Struktural Kepengurusan</h1><p class="mt-1 text-sm text-slate-500">Pilih periode untuk melihat atau mengelola daftar pengurus.</p></div>
 
                 <!-- Filter Tab Periode -->
                 <form action="{{ route('admin.members') }}" method="GET" class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-xs">
@@ -37,7 +37,7 @@
                 </section>
             @endif
             @if ($canManageMembers)
-                <button type="button" @click="$refs.createMember.showModal()" class="rounded-lg bg-[#334EAC] px-4 py-3 text-white">+ Tambah Pengurus</button>
+                <button type="button" @click="$refs.createMember.showModal()" class="admin-primary">+ Tambah Pengurus</button>
             @endif
             <!-- Tabel Daftar Pengurus -->
             <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-xs" tabindex="0" aria-label="Tabel members">
@@ -70,7 +70,7 @@
                                 <td class="p-4 font-semibold text-slate-600">{{ $m->period?->label }}</td>
                                 @if ($canManageMembers)
                                 <td class="p-4 text-right space-x-2">
-                                    <a href="{{ route('admin.members.edit', $archiveUnlocked ? [$m->id, 'unlock_archive' => 1] : [$m->id]) }}" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs">Edit</a>
+                                    <a href="{{ route('admin.members.edit', $archiveUnlocked ? [$m->id, 'unlock_archive' => 1] : [$m->id]) }}" class="admin-secondary">Edit</a>
                                     <form action="{{ route('admin.members.destroy', $m->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Hapus pengurus ini?')">
                                         @csrf
                                         @method('DELETE')
@@ -150,7 +150,7 @@
                         <input type="text" name="tupoksi" value="{{ is_string(old('tupoksi')) ? old('tupoksi') : '' }}" placeholder="Contoh: Mengelola event, Melakukan rekrutmen" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold">
                     </div>
 
-                    <button type="submit" class="px-6 py-2.5 bg-[#334EAC] hover:bg-[#334EAC] text-white font-bold rounded-xl text-xs transition-all">
+                    <button type="submit" class="admin-primary">
                         + Simpan Pengurus
                     </button>
                 </form>

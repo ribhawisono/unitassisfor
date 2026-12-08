@@ -73,7 +73,7 @@
                         </div>
                     </div>
 
-                    <button :disabled="submitting || uploads > 0" :aria-busy="submitting || uploads > 0" type="submit" class="px-6 py-2.5 bg-[#334EAC] hover:bg-[#334EAC] text-white font-bold rounded-xl text-xs transition-all"><svg x-cloak x-show="submitting || uploads > 0" aria-hidden="true" class="inline-block mr-2 h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
+                    <button :disabled="submitting || uploads > 0" :aria-busy="submitting || uploads > 0" type="submit" class="admin-primary"><svg x-cloak x-show="submitting || uploads > 0" aria-hidden="true" class="inline-block mr-2 h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
                         + Simpan Event
                     </button>
                 </form>

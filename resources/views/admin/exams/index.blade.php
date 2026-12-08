@@ -1,7 +1,7 @@
 @php
     use App\Models\ExamSchedule;
-    $primary = 'inline-flex min-h-11 items-center justify-center rounded-full bg-[#334EAC] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#293f8b]';
-    $secondary = 'inline-flex min-h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-[#334EAC] hover:border-[#334EAC]';
+    $primary = 'admin-primary min-h-11 disabled:opacity-50';
+    $secondary = 'admin-secondary min-h-11 disabled:opacity-50';
     $card = 'min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5';
     $control = 'mt-1 block min-h-11 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-normal focus:border-[#334EAC] focus:ring-[#334EAC]';
     $heading = 'text-lg font-black text-slate-900';

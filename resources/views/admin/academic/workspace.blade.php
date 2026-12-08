@@ -1,7 +1,7 @@
 @php
     $workspaceUrl = route('admin.academic.workspace.show', $class->id);
-    $button = 'inline-flex min-h-11 items-center justify-center rounded-full bg-[#334EAC] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#293f8b] disabled:opacity-50';
-    $secondary = 'inline-flex min-h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-[#334EAC] hover:border-[#334EAC] disabled:opacity-50';
+    $button = 'admin-primary min-h-11 disabled:opacity-50';
+    $secondary = 'admin-secondary min-h-11 disabled:opacity-50';
     $defaults = array_fill_keys(array_column($fields, 'name'), '');
     $defaults['type'] = 'kuliah';
     $defaults['weekday'] = 'Senin';

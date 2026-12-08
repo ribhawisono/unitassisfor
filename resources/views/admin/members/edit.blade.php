@@ -5,8 +5,8 @@
 
     <dialog x-data x-init="$el.showModal()" @cancel.prevent="window.location.href = @js($returnUrl)" class="m-auto max-h-[90vh] w-[calc(100%-2rem)] overflow-y-auto backdrop:bg-slate-950/60"><div class="max-w-2xl mx-auto bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
         <div class="flex justify-between items-center border-b pb-4">
-            <h1 class="text-xl font-black text-slate-900">Edit Data Pengurus</h1>
-            <a href="{{ $returnUrl }}" class="text-xs font-bold text-slate-500 hover:text-slate-800">&larr; Batal</a>
+            <div><h1>Edit Data Pengurus</h1><p class="mt-1 text-sm text-slate-500">Perbarui identitas, jabatan, dan foto pengurus pada periode ini.</p></div>
+            <a href="{{ $returnUrl }}" class="admin-secondary">&larr; Batal</a>
         </div>
 
         <form action="{{ route('admin.members.update', $member->id) }}" method="POST" enctype="multipart/form-data" data-management-photos x-data="{ period: @js((string) old('period_id', $member->period_id)) }" class="space-y-4">
@@ -65,7 +65,7 @@
                 <input type="text" name="tupoksi" value="{{ is_string(old('tupoksi')) ? old('tupoksi') : implode(', ', $member->tupoksi ?? []) }}" class="w-full bg-slate-50 border rounded-xl px-4 py-2.5 text-xs font-bold">
             </div>
 
-            <button type="submit" class="w-full py-3 bg-[#334EAC] hover:bg-[#334EAC] text-white font-bold rounded-xl text-xs">
+            <button type="submit" class="admin-primary w-full">
                 Simpan Perubahan
             </button>
         </form>

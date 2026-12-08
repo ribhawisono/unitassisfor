@@ -5,9 +5,9 @@
 
     <div class="max-w-5xl mx-auto bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
-            <h1 class="text-xl font-black text-slate-900">Edit Data Informasi</h1>
+            <div><h1>Edit Data Informasi</h1><p class="mt-1 text-sm text-slate-500">Perbarui isi, kategori, dan status tayang informasi.</p></div>
             <div class="flex flex-wrap items-center gap-3">
-                <a href="{{ route('admin.informasi') }}" class="text-xs font-bold text-slate-500 hover:text-slate-800">&larr; Batal</a>
+                <a href="{{ route('admin.informasi') }}" class="admin-secondary">&larr; Batal</a>
                 <x-admin-web-preview-link route-name="information.show" :parameter="$info->id" :published="$info->isEffectivelyPublished()" edit />
             </div>
         </div>
@@ -56,7 +56,7 @@
                 </div>
             </div>
 
-            <button type="submit" class="w-full py-3 bg-[#334EAC] hover:bg-[#334EAC] text-white font-bold rounded-xl text-xs transition-all cursor-pointer">
+            <button type="submit" class="admin-primary w-full">
                 Simpan Perubahan Informasi &rarr;
             </button>
         </form>

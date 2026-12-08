@@ -8,11 +8,11 @@
     $oldSemester = old('semester');
     $selectedSemester = is_scalar($oldSemester) && isset($classMap[$oldSemester]) ? $oldSemester : array_key_first($classMap);
     $control = 'min-w-0 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#334EAC] focus:ring-[#334EAC]';
-    $button = 'inline-flex min-h-11 items-center justify-center rounded-full bg-[#334EAC] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#293f8b] disabled:opacity-50';
+    $button = 'admin-primary min-h-11 disabled:opacity-50';
 @endphp
 
 <x-admin-layout>
-    <h1 class="mb-6 text-2xl font-black text-slate-900">Jadwal Akademik</h1>
+    <div><h1>Jadwal Akademik</h1><p class="mt-1 text-sm text-slate-500">Kelola jadwal kelas, impor data, atau buka arsip periode sebelumnya.</p></div>
 
     <section x-data="{ confirmed: false, phrase: '', expectedPhrase: @js($confirmationPhrase), get canSubmit() { return this.confirmed && this.phrase === this.expectedPhrase; } }" aria-labelledby="active-semester-title" class="mb-5 rounded-xl bg-slate-900 p-5 text-white">
         <div class="flex flex-wrap items-center justify-between gap-4">
